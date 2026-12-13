@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html lang="ms">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BET 3013 · Power Electronics for Renewable Energy | Ruzlaini Ghoni</title>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.fbox svg{position:relative!important;display:block;width:100%;height:auto;pointer-events:none;background:white;border:1px solid var(--line);border-radius:12px}
+.course-back{font-size:13px;font-weight:700;display:inline-block;color:#fff;margin-bottom:10px;text-decoration:underline}
+#extra_lab{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f6f9fc}#extra_lab h3{margin:4px 0 12px}#extra_lab svg{display:block;width:100%;height:auto;background:white;border-radius:10px;margin:12px 0}
+#extra_lab input[type=range]{width:100%;margin:8px 0}.extra-options{display:flex;flex-wrap:wrap;gap:7px}.extra-options button{font-size:14px}.chain{display:flex;align-items:center;gap:6px;margin:16px 0;flex-wrap:wrap}.chain div{border:1px solid #c5d6e4;border-radius:8px;padding:12px;flex:1;min-width:90px;background:white;font-weight:600;text-align:center}.chain span{color:#dc6b21;font-weight:700;font-size:20px}.active-flow{stroke-dasharray:9 8;animation:currentflow .85s linear infinite;pointer-events:none}
+@keyframes currentflow{to{stroke-dashoffset:-34}}@media(prefers-reduced-motion:reduce){.active-flow{animation:none}}
+.chapter-menu{display:block;margin:12px 0;color:inherit;font-size:15px;width:100%;max-width:440px;padding:10px;border-radius:8px;border:1px solid #bbcce2;background:white}
+.hero .cr{font-size:14px}footer a{color:var(--co);font-weight:600}
+</style></head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BET 3013 · Chapter 7</b>
+<button aria-label="Back" class="tnav" id="tback">‹</button><button aria-label="Next" class="tnav" id="tnext">›</button>
+<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="lbm">BM</button><button aria-pressed="false" id="len">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero"><a class="course-back" href="/teaching.html#bet3013">← BET 3013 Power Electronics</a>
+<h1><span class="bm">Elektronik Kuasa untuk Tenaga Boleh Baharu</span><span class="en">Power Electronics for Renewable Energy</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg aria-hidden="true" viewbox="0 0 360 120">
+<polyline fill="none" id="hin" points="" stroke="#9fb6ff" stroke-width="3"></polyline>
+<rect fill="#fff" height="50" rx="8" width="90" x="130" y="35"></rect><text fill="#1240e0" font-family="Space Grotesk" font-size="13" font-weight="700" text-anchor="middle" x="175" y="66">CONVERT</text>
+<polyline fill="none" id="hout" points="" stroke="#b8f5d0" stroke-width="3"></polyline>
+</svg>
+<p class="en">Interactive models use stated ideal or simplified assumptions for learning. They are not hardware design or safety validation.</p><p class="bm">Model interaktif menggunakan andaian unggul atau ringkas untuk pembelajaran. Model ini bukan pengesahan reka bentuk perkakasan atau keselamatan.</p><select aria-label="Select section" class="chapter-menu" id="section-picker"><option data-bm="1. Peralihan ke tenaga boleh baharu" data-en="1. The transition to renewable energy" value="0">1. The transition to renewable energy</option><option data-bm="2. Matriks seni bina penukaran" data-en="2. The conversion architecture matrix" value="1">2. The conversion architecture matrix</option><option data-bm="3. Solar PV dan penjejakan titik kuasa maksimum (MPPT)" data-en="3. Solar PV and maximum power point tracking (MPPT)" value="2">3. Solar PV and maximum power point tracking (MPPT)</option><option data-bm="4. Sistem angin: penukaran penuh untuk frekuensi berubah" data-en="4. Wind systems: full conversion for variable frequency" value="3">4. Wind systems: full conversion for variable frequency</option><option data-bm="5. Sel bahan api: keluaran berterusan, pengawalaturan ketat" data-en="5. Fuel cells: continuous output, strict regulation" value="4">5. Fuel cells: continuous output, strict regulation</option><option data-bm="6. Sistem hibrid bersepadu dan penyimpanan tenaga" data-en="6. The integrated hybrid system and energy storage" value="5">6. The integrated hybrid system and energy storage</option><option data-bm="7. Cabaran sistem dan sempadan masa depan" data-en="7. System challenges and future frontiers" value="6">7. System challenges and future frontiers</option><option data-bm="8. Diagnostik lapangan" data-en="8. Field diagnostics" value="7">8. Field diagnostics</option><option data-bm="9. Gambaran besar dan ringkasan" data-en="9. The big picture and summary" value="8">9. The big picture and summary</option><option data-bm="10. Latihan" data-en="10. Exercises" value="9">10. Exercises</option></select></header>
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Peralihan ke tenaga boleh baharu</span><span class="en">1. The transition to renewable energy</span></h2>
+<p class="bm">Sumber boleh baharu tidak terhad, tetapi keluaran mentahnya sangat tidak menentu. Ia memerlukan penukaran yang cekap dan fleksibel serta kawalan pada skala mikrosaat untuk berfungsi. Elektronik kuasa bertindak sebagai penterjemah universal antara alam (voltan dan frekuensi tidak stabil) dan grid (kestabilan mutlak, penyegerakan ketat dan aliran berterusan).</p>
+<p class="en">Renewable resources are naturally replenished, but some sources have variable electrical output. They need efficient, flexible conversion and microsecond-level control to work. Power electronics acts as the universal translator between nature (unstable voltage and variable frequency) and the grid (regulated voltage, frequency and synchronisation requirements).</p>
+
+
+
+<div data-chapter="7" id="extra_lab"></div></section>
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Matriks seni bina penukaran</span><span class="en">2. The conversion architecture matrix</span></h2>
+<p class="bm">Setiap sumber memberi jenis keluaran mentah yang berbeza, jadi rantai penukarannya berbeza. Pilih sumber dan destinasi untuk melihat peringkat yang diperlukan.</p>
+<p class="en">Each source gives a different raw output, so its conversion chain differs. Choose a source and a destination to see the stages required.</p>
+<div class="zone">
+<div class="tabs" id="ch_src"><button aria-pressed="true" data-m="pv">Solar PV</button><button aria-pressed="false" data-m="wind"><span class="bm">Turbin angin</span><span class="en">Wind turbine</span></button><button aria-pressed="false" data-m="fc"><span class="bm">Sel bahan api</span><span class="en">Fuel cell</span></button><button aria-pressed="false" data-m="bat"><span class="bm">Bateri</span><span class="en">Battery</span></button></div>
+<div class="tabs" id="ch_dst"><button aria-pressed="true" data-m="grid"><span class="bm">Grid AC</span><span class="en">AC grid</span></button><button aria-pressed="false" data-m="dc"><span class="bm">Beban DC</span><span class="en">DC load</span></button></div>
+<svg aria-label="Conversion chain" id="ch_svg" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px" viewbox="0 0 620 200"></svg>
+<div class="msg" id="ch_msg"></div>
+</div>
+
+</section>
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Solar PV dan penjejakan titik kuasa maksimum (MPPT)</span><span class="en">3. Solar PV and maximum power point tracking (MPPT)</span></h2>
+<p class="bm">Panel solar mempunyai satu titik pada lengkung P-V yang memberi kuasa maksimum, dan titik ini beralih apabila cahaya berubah. Penukar boost DC-DC terus melaraskan kitar tugasnya untuk memegang panel pada titik kuasa maksimum; kemudian penyongsang menyuap grid. Algoritma "ganggu dan perhati" melangkah ke satu arah: jika kuasa naik, teruskan; jika turun, berpatah balik.</p>
+<p class="en">A solar panel has one point on its P-V curve that gives maximum power, and this point shifts as sunlight changes. A suitable DC-DC converter adjusts its duty cycle to hold the panel at the maximum power point; the inverter then feeds the grid. The "perturb and observe" algorithm steps one way: if power rises, keep going; if it falls, turn back.</p>
+<div class="zone">
+<div class="ctl"><label for="mp_g"><span><span class="bm">Sinaran</span><span class="en">Irradiance</span></span><span class="iv" id="mp_gv"></span></label><input id="mp_g" max="1000" min="200" step="10" type="range" value="1000"/></div>
+<div class="row"><button aria-pressed="true" id="mp_run"><span class="bm">MPPT: AKTIF</span><span class="en">MPPT: ACTIVE</span></button></div>
+<canvas aria-label="PV power against voltage with the operating point" height="250" id="cv_mp"></canvas>
+<div class="out" id="mp_out"></div>
+<div class="msg" id="mp_msg"></div>
+</div>
+
+
+</section>
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Sistem angin: penukaran penuh untuk frekuensi berubah</span><span class="en">4. Wind systems: full conversion for variable frequency</span></h2>
+<p class="bm">Turbin menukar tenaga mekanikal kepada AC melalui penjana, tetapi frekuensi dan voltan berubah dengan kelajuan angin. Jadi ia tidak boleh disambung terus ke grid. Penerus meratakannya menjadi DC (pautan DC), dan penyongsang membina semula AC 50 Hz yang mematuhi grid.</p>
+<p class="en">The turbine converts mechanical energy into AC through the generator, but its frequency and voltage vary with wind speed. So it cannot connect directly to the grid. The rectifier flattens it into DC (the DC link), and the inverter rebuilds grid-compliant 50 Hz AC.</p>
+<div class="row"><div class="f">f = p n/120</div><div class="f">P<sub>wind</sub> ∝ v<sup>3</sup></div></div>
+<div class="zone">
+<div class="ctl"><label for="wd_v"><span><span class="bm">Kelajuan angin</span><span class="en">Wind speed</span></span><span class="iv" id="wd_vv"></span></label><input id="wd_v" max="14" min="3" step="0.5" type="range" value="9"/></div>
+<div class="row"><button aria-pressed="false" class="ghost" id="wd_fail"><span class="bm">Kawalan pautan DC: OK</span><span class="en">DC-link control: OK</span></button></div>
+<canvas aria-label="Generator output, DC link and inverter output" height="250" id="cv_wd"></canvas>
+<div class="out" id="wd_out"></div>
+<div class="msg" id="wd_msg"></div>
+</div>
+
+</section>
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Sel bahan api: keluaran berterusan, pengawalaturan ketat</span><span class="en">5. Fuel cells: continuous output, strict regulation</span></h2>
+<p class="bm">Sel bahan api menghasilkan DC terus daripada tindak balas kimia, tetapi voltannya rendah dan jatuh apabila arus bertambah. Penukar DC-DC mengawal dan menstabilkan voltan sebelum penyongsangan. Kelebihan: tenaga bersih dan keluaran berterusan. Had: kos awal tinggi dan <b>tindak balas dinamik perlahan</b> kepada perubahan beban mendadak.</p>
+<p class="en">A fuel cell produces DC directly from a chemical reaction, but its voltage is low and drops as current rises. A DC-DC converter regulates and stabilizes the voltage before inversion. Advantages: clean energy and continuous output. Limitations: high initial cost and <b>slow dynamic response</b> to sudden load changes.</p>
+<div class="zone">
+<div class="row"><button id="fc_step"><span class="bm">Hidupkan motor besar</span><span class="en">Start a large motor</span></button><button aria-pressed="false" class="ghost" id="fc_sc"><span class="bm">Superkapasitor: TIADA</span><span class="en">Supercapacitor: NONE</span></button></div>
+<canvas aria-label="Load current, fuel cell current and bus voltage" height="250" id="cv_fc"></canvas>
+<div class="msg" id="fc_msg"></div>
+</div>
+
+</section>
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Sistem hibrid bersepadu dan penyimpanan tenaga</span><span class="en">6. The integrated hybrid system and energy storage</span></h2>
+<p class="bm">Elektronik kuasa bukan sekadar menukar; ia mengurus aliran. Sumber digandingkan pada bas DC kongsi, jadi bateri boleh menyimpan lebihan solar tanpa penukaran AC yang tidak perlu. Bateri menyokong tenaga untuk tempoh panjang; superkapasitor memberi letusan pantas.</p>
+<p class="en">Power electronics do more than convert; they manage the flow. Sources couple on a shared DC bus, so the battery can store surplus solar without unnecessary AC conversion. Batteries sustain energy over long periods; supercapacitors give rapid bursts.</p>
+<div class="zone">
+<h3><span class="bm">Satu hari di tapak hibrid</span><span class="en">One day on a hybrid site</span></h3>
+<div class="ctl"><label for="hy_b"><span><span class="bm">Kapasiti bateri</span><span class="en">Battery capacity</span></span><span class="iv" id="hy_bv"></span></label><input id="hy_b" max="20" min="0" step="1" type="range" value="10"/></div>
+<div class="ctl"><label for="hy_pv"><span><span class="bm">Saiz PV</span><span class="en">PV size</span></span><span class="iv" id="hy_pvv"></span></label><input id="hy_pv" max="10" min="0" step="0.5" type="range" value="5"/></div>
+<canvas aria-label="Solar, load, battery state of charge and grid power over 24 hours" height="280" id="cv_hy"></canvas>
+<div class="out" id="hy_out"></div>
+<div class="msg" id="hy_msg"></div>
+</div>
+
+
+</section>
+<!-- 7 -->
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Cabaran sistem dan sempadan masa depan</span><span class="en">7. System challenges and future frontiers</span></h2>
+<p class="bm">Lima cabaran: <b>sifat berselang-seli</b> (bergantung pada cuaca), <b>kualiti kuasa</b> (harmonik daripada pensuisan), <b>integrasi grid</b> (penyegerakan frekuensi yang ketat), <b>kecekapan</b> (kehilangan merentasi beberapa peringkat) dan <b>kos</b>. Sempadan masa depan termasuk grid pintar, kenderaan elektrik dengan aliran dua hala, Internet Tenaga dan peranti jurang jalur lebar (SiC dan GaN) yang memberi kecekapan lebih tinggi pada frekuensi pensuisan lebih tinggi.</p>
+<p class="en">Five challenges: <b>intermittency</b> (dependence on weather), <b>power quality</b> (harmonics from switching), <b>grid integration</b> (strict frequency synchronization), <b>efficiency</b> (losses across several stages) and <b>cost</b>. Future frontiers include smart grids, electric vehicles with bidirectional flow, the Energy Internet and wide-bandgap devices (SiC and GaN) that give higher efficiency at higher switching frequencies.</p>
+
+
+</section>
+<!-- 8 -->
+<section class="sec" data-t="8">
+<h2><span class="bm">8. Diagnostik lapangan</span><span class="en">8. Field diagnostics</span></h2>
+
+<div class="zone">
+<div class="msg w" id="tr_case"></div>
+<div class="opts" id="tr_opts"></div>
+<div class="msg" id="tr_msg"></div>
+<div class="row"><button class="ghost" id="tr_next"><span class="bm">Kes seterusnya</span><span class="en">Next case</span></button></div>
+</div>
+</section>
+<!-- 9 -->
+<section class="sec" data-t="9">
+<h2><span class="bm">9. Gambaran besar dan ringkasan</span><span class="en">9. The big picture and summary</span></h2>
+
+<div class="zone">
+<h3><span class="bm">Nyatakan peringkat penukar</span><span class="en">Specify the converter stages</span></h3>
+<div class="msg w" id="ds_case"></div>
+<div class="opts" id="ds_opts"></div>
+<div class="msg" id="ds_msg"></div>
+<div class="row"><button class="ghost" id="ds_next"><span class="bm">Sistem seterusnya</span><span class="en">Next system</span></button></div>
+</div>
+
+
+<ul>
+<li class="bm">Elektronik kuasa ialah penterjemah antara sumber boleh baharu yang tidak menentu dan grid yang stabil.</li><li class="en">Power electronics is the translator between erratic renewable sources and the stable grid.</li>
+<li class="bm">PV: boost + MPPT + penyongsang; angin: penerus + pautan DC + penyongsang; sel bahan api: DC-DC + penyongsang.</li><li class="en">PV: boost + MPPT + inverter; wind: rectifier + DC link + inverter; fuel cell: DC-DC + inverter.</li>
+<li class="bm">Sistem hibrid menggandingkan sumber pada bas DC kongsi dengan penyimpanan dua hala.</li><li class="en">Hybrid systems couple sources on a shared DC bus with bidirectional storage.</li>
+<li class="bm">Bateri untuk tenaga jangka panjang; superkapasitor untuk letusan pantas.</li><li class="en">Batteries for long-term energy; supercapacitors for rapid bursts.</li>
+</ul>
+</section>
+<!-- 10 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="10">
+<h2><span class="bm">10. Latihan</span><span class="en">10. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BET 3013 · Chapter 7 · Power Electronics for Renewable Energy<br/>© 2026 Ruzlaini Ghoni · Developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni<br/><a href="/">ruzlainighoni-sudo.github.io</a></footer>
+</main>
+<script>
+function lessonCircuit(id,kind,on,di=true,conduct=true){
+ const el=document.getElementById(id);if(!el)return;
+ el.setAttribute('viewBox','0 0 640 350');
+ const ink='#24334b',hot='#dc6b21',cold='#c4cedb',green='#168366';
+ const wire=d=>`<path d="${d}" stroke="${ink}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+ const flow=d=>`<path d="${d}" class="active-flow" stroke="${hot}" stroke-width="5" fill="none" stroke-linejoin="round"/>`;
+ const txt=(x,y,s)=>`<text x="${x}" y="${y}" font-size="17" fill="${ink}" text-anchor="middle">${s}</text>`;
+ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="${ink}"/>`;
+ const sw=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><circle cx="${x+60}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><path d="M${x},${y} L${on?x+60:x+52},${on?y:y-30}" stroke="${on?green:ink}" stroke-width="4"/>`;
+ const sv=(x,y,on)=>`<g transform="translate(${x},${y}) rotate(90)">${sw(0,0,on)}</g>`;
+ const diode=(x,y,a,active)=>`<g transform="translate(${x},${y}) rotate(${a})" stroke="${active?hot:ink}" stroke-width="3" fill="white"><path d="M-15,-12 L15,0 L-15,12 Z"/><path d="M15,-14 V14" fill="none"/></g>`;
+ const coil=(x,y)=>`<path d="M${x},${y} ${Array.from({length:4},()=>`q12,-25 24,0`).join(' ')}" stroke="${ink}" stroke-width="3" fill="none"/>`;
+ const res=(x,y)=>`<rect x="${x-12}" y="${y}" width="24" height="65" stroke="${ink}" stroke-width="3" fill="white"/>`;
+ const cap=(x,y)=>`<path d="M${x-20},${y}h40 M${x-20},${y+12}h40" stroke="${ink}" stroke-width="3"/>`;
+ const source=(ac=false)=>`<circle cx="65" cy="165" r="27" stroke="${ink}" stroke-width="3" fill="white"/>${ac?'<path d="M47 165q9 -18 18 0t18 0" fill="none" stroke="'+ink+'" stroke-width="2"/>':txt(65,157,'+')+txt(65,180,'−')}${txt(30,212,ac?'AC':'DC')}`;
+ let a='',p='',label='';
+ if(kind==='simple'||kind==='half'||kind==='free'){
+  a=wire('M65 138V65H185 M245 65H510V138 M510 203V270H65V192')+source(kind==='half')+res(510,138)+txt(545,172,'R')+txt(510,302,'Load');
+  if(kind==='half'){a+=wire('M185 65H200 M230 65H245')+diode(215,65,0,on)+txt(215,40,'D');label=on?'D ON':'D OFF'}
+  else {a+=sw(185,65,on)+txt(215,26,'S');label=on?'S ON':'S OFF'}
+  if(kind==='free'){
+    // Load includes a series inductance. A diode is placed antiparallel to the entire load.
+    a=wire('M65 138V65H185 M245 65H370V95 M370 191V203 M370 250V270H65V192')+source()+sw(185,65,on)+txt(215,26,'S')+`<g transform="translate(370 95) rotate(90)">${coil(0,0)}</g>`+`<rect x="358" y="203" width="24" height="47" fill="white" stroke="${ink}" stroke-width="3"/>`+txt(405,145,'L')+txt(405,230,'R');
+    if(di)a+=wire('M370 65H525V150 M525 180V270H370')+diode(525,165,-90,!on&&conduct)+txt(555,170,'D')+dot(370,65)+dot(370,270);
+    p=on?'M65 138V65H370V95 M370 191V270H65V192':di&&conduct?'M370 65V270H525V65H370':'';
+    label=on?'S ON':di&&conduct?'S OFF · D ON':'S OFF';
+  } else p=on?'M65 138V65H510V270H65V192':'';
+ }
+ if(kind==='buck'){
+  a=wire('M65 138V65H145 M205 65H270 M366 65H525V138 M525 203V270H65V192 M235 65V150 M235 180V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+coil(270,65)+diode(235,165,-90,!on&&conduct)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(318,30,'L')+txt(266,170,'D')+txt(473,170,'C')+txt(555,174,'R')+dot(235,65)+dot(235,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H525V270H65V192':conduct?'M235 65H525V270H235V65':'';
+  label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='boost'){
+  a=wire('M65 138V65H140 M236 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V135 M270 195V270 M445 65V159 M445 171V270')+source()+coil(140,65)+sv(270,135,on)+diode(335,65,0,!on&&conduct)+res(525,138)+cap(445,159)+txt(188,30,'L')+txt(335,40,'D')+txt(300,170,'S')+txt(474,172,'C')+txt(555,175,'R')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192':conduct?'M65 138V65H525V270H65V192':'';
+  if(on)p+=' M445 171V270H525V65H445V159';label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='inverting'){
+  a=wire('M65 138V65H145 M205 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V95 M270 191V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+`<g transform="translate(270 95) rotate(90)">${coil(0,0)}</g>`+diode(335,65,180,!on)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(300,145,'L')+txt(335,40,'D')+txt(475,172,'C')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192 M445 159V65H525V270H445V171':'M270 65V270H525V65H270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ if(kind==='cuk'){
+  a=wire('M65 138V65H120 M216 65H275 M287 65H350 M446 65H525V138 M525 203V270H65V192 M245 65V135 M245 195V270 M315 65V150 M315 180V270 M480 65V159 M480 171V270')+source()+coil(120,65)+coil(350,65)+`<path d="M275 45v40 M287 45v40" stroke="${ink}" stroke-width="3"/>`+sv(245,135,on)+diode(315,165,90,!on)+res(525,138)+cap(480,159)+txt(168,30,'L1')+txt(281,26,'C1')+txt(398,30,'L2')+txt(220,175,'S')+txt(341,175,'D')+txt(465,195,'C2')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(245,65)+dot(245,270)+dot(315,65)+dot(315,270)+dot(480,65)+dot(480,270);
+  p=on?'M65 138V65H245V270H65V192 M245 270H525V65H287 M275 65H245V270':'M65 138V65H275 M287 65H315V270H65V192 M315 270H525V65H315V270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ el.innerHTML=a+(p?flow(p):'')+txt(320,335,label);
+}
+</script><script id="exlogic">
+var EX=[
+{bm:'Panel PV pada MPP: V<sub>mp</sub> = 30 V, I<sub>mp</sub> = 8 A. Kira P<sub>MPP</sub>.',en:'A PV panel at MPP: V<sub>mp</sub> = 30 V, I<sub>mp</sub> = 8 A. Calculate P<sub>MPP</sub>.',
+ parts:[{l:'P<sub>MPP</sub>',u:'W',a:240,t:0.5,d:[[v=>near(v,3.75,0.05),'Darab, jangan bahagi: P = V × I.','Multiply, do not divide: P = V × I.']]}],
+ sol:['P = 30 × 8 = <b>240 W</b>','P = 30 × 8 = <b>240 W</b>'],h:['P = VI.','P = VI.']},
+{bm:'Panel yang sama dibekukan pada 25 V dan 8.4 A. Berapa peratus kuasa MPP yang diekstrak?',en:'The same panel is frozen at 25 V and 8.4 A. What percentage of the MPP power is extracted?',
+ parts:[{l:'η<sub>MPPT</sub>',u:'%',a:87.5,t:0.2,d:[[v=>near(v,0.875,0.005),'Darab dengan 100 untuk peratus.','Multiply by 100 for a percentage.']]}],
+ sol:['P = 25 × 8.4 = 210 W; 210/240 = <b>87.5%</b>','P = 25 × 8.4 = 210 W; 210/240 = <b>87.5%</b>'],h:['P<sub>op</sub>/P<sub>MPP</sub>.','P<sub>op</sub>/P<sub>MPP</sub>.']},
+{bm:'Rentetan PV 300 V dinaikkan oleh boost ke pautan DC 600 V. Kira D.',en:'A 300 V PV string is boosted to a 600 V DC link. Calculate D.',
+ parts:[{l:'D',u:'',a:0.5,t:0.003,d:[[v=>near(v,2,0.01),'Gunakan V<sub>out</sub> = V<sub>in</sub>/(1 − D), jadi D = 1 − V<sub>in</sub>/V<sub>out</sub>.','Use V<sub>out</sub> = V<sub>in</sub>/(1 − D), so D = 1 − V<sub>in</sub>/V<sub>out</sub>.']]}],
+ sol:['D = 1 − 300/600 = <b>0.5</b>','D = 1 − 300/600 = <b>0.5</b>'],h:['Formula boost.','The boost formula.']},
+{bm:'Penjana angin 4 kutub berputar pada 900 rpm. Kira frekuensinya.',en:'A 4-pole wind generator spins at 900 rpm. Calculate its frequency.',
+ parts:[{l:'f',u:'Hz',a:30,t:0.1,d:[[v=>near(v,60,0.2),'Bahagi dengan 120, bukan 60: f = pn/120.','Divide by 120, not 60: f = pn/120.']]}],
+ sol:['f = 4 × 900/120 = <b>30 Hz</b>: tidak boleh disambung terus ke grid 50 Hz','f = 4 × 900/120 = <b>30 Hz</b>: it cannot connect directly to a 50 Hz grid'],h:['f = pn/120.','f = pn/120.']},
+{bm:'Kelajuan angin berganda dari 6 m/s ke 12 m/s. Dengan faktor berapakah kuasa angin bertambah?',en:'Wind speed doubles from 6 m/s to 12 m/s. By what factor does the wind power increase?',
+ parts:[{l:'×',u:'',a:8,t:0.01,d:[[v=>near(v,2,0.01),'Kuasa angin berkadar dengan kuasa tiga kelajuan.','Wind power goes with the cube of speed.'],[v=>near(v,4,0.01),'Kuasa tiga, bukan kuasa dua: 2³.','Cube, not square: 2³.']]}],
+ sol:['(12/6)³ = <b>8</b>','(12/6)³ = <b>8</b>'],h:['P ∝ v³.','P ∝ v³.']},
+{bm:'Timbunan sel bahan api 48 V dinaikkan ke bas 400 V. Kira D boost.',en:'A 48 V fuel cell stack is boosted to a 400 V bus. Calculate the boost D.',
+ parts:[{l:'D',u:'',a:0.88,t:0.003,d:[[v=>near(v,0.12,0.003),'Itu (1 − D). D = 1 − 48/400.','That is (1 − D). D = 1 − 48/400.']]}],
+ sol:['D = 1 − 48/400 = <b>0.88</b>','D = 1 − 48/400 = <b>0.88</b>'],h:['D = 1 − V<sub>in</sub>/V<sub>out</sub>.','D = 1 − V<sub>in</sub>/V<sub>out</sub>.']},
+{bm:'Bateri 10 kWh membekalkan beban 2 kW. Berapa lamakah ia bertahan?',en:'A 10 kWh battery supplies a 2 kW load. How long does it last?',
+ parts:[{l:'t',u:'h',a:5,t:0.02,d:[[v=>near(v,20,0.05),'Bahagi tenaga dengan kuasa: 10/2.','Divide energy by power: 10/2.']]}],
+ sol:['t = 10/2 = <b>5 jam</b>','t = 10/2 = <b>5 hours</b>'],h:['t = E/P.','t = E/P.']},
+{bm:'Superkapasitor 100 F pada 48 V. Kira tenaganya dan berapa lama ia boleh membekalkan 20 kW.',en:'A 100 F supercapacitor at 48 V. Calculate its energy and how long it can supply 20 kW.',
+ parts:[{l:'E',u:'kJ',a:115.2,t:0.3,d:[[v=>near(v,230.4,0.5),'Jangan lupa ½.','Do not forget ½.']]},{l:'t',u:'s',a:5.76,t:0.03,d:[[v=>near(v,0.0016,0.0005),'Gunakan joule dan watt: 115 200/20 000.','Use joules and watts: 115 200/20 000.']]}],
+ sol:['E = ½ × 100 × 48² = <b>115.2 kJ</b>; t = 115 200/20 000 = <b>5.76 s</b>: sesuai untuk transien, bukan untuk jam','E = ½ × 100 × 48² = <b>115.2 kJ</b>; t = 115 200/20 000 = <b>5.76 s</b>: right for transients, not for hours'],h:['E = ½CV², t = E/P.','E = ½CV², t = E/P.']},
+{mc:1,bm:'Penyongsang terikat grid mesti sepadan dengan kuantiti grid yang manakah?',en:'Which grid quantities must a grid-tied inverter match?',
+ o:[['Arus dan kuasa','Current and power'],['Frekuensi dan voltan (dan fasa)','Frequency and voltage (and phase)'],['Kecekapan dan suhu','Efficiency and temperature']],c:1,
+ w:['Ketidakpadanan frekuensi atau voltan mencetuskan pelantikan "desync".','A mismatch in frequency or voltage triggers a desync trip.']},
+{mc:1,bm:'Bayang awan dua saat merentasi tatasusunan PV. Apakah yang patut melicinkannya?',en:'A two-second cloud shadow passes over a PV array. What should smooth it?',
+ o:[['Bateri','Battery'],['Superkapasitor','Supercapacitor'],['Penerus','Rectifier']],c:1,
+ w:['Superkapasitor memberi letusan kuasa pantas untuk saat; bateri meliputi tempoh panjang seperti setengah jam.','Supercapacitors give rapid power bursts for seconds; batteries cover long periods such as half an hour.']},
+{mc:1,bm:'Mengapakah turbin angin tidak boleh menyuap grid secara terus?',en:'Why can a wind turbine never feed the grid directly?',
+ o:[['Keluarannya DC','Its output is DC'],['Frekuensi dan voltannya berubah dengan kelajuan angin','Its frequency and voltage vary with wind speed'],['Ia terlalu kecil','It is too small']],c:1,
+ w:['Grid memerlukan 50 Hz yang tepat. Rantai penerus → pautan DC → penyongsang memisahkan frekuensi penjana daripada grid.','The grid needs exactly 50 Hz. The rectifier → DC link → inverter chain decouples the generator frequency from the grid.']},
+{mc:1,bm:'Mengapakah sistem hibrid menggandingkan sumber pada bas DC kongsi?',en:'Why does a hybrid system couple sources on a shared DC bus?',
+ o:[['Untuk mengelakkan peringkat penukaran AC tambahan dan kehilangannya','To avoid extra AC conversion stages and their losses'],['Kerana AC tidak boleh disimpan','Because AC cannot be stored'],['Untuk menaikkan frekuensi','To raise the frequency']],c:0,
+ w:['Solar dan bateri kedua-duanya DC; menggandingkannya pada DC bermaksud lebihan solar disimpan tanpa DC → AC → DC, jadi kehilangan lebih rendah.','Solar and batteries are both DC; coupling them on DC means surplus solar is stored without DC → AC → DC, so losses are lower.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */ (function(){let p1='',p2='';for(let i=0;i<=120;i++){p1+=`${i},${60-27*(.7+.2*Math.sin(i/120*3*Math.PI))} `;p2+=`${230+i*1.08},${60-27*(0.8)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1;document.getElementById('section-picker').value=cur}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true);document.querySelectorAll('#section-picker option').forEach(o=>o.textContent=e?o.dataset.en:o.dataset.bm)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#d9480f',FP='#7a3bb8',FR='#b42318';
+function Dots(id,defs){const D={defs,pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.step=dt=>{const g=$(id+'_d');if(!g)return;let h='';D.defs.forEach((p,i)=>{const el=$(id+'p'+i);if(!el)return;D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});g.innerHTML=h};
+ D.paths=()=>D.defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+`<g id="${id}_d"></g>`;return D}
+function outRows(el,rows){el.innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function lanes(cv,t0,rows,span,cursor){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=84;span=span||4;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit,refs]=r;const top=i*lh,yy=v=>top+lh-6-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(refs)refs.forEach(([v,c2])=>{x.setLineDash([5,4]);x.strokeStyle=c2;x.lineWidth=1.5;x.beginPath();x.moveTo(Lm,yy(v));x.lineTo(w,yy(v));x.stroke();x.setLineDash([])});
+  const N=Math.max(2,Math.floor(w-Lm));x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=N;k++){const t=t0-(N-k)/N*span;const v=f(t,k,N);k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  if(cursor!=null){const cx=Lm+(cursor-(t0-span))/span*N;x.strokeStyle=FR;x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(cx,top+2);x.lineTo(cx,top+lh-2);x.stroke();x.setLineDash([]);x.fillStyle=FR;x.beginPath();x.arc(cx,yy(f(cursor,0,N)),5,0,7);x.fill()}
+  x.fillStyle=col;x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+/* schematic pieces (SVG) */
+const INK='#22303c';
+function dio(cx,cy,ang,on,lbl,lx,ly){const c=on?FO:'#b8bec6';return `<g transform="translate(${cx},${cy}) rotate(${ang})"><polygon points="-16,-17 -16,17 15,0" fill="${c}" stroke="${on?FO:'#8a929b'}" stroke-width="3"/><line x1="16" y1="-18" x2="16" y2="18" stroke="${on?FO:'#8a929b'}" stroke-width="5"/></g><text x="${lx}" y="${ly}" font-size="22" font-weight="700" fill="${on?FO:'#6b7480'}">${lbl}</text>`}
+function resH(x1,x2,y){let p=`M${x1},${y}`;const n=6,d=(x2-x1)/n;for(let i=0;i<n;i++)p+=` L${x1+d*(i+0.5)},${y+(i%2?14:-14)}`;p+=` L${x2},${y}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function src(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M${cx-r*0.6},${cy} q${r*0.3},-${r*0.6} ${r*0.6},0 t${r*0.6},0" fill="none" stroke="${INK}" stroke-width="3.5"/>`}
+function coil(x,y1,y2,dir){const n=5,d=(y2-y1)/n;let p=`M${x},${y1}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 ${dir>0?1:0} 0,${d}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+const W=d=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+
+function resV(x,y1,y2){let p=`M${x},${y1}`;const n=6,d=(y2-y1)/n;for(let i=0;i<n;i++)p+=` L${x+(i%2?14:-14)},${y1+d*(i+0.5)}`;p+=` L${x},${y2}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function coilH(x1,x2,y){const n=4,d=(x2-x1)/n;let p=`M${x1},${y}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 1 ${d},0`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+function cap(x,y1,y2){const m=(y1+y2)/2;return W(`M${x},${y1} V${m-8} M${x},${m+8} V${y2}`)+`<line x1="${x-24}" y1="${m-8}" x2="${x+24}" y2="${m-8}" stroke="${INK}" stroke-width="5"/><line x1="${x-24}" y1="${m+8}" x2="${x+24}" y2="${m+8}" stroke="${INK}" stroke-width="5"/>`}
+function swH(x1,x2,y,cl){return `<circle cx="${x1}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x2}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x1}" y1="${y}" x2="${cl?x2:x2-8}" y2="${cl?y:y-34}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+function swV(x,y1,y2,cl){return `<circle cx="${x}" cy="${y1}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y2}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x}" y1="${y2}" x2="${cl?x:x+34}" y2="${cl?y1:y1+8}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${INK}"/>`;
+const lbl=(x,y,t,c,s)=>`<text x="${x}" y="${y}" font-size="${s||22}" font-weight="700" fill="${c||INK}">${t}</text>`;
+
+function tabsSet(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+function axes(x,L,B,Tp,R){x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();x.font='11px Inter,sans-serif';x.fillStyle=ink()}
+function quiz(pre,cases,opts){let i=Math.floor(Math.random()*cases.length);const up=()=>{const q=cases[i];$(pre+'_case').innerHTML=T(...q.s);$(pre+'_opts').innerHTML=opts.map((o,k)=>`<button class="ghost" data-i="${k}">${typeof o==='string'?o:T(...o)}</button>`).join('');$(pre+'_msg').className='msg';$(pre+'_msg').innerHTML=T('Pilih jawapan.','Choose an answer.');
+ document.querySelectorAll('#'+pre+'_opts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q.a;b.style.borderColor=ok?FG:FR;$(pre+'_msg').className='msg '+(ok?'ok':'no');$(pre+'_msg').innerHTML=ok?T('Betul. ','Correct. ')+T(...q.x):T('Belum tepat. Cuba lagi.','Not quite. Try again.')})};
+ $(pre+'_next').onclick=()=>{let n;do{n=Math.floor(Math.random()*cases.length)}while(n===i);i=n;up()};return up}
+
+const PI2=2*Math.PI,ph=t=>((t%1)+1)%1;
+
+/* 2 chains */
+let chS='pv',chD='grid';const CHf=()=>({pv:{grid:[['Solar PV','DC ~'],['Boost DC-DC + MPPT','DC'],['Inverter','AC 50 Hz'],['Grid','']],dc:[['Solar PV','DC ~'],['DC-DC + MPPT','DC'],[T('Beban DC','DC load'),'']]},wind:{grid:[[T('Penjana','Generator'),'AC f~'],['Rectifier','DC'],[T('Pautan DC','DC link'),'DC'],['Inverter','AC 50 Hz'],['Grid','']],dc:[[T('Penjana','Generator'),'AC f~'],['Rectifier','DC'],['DC-DC','DC'],[T('Beban DC','DC load'),'']]},fc:{grid:[[T('Sel bahan api','Fuel cell'),'DC low'],['Boost DC-DC','DC'],['Inverter','AC 50 Hz'],['Grid','']],dc:[[T('Sel bahan api','Fuel cell'),'DC low'],['DC-DC','DC'],[T('Beban DC','DC load'),'']]},bat:{grid:[[T('Bateri','Battery'),'DC'],[T('DC-DC dwi arah','Bidirectional DC-DC'),'DC'],[T('Penyongsang dwi arah','Bidirectional inverter'),'AC 50 Hz'],['Grid','']],dc:[[T('Bateri','Battery'),'DC'],['DC-DC','DC'],[T('Beban DC','DC load'),'']]}});
+const CHM={pv:['Keluaran PV ialah DC yang berubah dengan cahaya matahari. Boost + MPPT memaksimumkan kuasa, kemudian penyongsang menyegerakkan dengan grid.','PV output is DC that varies with sunlight. Boost + MPPT maximise power, then the inverter synchronises with the grid.'],wind:['Penjana memberi AC dengan frekuensi berubah, jadi ia mesti diratakan kepada DC dahulu. Hanya selepas itu penyongsang boleh membina AC 50 Hz.','The generator gives variable-frequency AC, so it must be flattened to DC first. Only then can the inverter build 50 Hz AC.'],fc:['Sel bahan api sudah memberi DC, jadi tiada penerus diperlukan; DC-DC menaikkan dan menstabilkan voltan rendahnya.','The fuel cell already gives DC, so no rectifier is needed; the DC-DC boosts and stabilises its low voltage.'],bat:['Bateri mesti boleh mengecas dan menyahcas, jadi penukarnya dua hala.','The battery must charge and discharge, so its converters are bidirectional.']};
+let chT=0,chDots=null;
+function chUpd(){tabsSet('ch_src',chS);tabsSet('ch_dst',chD);const st=CHf()[chS][chD],n=st.length,W=620,bw=Math.min(120,(W-20)/n-16),gap=(W-20-n*bw)/(n-1),xs=st.map((_,i)=>10+i*(bw+gap));
+ let s='<g>';s+=`<line x1="${xs[0]+bw/2}" y1="116" x2="${xs[n-1]+bw/2}" y2="95" stroke="${INK}" stroke-width="4"/>`;st.forEach((b,i)=>{const last=i===n-1,first=i===0;s+=`<rect x="${xs[i]}" y="60" width="${bw}" height="70" rx="10" fill="${first?'#fff4e6':last?'#e9f6ee':'#eef3fb'}" stroke="${first?FO:last?FG:FB}" stroke-width="3"/>`;const words=b[0].split(' ');let line='',lines=[];words.forEach(w=>{if((line+' '+w).trim().length>12){lines.push(line.trim());line=w}else line+=' '+w});lines.push(line.trim());lines.forEach((l,k)=>s+=`<text x="${xs[i]+bw/2}" y="${88+(k-(lines.length-1)/2)*15}" font-size="13" font-weight="700" text-anchor="middle" fill="${INK}">${l}</text>`);if(b[1]&&i<n-1)s+=`<text x="${xs[i]+bw+gap/2}" y="160" font-size="12" text-anchor="middle" fill="${FO}">${b[1]}</text>`});
+ s+=`<text x="310" y="30" font-size="15" text-anchor="middle" fill="${INK}">${n-2} ${T('peringkat penukar','converter stages')}</text></g>`;$('ch_svg').innerHTML=s;chDots=Dots('ch_svg',[{d:`M${xs[0]+bw/2},116 H${xs[n-1]+bw/2}`,n:10,c:FO,r:6}]);$('ch_svg').insertAdjacentHTML('beforeend',chDots.paths());chDots.on=[true];chDots.sp=[0.12];
+ $('ch_msg').className='msg ok';$('ch_msg').innerHTML=T(...CHM[chS])}
+document.querySelectorAll('#ch_src button').forEach(b=>b.onclick=()=>{chS=b.dataset.m;chUpd()});document.querySelectorAll('#ch_dst button').forEach(b=>b.onclick=()=>{chD=b.dataset.m;chUpd()});
+
+/* 3 MPPT */
+let mpV=20,mpDir=1,mpRun=true,mpP=0;const pvI=(V,G)=>Math.max(0,8.5*G/1000*(1-Math.exp((V-(36+2*Math.log10(G/1000+1e-9)*1.5))/2.2)));const pvP=(V,G)=>V*pvI(V,G);
+function mpMax(G){let b=0,bv=0;for(let v=0;v<=40;v+=0.05){const p=pvP(v,G);if(p>b){b=p;bv=v}}return[bv,b]}
+function mpStep(){if(!mpRun)return;const G=+$('mp_g').value,p=pvP(mpV,G);if(p<mpP)mpDir=-mpDir;mpP=p;mpV=Math.max(1,Math.min(39,mpV+mpDir*0.25))}
+function mpUpd(){const G=+$('mp_g').value;$('mp_gv').textContent=G+' W/m²';$('mp_run').setAttribute('aria-pressed',mpRun);$('mp_run').className=mpRun?'':'ghost';$('mp_run').innerHTML=mpRun?T('MPPT: AKTIF','MPPT: ACTIVE'):T('MPPT: DIBEKUKAN (D tetap)','MPPT: FROZEN (fixed D)');const [vm,pm]=mpMax(G),p=pvP(mpV,G),eff=p/pm*100;
+ outRows($('mp_out'),[['P<sub>op</sub>',fmt(p,0)+' W'],['P<sub>MPP</sub>',fmt(pm,0)+' W ('+fmt(vm,1)+' V)'],[T('Kuasa diekstrak','Power extracted'),fmt(eff,1)+' %'],['D (boost → 400 V)',fmt(1-mpV/400,3)]]);
+ const m=$('mp_msg');m.className='msg '+(eff>97?'ok':eff>85?'w':'no');m.innerHTML=mpRun?T('MPPT mengganggu kitar tugas, memerhati kuasa, dan sentiasa kembali ke puncak lengkung walaupun sinaran berubah.','MPPT perturbs the duty cycle, observes the power, and keeps returning to the top of the curve even as irradiance changes.'):T(`Kitar tugas dibekukan: titik operasi tidak mengikut puncak apabila sinaran berubah, jadi hanya ${fmt(eff,0)}% kuasa tersedia diekstrak. Ubah sinaran untuk melihat kehilangan.`,`The duty cycle is frozen: the operating point does not follow the peak when irradiance changes, so only ${fmt(eff,0)}% of the available power is extracted. Change the irradiance to see the loss.`);
+ const cv=$('cv_mp');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=44,R=w-10,Tp=10,B=h-24,X=v=>L+v/40*(R-L),Y=pp=>B-pp/300*(B-Tp);axes(x,L,B,Tp,R);[0,10,20,30,40].forEach(v=>x.fillText(v+' V',X(v)-8,B+14));[0,100,200,300].forEach(pp=>x.fillText(pp+' W',2,Y(pp)+4));
+ [400,600,800,1000].forEach(g=>{if(Math.abs(g-G)<5)return;x.strokeStyle='#d0d6de';x.lineWidth=1.2;x.beginPath();for(let v=0;v<=40;v+=0.2){const yy=Y(pvP(v,g));v?x.lineTo(X(v),yy):x.moveTo(X(v),yy)}x.stroke()});
+ x.strokeStyle=FO;x.lineWidth=2.6;x.beginPath();for(let v=0;v<=40;v+=0.1){const yy=Y(pvP(v,G));v?x.lineTo(X(v),yy):x.moveTo(X(v),yy)}x.stroke();x.fillStyle=FG;x.beginPath();x.arc(X(vm),Y(pm),5,0,7);x.fill();x.fillStyle=FR;x.beginPath();x.arc(X(mpV),Y(p),7,0,7);x.fill();x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText('MPP',X(vm)+6,Y(pm)-6)}
+$('mp_g').oninput=mpUpd;$('mp_run').onclick=()=>{mpRun=!mpRun;mpUpd()};
+
+/* 4 wind */
+let wdT=0,wdF=false;function wdUpd(){const v=+$('wd_v').value,f=50*v/12,P=Math.min(2,2*Math.pow(v/12,3));$('wd_vv').textContent=v+' m/s';$('wd_fail').setAttribute('aria-pressed',wdF);$('wd_fail').className=wdF?'':'ghost';$('wd_fail').innerHTML=wdF?T('Kawalan pautan DC: GAGAL','DC-link control: FAILED'):T('Kawalan pautan DC: OK','DC-link control: OK');
+ outRows($('wd_out'),[[T('Frekuensi penjana','Generator frequency'),fmt(f,1)+' Hz'],[T('Kuasa (∝ v³, 2 MW terkadar)','Power (∝ v³, 2 MW rated)'),fmt(P,2)+' MW'],[T('Frekuensi grid','Grid frequency'),'50 Hz']]);
+ const m=$('wd_msg');m.className='msg '+(wdF?'no':'ok');m.innerHTML=wdF?T('Pautan DC berayun dengan kelajuan angin: peringkat penerus/kawalan DC gagal mengawal voltan, jadi penyongsang tidak dapat mengekalkan keluaran grid yang stabil.','The DC link swings with wind speed: the rectifier/DC-link control stage is failing to regulate the voltage, so the inverter cannot hold a stable grid output.'):T(`Penjana berputar pada ${fmt(f,1)} Hz, bukan 50 Hz. Pautan DC yang dikawal memisahkan kedua-dua frekuensi, jadi grid sentiasa menerima 50 Hz.`,`The generator runs at ${fmt(f,1)} Hz, not 50 Hz. The regulated DC link decouples the two frequencies, so the inverter can synchronise with a 50 Hz grid when operating within its limits.`);wdDraw()}
+function wdDraw(){const v=+$('wd_v').value,fr=v/12,a=v/12;lanes('cv_wd',wdT,[['v_gen',FB,t=>a*Math.sin(PI2*fr*t),-1.3,1.3,'pu'],['V_DC',FG,t=>wdF?a*(0.85+0.15*Math.abs(Math.sin(3*PI2*fr*t)))*(0.8+0.2*Math.sin(0.3*PI2*t)):1,0,1.3,'pu',[[1,'#9aa5b1']]],['v_grid',FO,t=>(wdF?a*(0.8+0.2*Math.sin(0.3*PI2*t)):1)*Math.sin(PI2*t),-1.3,1.3,'pu']],3)}
+$('wd_v').oninput=wdUpd;$('wd_fail').onclick=()=>{wdF=!wdF;wdUpd()};
+
+/* 5 fuel cell */
+let fcSC=false,fcLoad=2,fcP=2,fcStepT=0;const FCN=260,fcH={l:new Array(FCN).fill(2),f:new Array(FCN).fill(2),s:new Array(FCN).fill(0),v:new Array(FCN).fill(400)};
+function fcStep(dt){if(fcStepT>0){fcStepT-=dt;fcLoad=8}else fcLoad=2;fcP+=(fcLoad-fcP)*dt/2.0;const def=fcLoad-fcP;let sc=0,vb=400;if(fcSC){sc=def;vb=400-def*1.5}else vb=400-def*22;fcH.l.push(fcLoad);fcH.l.shift();fcH.f.push(fcP);fcH.f.shift();fcH.s.push(sc);fcH.s.shift();fcH.v.push(vb);fcH.v.shift()}
+function fcScope(){const cv=$('cv_fc');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),Lm=70,lh=h/3;[[[fcH.l,fcH.f],[FB,FO],'P (kW)',0,9],[[fcH.s],[FG],'P_sc (kW)',-1,7],[[fcH.v],[FR],'V_bus (V)',250,420]].forEach((r,k)=>{const top=k*lh,yy=v=>top+lh-6-(Math.max(r[3],Math.min(r[4],v))-r[3])/(r[4]-r[3])*(lh-14);x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();r[0].forEach((arr,j)=>{x.strokeStyle=r[1][j];x.lineWidth=2.4;x.beginPath();arr.forEach((v,i)=>{const xx=Lm+i/(FCN-1)*(w-Lm-4);i?x.lineTo(xx,yy(v)):x.moveTo(xx,yy(v))});x.stroke()});x.fillStyle=ink();x.font='bold 11px Inter,sans-serif';x.fillText(r[2],4,top+16);if(k===0){x.fillStyle=FB;x.fillText(T('beban','load'),4,top+30);x.fillStyle=FO;x.fillText(T('sel','cell'),4,top+44)}if(k===2){x.setLineDash([3,3]);x.strokeStyle='#9aa5b1';x.beginPath();x.moveTo(Lm,yy(380));x.lineTo(w,yy(380));x.stroke();x.setLineDash([]);x.fillStyle='#6b7480';x.font='10px Inter,sans-serif';x.fillText(T('had −5%','−5% limit'),Lm+4,yy(380)+11)}})}
+function fcMsg(){const m=$('fc_msg'),minv=Math.min(...fcH.v);m.className='msg '+(minv<380?'no':'ok');m.innerHTML=fcSC?T('Superkapasitor membekalkan defisit serta-merta semasa sel bahan api perlahan-lahan menaikkan keluaran, jadi voltan bas hampir tidak jatuh.','The supercapacitor supplies the deficit instantly while the fuel cell slowly ramps up, so the bus voltage barely dips.'):T('Sel bahan api mempunyai tindak balas dinamik perlahan: ia mengambil beberapa saat untuk mengikut beban baharu, jadi voltan bas jatuh setiap kali motor besar dihidupkan. Pasang superkapasitor atau bateri untuk menyerap transien.','The fuel cell has a slow dynamic response: it takes seconds to follow the new load, so the bus voltage sags every time a large motor starts. Fit a supercapacitor or battery to absorb the transient.');$('fc_sc').setAttribute('aria-pressed',fcSC);$('fc_sc').className=fcSC?'':'ghost';$('fc_sc').innerHTML=fcSC?T('Superkapasitor: DIPASANG','Supercapacitor: FITTED'):T('Superkapasitor: TIADA','Supercapacitor: NONE')}
+$('fc_step').onclick=()=>{fcStepT=5};$('fc_sc').onclick=()=>{fcSC=!fcSC;fcMsg()};
+
+/* 6 hybrid day */
+let hyT=0;function hySim(){const C=+$('hy_b').value,PV=+$('hy_pv').value,dt=0.1,N=240;let soc=C*0.5,imp=0,exp=0,ld=0,out=[];for(let k=0;k<N;k++){const hr=k*dt,sol=hr>6&&hr<18?PV*Math.sin(Math.PI*(hr-6)/12):0,load=0.8+0.7*Math.exp(-Math.pow((hr-7)/1,2))+2.2*Math.exp(-Math.pow((hr-20)/1.6,2));let net=sol-load,bat=0;if(net>0){bat=Math.min(net,5,(C-soc)/dt);}else{bat=-Math.min(-net,5,soc/dt)}soc+=bat*dt;const grid=-(net-bat);if(grid>0)imp+=grid*dt;else exp+=-grid*dt;ld+=load*dt;out.push({hr,sol,load,soc:C?soc/C*100:0,grid})}return{out,imp,exp,ld,C}}
+function hyUpd(){const r=hySim();$('hy_bv').textContent=r.C+' kWh';$('hy_pvv').textContent=$('hy_pv').value+' kWp';outRows($('hy_out'),[[T('Import grid','Grid import'),fmt(r.imp,1)+' kWh'],[T('Eksport grid','Grid export'),fmt(r.exp,1)+' kWh'],[T('Kecukupan kendiri','Self-sufficiency'),fmt((1-r.imp/r.ld)*100,0)+' %']]);
+ const m=$('hy_msg');m.className='msg ok';m.innerHTML=r.C===0?T('Tanpa bateri, lebihan solar tengah hari dieksport dan beban malam diimport sepenuhnya dari grid.','Without a battery, midday solar surplus is exported and the evening load is fully imported from the grid.'):T('Penukar DC-DC dua hala mengecas bateri daripada lebihan solar pada bas DC dan menyahcasnya untuk puncak malam, mengurangkan import grid.','The bidirectional DC-DC charges the battery from surplus solar on the DC bus and discharges it for the evening peak, reducing grid import.');hyDraw(r)}
+function hyDraw(r){r=r||hySim();const cv=$('cv_hy');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=40,R=w-10,ph2=h/2,X=hr=>L+hr/24*(R-L);
+ [0,1].forEach(k=>{x.strokeStyle=css('--line');x.beginPath();x.moveTo(L,k*ph2+8);x.lineTo(L,(k+1)*ph2-14);x.lineTo(R,(k+1)*ph2-14);x.stroke()});x.font='11px Inter,sans-serif';x.fillStyle=ink();[0,6,12,18,24].forEach(hr=>x.fillText(hr+'h',X(hr)-8,h-2));
+ const Y1=v=>ph2*0.62-v/6*(ph2*0.55),Y2=v=>2*ph2-14-v/100*(ph2-26);x.strokeStyle=css('--line');x.beginPath();x.moveTo(L,Y1(0));x.lineTo(R,Y1(0));x.stroke();
+ [['sol',FO,T('solar','solar')],['load',FB,T('beban','load')],['grid',FG,T('grid (+ import)','grid (+ import)')]].forEach(([k,c,l],j)=>{x.strokeStyle=c;x.lineWidth=2.2;x.beginPath();r.out.forEach((p,i)=>{i?x.lineTo(X(p.hr),Y1(p[k])):x.moveTo(X(p.hr),Y1(p[k]))});x.stroke();x.fillStyle=c;x.fillText(l,L+6+j*90,12)});x.fillStyle=ink();x.fillText('kW',4,Y1(0)+4);
+ x.strokeStyle='#8a5cc2';x.lineWidth=2.4;x.beginPath();r.out.forEach((p,i)=>{i?x.lineTo(X(p.hr),Y2(p.soc)):x.moveTo(X(p.hr),Y2(p.soc))});x.stroke();x.fillStyle='#8a5cc2';x.fillText('SOC %',4,ph2+16);
+ const hr=(hyT%24),cx=X(hr);x.setLineDash([3,3]);x.strokeStyle=FR;x.beginPath();x.moveTo(cx,8);x.lineTo(cx,h-14);x.stroke();x.setLineDash([])}
+['hy_b','hy_pv'].forEach(i=>$(i).oninput=hyUpd);
+
+/* 8 troubleshooting */
+const TRO=[['Cahaya matahari lemah','Poor sunlight'],['Kegagalan algoritma MPPT','MPPT algorithm failure'],['Kerosakan penukar DC-DC','DC-DC converter fault'],['Ketidakpadanan frekuensi atau voltan grid','Grid frequency or voltage mismatch'],['Kegagalan kawalan pautan DC','DC-link control failure'],['Kerosakan perkakasan DC-DC dwi arah','Bidirectional DC-DC hardware fault'],['Kegagalan perisian kawalan cas','Charge-control software failure'],['Tindak balas dinamik sel bahan api perlahan','Slow fuel cell dynamic response']];
+const trUp=quiz('tr',[{s:['Keluaran PV jatuh 40% pada tengah hari, sinaran diukur normal, tetapi voltan panel tersekat pada 22 V sedangkan V<sub>mp</sub> ialah 30 V.','PV output falls 40% at midday, irradiance measures normal, but the panel voltage is stuck at 22 V while V<sub>mp</sub> is 30 V.'],a:1,x:['Sinaran normal menolak cahaya lemah. Titik operasi jauh dari MPP bermaksud algoritma tidak menjejak. Ukuran pemisah: voltan panel berbanding V<sub>mp</sub>.','Normal irradiance rules out poor sunlight. An operating point far from the MPP means the algorithm is not tracking. The separating measurement: panel voltage against V<sub>mp</sub>.']},{s:['Keluaran PV rendah; meter sinaran membaca 400 W/m² kerana awan tebal dan habuk.','PV output is low; the irradiance meter reads 400 W/m² because of heavy cloud and dust.'],a:0,x:['Kuasa tersedia itu sendiri rendah; sistem berfungsi dengan betul.','The available power itself is low; the system is working correctly.']},{s:['Panel beroperasi pada V<sub>mp</sub> yang betul, tetapi keluaran penukar rendah dan penukar panas.','The panel operates at the correct V<sub>mp</sub>, but the converter output is low and the converter is hot.'],a:2,x:['MPPT menjejak dengan betul, jadi kehilangan berlaku dalam perkakasan penukar DC-DC.','MPPT is tracking correctly, so the loss is in the DC-DC converter hardware.']},{s:['Penyongsang terus terpelantik kerana "grid desync" dan hanya bersambung semula pada beban ringan.','An inverter keeps tripping on grid desync and reconnects only at light load.'],a:3,x:['Ia mesti sepadan dengan frekuensi dan voltan grid (dan fasa). Semak frekuensi dan voltan keluaran di bawah beban.','It must match the grid frequency and voltage (and phase). Check the output frequency and voltage under load.']},{s:['Dalam rantai angin, voltan pautan DC berayun dengan kelajuan angin.','In a wind chain the DC-link voltage swings with wind speed.'],a:4,x:['Peringkat penerus/kawalan pautan DC sepatutnya menstabilkan voltan tanpa mengira kelajuan angin.','The rectifier/DC-link control stage should hold the voltage steady regardless of wind speed.']},{s:['Bateri berhenti mengecas walaupun solar normal. Voltan bas DC melebihi ambang cas dan denyut get penukar hadir, tetapi tiada arus mengalir.','The battery stops charging although solar is normal. The DC bus is above the charge threshold and converter gate pulses are present, but no current flows.'],a:5,x:['Arahan dikeluarkan tetapi perkakasan tidak bertindak balas: kerosakan perkakasan DC-DC.','The command is issued but the hardware does not respond: a DC-DC hardware fault.']},{s:['Bateri berhenti mengecas. Voltan bas DC melebihi ambang cas, tetapi pengawal tidak mengeluarkan sebarang denyut get.','The battery stops charging. The DC bus is above the charge threshold, but the controller issues no gate pulses.'],a:6,x:['Keadaan untuk mengecas wujud tetapi tiada arahan: kegagalan perisian kawalan cas.','The conditions for charging exist but there is no command: a charge-control software failure.']},{s:['Loji sel bahan api memenuhi beban purata, tetapi voltan jatuh setiap kali motor besar dihidupkan.','A fuel-cell plant meets the average load, but the voltage sags whenever a large motor starts.'],a:7,x:['Tindak balas dinamik perlahan ialah had yang dinyatakan. Superkapasitor atau bateri patut menyerap transien.','Slow dynamic response is the stated limitation. A supercapacitor or battery should absorb the transient.']}],TRO);
+
+/* 9 decision */
+const DSO=[['Penerus + bateri + penyongsang','Rectifier + battery + inverter'],['DC-DC/MPPT + penyongsang','DC-DC/MPPT + inverter'],['Penerus (AC-DC) + DC-DC','Rectifier (AC-DC) + DC-DC'],['Penerus + pautan DC + penyongsang','Rectifier + DC link + inverter'],['Boost DC-DC + penyongsang','Boost DC-DC + inverter']];
+const dsUp=quiz('ds',[{s:['UPS untuk wad hospital.','A UPS for a hospital ward.'],a:0,x:['AC grid → penerus mengecas bateri → penyongsang memberi AC tanpa gangguan. Cabaran utama: kualiti kuasa dan kebolehpercayaan.','AC grid → rectifier charges the battery → inverter gives uninterrupted AC. Main challenge: power quality and reliability.']},{s:['Sistem PV atas bumbung.','A rooftop PV system.'],a:1,x:['DC berubah → DC-DC dengan MPPT → penyongsang ke grid. Cabaran utama: sifat berselang-seli dan integrasi grid.','Variable DC → DC-DC with MPPT → inverter to grid. Main challenge: intermittency and grid integration.']},{s:['Pengecas pantas EV.','An EV fast charger.'],a:2,x:['AC grid → penerus → DC-DC terkawal untuk bateri. Cabaran utama: kualiti kuasa (harmonik) pada kuasa tinggi.','AC grid → rectifier → controlled DC-DC for the battery. Main challenge: power quality (harmonics) at high power.']},{s:['Turbin angin ke grid.','A wind turbine to the grid.'],a:3,x:['AC frekuensi berubah → penerus → pautan DC → penyongsang 50 Hz.','Variable-frequency AC → rectifier → DC link → 50 Hz inverter.']},{s:['Sel bahan api 48 V ke grid.','A 48 V fuel cell to the grid.'],a:4,x:['DC rendah → boost DC-DC → penyongsang; tiada penerus kerana sumber sudah DC.','Low DC → boost DC-DC → inverter; no rectifier because the source is already DC.']}],DSO);
+
+let last=0;function loop(t){const dt=Math.min(0.1,(t-last)/1000);if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');
+ if(on(1)&&chDots)chDots.step(dt);if(on(2)){mpStep();mpUpd()}if(on(3)){wdT+=0.01;wdDraw()}if(on(4)){fcStep(dt);fcScope();fcMsg()}if(on(5)){hyT+=0.03;hyDraw()}}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){chUpd();mpUpd();wdUpd();fcMsg();fcScope();hyUpd();trUp();dsUp()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 9, kemudian cuba lagi.','Keep going. Reread sections 1 to 9, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+document.getElementById('section-picker').onchange=e=>show(+e.target.value);show(0);setLang(true);
+}
+</script>
+<script>
+(()=>{const root=document.getElementById('extra_lab');if(!root)return;
+ const n=+root.dataset.chapter, isEN=()=>document.body.classList.contains('en'), tr=(a,b)=>isEN()?a:b;
+ const data={
+  1:[['AC → DC','AU → AT','AC supply','Bekalan AU','Rectifier','Penerus','DC load','Beban AT'],['DC → DC','AT → AT','Battery','Bateri','DC–DC converter','Penukar AT–AT','DC load','Beban AT'],['DC → AC','AT → AU','Battery / PV','Bateri / PV','Inverter','Penyongsang','AC load','Beban AU'],['AC → AC','AU → AU','AC supply','Bekalan AU','AC converter','Penukar AU','AC load','Beban AU']],
+  2:[['Diode','Diod','Forward bias','Pincang depan','Diode conducts','Diod mengalir','Load receives energy','Beban menerima tenaga'],['MOSFET','MOSFET','Gate voltage','Voltan get','Channel enhanced','Saluran dipertingkat','Controlled current','Arus terkawal'],['IGBT','IGBT','Gate voltage','Voltan get','IGBT conducts','IGBT mengalir','Controlled current','Arus terkawal'],['SCR','SCR','Forward bias + gate pulse','Pincang depan + denyut get','SCR latches','SCR terkunci','Current until commutation','Arus sehingga komutasi']],
+  3:[['Line reactor','Reaktor talian','Nonlinear load','Beban tidak linear','Series inductance','Induktans siri','Reduced current peaks','Puncak arus berkurang'],['Passive filter','Penapis pasif','Harmonics at PCC','Harmonik di PCC','Tuned branch','Cabang tertala','Selected harmonics diverted','Harmonik terpilih dialihkan'],['Active filter','Penapis aktif','Load current measured','Arus beban diukur','Compensating current','Arus pampasan','Reduced source distortion','Herotan punca berkurang']],
+  6:[['Solar PV','Solar PV','DC source','Punca AT','Inverter','Penyongsang','AC grid / load','Grid / beban AU'],['Motor drive','Pemacu motor','DC link','Pautan AT','Three-phase inverter','Penyongsang tiga fasa','Three-phase motor','Motor tiga fasa'],['UPS','UPS','Battery','Bateri','Inverter','Penyongsang','AC equipment','Peralatan AU']],
+  7:[['Solar PV','Solar PV','Variable DC','AT berubah','MPPT DC–DC','MPPT AT–AT','DC bus','Bas AT'],['Wind generator','Penjana angin','Variable AC','AU berubah','Rectifier / DC link','Penerus / pautan AT','DC bus','Bas AT'],['Fuel cell','Sel bahan api','Variable DC','AT berubah','Regulated DC–DC','AT–AT terkawal','DC bus','Bas AT'],['Storage','Storan','Battery','Bateri','Bidirectional DC–DC','AT–AT dua hala','DC bus','Bas AT']]
+ };
+ let selected=0;
+ const title=n===4?['Six-diode bridge: trace the conducting pair','Jambatan enam diod: jejak pasangan mengalir']:n===5?['Ćuk converter: trace both energy paths','Penukar Ćuk: jejak kedua-dua laluan tenaga']:['Explore the energy and control path','Terokai laluan tenaga dan kawalan'];
+ function draw(){
+ root.innerHTML='<h3>'+tr(...title)+'</h3>';
+ if(n===4){
+   root.innerHTML+='<label>'+tr('Electrical angle','Sudut elektrik')+' <b id="exangle">0°</b><input id="exphase" type="range" min="0" max="359" step="1" value="'+selected+'"></label><svg id="exbridge" viewBox="0 0 640 365" role="img" aria-label="Three-phase six-diode bridge"></svg><div id="exout" class="out"></div>';
+   const upd=()=>{selected=+document.getElementById('exphase').value;document.getElementById('exangle').textContent=selected+'°';let v=[0,1,2].map(k=>Math.sqrt(2)*230*Math.sin((selected-120*k)*Math.PI/180)),hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));let x=[130,250,370],color='#dc6b21',ink='#24334b';let path=(d,c=ink,w=3)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';let t=(a,b,s)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" fill="'+ink+'" font-size="16">'+s+'</text>';let d=(a,b,on)=>'<g transform="translate('+a+' '+b+') rotate(-90)" stroke="'+(on?color:ink)+'" stroke-width="3" fill="white"><path d="M-15 -11L15 0L-15 11Z"/><path d="M15 -14V14"/></g>';let h=path('M130 40H530V120 M530 220V300H130')+'<rect x="518" y="120" width="24" height="100" fill="white" stroke="'+ink+'" stroke-width="3"/>'+t(567,172,'R')+t(550,40,'+')+t(550,300,'−');x.forEach((a,i)=>{h+=path('M'+a+' 40V90 M'+a+' 120V225 M'+a+' 255V300')+d(a,105,i===hi)+d(a,240,i===lo)+t(a-22,167,'ABC'[i])+path('M'+(a-42)+' 175H'+a,i===hi||i===lo?color:ink,i===hi||i===lo?5:3)+'<circle cx="'+a+'" cy="175" r="4" fill="'+ink+'"/><circle cx="'+a+'" cy="40" r="3.5" fill="'+ink+'"/><circle cx="'+a+'" cy="300" r="3.5" fill="'+ink+'"/>'});
+ h+=path('M'+(x[hi]-42)+' 175H'+x[hi]+'V40H530V300H'+x[lo]+'V175H'+(x[lo]-42),color,5)+t(320,343,tr('Orange: conducting path through load','Jingga: laluan pengaliran melalui beban'));document.getElementById('exbridge').innerHTML=h;document.getElementById('exout').innerHTML='<div>'+tr('Conducting upper / lower diode','Diod atas / bawah mengalir')+'<b>'+['A','B','C'][hi]+'+ / '+['A','B','C'][lo]+'−</b></div><div>vₒ = v(max) − v(min)<b>'+(v[hi]-v[lo]).toFixed(1)+' V</b></div>'};
+ document.getElementById('exphase').oninput=upd;upd();return}
+ if(n===5){root.innerHTML+='<button id="exswitch">'+tr('Toggle switching state','Tukar keadaan suis')+'</button><svg id="exCuk" viewBox="0 0 640 350" role="img" aria-label="Cuk converter circuit"></svg><p id="exmsg"></p>';const up=()=>{lessonCircuit('exCuk','cuk',!!selected);document.getElementById('exmsg').textContent=selected?tr('ON: source charges L1; C1 supplies L2 and the load.','HIDUP: punca mengecas L1; C1 membekalkan L2 dan beban.'):tr('OFF: input energy replenishes C1; diode carries the inductor currents.','MATI: tenaga input mengecas semula C1; diod membawa arus induktor.')};document.getElementById('exswitch').onclick=()=>{selected=1-selected;up()};up();return}
+ const list=data[n];if(!list)return;const d=list[selected];root.innerHTML+='<div class="extra-options">'+list.map((d,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===selected)+'">'+tr(d[0],d[1])+'</button>').join('')+'</div><div class="chain">'+[2,4,6].map((j,i)=>'<div>'+tr(d[j],d[j+1])+'</div>'+(i<2?'<span aria-hidden="true">→</span>':'')).join('')+'</div>'+ '<p>'+tr('Follow the stages from source or command to the controlled result. This is a functional block diagram, not a wiring diagram.','Ikuti peringkat dari punca atau arahan ke hasil terkawal. Ini ialah rajah blok fungsi, bukan rajah pendawaian.')+'</p>';root.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;draw()});
+ }
+ draw();document.getElementById('len').addEventListener('click',draw);document.getElementById('lbm').addEventListener('click',draw)
+})();
+</script></body>
+</html>
