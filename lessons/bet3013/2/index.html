@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html lang="ms">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BET 3013 · Power Semiconductor Devices | Ruzlaini Ghoni</title>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.fbox svg{position:relative!important;display:block;width:100%;height:auto;pointer-events:none;background:white;border:1px solid var(--line);border-radius:12px}
+.course-back{font-size:13px;font-weight:700;display:inline-block;color:#fff;margin-bottom:10px;text-decoration:underline}
+#extra_lab{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f6f9fc}#extra_lab h3{margin:4px 0 12px}#extra_lab svg{display:block;width:100%;height:auto;background:white;border-radius:10px;margin:12px 0}
+#extra_lab input[type=range]{width:100%;margin:8px 0}.extra-options{display:flex;flex-wrap:wrap;gap:7px}.extra-options button{font-size:14px}.chain{display:flex;align-items:center;gap:6px;margin:16px 0;flex-wrap:wrap}.chain div{border:1px solid #c5d6e4;border-radius:8px;padding:12px;flex:1;min-width:90px;background:white;font-weight:600;text-align:center}.chain span{color:#dc6b21;font-weight:700;font-size:20px}.active-flow{stroke-dasharray:9 8;animation:currentflow .85s linear infinite;pointer-events:none}
+@keyframes currentflow{to{stroke-dashoffset:-34}}@media(prefers-reduced-motion:reduce){.active-flow{animation:none}}
+.chapter-menu{display:block;margin:12px 0;color:inherit;font-size:15px;width:100%;max-width:440px;padding:10px;border-radius:8px;border:1px solid #bbcce2;background:white}
+.hero .cr{font-size:14px}footer a{color:var(--co);font-weight:600}
+</style></head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BET 3013 · Chapter 2</b>
+<button aria-label="Back" class="tnav" id="tback">‹</button><button aria-label="Next" class="tnav" id="tnext">›</button>
+<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="lbm">BM</button><button aria-pressed="false" id="len">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero"><a class="course-back" href="/teaching.html#bet3013">← BET 3013 Power Electronics</a>
+<h1><span class="bm">Peranti Semikonduktor Kuasa</span><span class="en">Power Semiconductor Devices</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg aria-hidden="true" viewbox="0 0 360 120">
+<polyline fill="none" id="hin" points="" stroke="#9fb6ff" stroke-width="3"></polyline>
+<rect fill="#fff" height="50" rx="8" width="90" x="130" y="35"></rect><text fill="#1240e0" font-family="Space Grotesk" font-size="13" font-weight="700" text-anchor="middle" x="175" y="66">SWITCH</text>
+<polyline fill="none" id="hout" points="" stroke="#b8f5d0" stroke-width="3"></polyline>
+</svg>
+<p class="en">Interactive models use stated ideal or simplified assumptions for learning. They are not hardware design or safety validation.</p><p class="bm">Model interaktif menggunakan andaian unggul atau ringkas untuk pembelajaran. Model ini bukan pengesahan reka bentuk perkakasan atau keselamatan.</p><select aria-label="Select section" class="chapter-menu" id="section-picker"><option data-bm="1. Peranti kuasa sebagai suis terkawal; diod kuasa" data-en="1. Power devices as controlled switches; the power diode" value="0">1. Power devices as controlled switches; the power diode</option><option data-bm="2. BJT kuasa: injap dikawal arus" data-en="2. The power BJT: a current-controlled valve" value="1">2. The power BJT: a current-controlled valve</option><option data-bm="3. MOSFET: kawalan voltan untuk pensuisan pantas" data-en="3. The MOSFET: voltage control for fast switching" value="2">3. The MOSFET: voltage control for fast switching</option><option data-bm="4. IGBT: get MOSFET dengan kemampuan arus BJT" data-en="4. The IGBT: MOSFET gate with BJT current handling" value="3">4. The IGBT: MOSFET gate with BJT current handling</option><option data-bm="5. Tiristor: SCR dan GTO" data-en="5. Thyristors: the SCR and the GTO" value="4">5. Thyristors: the SCR and the GTO</option><option data-bm="6. Kehilangan pensuisan: MOSFET berbanding IGBT" data-en="6. Switching loss: MOSFET compared with IGBT" value="5">6. Switching loss: MOSFET compared with IGBT</option><option data-bm="7. Landskap kuasa dan logik pemilihan" data-en="7. The power landscape and selection logic" value="6">7. The power landscape and selection logic</option><option data-bm="8. Menyelesaikan masalah kegagalan peranti" data-en="8. Troubleshooting device failures" value="7">8. Troubleshooting device failures</option><option data-bm="9. Ringkasan" data-en="9. Summary" value="8">9. Summary</option><option data-bm="10. Latihan" data-en="10. Exercises" value="9">10. Exercises</option></select></header>
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Peranti kuasa sebagai suis terkawal; diod kuasa</span><span class="en">1. Power devices as controlled switches; the power diode</span></h2>
+<p class="bm">Setiap peranti kuasa ialah suis yang menentukan bagaimana tenaga mengalir dari punca ke beban. Untuk menguasainya, anda perlu boleh <b>menganalisis</b> (meramal kelakuan litar), <b>mereka bentuk</b> (membina penukar cekap) dan <b>menyelesaikan masalah</b> (mendiagnosis kerosakan).</p>
+<p class="en">Every power device is a switch that decides how energy flows from source to load. To master them you must be able to <b>analyze</b> (predict circuit behavior), <b>design</b> (build efficient converters) and <b>troubleshoot</b> (diagnose field failures).</p>
+
+<p class="bm"><b>Diod kuasa</b> tiada terminal kawalan; keadaannya ditentukan sepenuhnya oleh litar. Pincang hadapan (anod positif): mengalir dengan susutan 0.7 hingga 1.2 V. Pincang songsang: litar terbuka, sehingga voltan runtuh dilampaui.</p>
+<p class="en">The <b>power diode</b> has no control terminal; its state is set entirely by the circuit. Forward bias (anode positive): it conducts with a 0.7 to 1.2 V drop. Reverse bias: an open circuit, until the breakdown voltage is exceeded.</p>
+<div class="zone">
+<div class="tabs" id="di_tabs"><button aria-pressed="true" data-m="0"><span class="bm">Am</span><span class="en">General purpose</span></button><button aria-pressed="false" data-m="1"><span class="bm">Pemulihan pantas</span><span class="en">Fast recovery</span></button><button aria-pressed="false" data-m="2">Schottky</button></div>
+<div class="ctl"><label for="di_v"><span><span class="bm">Voltan dikenakan</span><span class="en">Applied voltage</span> V<sub>AK</sub></span><span class="iv" id="di_vv"></span></label><input id="di_v" max="2" min="-700" step="0.5" type="range" value="1"/></div>
+<canvas aria-label="Diode current against voltage" height="240" id="cv_di"></canvas>
+<div class="out" id="di_out"></div>
+<div class="msg" id="di_msg"></div>
+</div>
+
+</section>
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. BJT kuasa: injap dikawal arus</span><span class="en">2. The power BJT: a current-controlled valve</span></h2>
+<p class="bm">BJT memerlukan arus tapak berterusan untuk kekal hidup: I<sub>C</sub> = β × I<sub>B</sub>. β BJT kuasa kecil (kira-kira 10 hingga 50), jadi arus pemacu tapak besar. Jika tidak tepu sepenuhnya, V<sub>CE</sub> menjadi besar dan kehilangan tinggi. Selepas arus tapak dibuang, cas tersimpan mengekalkan arus pemungut untuk seketika (<b>masa simpanan</b>), dan inilah yang menghadkan frekuensi pensuisan.</p>
+<p class="en">The BJT needs a continuous base current to stay on: I<sub>C</sub> = β × I<sub>B</sub>. A power BJT has a small β (about 10 to 50), so the base drive current is large. If it is not fully saturated, V<sub>CE</sub> becomes large and losses are high. After the base current is removed, stored charge keeps the collector current flowing for a while (<b>storage time</b>), and this limits the switching frequency.</p>
+<div class="zone">
+<div class="ctl"><label for="bj_ib"><span>I<sub>B</sub> (β = 20, <span class="bm">beban</span><span class="en">load</span> 100 V/5 Ω)</span><span class="iv" id="bj_ibv"></span></label><input id="bj_ib" max="2" min="0" step="0.05" type="range" value="0.6"/></div>
+<div class="ctl"><label for="bj_ts"><span><span class="bm">Masa simpanan</span><span class="en">Storage time</span> t<sub>s</sub></span><span class="iv" id="bj_tsv"></span></label><input id="bj_ts" max="0.3" min="0" step="0.01" type="range" value="0.12"/></div>
+<canvas aria-label="Base current and collector current showing storage time" height="220" id="cv_bj"></canvas>
+<div class="out" id="bj_out"></div>
+<div class="msg" id="bj_msg"></div>
+</div>
+
+</section>
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. MOSFET: kawalan voltan untuk pensuisan pantas</span><span class="en">3. The MOSFET: voltage control for fast switching</span></h2>
+<p class="bm">MOSFET hidup apabila V<sub>GS</sub> melebihi voltan ambang V<sub>th</sub>; get hampir tidak mengambil arus, jadi pemacu get mudah. Apabila hidup, ia bertindak seperti perintang R<sub>DS(on)</sub>. Jika voltan get tidak mencukupi, R<sub>DS(on)</sub> naik dan MOSFET menjadi panas.</p>
+<p class="en">The MOSFET turns on when V<sub>GS</sub> exceeds the threshold voltage V<sub>th</sub>; the gate draws negligible steady-state DC current but requires charging and discharging during switching, so the gate drive is simple. When on, it behaves like a resistor R<sub>DS(on)</sub>. If the gate voltage is insufficient, R<sub>DS(on)</sub> rises and the MOSFET overheats.</p>
+<div class="row"><div class="f">P<sub>cond</sub> = I<sup>2</sup> × R<sub>DS(on)</sub></div></div>
+<div class="zone">
+<div class="ctl"><label for="mf_vgs"><span>V<sub>GS</sub> (V<sub>th</sub> = 3 V)</span><span class="iv" id="mf_vgsv"></span></label><input id="mf_vgs" max="15" min="0" step="0.1" type="range" value="10"/></div>
+<div class="ctl"><label for="mf_i"><span>I<sub>D</sub></span><span class="iv" id="mf_iv"></span></label><input id="mf_i" max="30" min="1" step="0.5" type="range" value="10"/></div>
+<canvas aria-label="RDS(on) and conduction loss against gate voltage" height="220" id="cv_mf"></canvas>
+<div class="out" id="mf_out"></div>
+<div class="msg" id="mf_msg"></div>
+</div>
+
+</section>
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. IGBT: get MOSFET dengan kemampuan arus BJT</span><span class="en">4. The IGBT: MOSFET gate with BJT current handling</span></h2>
+<p class="bm">IGBT digerakkan seperti MOSFET (V<sub>GE</sub> &gt; V<sub>th</sub>), tetapi susutan voltan hidupnya hampir rata, V<sub>CE(sat)</sub>, bukan rintangan. Oleh itu kehilangan konduksinya bertambah secara linear dengan arus, manakala MOSFET bertambah dengan kuasa dua arus. Pada arus besar IGBT menang; pada frekuensi tinggi MOSFET menang.</p>
+<p class="en">The IGBT is driven like a MOSFET (V<sub>GE</sub> &gt; V<sub>th</sub>), but its on-state drop is a nearly flat voltage, V<sub>CE(sat)</sub>, not a resistance. So its conduction loss grows linearly with current, while the MOSFET's grows with current squared. In this simplified conduction-loss comparison, the lower-loss device depends on current and its on-state characteristics. Switching loss, voltage rating and temperature must also be considered.</p>
+<div class="row"><div class="f">IGBT: P<sub>cond</sub> = V<sub>CE(sat)</sub> × I</div><div class="f">MOSFET: P<sub>cond</sub> = I<sup>2</sup> × R<sub>DS(on)</sub></div></div>
+<div class="zone">
+<div class="ctl"><label for="ig_i"><span>I</span><span class="iv" id="ig_iv"></span></label><input id="ig_i" max="100" min="1" step="1" type="range" value="40"/></div>
+<div class="ctl"><label for="ig_v"><span>V<sub>CE(sat)</sub></span><span class="iv" id="ig_vv"></span></label><input id="ig_v" max="3" min="1" step="0.1" type="range" value="2"/></div>
+<div class="ctl"><label for="ig_r"><span>R<sub>DS(on)</sub></span><span class="iv" id="ig_rv"></span></label><input id="ig_r" max="0.2" min="0.01" step="0.005" type="range" value="0.05"/></div>
+<canvas aria-label="Conduction loss of IGBT and MOSFET against current" height="230" id="cv_ig"></canvas>
+<div class="out" id="ig_out"></div>
+<div class="msg" id="ig_msg"></div>
+</div>
+
+</section>
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Tiristor: SCR dan GTO</span><span class="en">5. Thyristors: the SCR and the GTO</span></h2>
+<p class="bm">Tiristor mempunyai mekanisme <b>selak</b>. Satu denyut get menghidupkannya, dan ia kekal hidup walaupun isyarat get dibuang. SCR hanya mati apabila arus utama jatuh di bawah arus pegangan I<sub>H</sub> (hampir sifar); keperluan ini dipanggil <b>pengkomutatan luaran</b>. GTO pula boleh dimatikan dengan denyut get negatif yang besar.</p>
+<p class="en">Thyristors have a <b>latching</b> mechanism. One gate pulse turns them on, and they stay on even when the gate signal is removed. An SCR only turns off when the main current falls below the holding current I<sub>H</sub> (nearly zero); this requirement is called <b>external commutation</b>. A GTO can instead be turned off by a large negative gate pulse.</p>
+
+<div class="zone">
+<div class="tabs" id="th_dev"><button aria-pressed="true" data-m="scr">SCR</button><button aria-pressed="false" data-m="gto">GTO</button></div>
+<div class="tabs" id="th_src"><button aria-pressed="true" data-m="dc"><span class="bm">Bekalan DC</span><span class="en">DC supply</span></button><button aria-pressed="false" data-m="ac"><span class="bm">Bekalan AC</span><span class="en">AC supply</span></button></div>
+<div class="row"><button id="th_pos"><span class="bm">Denyut get +</span><span class="en">Gate pulse +</span></button><button class="ghost" id="th_neg"><span class="bm">Denyut get −</span><span class="en">Gate pulse −</span></button><button class="ghost" id="th_cut"><span class="bm">Putuskan beban</span><span class="en">Break load current</span></button></div>
+<canvas aria-label="Gate current, supply and anode current" height="240" id="cv_th"></canvas>
+<div class="msg" id="th_msg"></div>
+</div>
+
+</section>
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Kehilangan pensuisan: MOSFET berbanding IGBT</span><span class="en">6. Switching loss: MOSFET compared with IGBT</span></h2>
+<p class="bm">Semasa peralihan, voltan dan arus bertindih dan p = v × i menjadi haba. MOSFET bertukar dalam puluhan nanosaat; IGBT lebih perlahan dan mempunyai arus ekor. Kehilangan pensuisan berkadar dengan frekuensi, jadi IGBT menjadi tidak boleh diterima pada frekuensi sangat tinggi.</p>
+<p class="en">During a transition, voltage and current overlap and p = v × i becomes heat. A MOSFET switches in tens of nanoseconds; an IGBT is slower and has a current tail. Switching loss is proportional to frequency, so the IGBT becomes unacceptable at very high frequencies.</p>
+<div class="row"><div class="f">P<sub>sw</sub> = ½ × V × I × (t<sub>on</sub> + t<sub>off</sub>) × f<sub>s</sub></div></div>
+<div class="zone">
+<div class="ctl"><label for="sw_f"><span>f<sub>s</sub> (V = 400 V, I = 10 A)</span><span class="iv" id="sw_fv"></span></label><input id="sw_f" max="200" min="1" step="1" type="range" value="20"/></div>
+<canvas aria-label="Voltage, current and power during one transition" height="200" id="cv_swt"></canvas>
+<canvas aria-label="Switching loss against frequency for both devices" height="200" id="cv_swf"></canvas>
+<div class="out" id="sw_out"></div>
+<div class="msg" id="sw_msg"></div>
+</div>
+
+
+</section>
+<!-- 7 -->
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Landskap kuasa dan logik pemilihan</span><span class="en">7. The power landscape and selection logic</span></h2>
+
+
+
+<div class="zone">
+<h3><span class="bm">Padankan aplikasi dengan peranti</span><span class="en">Match the application to the device</span></h3>
+<div class="msg w" id="ap_case"></div>
+<div class="opts" id="ap_opts"></div>
+<div class="msg" id="ap_msg"></div>
+<div class="row"><button class="ghost" id="ap_next"><span class="bm">Aplikasi seterusnya</span><span class="en">Next application</span></button></div>
+</div>
+
+<div data-chapter="2" id="extra_lab"></div></section>
+<!-- 8 -->
+<section class="sec" data-t="8">
+<h2><span class="bm">8. Menyelesaikan masalah kegagalan peranti</span><span class="en">8. Troubleshooting device failures</span></h2>
+<p class="bm">Empat kumpulan gejala: <b>peranti tidak bertukar</b> (tiada isyarat get, voltan get tidak cukup, pendawaian salah, komponen rosak), <b>peranti sentiasa hidup</b> (peranti pintas, SCR kekal terselak, kebocoran get), <b>pemanasan berlebihan</b> (peranti salah, kehilangan konduksi tinggi, frekuensi terlalu tinggi, tiada sink haba) dan <b>hingar dan ketidakstabilan</b> (pembumian tidak betul, gangguan isyarat get, tiada litar snubber).</p>
+<p class="en">Four symptom groups: <b>device not switching</b> (no gate signal, insufficient gate voltage, wrong wiring, damaged component), <b>device always on</b> (shorted device, SCR remains latched, gate leakage), <b>excessive heating</b> (wrong device, high conduction loss, frequency too high, missing heat sink) and <b>noise and instability</b> (improper grounding, gate signal interference, missing snubber circuit).</p>
+<div class="zone">
+<div class="msg w" id="tr_case"></div>
+<div class="opts" id="tr_opts"></div>
+<div class="msg" id="tr_msg"></div>
+<div class="row"><button class="ghost" id="tr_next"><span class="bm">Kes seterusnya</span><span class="en">Next case</span></button></div>
+</div>
+</section>
+<!-- 9 -->
+<section class="sec" data-t="9">
+<h2><span class="bm">9. Ringkasan</span><span class="en">9. Summary</span></h2>
+<ul>
+<li class="bm">Diod: tiada kawalan, ditentukan oleh litar.</li><li class="en">Diode: no control, set by the circuit.</li>
+<li class="bm">BJT: dikawal arus, perlukan arus tapak berterusan, perlahan kerana masa simpanan.</li><li class="en">BJT: current-controlled, needs continuous base current, slow because of storage time.</li>
+<li class="bm">MOSFET: dikawal voltan, paling pantas, kehilangan konduksi I<sup>2</sup>R<sub>DS(on)</sub>.</li><li class="en">MOSFET: voltage-controlled, fastest, conduction loss I<sup>2</sup>R<sub>DS(on)</sub>.</li>
+<li class="bm">IGBT: get MOSFET, susutan V<sub>CE(sat)</sub> rata, arus besar, lebih perlahan.</li><li class="en">IGBT: MOSFET gate, flat V<sub>CE(sat)</sub> drop, large currents, slower.</li>
+<li class="bm">SCR: terselak, perlukan pengkomutatan luaran; GTO: boleh dimatikan oleh denyut get negatif.</li><li class="en">SCR: latches, needs external commutation; GTO: can be turned off by a negative gate pulse.</li>
+<li class="bm">Ujian sebenar: boleh menerangkan mengapa peranti tertentu dipilih dalam sesuatu skema.</li><li class="en">The real test: explaining why a specific device was chosen in a schematic.</li>
+</ul>
+
+</section>
+<!-- 10 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="10">
+<h2><span class="bm">10. Latihan</span><span class="en">10. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BET 3013 · Chapter 2 · Power Semiconductor Devices<br/>© 2026 Ruzlaini Ghoni · Developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni<br/><a href="/">ruzlainighoni-sudo.github.io</a></footer>
+</main>
+<script>
+function lessonCircuit(id,kind,on,di=true,conduct=true){
+ const el=document.getElementById(id);if(!el)return;
+ el.setAttribute('viewBox','0 0 640 350');
+ const ink='#24334b',hot='#dc6b21',cold='#c4cedb',green='#168366';
+ const wire=d=>`<path d="${d}" stroke="${ink}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+ const flow=d=>`<path d="${d}" class="active-flow" stroke="${hot}" stroke-width="5" fill="none" stroke-linejoin="round"/>`;
+ const txt=(x,y,s)=>`<text x="${x}" y="${y}" font-size="17" fill="${ink}" text-anchor="middle">${s}</text>`;
+ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="${ink}"/>`;
+ const sw=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><circle cx="${x+60}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><path d="M${x},${y} L${on?x+60:x+52},${on?y:y-30}" stroke="${on?green:ink}" stroke-width="4"/>`;
+ const sv=(x,y,on)=>`<g transform="translate(${x},${y}) rotate(90)">${sw(0,0,on)}</g>`;
+ const diode=(x,y,a,active)=>`<g transform="translate(${x},${y}) rotate(${a})" stroke="${active?hot:ink}" stroke-width="3" fill="white"><path d="M-15,-12 L15,0 L-15,12 Z"/><path d="M15,-14 V14" fill="none"/></g>`;
+ const coil=(x,y)=>`<path d="M${x},${y} ${Array.from({length:4},()=>`q12,-25 24,0`).join(' ')}" stroke="${ink}" stroke-width="3" fill="none"/>`;
+ const res=(x,y)=>`<rect x="${x-12}" y="${y}" width="24" height="65" stroke="${ink}" stroke-width="3" fill="white"/>`;
+ const cap=(x,y)=>`<path d="M${x-20},${y}h40 M${x-20},${y+12}h40" stroke="${ink}" stroke-width="3"/>`;
+ const source=(ac=false)=>`<circle cx="65" cy="165" r="27" stroke="${ink}" stroke-width="3" fill="white"/>${ac?'<path d="M47 165q9 -18 18 0t18 0" fill="none" stroke="'+ink+'" stroke-width="2"/>':txt(65,157,'+')+txt(65,180,'−')}${txt(30,212,ac?'AC':'DC')}`;
+ let a='',p='',label='';
+ if(kind==='simple'||kind==='half'||kind==='free'){
+  a=wire('M65 138V65H185 M245 65H510V138 M510 203V270H65V192')+source(kind==='half')+res(510,138)+txt(545,172,'R')+txt(510,302,'Load');
+  if(kind==='half'){a+=wire('M185 65H200 M230 65H245')+diode(215,65,0,on)+txt(215,40,'D');label=on?'D ON':'D OFF'}
+  else {a+=sw(185,65,on)+txt(215,26,'S');label=on?'S ON':'S OFF'}
+  if(kind==='free'){
+    // Load includes a series inductance. A diode is placed antiparallel to the entire load.
+    a=wire('M65 138V65H185 M245 65H370V95 M370 191V203 M370 250V270H65V192')+source()+sw(185,65,on)+txt(215,26,'S')+`<g transform="translate(370 95) rotate(90)">${coil(0,0)}</g>`+`<rect x="358" y="203" width="24" height="47" fill="white" stroke="${ink}" stroke-width="3"/>`+txt(405,145,'L')+txt(405,230,'R');
+    if(di)a+=wire('M370 65H525V150 M525 180V270H370')+diode(525,165,-90,!on&&conduct)+txt(555,170,'D')+dot(370,65)+dot(370,270);
+    p=on?'M65 138V65H370V95 M370 191V270H65V192':di&&conduct?'M370 65V270H525V65H370':'';
+    label=on?'S ON':di&&conduct?'S OFF · D ON':'S OFF';
+  } else p=on?'M65 138V65H510V270H65V192':'';
+ }
+ if(kind==='buck'){
+  a=wire('M65 138V65H145 M205 65H270 M366 65H525V138 M525 203V270H65V192 M235 65V150 M235 180V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+coil(270,65)+diode(235,165,-90,!on&&conduct)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(318,30,'L')+txt(266,170,'D')+txt(473,170,'C')+txt(555,174,'R')+dot(235,65)+dot(235,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H525V270H65V192':conduct?'M235 65H525V270H235V65':'';
+  label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='boost'){
+  a=wire('M65 138V65H140 M236 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V135 M270 195V270 M445 65V159 M445 171V270')+source()+coil(140,65)+sv(270,135,on)+diode(335,65,0,!on&&conduct)+res(525,138)+cap(445,159)+txt(188,30,'L')+txt(335,40,'D')+txt(300,170,'S')+txt(474,172,'C')+txt(555,175,'R')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192':conduct?'M65 138V65H525V270H65V192':'';
+  if(on)p+=' M445 171V270H525V65H445V159';label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='inverting'){
+  a=wire('M65 138V65H145 M205 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V95 M270 191V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+`<g transform="translate(270 95) rotate(90)">${coil(0,0)}</g>`+diode(335,65,180,!on)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(300,145,'L')+txt(335,40,'D')+txt(475,172,'C')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192 M445 159V65H525V270H445V171':'M270 65V270H525V65H270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ if(kind==='cuk'){
+  a=wire('M65 138V65H120 M216 65H275 M287 65H350 M446 65H525V138 M525 203V270H65V192 M245 65V135 M245 195V270 M315 65V150 M315 180V270 M480 65V159 M480 171V270')+source()+coil(120,65)+coil(350,65)+`<path d="M275 45v40 M287 45v40" stroke="${ink}" stroke-width="3"/>`+sv(245,135,on)+diode(315,165,90,!on)+res(525,138)+cap(480,159)+txt(168,30,'L1')+txt(281,26,'C1')+txt(398,30,'L2')+txt(220,175,'S')+txt(341,175,'D')+txt(465,195,'C2')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(245,65)+dot(245,270)+dot(315,65)+dot(315,270)+dot(480,65)+dot(480,270);
+  p=on?'M65 138V65H245V270H65V192 M245 270H525V65H287 M275 65H245V270':'M65 138V65H275 M287 65H315V270H65V192 M315 270H525V65H315V270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ el.innerHTML=a+(p?flow(p):'')+txt(320,335,label);
+}
+</script><script id="exlogic">
+var EX=[
+{bm:'Diod kuasa: V<sub>f</sub> = 0.9 V, I<sub>avg</sub> = 10 A. Kira P<sub>cond</sub>.',en:'Power diode: V<sub>f</sub> = 0.9 V, I<sub>avg</sub> = 10 A. Calculate P<sub>cond</sub>.',
+ parts:[{l:'P<sub>cond</sub>',u:'W',a:9,t:0.02,d:[[v=>near(v,81,0.2),'Untuk diod gunakan V<sub>f</sub> × I, bukan I².','For a diode use V<sub>f</sub> × I, not I².']]}],
+ sol:['P<sub>cond</sub> = 0.9 × 10 = <b>9 W</b>','P<sub>cond</sub> = 0.9 × 10 = <b>9 W</b>'],h:['P = V<sub>f</sub> × I<sub>avg</sub>.','P = V<sub>f</sub> × I<sub>avg</sub>.']},
+{bm:'MOSFET: I = 10 A, R<sub>DS(on)</sub> = 0.05 Ω. Kira P<sub>cond</sub>.',en:'MOSFET: I = 10 A, R<sub>DS(on)</sub> = 0.05 Ω. Calculate P<sub>cond</sub>.',
+ parts:[{l:'P<sub>cond</sub>',u:'W',a:5,t:0.02,d:[[v=>near(v,0.5,0.01),'Kuasa duakan arus.','Square the current.']]}],
+ sol:['P<sub>cond</sub> = 10² × 0.05 = <b>5 W</b>','P<sub>cond</sub> = 10² × 0.05 = <b>5 W</b>'],h:['P = I² R<sub>DS(on)</sub>.','P = I² R<sub>DS(on)</sub>.']},
+{bm:'Pada 50 A, bandingkan IGBT (V<sub>CE(sat)</sub> = 2 V) dengan MOSFET (R<sub>DS(on)</sub> = 0.05 Ω). Kira kehilangan konduksi setiap satu.',en:'At 50 A, compare an IGBT (V<sub>CE(sat)</sub> = 2 V) with a MOSFET (R<sub>DS(on)</sub> = 0.05 Ω). Calculate the conduction loss of each.',
+ parts:[{l:'IGBT',u:'W',a:100,t:0.5,d:[[v=>near(v,5000,5),'IGBT menggunakan V<sub>CE(sat)</sub> × I, bukan I² × V.','The IGBT uses V<sub>CE(sat)</sub> × I, not I² × V.']]},{l:'MOSFET',u:'W',a:125,t:0.5,d:[[v=>near(v,2.5,0.05),'Kuasa duakan arus: 50² = 2500.','Square the current: 50² = 2500.']]}],
+ sol:['IGBT: 2 × 50 = <b>100 W</b>; MOSFET: 50² × 0.05 = <b>125 W</b>. Pada arus besar, IGBT lebih baik.','IGBT: 2 × 50 = <b>100 W</b>; MOSFET: 50² × 0.05 = <b>125 W</b>. At large current, the IGBT is better.'],h:['Linear berbanding kuasa dua.','Linear compared with squared.']},
+{bm:'Pada arus berapakah kehilangan konduksi IGBT (2 V) dan MOSFET (0.05 Ω) sama?',en:'At what current are the conduction losses of the IGBT (2 V) and the MOSFET (0.05 Ω) equal?',
+ parts:[{l:'I',u:'A',a:40,t:0.2,d:[[v=>near(v,0.1,0.01),'Selesaikan V × I = I² × R untuk I: I = V/R.','Solve V × I = I² × R for I: I = V/R.']]}],
+ sol:['2I = 0.05I² → I = 2/0.05 = <b>40 A</b>','2I = 0.05I² → I = 2/0.05 = <b>40 A</b>'],h:['Samakan kedua-dua ungkapan.','Set the two expressions equal.']},
+{bm:'BJT kuasa dengan β = 20 mesti membawa I<sub>C</sub> = 20 A. Kira arus tapak minimum.',en:'A power BJT with β = 20 must carry I<sub>C</sub> = 20 A. Calculate the minimum base current.',
+ parts:[{l:'I<sub>B</sub>',u:'A',a:1,t:0.01,d:[[v=>near(v,400,1),'Bahagi, jangan darab: I<sub>B</sub> = I<sub>C</sub>/β.','Divide, do not multiply: I<sub>B</sub> = I<sub>C</sub>/β.']]}],
+ sol:['I<sub>B</sub> = 20/20 = <b>1 A</b> secara berterusan, satu kelemahan besar BJT kuasa','I<sub>B</sub> = 20/20 = <b>1 A</b> continuously, a big drawback of the power BJT'],h:['I<sub>C</sub> = β I<sub>B</sub>.','I<sub>C</sub> = β I<sub>B</sub>.']},
+{bm:'MOSFET bertukar 400 V dan 10 A, t<sub>on</sub> + t<sub>off</sub> = 0.1 µs, f<sub>s</sub> = 100 kHz. Kira P<sub>sw</sub>.',en:'A MOSFET switches 400 V and 10 A, t<sub>on</sub> + t<sub>off</sub> = 0.1 µs, f<sub>s</sub> = 100 kHz. Calculate P<sub>sw</sub>.',
+ parts:[{l:'P<sub>sw</sub>',u:'W',a:20,t:0.1,d:[[v=>near(v,40,0.1),'Jangan lupa faktor ½.','Do not forget the factor ½.']]}],
+ sol:['P<sub>sw</sub> = ½ × 400 × 10 × 0.1×10⁻⁶ × 100 000 = <b>20 W</b>','P<sub>sw</sub> = ½ × 400 × 10 × 0.1×10⁻⁶ × 100 000 = <b>20 W</b>'],h:['P<sub>sw</sub> = ½VI(t<sub>on</sub> + t<sub>off</sub>)f<sub>s</sub>.','P<sub>sw</sub> = ½VI(t<sub>on</sub> + t<sub>off</sub>)f<sub>s</sub>.']},
+{bm:'IGBT dalam tugas yang sama mempunyai t<sub>on</sub> + t<sub>off</sub> = 1.0 µs. Kira P<sub>sw</sub> pada 100 kHz.',en:'An IGBT in the same duty has t<sub>on</sub> + t<sub>off</sub> = 1.0 µs. Calculate P<sub>sw</sub> at 100 kHz.',
+ parts:[{l:'P<sub>sw</sub>',u:'W',a:200,t:0.5,d:[[v=>near(v,20,0.1),'Masa peralihan IGBT 10 kali lebih panjang.','The IGBT transition time is 10 times longer.']]}],
+ sol:['P<sub>sw</sub> = ½ × 400 × 10 × 1×10⁻⁶ × 100 000 = <b>200 W</b>; inilah sebab IGBT gagal dalam SMPS 100 kHz','P<sub>sw</sub> = ½ × 400 × 10 × 1×10⁻⁶ × 100 000 = <b>200 W</b>; this is why the IGBT fails in a 100 kHz SMPS'],h:['Formula yang sama dengan t yang lebih panjang.','Same formula with a longer t.']},
+{bm:'Jika kehilangan pensuisan IGBT itu (400 V, 10 A, 1.0 µs) mesti ≤ 50 W, apakah f<sub>s</sub> maksimum?',en:'If that IGBT switching loss (400 V, 10 A, 1.0 µs) must be ≤ 50 W, what is the maximum f<sub>s</sub>?',
+ parts:[{l:'f<sub>s</sub>',u:'kHz',a:25,t:0.1,d:[[v=>near(v,25000,10),'Jawapan dalam kHz.','Answer in kHz.'],[v=>near(v,12.5,0.1),'Ingat faktor ½ dalam penyebut.','Remember the factor ½ in the denominator.']]}],
+ sol:['f<sub>s</sub> = 50/(½ × 400 × 10 × 1×10⁻⁶) = 25 000 Hz = <b>25 kHz</b>','f<sub>s</sub> = 50/(½ × 400 × 10 × 1×10⁻⁶) = 25 000 Hz = <b>25 kHz</b>'],h:['Susun semula formula P<sub>sw</sub>.','Rearrange the P<sub>sw</sub> formula.']},
+{mc:1,bm:'SCR dalam pencincang DC tidak mati apabila pemacu get dibuang. Apakah yang mesti dibekalkan oleh litar?',en:'An SCR in a DC chopper does not turn off when the gate drive is removed. What must the circuit supply?',
+ o:[['Denyut get positif yang lebih besar','A larger positive gate pulse'],['Pengkomutatan luaran yang membawa arus anod ke bawah I<sub>H</sub>','External commutation that brings the anode current below I<sub>H</sub>'],['Sink haba yang lebih besar','A bigger heat sink']],c:1,
+ w:['SCR terselak dan hanya mati apabila arus utama jatuh ke hampir sifar. Dalam DC, ini tidak berlaku secara semula jadi.','The SCR latches and only turns off when the main current falls to nearly zero. In DC this does not happen naturally.']},
+{mc:1,bm:'Arus pemungut BJT masih mengalir seketika selepas arus tapak dibuang. Apakah namanya?',en:'A BJT keeps collector current flowing for a while after the base current is removed. What is this called?',
+ o:[['Masa simpanan','Storage time'],['Pemulihan songsang','Reverse recovery'],['Pengkomutatan semula jadi','Natural commutation']],c:0,
+ w:['Cas berlebihan tersimpan di tapak semasa tepu dan mesti dikeluarkan sebelum peranti mati. Masa ini menghadkan frekuensi pensuisan.','Excess charge stored in the base during saturation must be removed before the device turns off. This time limits the switching frequency.']},
+{mc:1,bm:'Bagaimanakah GTO dimatikan?',en:'How is a GTO turned off?',
+ o:[['Dengan membuang isyarat get','By removing the gate signal'],['Dengan denyut get negatif yang besar','With a large negative gate pulse'],['Ia tidak boleh dimatikan','It cannot be turned off']],c:1,
+ w:['Denyut get negatif yang kuat mengeluarkan pembawa cas dan memecahkan selak, jadi tiada pengkomutatan luaran diperlukan, tetapi pemacu get menjadi rumit.','A strong negative gate pulse extracts the carriers and breaks the latch, so no external commutation is needed, but the gate drive is complex.']},
+{mc:1,bm:'Mengapakah MOSFET menjadi panas apabila dipacu dengan V<sub>GS</sub> = 4 V sedangkan V<sub>th</sub> = 3 V?',en:'Why does a MOSFET run hot when driven with V<sub>GS</sub> = 4 V while V<sub>th</sub> = 3 V?',
+ o:[['Kehilangan pensuisan bertambah','Switching loss increases'],['Saluran separa terbuka, jadi R<sub>DS(on)</sub> tinggi','The channel is only partly open, so R<sub>DS(on)</sub> is high'],['Arus get terlalu besar','The gate current is too large']],c:1,
+ w:['Hanya sedikit di atas V<sub>th</sub>, saluran sempit dan R<sub>DS(on)</sub> jauh lebih tinggi daripada nilai helaian data (yang diukur pada kira-kira 10 V).','Just above V<sub>th</sub>, the channel is narrow and R<sub>DS(on)</sub> is far higher than the data sheet value (measured at about 10 V).']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */ (function(){let p1='',p2='';for(let i=0;i<=120;i++){p1+=`${i},${60-27*(i%60<30?1:0)} `;p2+=`${230+i*1.08},${60-27*(i%60<30?1:0)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1;document.getElementById('section-picker').value=cur}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true);document.querySelectorAll('#section-picker option').forEach(o=>o.textContent=e?o.dataset.en:o.dataset.bm)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#d9480f',FP='#7a3bb8',FR='#b42318';
+function Dots(id,defs){const D={defs,pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.step=dt=>{const g=$(id+'_d');if(!g)return;let h='';D.defs.forEach((p,i)=>{const el=$(id+'p'+i);if(!el)return;D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});g.innerHTML=h};
+ D.paths=()=>D.defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+`<g id="${id}_d"></g>`;return D}
+function outRows(el,rows){el.innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function lanes(cv,t0,rows,span,cursor){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=84;span=span||4;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit,refs]=r;const top=i*lh,yy=v=>top+lh-6-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(refs)refs.forEach(([v,c2])=>{x.setLineDash([5,4]);x.strokeStyle=c2;x.lineWidth=1.5;x.beginPath();x.moveTo(Lm,yy(v));x.lineTo(w,yy(v));x.stroke();x.setLineDash([])});
+  const N=Math.max(2,Math.floor(w-Lm));x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=N;k++){const t=t0-(N-k)/N*span;const v=f(t,k,N);k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  if(cursor!=null){const cx=Lm+(cursor-(t0-span))/span*N;x.strokeStyle=FR;x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(cx,top+2);x.lineTo(cx,top+lh-2);x.stroke();x.setLineDash([]);x.fillStyle=FR;x.beginPath();x.arc(cx,yy(f(cursor,0,N)),5,0,7);x.fill()}
+  x.fillStyle=col;x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+/* schematic pieces (SVG) */
+const INK='#22303c';
+function dio(cx,cy,ang,on,lbl,lx,ly){const c=on?FO:'#b8bec6';return `<g transform="translate(${cx},${cy}) rotate(${ang})"><polygon points="-16,-17 -16,17 15,0" fill="${c}" stroke="${on?FO:'#8a929b'}" stroke-width="3"/><line x1="16" y1="-18" x2="16" y2="18" stroke="${on?FO:'#8a929b'}" stroke-width="5"/></g><text x="${lx}" y="${ly}" font-size="22" font-weight="700" fill="${on?FO:'#6b7480'}">${lbl}</text>`}
+function resH(x1,x2,y){let p=`M${x1},${y}`;const n=6,d=(x2-x1)/n;for(let i=0;i<n;i++)p+=` L${x1+d*(i+0.5)},${y+(i%2?14:-14)}`;p+=` L${x2},${y}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function src(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M${cx-r*0.6},${cy} q${r*0.3},-${r*0.6} ${r*0.6},0 t${r*0.6},0" fill="none" stroke="${INK}" stroke-width="3.5"/>`}
+function coil(x,y1,y2,dir){const n=5,d=(y2-y1)/n;let p=`M${x},${y1}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 ${dir>0?1:0} 0,${d}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+const W=d=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+
+function resV(x,y1,y2){let p=`M${x},${y1}`;const n=6,d=(y2-y1)/n;for(let i=0;i<n;i++)p+=` L${x+(i%2?14:-14)},${y1+d*(i+0.5)}`;p+=` L${x},${y2}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function coilH(x1,x2,y){const n=4,d=(x2-x1)/n;let p=`M${x1},${y}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 1 ${d},0`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+function cap(x,y1,y2){const m=(y1+y2)/2;return W(`M${x},${y1} V${m-8} M${x},${m+8} V${y2}`)+`<line x1="${x-24}" y1="${m-8}" x2="${x+24}" y2="${m-8}" stroke="${INK}" stroke-width="5"/><line x1="${x-24}" y1="${m+8}" x2="${x+24}" y2="${m+8}" stroke="${INK}" stroke-width="5"/>`}
+function swH(x1,x2,y,cl){return `<circle cx="${x1}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x2}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x1}" y1="${y}" x2="${cl?x2:x2-8}" y2="${cl?y:y-34}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+function swV(x,y1,y2,cl){return `<circle cx="${x}" cy="${y1}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y2}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x}" y1="${y2}" x2="${cl?x:x+34}" y2="${cl?y1:y1+8}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${INK}"/>`;
+const lbl=(x,y,t,c,s)=>`<text x="${x}" y="${y}" font-size="${s||22}" font-weight="700" fill="${c||INK}">${t}</text>`;
+
+function tabsSet(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+function axes(x,L,B,Tp,R){x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();x.font='11px Inter,sans-serif';x.fillStyle=ink()}
+function quiz(pre,cases,opts){let i=Math.floor(Math.random()*cases.length);const up=()=>{const q=cases[i];$(pre+'_case').innerHTML=T(...q.s);$(pre+'_opts').innerHTML=opts.map((o,k)=>`<button class="ghost" data-i="${k}">${typeof o==='string'?o:T(...o)}</button>`).join('');$(pre+'_msg').className='msg';$(pre+'_msg').innerHTML=T('Pilih jawapan.','Choose an answer.');
+ document.querySelectorAll('#'+pre+'_opts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q.a;b.style.borderColor=ok?FG:FR;$(pre+'_msg').className='msg '+(ok?'ok':'no');$(pre+'_msg').innerHTML=ok?T('Betul. ','Correct. ')+T(...q.x):T('Belum tepat. Cuba lagi.','Not quite. Try again.')})};
+ $(pre+'_next').onclick=()=>{let n;do{n=Math.floor(Math.random()*cases.length)}while(n===i);i=n;up()};return up}
+
+/* 1 diode */
+let diM=0;const DIP=[{n:['am','general purpose'],vk:0.8,rd:0.02,vb:600,trr:'≈ 5 µs'},{n:['pemulihan pantas','fast recovery'],vk:0.9,rd:0.02,vb:600,trr:'≈ 0.2 µs'},{n:['Schottky','Schottky'],vk:0.35,rd:0.015,vb:100,trr:'≈ 0'}];
+const diI=(v,p)=>v>p.vk?Math.min(80,(v-p.vk)/p.rd):v< -p.vb?-Math.min(80,(-p.vb-v)*0.8):0;
+function diUpd(){tabsSet('di_tabs',String(diM));const p=DIP[diM],v=+$('di_v').value,i=diI(v,p);$('di_vv').textContent=fmt(v,1)+' V';
+ const st=v>p.vk?'fwd':v< -p.vb?'br':v>0?'knee':'rev';
+ outRows($('di_out'),[['I<sub>A</sub>',fmt(i,2)+' A'],[T('Lutut hadapan','Forward knee'),p.vk+' V'],[T('Voltan runtuh songsang','Reverse breakdown'),p.vb+' V'],['t<sub>rr</sub>',p.trr]]);
+ const m=$('di_msg');m.className='msg '+(st==='fwd'?'ok':st==='br'?'no':'');m.innerHTML={fwd:T('Pincang hadapan: diod mengalir. Susutan voltannya kekal kira-kira '+fmt(p.vk,2)+' V ditambah sedikit rintangan, jadi P<sub>cond</sub> ≈ V<sub>f</sub> × I.','Forward bias: the diode conducts. Its voltage drop stays about '+fmt(p.vk,2)+' V plus a little resistance, so P<sub>cond</sub> ≈ V<sub>f</sub> × I.'),knee:T('Di bawah voltan lutut: arus hampir sifar.','Below the knee voltage: almost no current.'),rev:T('Pincang songsang: litar terbuka, tiada arus mengalir.','Reverse bias: an open circuit, no current flows.'),br:T('Melebihi voltan runtuh songsang! Arus songsang besar memusnahkan diod. Pilih diod dengan kadaran voltan lebih tinggi.','Reverse breakdown exceeded! The large reverse current destroys the diode. Choose a diode with a higher voltage rating.')}[st];
+ const cv=$('cv_di');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=44,R=w-8,Tp=10,B=h-24,mid=L+(R-L)*0.55,Y0=Tp+(B-Tp)*0.7,Y=a=>Y0-a/80*(Y0-Tp)*1,X=vv=>vv>=0?mid+vv/2*(R-mid):mid+vv/700*(mid-L);axes(x,L,B,Tp,R);
+ x.beginPath();x.moveTo(L,Y0);x.lineTo(R,Y0);x.moveTo(mid,Tp);x.lineTo(mid,B);x.stroke();x.fillText('−700 V',L,Y0+14);x.fillText('2 V',R-20,Y0+14);x.fillText('0',mid+3,Y0+14);x.fillText(T('songsang (skala V dimampat)','reverse (V scale compressed)'),L+4,Tp+10);x.fillText(T('hadapan','forward'),mid+6,Tp+24);
+ DIP.forEach((q,k)=>{x.strokeStyle=k===diM?FB:'#c5cdd6';x.lineWidth=k===diM?2.6:1.3;x.beginPath();for(let s=0;s<=400;s++){const vv=s<=200?-700+s/200*700:(s-200)/200*2;const yy=Math.max(Tp,Math.min(B,Y(diI(vv,q))));s?x.lineTo(X(vv),yy):x.moveTo(X(vv),yy)}x.stroke()});
+ x.fillStyle=FR;x.beginPath();x.arc(X(v),Math.max(Tp,Math.min(B,Y(i))),6,0,7);x.fill()}
+document.querySelectorAll('#di_tabs button').forEach(b=>b.onclick=()=>{diM=+b.dataset.m;diUpd()});$('di_v').oninput=diUpd;
+
+/* 2 BJT */
+let bjT=0;function bjC(){const IB=+$('bj_ib').value,ts=+$('bj_ts').value,IC=Math.min(20*IB,20),sat=20*IB>=20,VCE=sat?0.3:100-IC*5,P=VCE*IC+0.8*IB;return{IB,ts,IC,sat,VCE,P}}
+function bjUpd(){const c=bjC();$('bj_ibv').textContent=fmt(c.IB,2)+' A';$('bj_tsv').textContent=fmt(c.ts*100,0)+' % T';
+ outRows($('bj_out'),[['I<sub>C</sub> = 20 I<sub>B</sub>',fmt(c.IC,1)+' A'],['V<sub>CE</sub>',fmt(c.VCE,1)+' V'],[T('Kehilangan hidup','On-state loss'),fmt(c.P,1)+' W'],[T('I<sub>B</sub> untuk tepu','I<sub>B</sub> for saturation'),'1.0 A']]);
+ const m=$('bj_msg');m.className='msg '+(c.IB===0?'':c.sat?'ok':'no');m.innerHTML=c.IB===0?T('Tiada arus tapak = tiada arus pemungut (MATI).','No base current = no collector current (OFF).'):c.sat?T(`Tepu: V<sub>CE</sub> ≈ 0.3 V, kehilangan hanya ${fmt(c.P,1)} W. Tetapi pemacu mesti membekalkan ${fmt(c.IB,2)} A secara berterusan. Garis jingga menunjukkan i<sub>C</sub> terus mengalir selama t<sub>s</sub> selepas i<sub>B</sub> dibuang.`,`Saturated: V<sub>CE</sub> ≈ 0.3 V, loss only ${fmt(c.P,1)} W. But the driver must supply ${fmt(c.IB,2)} A continuously. The orange trace shows i<sub>C</sub> still flowing for t<sub>s</sub> after i<sub>B</sub> is removed.`):T(`Tidak tepu: BJT menanggung ${fmt(c.VCE,0)} V dan ${fmt(c.IC,1)} A serentak, jadi ia memanaskan ${fmt(c.P,0)} W. Naikkan I<sub>B</sub> kepada sekurang-kurangnya 1 A.`,`Not saturated: the BJT carries ${fmt(c.VCE,0)} V and ${fmt(c.IC,1)} A together, so it heats up by ${fmt(c.P,0)} W. Raise I<sub>B</sub> to at least 1 A.`);bjDraw()}
+function bjDraw(){const c=bjC();const ib=t=>{const p=((t%1)+1)%1;return p<0.5?c.IB:0},ic=t=>{const p=((t%1)+1)%1;if(p<0.5)return c.IC*(1-Math.exp(-p/0.02));const q=p-0.5;return q<c.ts?c.IC:c.IC*Math.exp(-(q-c.ts)/0.02)};
+ lanes('cv_bj',bjT,[['i_B',FB,ib,0,2.1,'A'],['i_C',FO,ic,0,21,'A']],2.5)}
+['bj_ib','bj_ts'].forEach(i=>$(i).oninput=bjUpd);
+
+/* 3 MOSFET */
+const mfR=v=>v<=3?Infinity:0.04*(1+2/Math.pow(v-3,1.5));
+function mfUpd(){const v=+$('mf_vgs').value,I=+$('mf_i').value,R=mfR(v),P=I*I*R;$('mf_vgsv').textContent=fmt(v,1)+' V';$('mf_iv').textContent=I+' A';
+ outRows($('mf_out'),[['R<sub>DS(on)</sub>',isFinite(R)?fmt(R*1000,1)+' mΩ':'∞ ('+T('mati','off')+')'],['P<sub>cond</sub> = I² R<sub>DS(on)</sub>',isFinite(R)?fmt(P,1)+' W':'0 W'],[T('Arus get','Gate current'),'≈ 0']]);
+ const m=$('mf_msg');m.className='msg '+(!isFinite(R)?'':v<7?'no':'ok');m.innerHTML=!isFinite(R)?T('V<sub>GS</sub> di bawah V<sub>th</sub>: tiada saluran, MOSFET mati.','V<sub>GS</sub> below V<sub>th</sub>: no channel, the MOSFET is off.'):v<7?T('Voltan get tidak mencukupi: saluran separa terbuka, R<sub>DS(on)</sub> tinggi dan MOSFET menjadi panas. Ini ialah punca biasa apabila MOSFET dipacu terus dari pin logik 3.3 V atau 5 V.','Insufficient gate voltage: the channel is only partly open, R<sub>DS(on)</sub> is high and the MOSFET overheats. This is a common cause when a MOSFET is driven directly from a 3.3 V or 5 V logic pin.'):T('Dipacu sepenuhnya (V<sub>GS</sub> ≈ 10 V): R<sub>DS(on)</sub> minimum. Kehilangan masih naik dengan kuasa dua arus.','Fully enhanced (V<sub>GS</sub> ≈ 10 V): minimum R<sub>DS(on)</sub>. The loss still grows with current squared.');
+ const cv=$('cv_mf');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=46,Rr=w-10,Tp=10,B=h-24,Pm=Math.max(20,I*I*mfR(4.5)),X=vv=>L+vv/15*(Rr-L),Y=p=>B-Math.min(p,Pm)/Pm*(B-Tp);axes(x,L,B,Tp,Rr);
+ [0,3,5,10,15].forEach(vv=>x.fillText(vv+' V',X(vv)-8,B+14));x.fillText(fmt(Pm,0)+' W',2,Tp+8);
+ x.fillStyle='rgba(204,40,40,.08)';x.fillRect(X(3),Tp,X(7)-X(3),B-Tp);x.strokeStyle=FO;x.lineWidth=2.6;x.beginPath();let st=false;for(let s=0;s<=300;s++){const vv=s/20;if(vv<=3.2)continue;const yy=Y(I*I*mfR(vv));st?x.lineTo(X(vv),yy):(x.moveTo(X(vv),yy),st=true)}x.stroke();
+ x.fillStyle=ink();x.fillText(T('P_cond melawan V_GS','P_cond against V_GS'),X(9),Tp+12);if(isFinite(R)){x.fillStyle=FR;x.beginPath();x.arc(X(v),Y(P),6,0,7);x.fill()}}
+['mf_vgs','mf_i'].forEach(i=>$(i).oninput=mfUpd);
+
+/* 4 IGBT vs MOSFET */
+function igUpd(){const I=+$('ig_i').value,V=+$('ig_v').value,R=+$('ig_r').value,Pi=V*I,Pm=I*I*R,Ix=V/R;$('ig_iv').textContent=I+' A';$('ig_vv').textContent=fmt(V,1)+' V';$('ig_rv').textContent=fmt(R*1000,0)+' mΩ';
+ outRows($('ig_out'),[['IGBT: V<sub>CE(sat)</sub> × I',fmt(Pi,1)+' W'],['MOSFET: I² R<sub>DS(on)</sub>',fmt(Pm,1)+' W'],[T('Persilangan pada I =','Crossover at I ='),fmt(Ix,1)+' A']]);
+ const m=$('ig_msg');m.className='msg ok';m.innerHTML=Pi<Pm?T(`Pada ${I} A, IGBT mempunyai kehilangan konduksi lebih rendah. Di atas ${fmt(Ix,0)} A, kuasa dua arus menjadikan MOSFET lebih panas.`,`At ${I} A, the IGBT has the lower conduction loss. Above ${fmt(Ix,0)} A, the current squared makes the MOSFET hotter.`):T(`Pada ${I} A, MOSFET mempunyai kehilangan konduksi lebih rendah. IGBT hanya menang di atas ${fmt(Ix,0)} A.`,`At ${I} A, the MOSFET has the lower conduction loss. The IGBT only wins above ${fmt(Ix,0)} A.`);
+ const cv=$('cv_ig');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=46,Rr=w-10,Tp=10,B=h-24,Pmax=Math.max(V*100,10)*1.2,X=a=>L+a/100*(Rr-L),Y=p=>B-Math.min(p,Pmax)/Pmax*(B-Tp);axes(x,L,B,Tp,Rr);
+ [0,50,100].forEach(a=>x.fillText(a+' A',X(a)-8,B+14));x.fillText(fmt(Pmax,0)+' W',2,Tp+8);
+ [[a=>V*a,FB,'IGBT'],[a=>a*a*R,FO,'MOSFET']].forEach(([f,c,n])=>{x.strokeStyle=c;x.lineWidth=2.6;x.beginPath();for(let a=0;a<=100;a++){a?x.lineTo(X(a),Y(f(a))):x.moveTo(X(a),Y(f(a)))}x.stroke();x.fillStyle=c;x.fillText(n,X(Math.min(95,Ix*1.6+5)),Y(f(Math.min(95,Ix*1.6+5)))-6)});
+ x.setLineDash([3,3]);x.strokeStyle=FR;x.beginPath();x.moveTo(X(I),Tp);x.lineTo(X(I),B);x.stroke();x.setLineDash([])}
+['ig_i','ig_v','ig_r'].forEach(i=>$(i).oninput=igUpd);
+
+/* 5 thyristors */
+let thD='scr',thS='dc',thOn=false,thT=0,thG=0,thCut=0,thMsg=null;const THN=260,thH={g:new Array(THN).fill(0),v:new Array(THN).fill(0),i:new Array(THN).fill(0)};
+function thV(){return thS==='dc'?100:100*Math.sin(Math.PI*thT)}
+function thStep(dt){thT+=dt;const v=thV();if(thG>0){thG-=dt;if(thG<=0)thG=0}if(thCut>0)thCut-=dt;
+ if(thGp>0){thGp-=dt;if(v>1&&!thOn){thOn=true;thMsg='on'}}
+ if(thGn>0){thGn-=dt;if(thD==='gto'&&thOn){thOn=false;thMsg='gtooff'}}
+ let i=thOn?Math.max(0,v/10):0;if(thCut>0)i=0;if(thOn&&i<0.05){thOn=false;thMsg=thCut>0?'commut':thS==='ac'?'natural':thMsg}
+ thH.g.push(thGp>0?1:thGn>0?-1:0);thH.g.shift();thH.v.push(v);thH.v.shift();thH.i.push(i);thH.i.shift()}
+let thGp=0,thGn=0;
+function thMsgShow(){const m=$('th_msg');const M={on:['Denyut get menghidupkan tiristor. Ia kini terselak: buang get dan arus terus mengalir.','The gate pulse turned the thyristor on. It is now latched: the gate is gone and the current keeps flowing.'],gtooff:['Denyut get negatif yang kuat mengeluarkan pembawa cas dan mematikan GTO tanpa pengkomutatan luaran.','The strong negative gate pulse extracted the charge carriers and turned the GTO off without external commutation.'],scrneg:['SCR tidak boleh dimatikan melalui get. Ia kekal terselak. Inilah kesilapan reka bentuk yang paling biasa.','An SCR cannot be turned off through its gate. It stays latched. This is the most common design mistake.'],commut:['Arus utama dipaksa ke sifar (pengkomutatan luaran), jadi selak dilepaskan dan peranti mati.','The main current was forced to zero (external commutation), so the latch released and the device turned off.'],natural:['Bekalan AC melalui sifar dengan sendirinya, jadi SCR mati secara semula jadi pada setiap separuh kitar. Itulah sebab SCR sesuai untuk penerus terkawal AC.','The AC supply crosses zero by itself, so the SCR turns off naturally every half cycle. That is why SCRs suit AC controlled rectifiers.'],neg:['Voltan anod negatif: tiristor tidak boleh dihidupkan sekarang.','Anode voltage is negative: the thyristor cannot be turned on now.'],idle:['Tekan "Denyut get +" untuk mencetuskan peranti.','Press "Gate pulse +" to trigger the device.']};
+ const k=thMsg||'idle';m.className='msg '+(k==='scrneg'?'no':k==='on'?'w':k==='idle'?'':'ok');m.innerHTML=T(...M[k])}
+function thScope(){const cv=$('cv_th');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),Lm=64,n=3,lh=h/n;[[thH.g,FB,'i_G','',-1.2,1.2],[thH.v,FG,'v_supply','V',-110,110],[thH.i,FO,'i_A','A',-1,11]].forEach((r,k)=>{const top=k*lh,yy=v=>top+lh-6-(Math.max(r[4],Math.min(r[5],v))-r[4])/(r[5]-r[4])*(lh-14);x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(r[4]<0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}x.strokeStyle=r[1];x.lineWidth=2.4;x.beginPath();r[0].forEach((v,j)=>{const xx=Lm+j/(THN-1)*(w-Lm-4);j?x.lineTo(xx,yy(v)):x.moveTo(xx,yy(v))});x.stroke();x.fillStyle=r[1];x.font='bold 12px Inter,sans-serif';x.fillText(r[2],4,top+16);x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(r[3],4,top+30)})}
+function thUpd(){tabsSet('th_dev',thD);tabsSet('th_src',thS);thMsgShow();thScope()}
+document.querySelectorAll('#th_dev button').forEach(b=>b.onclick=()=>{thD=b.dataset.m;thOn=false;thMsg=null;thUpd()});document.querySelectorAll('#th_src button').forEach(b=>b.onclick=()=>{thS=b.dataset.m;thOn=false;thMsg=null;thUpd()});
+$('th_pos').onclick=()=>{thGp=0.15;if(thV()<=1)thMsg='neg';thMsgShow()};$('th_neg').onclick=()=>{thGn=0.15;if(thD==='scr'&&thOn)thMsg='scrneg';thMsgShow()};$('th_cut').onclick=()=>{thCut=0.4};
+
+/* 6 switching loss */
+const SWD=[{n:'MOSFET',t:0.1,c:FB},{n:'IGBT',t:1.0,c:FO}];
+function swUpd(){const f=+$('sw_f').value*1e3,V=400,I=10;$('sw_fv').textContent=fmt(f/1e3,0)+' kHz';const P=SWD.map(d=>0.5*V*I*d.t*1e-6*f),fmax=SWD.map(d=>50/(0.5*V*I*d.t*1e-6)/1e3);
+ outRows($('sw_out'),[['MOSFET P<sub>sw</sub> (t = 0.1 µs)',fmt(P[0],1)+' W'],['IGBT P<sub>sw</sub> (t = 1.0 µs)',fmt(P[1],1)+' W'],[T('f<sub>s</sub> maks untuk 50 W: MOSFET','Max f<sub>s</sub> for 50 W: MOSFET'),fmt(fmax[0],0)+' kHz'],[T('f<sub>s</sub> maks untuk 50 W: IGBT','Max f<sub>s</sub> for 50 W: IGBT'),fmt(fmax[1],0)+' kHz']]);
+ const m=$('sw_msg');m.className='msg '+(P[1]>50?'no':'ok');m.innerHTML=P[1]>50?T(`Pada ${fmt(f/1e3,0)} kHz, IGBT membazirkan ${fmt(P[1],0)} W dalam pensuisan sahaja, manakala MOSFET hanya ${fmt(P[0],1)} W. Inilah sebab SMPS 100 kHz menggunakan MOSFET.`,`At ${fmt(f/1e3,0)} kHz, the IGBT wastes ${fmt(P[1],0)} W in switching alone, while the MOSFET wastes only ${fmt(P[0],1)} W. This is why a 100 kHz SMPS uses a MOSFET.`):T('Pada frekuensi rendah, kehilangan pensuisan IGBT masih boleh diterima, dan susutan V<sub>CE(sat)</sub> yang rata menjadikannya pilihan baik untuk arus besar.','At low frequency the IGBT switching loss is still acceptable, and its flat V<sub>CE(sat)</sub> drop makes it a good choice for large currents.');
+ let cv=$('cv_swt');if(cv.offsetParent){const {x,w,h}=sizeCv(cv),L=46,Rr=w-10,Tp=12,B=h-24,X=t=>L+t/1.2*(Rr-L),Y=p=>B-p/1100*(B-Tp);axes(x,L,B,Tp,Rr);[0,0.4,0.8,1.2].forEach(t=>x.fillText(t+' µs',X(t)-10,B+14));x.fillText('1 kW',2,Y(1000)+4);
+  SWD.forEach(d=>{x.fillStyle=d.c;x.globalAlpha=0.35;x.beginPath();x.moveTo(X(0),B);for(let s=0;s<=100;s++){const tt=d.t*s/100,a=s/100;x.lineTo(X(tt),Y(V*(1-a)*I*a))}x.lineTo(X(d.t),B);x.closePath();x.fill();x.globalAlpha=1;x.strokeStyle=d.c;x.lineWidth=2;x.beginPath();for(let s=0;s<=100;s++){const tt=d.t*s/100,a=s/100;s?x.lineTo(X(tt),Y(V*(1-a)*I*a)):x.moveTo(X(tt),Y(0))}x.stroke();x.fillText(d.n,X(d.t/2)-16,Y(1000)+(d.n==='IGBT'?14:0))});x.fillStyle=ink();x.fillText(T('p = v × i semasa satu peralihan','p = v × i during one transition'),X(0.5),Tp+4)}
+ cv=$('cv_swf');if(cv.offsetParent){const {x,w,h}=sizeCv(cv),L=46,Rr=w-10,Tp=10,B=h-24,X=ff=>L+ff/200*(Rr-L),Pm=400,Y=p=>B-Math.min(p,Pm)/Pm*(B-Tp);axes(x,L,B,Tp,Rr);[0,100,200].forEach(ff=>x.fillText(ff+' kHz',X(ff)-12,B+14));x.fillText(Pm+' W',2,Tp+8);
+  x.setLineDash([4,4]);x.strokeStyle=FR;x.beginPath();x.moveTo(L,Y(50));x.lineTo(Rr,Y(50));x.stroke();x.setLineDash([]);x.fillStyle=FR;x.fillText(T('bajet 50 W','50 W budget'),Rr-70,Y(50)-4);
+  SWD.forEach(d=>{x.strokeStyle=d.c;x.lineWidth=2.6;x.beginPath();x.moveTo(X(0),Y(0));x.lineTo(X(200),Y(0.5*V*I*d.t*1e-6*200e3));x.stroke();const pp=0.5*V*I*d.t*1e-6*f;x.fillStyle=d.c;x.beginPath();x.arc(X(f/1e3),Y(pp),5,0,7);x.fill()})}}
+$('sw_f').oninput=swUpd;
+
+/* 7 applications */
+const DEV=['Diode','BJT','MOSFET','IGBT','SCR','GTO'];
+const apUp=quiz('ap',[{s:['Pengecas telefon (SMPS 100 kHz).','Phone charger (100 kHz SMPS).'],a:2,x:['Frekuensi tinggi dan kuasa rendah: MOSFET.','High frequency and low power: MOSFET.']},{s:['Penyongsang panel solar 5 kW.','5 kW solar panel inverter.'],a:3,x:['Kuasa tinggi pada frekuensi sederhana: IGBT.','High power at moderate frequency: IGBT.']},{s:['Pemacu motor industri 30 kW.','30 kW industrial motor drive.'],a:3,x:['IGBT ialah peranti serba boleh untuk pemacu motor dan EV.','The IGBT is the versatile device for motor and EV drives.']},{s:['Pemalap lampu AC 230 V.','230 V AC light dimmer.'],a:4,x:['Kawalan kuasa AC: SCR (atau TRIAC) dimatikan secara semula jadi pada setiap lintasan sifar.','AC power control: the SCR (or TRIAC) turns off naturally at every zero crossing.']},{s:['Bata penerus AC/DC ringkas.','Simple AC/DC rectifier brick.'],a:0,x:['Penerusan ringkas tanpa kawalan: diod.','Simple rectification with no control: diode.']},{s:['Sistem tarikan kereta api berkuasa sangat tinggi.','Very high power train traction system.'],a:5,x:['Kuasa sangat tinggi dengan keupayaan mati melalui get: GTO.','Very high power with gate turn-off: GTO.']},{s:['Penghantaran HVDC (talian arus terus voltan tinggi).','HVDC transmission (high-voltage DC line).'],a:4,x:['Kemampuan voltan dan kuasa SCR tiada tandingan, dan penukar HVDC terkawal talian.','The SCR has unmatched voltage and power capability, and HVDC converters are line-commutated.']}],DEV);
+
+/* 8 troubleshooting */
+const TRO=[['Tiada isyarat get','No gate signal'],['Voltan get tidak mencukupi','Insufficient gate voltage'],['Peranti pintas','Shorted device'],['SCR kekal terselak','SCR remains latched'],['Frekuensi pensuisan terlalu tinggi','Switching frequency too high'],['Tiada sink haba','Missing heat sink'],['Gangguan isyarat get','Gate signal interference'],['Tiada litar snubber','Missing snubber circuit']];
+const trUp=quiz('tr',[{s:['MOSFET dipacu terus dari pin mikropengawal 3.3 V. Ia bertukar, tetapi menjadi sangat panas pada 10 A.','A MOSFET is driven straight from a 3.3 V microcontroller pin. It switches, but runs very hot at 10 A.'],a:1,x:['3.3 V hampir dengan V<sub>th</sub>, jadi saluran separa terbuka dan R<sub>DS(on)</sub> tinggi. Gunakan pemacu get 10 V.','3.3 V is close to V<sub>th</sub>, so the channel is only partly open and R<sub>DS(on)</sub> is high. Use a 10 V gate driver.']},{s:['SCR dalam pencincang DC hidup daripada denyut get tetapi tidak mati apabila pemacu get dibuang.','An SCR in a DC chopper turns on from its gate pulse but will not turn off when the gate drive is removed.'],a:3,x:['Selak dalaman mengekalkannya hidup. Litar mesti membawa arus anod ke bawah I<sub>H</sub> (pengkomutatan luaran), atau gunakan GTO/IGBT.','The internal latch holds it on. The circuit must bring the anode current below I<sub>H</sub> (external commutation), or use a GTO/IGBT.']},{s:['Pemeter membaca 0 Ω antara pemungut dan pemancar IGBT walaupun litar tidak berkuasa.','A meter reads 0 Ω between collector and emitter of an IGBT even with the circuit unpowered.'],a:2,x:['Peranti sudah pintas (rosak). Cari punca kerosakan (lonjakan, haba) sebelum menggantinya.','The device is shorted (failed). Find the root cause (spikes, heat) before replacing it.']},{s:['SMPS 100 kHz menggunakan IGBT menjadi panas; reka bentuk sama dengan MOSFET kekal sejuk.','A 100 kHz SMPS with an IGBT runs hot; the same design with a MOSFET stays cool.'],a:4,x:['Kehilangan pensuisan IGBT (peralihan perlahan dan arus ekor) berkadar dengan f<sub>s</sub> dan mendominasi pada 100 kHz.','IGBT switching loss (slow transitions and tail current) scales with f<sub>s</sub> and dominates at 100 kHz.']},{s:['Prototaip baharu beroperasi dengan betul selama dua minit kemudian mati kerana terlalu panas. Peranti dipasang terus pada PCB.','A new prototype works correctly for two minutes then shuts down from overheating. The device is mounted straight on the PCB.'],a:5,x:['Kehilangan yang dikira mesti dibuang; tanpa sink haba suhu simpang naik melebihi had.','The calculated losses must be removed; without a heat sink the junction temperature rises past its limit.']},{s:['Pemacu motor tercetus secara rawak tanpa arahan get. Wayar get panjang dan berjalan bersebelahan kabel motor.','A motor drive triggers at random with no gate command. The gate wires are long and run beside the motor cables.'],a:6,x:['Hingar yang diaruh pada wayar get panjang mencetuskan peranti. Pendekkan dan pintal wayar get, dan pisahkan daripada kabel kuasa.','Noise induced on the long gate wires triggers the device. Shorten and twist the gate wires and separate them from the power cables.']},{s:['Osiloskop menunjukkan deringan dan lonjakan voltan tinggi merentasi suis setiap kali ia mati.','The oscilloscope shows ringing and high voltage spikes across the switch every time it turns off.'],a:7,x:['Litar snubber (RC atau RCD) menyerap tenaga induktans parasitik dan mengehadkan dv/dt.','A snubber circuit (RC or RCD) absorbs the parasitic inductance energy and limits dv/dt.']},{s:['Peranti tidak bertukar langsung. Osiloskop pada terminal get menunjukkan garis rata 0 V.','The device does not switch at all. The oscilloscope on the gate terminal shows a flat 0 V line.'],a:0,x:['Tiada isyarat get sampai ke peranti. Semak pengawal, pemacu get dan pendawaian sebelum menyalahkan peranti.','No gate signal reaches the device. Check the controller, gate driver and wiring before blaming the device.']}],TRO);
+
+/* loop */
+let last=0;function loop(t){const dt=Math.min(0.1,(t-last)/1000);if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');
+ if(on(1)){bjT+=0.01;bjDraw()}if(on(4)){const k=thMsg;thStep(dt);thScope();if(thMsg!==k)thMsgShow()}}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){diUpd();bjUpd();mfUpd();igUpd();thUpd();swUpd();apUp();trUp()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 9, kemudian cuba lagi.','Keep going. Reread sections 1 to 9, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+document.getElementById('section-picker').onchange=e=>show(+e.target.value);show(0);setLang(true);
+}
+</script>
+<script>
+(()=>{const root=document.getElementById('extra_lab');if(!root)return;
+ const n=+root.dataset.chapter, isEN=()=>document.body.classList.contains('en'), tr=(a,b)=>isEN()?a:b;
+ const data={
+  1:[['AC → DC','AU → AT','AC supply','Bekalan AU','Rectifier','Penerus','DC load','Beban AT'],['DC → DC','AT → AT','Battery','Bateri','DC–DC converter','Penukar AT–AT','DC load','Beban AT'],['DC → AC','AT → AU','Battery / PV','Bateri / PV','Inverter','Penyongsang','AC load','Beban AU'],['AC → AC','AU → AU','AC supply','Bekalan AU','AC converter','Penukar AU','AC load','Beban AU']],
+  2:[['Diode','Diod','Forward bias','Pincang depan','Diode conducts','Diod mengalir','Load receives energy','Beban menerima tenaga'],['MOSFET','MOSFET','Gate voltage','Voltan get','Channel enhanced','Saluran dipertingkat','Controlled current','Arus terkawal'],['IGBT','IGBT','Gate voltage','Voltan get','IGBT conducts','IGBT mengalir','Controlled current','Arus terkawal'],['SCR','SCR','Forward bias + gate pulse','Pincang depan + denyut get','SCR latches','SCR terkunci','Current until commutation','Arus sehingga komutasi']],
+  3:[['Line reactor','Reaktor talian','Nonlinear load','Beban tidak linear','Series inductance','Induktans siri','Reduced current peaks','Puncak arus berkurang'],['Passive filter','Penapis pasif','Harmonics at PCC','Harmonik di PCC','Tuned branch','Cabang tertala','Selected harmonics diverted','Harmonik terpilih dialihkan'],['Active filter','Penapis aktif','Load current measured','Arus beban diukur','Compensating current','Arus pampasan','Reduced source distortion','Herotan punca berkurang']],
+  6:[['Solar PV','Solar PV','DC source','Punca AT','Inverter','Penyongsang','AC grid / load','Grid / beban AU'],['Motor drive','Pemacu motor','DC link','Pautan AT','Three-phase inverter','Penyongsang tiga fasa','Three-phase motor','Motor tiga fasa'],['UPS','UPS','Battery','Bateri','Inverter','Penyongsang','AC equipment','Peralatan AU']],
+  7:[['Solar PV','Solar PV','Variable DC','AT berubah','MPPT DC–DC','MPPT AT–AT','DC bus','Bas AT'],['Wind generator','Penjana angin','Variable AC','AU berubah','Rectifier / DC link','Penerus / pautan AT','DC bus','Bas AT'],['Fuel cell','Sel bahan api','Variable DC','AT berubah','Regulated DC–DC','AT–AT terkawal','DC bus','Bas AT'],['Storage','Storan','Battery','Bateri','Bidirectional DC–DC','AT–AT dua hala','DC bus','Bas AT']]
+ };
+ let selected=0;
+ const title=n===4?['Six-diode bridge: trace the conducting pair','Jambatan enam diod: jejak pasangan mengalir']:n===5?['Ćuk converter: trace both energy paths','Penukar Ćuk: jejak kedua-dua laluan tenaga']:['Explore the energy and control path','Terokai laluan tenaga dan kawalan'];
+ function draw(){
+ root.innerHTML='<h3>'+tr(...title)+'</h3>';
+ if(n===4){
+   root.innerHTML+='<label>'+tr('Electrical angle','Sudut elektrik')+' <b id="exangle">0°</b><input id="exphase" type="range" min="0" max="359" step="1" value="'+selected+'"></label><svg id="exbridge" viewBox="0 0 640 365" role="img" aria-label="Three-phase six-diode bridge"></svg><div id="exout" class="out"></div>';
+   const upd=()=>{selected=+document.getElementById('exphase').value;document.getElementById('exangle').textContent=selected+'°';let v=[0,1,2].map(k=>Math.sqrt(2)*230*Math.sin((selected-120*k)*Math.PI/180)),hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));let x=[130,250,370],color='#dc6b21',ink='#24334b';let path=(d,c=ink,w=3)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';let t=(a,b,s)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" fill="'+ink+'" font-size="16">'+s+'</text>';let d=(a,b,on)=>'<g transform="translate('+a+' '+b+') rotate(-90)" stroke="'+(on?color:ink)+'" stroke-width="3" fill="white"><path d="M-15 -11L15 0L-15 11Z"/><path d="M15 -14V14"/></g>';let h=path('M130 40H530V120 M530 220V300H130')+'<rect x="518" y="120" width="24" height="100" fill="white" stroke="'+ink+'" stroke-width="3"/>'+t(567,172,'R')+t(550,40,'+')+t(550,300,'−');x.forEach((a,i)=>{h+=path('M'+a+' 40V90 M'+a+' 120V225 M'+a+' 255V300')+d(a,105,i===hi)+d(a,240,i===lo)+t(a-22,167,'ABC'[i])+path('M'+(a-42)+' 175H'+a,i===hi||i===lo?color:ink,i===hi||i===lo?5:3)+'<circle cx="'+a+'" cy="175" r="4" fill="'+ink+'"/><circle cx="'+a+'" cy="40" r="3.5" fill="'+ink+'"/><circle cx="'+a+'" cy="300" r="3.5" fill="'+ink+'"/>'});
+ h+=path('M'+(x[hi]-42)+' 175H'+x[hi]+'V40H530V300H'+x[lo]+'V175H'+(x[lo]-42),color,5)+t(320,343,tr('Orange: conducting path through load','Jingga: laluan pengaliran melalui beban'));document.getElementById('exbridge').innerHTML=h;document.getElementById('exout').innerHTML='<div>'+tr('Conducting upper / lower diode','Diod atas / bawah mengalir')+'<b>'+['A','B','C'][hi]+'+ / '+['A','B','C'][lo]+'−</b></div><div>vₒ = v(max) − v(min)<b>'+(v[hi]-v[lo]).toFixed(1)+' V</b></div>'};
+ document.getElementById('exphase').oninput=upd;upd();return}
+ if(n===5){root.innerHTML+='<button id="exswitch">'+tr('Toggle switching state','Tukar keadaan suis')+'</button><svg id="exCuk" viewBox="0 0 640 350" role="img" aria-label="Cuk converter circuit"></svg><p id="exmsg"></p>';const up=()=>{lessonCircuit('exCuk','cuk',!!selected);document.getElementById('exmsg').textContent=selected?tr('ON: source charges L1; C1 supplies L2 and the load.','HIDUP: punca mengecas L1; C1 membekalkan L2 dan beban.'):tr('OFF: input energy replenishes C1; diode carries the inductor currents.','MATI: tenaga input mengecas semula C1; diod membawa arus induktor.')};document.getElementById('exswitch').onclick=()=>{selected=1-selected;up()};up();return}
+ const list=data[n];if(!list)return;const d=list[selected];root.innerHTML+='<div class="extra-options">'+list.map((d,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===selected)+'">'+tr(d[0],d[1])+'</button>').join('')+'</div><div class="chain">'+[2,4,6].map((j,i)=>'<div>'+tr(d[j],d[j+1])+'</div>'+(i<2?'<span aria-hidden="true">→</span>':'')).join('')+'</div>'+ '<p>'+tr('Follow the stages from source or command to the controlled result. This is a functional block diagram, not a wiring diagram.','Ikuti peringkat dari punca atau arahan ke hasil terkawal. Ini ialah rajah blok fungsi, bukan rajah pendawaian.')+'</p>';root.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;draw()});
+ }
+ draw();document.getElementById('len').addEventListener('click',draw);document.getElementById('lbm').addEventListener('click',draw)
+})();
+</script></body>
+</html>
