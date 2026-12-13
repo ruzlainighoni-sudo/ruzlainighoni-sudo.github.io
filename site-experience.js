@@ -1,0 +1,48 @@
+/* Shared engagement and privacy-aware analytics for Ruzlaini Ghoni's educational website.
+   Activate only with the owner's confirmed GoatCounter count endpoint. No tracking while empty. */
+(function(){
+"use strict";
+const ANALYTICS_ENDPOINT = "";
+const hasAnalytics=/^https:\/\/[a-z0-9-]+\.goatcounter\.com\/count$/.test(ANALYTICS_ENDPOINT);
+const canonical=()=>{const c=document.querySelector('link[rel=canonical]');try{return c?new URL(c.href).pathname:location.pathname}catch(e){return location.pathname}};
+const path=canonical(),slug=path.replace(/^\/|\/index\.html$|\.html$|\/$/g,"").replace(/[^a-zA-Z0-9/_-]/g,"").replace(/\//g,"-")||"home";
+const title=(document.querySelector('meta[property="og:title"]')?.content||document.title).replace(/\s+/g," ").trim();
+const url=()=>{const c=document.querySelector('link[rel=canonical]');return c?c.href:location.origin+location.pathname};
+const isBM=()=>/^(ms|bm)(-|$)/i.test(document.documentElement.lang)||document.body.classList.contains("bm")||document.body.classList.contains("ms");
+const tr=(en,ms)=>isBM()?ms:en;
+let allowed=hasAnalytics&&navigator.doNotTrack!=="1"&&navigator.globalPrivacyControl!==true;
+try{if(localStorage.getItem("rg-analytics-optout")==="1")allowed=false}catch(e){}
+if(allowed){window.goatcounter={path:path,referrer:()=>{try{return document.referrer?new URL(document.referrer).origin:""}catch(e){return ""}}};const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter=ANALYTICS_ENDPOINT;document.head.appendChild(s)}
+const event=(name)=>{if(allowed&&typeof window.goatcounter?.count==="function"){try{window.goatcounter.count({path:name+"-"+slug,title:name+" | "+title,event:true,referrer:""})}catch(e){}}};
+function button(label,fn){const b=document.createElement("button");b.type="button";b.className="rg-exp-btn";b.textContent=label;b.addEventListener("click",fn);return b}
+function init(){
+if(document.getElementById("rg-experience"))return;
+const style=document.createElement("style");style.textContent='.rg-experience{box-sizing:border-box;width:min(100%,1000px);margin:24px auto;padding:18px;border:1px solid #d7e2ed;background:#f7fafc;border-radius:12px;color:#102348;font:15px/1.6 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}.rg-experience h2{font:600 19px/1.3 Arial,sans-serif;margin:0 0 8px}.rg-experience p{margin:8px 0;color:#495d7c;font-size:14px;line-height:1.6}.rg-experience .rg-exp-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.rg-experience .rg-exp-btn,.rg-experience select{font:600 14px/1.4 Arial,sans-serif;border:1px solid #bccde0;border-radius:8px;background:#fff;color:#102348;padding:10px 13px;min-height:44px;max-width:100%;cursor:pointer}.rg-experience .rg-exp-btn:focus-visible,.rg-experience select:focus-visible{outline:3px solid #3676e7;outline-offset:2px}.rg-experience .rg-exp-primary{background:#244ec8;color:white;border-color:#244ec8}.rg-experience a{color:#244ec8;text-decoration:underline}.rg-experience label{display:block;font-size:14px;font-weight:600;margin:10px 0 5px}.rg-experience .rg-exp-status{min-height:20px;font-size:13px}.rg-experience hr{border:0;border-top:1px solid #d7e2ed;margin:16px 0}.rg-exp-privacy{font-size:12px;margin:8px 0}.rg-exp-privacy a{color:inherit;text-decoration:underline}.rg-experience .rg-exp-note{font-size:12px}.rg-experience .rg-exp-choice{width:100%;max-width:300px}@media(max-width:600px){.rg-experience{padding:14px;margin:18px auto}.rg-experience .rg-exp-row button{flex:1 1 130px}}';document.head.appendChild(style);
+const wrap=document.createElement("section");wrap.id="rg-experience";wrap.className="rg-experience";wrap.setAttribute("aria-label","Lesson sharing and feedback");
+const isLesson=path.startsWith("/lessons/");
+const make=(tag,txt,cl)=>{const el=document.createElement(tag);if(txt)el.textContent=txt;if(cl)el.className=cl;return el};
+let selection="";const draw=()=>{
+wrap.replaceChildren();
+wrap.append(make("h2",tr("Share this resource","Kongsi sumber ini")));
+wrap.append(make("p",tr("Know someone who might find this useful? Share a direct link to this page.","Kenali seseorang yang mungkin mendapat manfaat? Kongsi pautan terus ke halaman ini.")));
+const row=make("div","","rg-exp-row"),status=make("p","","rg-exp-status");status.setAttribute("aria-live","polite");
+row.append(button(tr("Share","Kongsi"),async()=>{if(navigator.share){try{await navigator.share({title:title,url:url()});event("share")}catch(e){if(e.name!=="AbortError")status.textContent=tr("Use Copy link instead.","Gunakan Salin pautan.")}}else {try{await navigator.clipboard.writeText(url());status.textContent=tr("Link copied.","Pautan disalin.");event("copy-link")}catch(e){status.textContent=url()}}}),button(tr("Copy link","Salin pautan"),async()=>{try{await navigator.clipboard.writeText(url());status.textContent=tr("Link copied.","Pautan disalin.");event("copy-link")}catch(e){status.textContent=url()}}));
+const wa=button("WhatsApp",()=>{event("share-whatsapp");window.open("https://wa.me/?text="+encodeURIComponent(title+"\n"+url()),"_blank","noopener,noreferrer")});row.append(wa);wrap.append(row,status);
+if(isLesson){
+wrap.append(make("hr"),make("h2",tr("Help improve this lesson","Bantu menambah baik pelajaran ini")),make("p",tr("Did this lesson help you understand the topic better? Optional feedback about your learning experience, not an assessment.","Adakah pelajaran ini membantu anda memahami topik dengan lebih baik? Maklum balas pilihan tentang pengalaman pembelajaran, bukan penilaian.")));
+const label=make("label",tr("Your experience","Pengalaman anda"));label.htmlFor="rg-feedback-choice";const sel=make("select","","rg-exp-choice");sel.id=label.htmlFor;
+const choices=[["",tr("Choose a response","Pilih respons")],["helpful",tr("Yes, it helped","Ya, membantu")],["partly",tr("Somewhat","Agak membantu")],["not-yet",tr("Not yet","Belum")]];
+choices.forEach(([v,t])=>{const o=make("option",t);o.value=v;sel.append(o)});sel.value=selection;sel.addEventListener("change",()=>{selection=sel.value;send.disabled=!selection;rate.disabled=!selection});
+const controls=make("div","","rg-exp-row"),fstat=make("p","","rg-exp-status");fstat.setAttribute("aria-live","polite");
+const send=button(tr("Email feedback","E-mel maklum balas"),()=>{if(!selection)return;const answer=choices.find(x=>x[0]===selection)[1];const body="Lesson: "+title+"\nPage: "+url()+"\nResponse: "+answer+"\n\nOptional suggestion (please do not include personal or research data):\n";event("feedback-email-click");location.href="mailto:ruzlaini@uctati.edu.my?subject="+encodeURIComponent("Lesson feedback: "+title)+"&body="+encodeURIComponent(body);fstat.textContent=tr("Your email draft has been requested. Send it from your email app to deliver your feedback.","Draf e-mel anda telah diminta. Hantar melalui aplikasi e-mel untuk menyampaikan maklum balas.")});send.disabled=!selection;
+const rate=button(tr("Send rating without email","Hantar penarafan tanpa e-mel"),()=>{if(!selection)return;if(!allowed||typeof window.goatcounter?.count!=="function"){fstat.textContent=tr("Rating service unavailable. You can send feedback by email.","Perkhidmatan penarafan tidak tersedia. Anda boleh menghantar maklum balas melalui e-mel.");return}event("learner-rating-"+selection);fstat.textContent=tr("Thank you. Your rating has been requested; delivery depends on your connection.","Terima kasih. Penarafan anda telah diminta; penghantaran bergantung pada sambungan anda.");rate.disabled=true});rate.disabled=!selection;
+controls.append(send);if(allowed)controls.append(rate);wrap.append(label,sel,controls,fstat,make("p",tr("Email feedback opens your email app and includes your email address when you send it. Please do not include personal information or unpublished research data.","Maklum balas e-mel membuka aplikasi e-mel dan menyertakan alamat e-mel apabila dihantar. Jangan sertakan maklumat peribadi atau data penyelidikan belum diterbitkan."),"rg-exp-note"));
+}
+const privacy=make("p","","rg-exp-privacy");const a=make("a",tr("Privacy and feedback information","Maklumat privasi dan maklum balas"));a.href="/privacy.html";privacy.append(a);wrap.append(privacy);
+};
+const credit=document.querySelector(".rg-lesson-credit");const main=document.querySelector("main")||document.body;const foot=document.querySelector("footer");if(credit)credit.before(wrap);else if(foot&&foot.parentElement===main)foot.before(wrap);else main.append(wrap);draw();
+const observer=new MutationObserver(()=>{if(wrap.dataset.lang!==String(isBM())){wrap.dataset.lang=String(isBM());draw()}});wrap.dataset.lang=String(isBM());observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});observer.observe(document.body,{attributes:true,attributeFilter:["class"]});
+document.addEventListener("click",e=>{const a=e.target.closest?.("a");if(!a)return;const href=a.getAttribute("href")||"";if(href.startsWith("mailto:")&&!a.closest("#rg-experience"))event("email-enquiry-click");else if(/\/books\.html(?:$|#)/.test(href))event("books-link-click");else if(/\/invite\.html(?:$|#)/.test(href))event("engagement-link-click")});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
