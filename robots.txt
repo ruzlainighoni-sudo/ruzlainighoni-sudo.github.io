@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ruzlainighoni-sudo.github.io/sitemap.xml
