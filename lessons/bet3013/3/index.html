@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html lang="ms">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BET 3013 · Harmonics and Power Quality | Ruzlaini Ghoni</title>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.fbox svg{position:relative!important;display:block;width:100%;height:auto;pointer-events:none;background:white;border:1px solid var(--line);border-radius:12px}
+.course-back{font-size:13px;font-weight:700;display:inline-block;color:#fff;margin-bottom:10px;text-decoration:underline}
+#extra_lab{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f6f9fc}#extra_lab h3{margin:4px 0 12px}#extra_lab svg{display:block;width:100%;height:auto;background:white;border-radius:10px;margin:12px 0}
+#extra_lab input[type=range]{width:100%;margin:8px 0}.extra-options{display:flex;flex-wrap:wrap;gap:7px}.extra-options button{font-size:14px}.chain{display:flex;align-items:center;gap:6px;margin:16px 0;flex-wrap:wrap}.chain div{border:1px solid #c5d6e4;border-radius:8px;padding:12px;flex:1;min-width:90px;background:white;font-weight:600;text-align:center}.chain span{color:#dc6b21;font-weight:700;font-size:20px}.active-flow{stroke-dasharray:9 8;animation:currentflow .85s linear infinite;pointer-events:none}
+@keyframes currentflow{to{stroke-dashoffset:-34}}@media(prefers-reduced-motion:reduce){.active-flow{animation:none}}
+.chapter-menu{display:block;margin:12px 0;color:inherit;font-size:15px;width:100%;max-width:440px;padding:10px;border-radius:8px;border:1px solid #bbcce2;background:white}
+.hero .cr{font-size:14px}footer a{color:var(--co);font-weight:600}
+</style></head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BET 3013 · Chapter 3</b>
+<button aria-label="Back" class="tnav" id="tback">‹</button><button aria-label="Next" class="tnav" id="tnext">›</button>
+<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="lbm">BM</button><button aria-pressed="false" id="len">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero"><a class="course-back" href="/teaching.html#bet3013">← BET 3013 Power Electronics</a>
+<h1><span class="bm">Harmonik dan Kualiti Kuasa</span><span class="en">Harmonics and Power Quality</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg aria-hidden="true" viewbox="0 0 360 120">
+<polyline fill="none" id="hin" points="" stroke="#9fb6ff" stroke-width="3"></polyline>
+<rect fill="#fff" height="50" rx="8" width="90" x="130" y="35"></rect><text fill="#1240e0" font-family="Space Grotesk" font-size="13" font-weight="700" text-anchor="middle" x="175" y="66">FILTER</text>
+<polyline fill="none" id="hout" points="" stroke="#b8f5d0" stroke-width="3"></polyline>
+</svg>
+<p class="en">Interactive models use stated ideal or simplified assumptions for learning. They are not hardware design or safety validation.</p><p class="bm">Model interaktif menggunakan andaian unggul atau ringkas untuk pembelajaran. Model ini bukan pengesahan reka bentuk perkakasan atau keselamatan.</p><select aria-label="Select section" class="chapter-menu" id="section-picker"><option data-bm="1. Anatomi kuasa AC dan faktor kuasa" data-en="1. The anatomy of AC power and power factor" value="0">1. The anatomy of AC power and power factor</option><option data-bm="2. Realiti elektronik kuasa: arus tidak sinus" data-en="2. The reality of power electronics: non-sinusoidal current" value="1">2. The reality of power electronics: non-sinusoidal current</option><option data-bm="3. Harmonik dan konsep Fourier" data-en="3. Harmonics and the Fourier concept" value="2">3. Harmonics and the Fourier concept</option><option data-bm="4. Jumlah herotan harmonik (THD)" data-en="4. Total harmonic distortion (THD)" value="3">4. Total harmonic distortion (THD)</option><option data-bm="5. Perangkap faktor kuasa sebenar" data-en="5. The true power factor trap" value="4">5. The true power factor trap</option><option data-bm="6. Kos harmonik dan kesan kumulatif" data-en="6. The costs of harmonics and the cumulative effect" value="5">6. The costs of harmonics and the cumulative effect</option><option data-bm="7. Senjata mitigasi harmonik" data-en="7. The harmonic mitigation arsenal" value="6">7. The harmonic mitigation arsenal</option><option data-bm="8. Matriks diagnostik" data-en="8. Diagnostic matrix" value="7">8. Diagnostic matrix</option><option data-bm="9. Ringkasan: tindakan mengimbangi jurutera" data-en="9. Summary: the engineer's balancing act" value="8">9. Summary: the engineer's balancing act</option><option data-bm="10. Latihan" data-en="10. Exercises" value="9">10. Exercises</option></select></header>
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Anatomi kuasa AC dan faktor kuasa</span><span class="en">1. The anatomy of AC power and power factor</span></h2>
+<p class="bm">Kuasa <b>nyata</b> P (W) melakukan kerja berguna. Kuasa <b>reaktif</b> Q (VAR) mengekalkan medan magnet dan elektrik dalam induktor dan kapasitor, tanpa melakukan kerja. Kuasa <b>ketara</b> S (VA) ialah jumlah yang mesti dibekalkan oleh punca. Faktor kuasa mengukur betapa berkesannya kuasa digunakan; PF rendah bermaksud arus lebih besar, kabel lebih besar dan kehilangan lebih banyak.</p>
+<p class="en"><b>Real</b> power P (W) does useful work. <b>Reactive</b> power Q (VAR) sustains the magnetic and electric fields in inductors and capacitors and does no work. <b>Apparent</b> power S (VA) is the total the source must supply. Power factor measures how effectively power is used; a low PF means higher current, larger cables and more losses.</p>
+<div class="row"><div class="f">P = VI cos θ</div><div class="f">Q = VI sin θ</div><div class="f">S = VI</div><div class="f">PF = cos θ = P/S</div></div>
+<div class="zone">
+<div class="ctl"><label for="pq_v"><span>V<sub>rms</sub></span><span class="iv" id="pq_vv"></span></label><input id="pq_v" max="400" min="100" step="5" type="range" value="230"/></div>
+<div class="ctl"><label for="pq_i"><span>I<sub>rms</sub></span><span class="iv" id="pq_iv"></span></label><input id="pq_i" max="50" min="1" step="0.5" type="range" value="10"/></div>
+<div class="ctl"><label for="pq_th"><span>θ (<span class="bm">+ susul, − mendahului</span><span class="en">+ lagging, − leading</span>)</span><span class="iv" id="pq_thv"></span></label><input id="pq_th" max="90" min="-90" step="1" type="range" value="30"/></div>
+<canvas aria-label="Power triangle" height="220" id="cv_pq"></canvas>
+<canvas aria-label="Voltage and current waveforms" height="180" id="cv_pqw"></canvas>
+<div class="out" id="pq_out"></div>
+<div class="msg" id="pq_msg"></div>
+</div>
+
+</section>
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Realiti elektronik kuasa: arus tidak sinus</span><span class="en">2. The reality of power electronics: non-sinusoidal current</span></h2>
+<p class="bm">Peranti pensuisan seperti penerus, penyongsang dan bekalan kuasa tidak menarik arus secara berterusan. Ia hidup dan mati secara mendadak, jadi gelombang sinus yang licin menjadi gelombang segi empat, denyut atau gelombang yang dicincang. Contohnya, penerus dengan kapasitor hanya menarik arus dalam denyut sempit berhampiran puncak voltan.</p>
+<p class="en">Switching devices such as rectifiers, inverters and power supplies do not draw continuous current. They turn on and off abruptly, so a smooth sine wave becomes square waves, pulses or chopped signals. For example, a rectifier with a capacitor draws current only in narrow pulses near the voltage peak.</p>
+
+<div class="zone">
+<div class="tabs" id="nl_tabs"><button aria-pressed="false" data-m="r"><span class="bm">Beban rintangan</span><span class="en">Resistive load</span></button><button aria-pressed="true" data-m="c"><span class="bm">Penerus + kapasitor</span><span class="en">Rectifier + capacitor</span></button><button aria-pressed="false" data-m="t"><span class="bm">Pemalap tiristor</span><span class="en">Thyristor dimmer</span></button></div>
+<canvas aria-label="Supply voltage and current drawn" height="200" id="cv_nl"></canvas>
+<div class="msg" id="nl_msg"></div>
+</div>
+</section>
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Harmonik dan konsep Fourier</span><span class="en">3. Harmonics and the Fourier concept</span></h2>
+<p class="bm">Harmonik ialah komponen frekuensi yang merupakan gandaan integer tepat frekuensi asas: 50 Hz (asas), 100 Hz (ke-2), 150 Hz (ke-3), 250 Hz (ke-5). Mengikut Fourier, sebarang gelombang berkala ialah hasil tambah gelombang sinus tulen. Bina gelombang anda sendiri di bawah.</p>
+<p class="en">Harmonics are frequency components that are exact integer multiples of the fundamental: 50 Hz (fundamental), 100 Hz (2nd), 150 Hz (3rd), 250 Hz (5th). By Fourier, any periodic waveform is a sum of pure sine waves. Build your own waveform below.</p>
+<div class="row"><div class="f">v(t) = V<sub>1</sub> sin ωt + V<sub>3</sub> sin 3ωt + V<sub>5</sub> sin 5ωt + …</div></div>
+<div class="zone">
+<div class="tabs" id="fo_pre"><button aria-pressed="false" data-m="sine"><span class="bm">Sinus tulen</span><span class="en">Pure sine</span></button><button aria-pressed="false" data-m="sq"><span class="bm">Gelombang segi empat</span><span class="en">Square wave</span></button><button aria-pressed="false" data-m="pk"><span class="bm">Arus berpuncak</span><span class="en">Peaky current</span></button></div>
+<div class="ctl"><label for="fo_3"><span>V<sub>3</sub> (% V<sub>1</sub>)</span><span class="iv" id="fo_3v"></span></label><input id="fo_3" max="60" min="-60" step="1" type="range" value="33"/></div>
+<div class="ctl"><label for="fo_5"><span>V<sub>5</sub> (% V<sub>1</sub>)</span><span class="iv" id="fo_5v"></span></label><input id="fo_5" max="60" min="-60" step="1" type="range" value="20"/></div>
+<div class="ctl"><label for="fo_7"><span>V<sub>7</sub> (% V<sub>1</sub>)</span><span class="iv" id="fo_7v"></span></label><input id="fo_7" max="60" min="-60" step="1" type="range" value="14"/></div>
+<div class="ctl"><label for="fo_9"><span>V<sub>9</sub> (% V<sub>1</sub>)</span><span class="iv" id="fo_9v"></span></label><input id="fo_9" max="60" min="-60" step="1" type="range" value="11"/></div>
+<canvas aria-label="Fundamental, harmonics and their sum" height="230" id="cv_fo"></canvas>
+<canvas aria-label="Harmonic spectrum" height="150" id="cv_fs"></canvas>
+<div class="out" id="fo_out"></div>
+<div class="msg" id="fo_msg"></div>
+</div>
+
+
+
+</section>
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Jumlah herotan harmonik (THD)</span><span class="en">4. Total harmonic distortion (THD)</span></h2>
+<p class="bm">THD membandingkan nilai RMS semua komponen harmonik dengan komponen asas. 0% ialah sinus sempurna, kurang daripada 5% boleh diterima, dan lebih daripada 20% berkualiti rendah dan memerlukan tindakan.</p>
+<p class="en">THD compares the RMS of all harmonic components against the fundamental. 0% is a perfect sine, the applicable limit depends on the measured quantity, PCC voltage level and relevant standard. The colour bands here are illustrative only.</p>
+<div class="row"><div class="f">THD = √(V<sub>2</sub><sup>2</sup> + V<sub>3</sub><sup>2</sup> + V<sub>4</sub><sup>2</sup> + …)/V<sub>1</sub></div></div>
+<div class="zone">
+<div class="ctl"><label for="th_1"><span>V<sub>1</sub></span><span class="iv" id="th_1v"></span></label><input id="th_1" max="400" min="50" step="5" type="range" value="230"/></div>
+<div class="ctl"><label for="th_3"><span>V<sub>3</sub></span><span class="iv" id="th_3v"></span></label><input id="th_3" max="60" min="0" step="1" type="range" value="25"/></div>
+<div class="ctl"><label for="th_5"><span>V<sub>5</sub></span><span class="iv" id="th_5v"></span></label><input id="th_5" max="60" min="0" step="1" type="range" value="18"/></div>
+<div class="ctl"><label for="th_7"><span>V<sub>7</sub></span><span class="iv" id="th_7v"></span></label><input id="th_7" max="60" min="0" step="1" type="range" value="9"/></div>
+<canvas aria-label="THD gauge" height="200" id="cv_th"></canvas>
+<div class="out" id="th_out"></div>
+<div class="msg" id="th_msg"></div>
+<ol class="steps" id="th_steps"></ol><button id="th_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+
+
+</section>
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Perangkap faktor kuasa sebenar</span><span class="en">5. The true power factor trap</span></h2>
+<p class="bm">Faktor kuasa tradisional hanya mengukur <b>anjakan</b> (sudut antara voltan dan arus). Dalam elektronik kuasa, bentuk arus juga penting. Walaupun voltan dan arus sefasa (PF anjakan = 1), herotan harmonik yang teruk menurunkan PF sebenar.</p>
+<p class="en">Traditional power factor only measures <b>displacement</b> (the angle between voltage and current). In power electronics, the current's shape matters too. Even if voltage and current are perfectly in phase (displacement PF = 1), severe harmonic distortion still drags down the true PF.</p>
+<div class="row"><div class="f">PF<sub>true</sub> = cos φ × <span class="bm">faktor herotan</span><span class="en">distortion factor</span></div><div class="f"><span class="bm">Faktor herotan</span><span class="en">Distortion factor</span> = 1/√(1 + THD<sub>i</sub><sup>2</sup>)</div></div>
+<div class="zone">
+<div class="ctl"><label for="tp_phi"><span>φ</span><span class="iv" id="tp_phiv"></span></label><input id="tp_phi" max="60" min="0" step="1" type="range" value="8"/></div>
+<div class="ctl"><label for="tp_thd"><span>THD<sub>i</sub></span><span class="iv" id="tp_thdv"></span></label><input id="tp_thd" max="150" min="0" step="1" type="range" value="80"/></div>
+<div class="ctl"><label for="tp_p"><span>P (230 V)</span><span class="iv" id="tp_pv"></span></label><input id="tp_p" max="20" min="1" step="0.5" type="range" value="10"/></div>
+<canvas aria-label="Displacement factor, distortion factor and true power factor bars" height="190" id="cv_tp"></canvas>
+<div class="out" id="tp_out"></div>
+<div class="msg" id="tp_msg"></div>
+<ol class="steps" id="tp_steps"></ol><button id="tp_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+</section>
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Kos harmonik dan kesan kumulatif</span><span class="en">6. The costs of harmonics and the cumulative effect</span></h2>
+<p class="bm">Harmonik menyebabkan <b>pemanasan</b> (kabel, motor, pengubah), <b>kecekapan berkurang</b>, <b>kerosakan fungsi</b> elektronik sensitif, <b>resonans</b> yang boleh menguatkan voltan grid ke paras berbahaya, dan <b>PF rendah</b> yang dikenakan penalti utiliti.</p>
+<p class="en">Harmonics cause <b>heating</b> (cables, motors, transformers), <b>reduced efficiency</b>, <b>malfunctions</b> of sensitive electronics, <b>resonance</b> that can amplify grid voltages to dangerous levels, and <b>poor PF</b> that attracts utility penalties.</p>
+
+<p class="bm">Satu pengecas 5 W hampir tidak mengherotkan bekalan. Tetapi harmonik ke-3 daripada beribu-ribu pengecas adalah sefasa dan bertambah terus, kemudian mengalir melalui impedans pengubah di titik gandingan sepunya (PCC).</p>
+<p class="en">One 5 W charger barely distorts the supply. But the 3rd harmonic currents from thousands of chargers are in phase and add directly, then flow through the transformer impedance at the point of common coupling (PCC).</p>
+<div class="zone">
+<div class="ctl"><label for="cu_n"><span><span class="bm">Bilangan pengecas</span><span class="en">Number of chargers</span></span><span class="iv" id="cu_nv"></span></label><input id="cu_n" max="4" min="0" step="0.01" type="range" value="0"/></div>
+<canvas aria-label="Voltage at the point of common coupling" height="180" id="cv_cu"></canvas>
+<div class="out" id="cu_out"></div>
+<div class="msg" id="cu_msg"></div>
+</div>
+<p class="note bm">Andaian: setiap pengecas menarik 0.022 A asas dan 0.017 A harmonik ke-3; impedans punca pada 150 Hz = 0.15 Ω.</p><p class="note en">Assumptions: each charger draws 0.022 A fundamental and 0.017 A 3rd harmonic; source impedance at 150 Hz = 0.15 Ω.</p>
+
+</section>
+<!-- 7 -->
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Senjata mitigasi harmonik</span><span class="en">7. The harmonic mitigation arsenal</span></h2>
+<p class="bm"><b>Penapis pasif</b> (LC) menyekat frekuensi harmonik tertentu: ringkas, boleh dipercayai tetapi besar. <b>Penapis aktif</b> menyuntik harmonik bertentangan fasa untuk membatalkan herotan, seperti fon kepala pembatal bunyi. <b>Reka bentuk penukar yang lebih baik</b> (PWM lanjutan, pensuisan lembut, berbilang aras, 12 denyut) menyelesaikan masalah di punca. <b>Reaktor talian</b> bersiri melicinkan lonjakan arus.</p>
+<p class="en"><b>Passive filters</b> (LC) block specific harmonic frequencies: simple, reliable but bulky. <b>Active filters</b> inject opposite-phase harmonics to cancel distortion, like noise-cancelling headphones. <b>Improved converter design</b> (advanced PWM, soft switching, multi-level, 12-pulse) solves the problem at the source. <b>Line reactors</b> in series smooth current spikes.</p>
+<div class="zone">
+<h3><span class="bm">Penerus enam denyut: pilih mitigasi</span><span class="en">Six-pulse rectifier: choose a mitigation</span></h3>
+<div class="tabs" id="mi_tabs"><button aria-pressed="true" data-m="0"><span class="bm">Tiada</span><span class="en">None</span></button><button aria-pressed="false" data-m="1"><span class="bm">Reaktor talian</span><span class="en">Line reactor</span></button><button aria-pressed="false" data-m="2"><span class="bm">Penapis pasif ke-5/7</span><span class="en">Passive 5th/7th</span></button><button aria-pressed="false" data-m="3"><span class="bm">Penapis aktif</span><span class="en">Active filter</span></button><button aria-pressed="false" data-m="4"><span class="bm">12 denyut</span><span class="en">12-pulse</span></button></div>
+<canvas aria-label="Line current waveform" height="190" id="cv_mi"></canvas>
+<canvas aria-label="Current harmonic spectrum" height="150" id="cv_ms"></canvas>
+<div class="out" id="mi_out"></div>
+<div class="msg" id="mi_msg"></div>
+</div>
+
+
+
+<div data-chapter="3" id="extra_lab"></div></section>
+<!-- 8 -->
+<section class="sec" data-t="8">
+<h2><span class="bm">8. Matriks diagnostik</span><span class="en">8. Diagnostic matrix</span></h2>
+<div class="zone">
+<div class="msg w" id="tr_case"></div>
+<div class="opts" id="tr_opts"></div>
+<div class="msg" id="tr_msg"></div>
+<div class="row"><button class="ghost" id="tr_next"><span class="bm">Kes seterusnya</span><span class="en">Next case</span></button></div>
+</div>
+</section>
+<!-- 9 -->
+<section class="sec" data-t="9">
+<h2><span class="bm">9. Ringkasan: tindakan mengimbangi jurutera</span><span class="en">9. Summary: the engineer's balancing act</span></h2>
+
+<ul>
+<li class="bm">S<sup>2</sup> = P<sup>2</sup> + Q<sup>2</sup>; PF = P/S.</li><li class="en">S<sup>2</sup> = P<sup>2</sup> + Q<sup>2</sup>; PF = P/S.</li>
+<li class="bm">Peranti pensuisan menarik arus tidak sinus yang mengandungi harmonik pada gandaan integer frekuensi asas.</li><li class="en">Switching devices draw non-sinusoidal current containing harmonics at integer multiples of the fundamental.</li>
+<li class="bm">THD = √(ΣV<sub>h</sub><sup>2</sup>)/V<sub>1</sub>: &lt; 5% boleh diterima, &gt; 20% lemah.</li><li class="en">THD compares harmonic RMS with fundamental RMS; applicable limits depend on the standard and measurement point.</li>
+<li class="bm">PF sebenar = PF anjakan × faktor herotan; mengukur anjakan sahaja menyembunyikan masalah.</li><li class="en">True PF = displacement PF × distortion factor; measuring displacement alone hides the problem.</li>
+<li class="bm">Mitigasi: penapis pasif, penapis aktif, reka bentuk penukar yang lebih baik, reaktor talian.</li><li class="en">Mitigation: passive filters, active filters, improved converter design, line reactors.</li>
+<li class="bm">Jurutera moden mengimbangi kecekapan tinggi dengan kualiti gelombang.</li><li class="en">The modern engineer balances high efficiency against waveform quality.</li>
+</ul>
+
+</section>
+<!-- 10 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="10">
+<h2><span class="bm">10. Latihan</span><span class="en">10. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BET 3013 · Chapter 3 · Harmonics and Power Quality<br/>© 2026 Ruzlaini Ghoni · Developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni<br/><a href="/">ruzlainighoni-sudo.github.io</a></footer>
+</main>
+<script>
+function lessonCircuit(id,kind,on,di=true,conduct=true){
+ const el=document.getElementById(id);if(!el)return;
+ el.setAttribute('viewBox','0 0 640 350');
+ const ink='#24334b',hot='#dc6b21',cold='#c4cedb',green='#168366';
+ const wire=d=>`<path d="${d}" stroke="${ink}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+ const flow=d=>`<path d="${d}" class="active-flow" stroke="${hot}" stroke-width="5" fill="none" stroke-linejoin="round"/>`;
+ const txt=(x,y,s)=>`<text x="${x}" y="${y}" font-size="17" fill="${ink}" text-anchor="middle">${s}</text>`;
+ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="${ink}"/>`;
+ const sw=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><circle cx="${x+60}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><path d="M${x},${y} L${on?x+60:x+52},${on?y:y-30}" stroke="${on?green:ink}" stroke-width="4"/>`;
+ const sv=(x,y,on)=>`<g transform="translate(${x},${y}) rotate(90)">${sw(0,0,on)}</g>`;
+ const diode=(x,y,a,active)=>`<g transform="translate(${x},${y}) rotate(${a})" stroke="${active?hot:ink}" stroke-width="3" fill="white"><path d="M-15,-12 L15,0 L-15,12 Z"/><path d="M15,-14 V14" fill="none"/></g>`;
+ const coil=(x,y)=>`<path d="M${x},${y} ${Array.from({length:4},()=>`q12,-25 24,0`).join(' ')}" stroke="${ink}" stroke-width="3" fill="none"/>`;
+ const res=(x,y)=>`<rect x="${x-12}" y="${y}" width="24" height="65" stroke="${ink}" stroke-width="3" fill="white"/>`;
+ const cap=(x,y)=>`<path d="M${x-20},${y}h40 M${x-20},${y+12}h40" stroke="${ink}" stroke-width="3"/>`;
+ const source=(ac=false)=>`<circle cx="65" cy="165" r="27" stroke="${ink}" stroke-width="3" fill="white"/>${ac?'<path d="M47 165q9 -18 18 0t18 0" fill="none" stroke="'+ink+'" stroke-width="2"/>':txt(65,157,'+')+txt(65,180,'−')}${txt(30,212,ac?'AC':'DC')}`;
+ let a='',p='',label='';
+ if(kind==='simple'||kind==='half'||kind==='free'){
+  a=wire('M65 138V65H185 M245 65H510V138 M510 203V270H65V192')+source(kind==='half')+res(510,138)+txt(545,172,'R')+txt(510,302,'Load');
+  if(kind==='half'){a+=wire('M185 65H200 M230 65H245')+diode(215,65,0,on)+txt(215,40,'D');label=on?'D ON':'D OFF'}
+  else {a+=sw(185,65,on)+txt(215,26,'S');label=on?'S ON':'S OFF'}
+  if(kind==='free'){
+    // Load includes a series inductance. A diode is placed antiparallel to the entire load.
+    a=wire('M65 138V65H185 M245 65H370V95 M370 191V203 M370 250V270H65V192')+source()+sw(185,65,on)+txt(215,26,'S')+`<g transform="translate(370 95) rotate(90)">${coil(0,0)}</g>`+`<rect x="358" y="203" width="24" height="47" fill="white" stroke="${ink}" stroke-width="3"/>`+txt(405,145,'L')+txt(405,230,'R');
+    if(di)a+=wire('M370 65H525V150 M525 180V270H370')+diode(525,165,-90,!on&&conduct)+txt(555,170,'D')+dot(370,65)+dot(370,270);
+    p=on?'M65 138V65H370V95 M370 191V270H65V192':di&&conduct?'M370 65V270H525V65H370':'';
+    label=on?'S ON':di&&conduct?'S OFF · D ON':'S OFF';
+  } else p=on?'M65 138V65H510V270H65V192':'';
+ }
+ if(kind==='buck'){
+  a=wire('M65 138V65H145 M205 65H270 M366 65H525V138 M525 203V270H65V192 M235 65V150 M235 180V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+coil(270,65)+diode(235,165,-90,!on&&conduct)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(318,30,'L')+txt(266,170,'D')+txt(473,170,'C')+txt(555,174,'R')+dot(235,65)+dot(235,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H525V270H65V192':conduct?'M235 65H525V270H235V65':'';
+  label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='boost'){
+  a=wire('M65 138V65H140 M236 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V135 M270 195V270 M445 65V159 M445 171V270')+source()+coil(140,65)+sv(270,135,on)+diode(335,65,0,!on&&conduct)+res(525,138)+cap(445,159)+txt(188,30,'L')+txt(335,40,'D')+txt(300,170,'S')+txt(474,172,'C')+txt(555,175,'R')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192':conduct?'M65 138V65H525V270H65V192':'';
+  if(on)p+=' M445 171V270H525V65H445V159';label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='inverting'){
+  a=wire('M65 138V65H145 M205 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V95 M270 191V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+`<g transform="translate(270 95) rotate(90)">${coil(0,0)}</g>`+diode(335,65,180,!on)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(300,145,'L')+txt(335,40,'D')+txt(475,172,'C')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192 M445 159V65H525V270H445V171':'M270 65V270H525V65H270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ if(kind==='cuk'){
+  a=wire('M65 138V65H120 M216 65H275 M287 65H350 M446 65H525V138 M525 203V270H65V192 M245 65V135 M245 195V270 M315 65V150 M315 180V270 M480 65V159 M480 171V270')+source()+coil(120,65)+coil(350,65)+`<path d="M275 45v40 M287 45v40" stroke="${ink}" stroke-width="3"/>`+sv(245,135,on)+diode(315,165,90,!on)+res(525,138)+cap(480,159)+txt(168,30,'L1')+txt(281,26,'C1')+txt(398,30,'L2')+txt(220,175,'S')+txt(341,175,'D')+txt(465,195,'C2')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(245,65)+dot(245,270)+dot(315,65)+dot(315,270)+dot(480,65)+dot(480,270);
+  p=on?'M65 138V65H245V270H65V192 M245 270H525V65H287 M275 65H245V270':'M65 138V65H275 M287 65H315V270H65V192 M315 270H525V65H315V270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ el.innerHTML=a+(p?flow(p):'')+txt(320,335,label);
+}
+</script><script id="exlogic">
+var EX=[
+{bm:'V = 230 V, I = 10 A, θ = 30° (susul). Kira P.',en:'V = 230 V, I = 10 A, θ = 30° (lagging). Calculate P.',
+ parts:[{l:'P',u:'W',a:1992,t:3,d:[[v=>near(v,1150,3),'Itu Q (guna sin). P menggunakan cos θ.','That is Q (uses sin). P uses cos θ.'],[v=>near(v,354,3),'Kalkulator anda dalam radian. Tukar kepada darjah.','Your calculator is in radians. Switch to degrees.']]}],
+ sol:['P = 230 × 10 × cos 30° = <b>1992 W</b>','P = 230 × 10 × cos 30° = <b>1992 W</b>'],h:['P = VI cos θ.','P = VI cos θ.']},
+{bm:'Litar yang sama. Kira Q dan S.',en:'The same circuit. Calculate Q and S.',
+ parts:[{l:'Q',u:'VAR',a:1150,t:3,d:[[v=>near(v,1992,3),'Itu P. Q menggunakan sin θ.','That is P. Q uses sin θ.']]},{l:'S',u:'VA',a:2300,t:2,d:[[v=>near(v,3142,5),'S bukan P + Q. S = VI (atau √(P² + Q²)).','S is not P + Q. S = VI (or √(P² + Q²)).']]}],
+ sol:['Q = 2300 × sin 30° = <b>1150 VAR</b>; S = 230 × 10 = <b>2300 VA</b>','Q = 2300 × sin 30° = <b>1150 VAR</b>; S = 230 × 10 = <b>2300 VA</b>'],h:['Q = VI sin θ, S = VI.','Q = VI sin θ, S = VI.']},
+{bm:'Sebuah beban mengambil S = 5 kVA dan P = 4 kW. Kira Q.',en:'A load takes S = 5 kVA and P = 4 kW. Calculate Q.',
+ parts:[{l:'Q',u:'kVAR',a:3,t:0.02,d:[[v=>near(v,1,0.02),'S tidak sama dengan P + Q. Gunakan Q = √(S² − P²).','S is not P + Q. Use Q = √(S² − P²).']]}],
+ sol:['Q = √(5² − 4²) = <b>3 kVAR</b>','Q = √(5² − 4²) = <b>3 kVAR</b>'],h:['Segi tiga kuasa: S² = P² + Q².','Power triangle: S² = P² + Q².']},
+{bm:'Sebuah beban mengambil P = 1800 W dengan S = 2400 VA. Kira PF.',en:'A load takes P = 1800 W with S = 2400 VA. Calculate the PF.',
+ parts:[{l:'PF',u:'',a:0.75,t:0.005,d:[[v=>near(v,1.333,0.01),'Terbalik: PF = P/S, sentiasa ≤ 1.','Flipped: PF = P/S, always ≤ 1.']]}],
+ sol:['PF = 1800/2400 = <b>0.75</b>','PF = 1800/2400 = <b>0.75</b>'],h:['PF = P/S.','PF = P/S.']},
+{bm:'V<sub>1</sub> = 100 V dan RMS semua harmonik = 30 V. Kira THD.',en:'V<sub>1</sub> = 100 V and the RMS of all harmonics = 30 V. Calculate THD.',
+ parts:[{l:'THD',u:'%',a:30,t:0.1,alt:[[0.3,0.001]],d:[[v=>near(v,23.1,0.2),'Bahagi dengan V<sub>1</sub>, bukan dengan V<sub>1</sub> + harmonik.','Divide by V<sub>1</sub>, not by V<sub>1</sub> + harmonics.']]}],
+ sol:['THD = 30/100 = <b>30%</b>, herotan kritikal','THD = 30/100 = <b>30%</b>, critical distortion'],h:['THD = V<sub>h,rms</sub>/V<sub>1</sub>.','THD = V<sub>h,rms</sub>/V<sub>1</sub>.']},
+{bm:'V<sub>1</sub> = 230 V, V<sub>3</sub> = 25 V, V<sub>5</sub> = 18 V, V<sub>7</sub> = 9 V. Kira THD voltan.',en:'V<sub>1</sub> = 230 V, V<sub>3</sub> = 25 V, V<sub>5</sub> = 18 V, V<sub>7</sub> = 9 V. Calculate the voltage THD.',
+ parts:[{l:'THD',u:'%',a:13.95,t:0.06,d:[[v=>near(v,22.17,0.1),'Jangan tambah terus (25 + 18 + 9). Gunakan punca kuasa dua hasil tambah kuasa dua.','Do not add directly (25 + 18 + 9). Use the square root of the sum of squares.']]}],
+ sol:['√(25² + 18² + 9²) = √1030 = 32.09 V; THD = 32.09/230 = <b>13.95%</b> (melebihi had 5%, belum melepasi 20%)','√(25² + 18² + 9²) = √1030 = 32.09 V; THD = 32.09/230 = <b>13.95%</b> (above the 5% limit, below 20%)'],h:['Kuasa duakan, jumlahkan, punca kuasa dua, bahagi dengan V<sub>1</sub>.','Square, add, square-root, divide by V<sub>1</sub>.']},
+{bm:'PF anjakan = 0.99 dan THD arus = 60%. Kira PF sebenar.',en:'Displacement PF = 0.99 and current THD = 60%. Calculate the true PF.',
+ parts:[{l:'PF<sub>true</sub>',u:'',a:0.849,t:0.003,d:[[v=>near(v,0.396,0.005),'Gunakan faktor herotan 1/√(1 + THD²), bukan (1 − THD).','Use the distortion factor 1/√(1 + THD²), not (1 − THD).']]}],
+ sol:['Faktor herotan = 1/√(1 + 0.6²) = 0.857; PF = 0.99 × 0.857 = <b>0.849</b>','Distortion factor = 1/√(1 + 0.6²) = 0.857; PF = 0.99 × 0.857 = <b>0.849</b>'],h:['PF<sub>true</sub> = cos φ × 1/√(1 + THD²).','PF<sub>true</sub> = cos φ × 1/√(1 + THD²).']},
+{bm:'Pada bekalan 50 Hz, apakah frekuensi harmonik ke-7?',en:'On a 50 Hz supply, what is the frequency of the 7th harmonic?',
+ parts:[{l:'f<sub>7</sub>',u:'Hz',a:350,t:0.5,d:[[v=>near(v,57,0.5),'Harmonik ialah gandaan, bukan tambahan: 7 × 50.','Harmonics are multiples, not additions: 7 × 50.']]}],
+ sol:['f<sub>7</sub> = 7 × 50 = <b>350 Hz</b>','f<sub>7</sub> = 7 × 50 = <b>350 Hz</b>'],h:['f<sub>n</sub> = n × f<sub>1</sub>.','f<sub>n</sub> = n × f<sub>1</sub>.']},
+{bm:'Beban 10 kW pada 230 V. Kira arus pada PF = 0.6 dan pada PF = 1.',en:'A 10 kW load at 230 V. Calculate the current at PF = 0.6 and at PF = 1.',
+ parts:[{l:'I (PF 0.6)',u:'A',a:72.5,t:0.2,d:[[v=>near(v,26.1,0.2),'Bahagi dengan PF, jangan darab: I = P/(V × PF).','Divide by the PF, do not multiply: I = P/(V × PF).']]},{l:'I (PF 1)',u:'A',a:43.5,t:0.2,d:[]}],
+ sol:['I = 10 000/(230 × 0.6) = <b>72.5 A</b>; pada PF 1: 10 000/230 = <b>43.5 A</b>. PF rendah memerlukan 67% lebih arus.','I = 10 000/(230 × 0.6) = <b>72.5 A</b>; at PF 1: 10 000/230 = <b>43.5 A</b>. A low PF needs 67% more current.'],h:['P = V I PF.','P = V I PF.']},
+{mc:1,bm:'Harmonik apakah yang terdapat dalam gelombang segi empat simetri?',en:'Which harmonics does a symmetric square wave contain?',
+ o:[['Genap sahaja','Even only'],['Ganjil sahaja (ke-3, ke-5, ke-7, …)','Odd only (3rd, 5th, 7th, …)'],['Semua gandaan integer','All integer multiples']],c:1,
+ w:['Simetri separuh gelombang menghapuskan harmonik genap. Amplitud harmonik ke-n gelombang segi empat ialah 1/n daripada asas.','Half-wave symmetry removes the even harmonics. The nth harmonic of a square wave has 1/n of the fundamental amplitude.']},
+{mc:1,bm:'Harmonik manakah yang dihapuskan apabila penukar enam denyut diganti dengan 12 denyut?',en:'Which harmonics are removed when a six-pulse converter is replaced by a twelve-pulse one?',
+ o:[['Ke-3 dan ke-9','3rd and 9th'],['Ke-5 dan ke-7','5th and 7th'],['Ke-11 dan ke-13','11th and 13th']],c:1,
+ w:['Dua penerus beranjak 30° membatalkan ke-5, ke-7, ke-17 dan ke-19. Harmonik yang tinggal ialah 12k ± 1 (ke-11, ke-13, ke-23, …).','Two rectifiers shifted by 30° cancel the 5th, 7th, 17th and 19th. The remaining harmonics are 12k ± 1 (11th, 13th, 23rd, …).']},
+{mc:1,bm:'Mengapakah bank kapasitor PFC boleh memburukkan pemasangan yang kaya harmonik?',en:'Why can a PFC capacitor bank make a harmonic-rich installation worse?',
+ o:[['Kapasitor menghasilkan harmonik sendiri','Capacitors generate their own harmonics'],['Kapasitor dan induktans punca beresonans pada frekuensi harmonik','The capacitors and source inductance resonate at a harmonic frequency'],['Kapasitor menurunkan PF anjakan','Capacitors lower the displacement PF']],c:1,
+ w:['Resonans selari menguatkan voltan dan arus harmonik berhampiran frekuensi resonans, memanaskan kapasitor dan mengherotkan voltan.','Parallel resonance amplifies harmonic voltages and currents near the resonant frequency, overheating the capacitors and distorting the voltage.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */ (function(){let p1='',p2='';for(let i=0;i<=120;i++){p1+=`${i},${60-27*(Math.sin(i/120*4*Math.PI)+.3*Math.sin(i/120*12*Math.PI))} `;p2+=`${230+i*1.08},${60-27*(Math.sin(i/120*4*Math.PI))} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1;document.getElementById('section-picker').value=cur}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true);document.querySelectorAll('#section-picker option').forEach(o=>o.textContent=e?o.dataset.en:o.dataset.bm)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#d9480f',FP='#7a3bb8',FR='#b42318';
+function Dots(id,defs){const D={defs,pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.step=dt=>{const g=$(id+'_d');if(!g)return;let h='';D.defs.forEach((p,i)=>{const el=$(id+'p'+i);if(!el)return;D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});g.innerHTML=h};
+ D.paths=()=>D.defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+`<g id="${id}_d"></g>`;return D}
+function outRows(el,rows){el.innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function lanes(cv,t0,rows,span,cursor){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=84;span=span||4;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit,refs]=r;const top=i*lh,yy=v=>top+lh-6-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(refs)refs.forEach(([v,c2])=>{x.setLineDash([5,4]);x.strokeStyle=c2;x.lineWidth=1.5;x.beginPath();x.moveTo(Lm,yy(v));x.lineTo(w,yy(v));x.stroke();x.setLineDash([])});
+  const N=Math.max(2,Math.floor(w-Lm));x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=N;k++){const t=t0-(N-k)/N*span;const v=f(t,k,N);k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  if(cursor!=null){const cx=Lm+(cursor-(t0-span))/span*N;x.strokeStyle=FR;x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(cx,top+2);x.lineTo(cx,top+lh-2);x.stroke();x.setLineDash([]);x.fillStyle=FR;x.beginPath();x.arc(cx,yy(f(cursor,0,N)),5,0,7);x.fill()}
+  x.fillStyle=col;x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+/* schematic pieces (SVG) */
+const INK='#22303c';
+function dio(cx,cy,ang,on,lbl,lx,ly){const c=on?FO:'#b8bec6';return `<g transform="translate(${cx},${cy}) rotate(${ang})"><polygon points="-16,-17 -16,17 15,0" fill="${c}" stroke="${on?FO:'#8a929b'}" stroke-width="3"/><line x1="16" y1="-18" x2="16" y2="18" stroke="${on?FO:'#8a929b'}" stroke-width="5"/></g><text x="${lx}" y="${ly}" font-size="22" font-weight="700" fill="${on?FO:'#6b7480'}">${lbl}</text>`}
+function resH(x1,x2,y){let p=`M${x1},${y}`;const n=6,d=(x2-x1)/n;for(let i=0;i<n;i++)p+=` L${x1+d*(i+0.5)},${y+(i%2?14:-14)}`;p+=` L${x2},${y}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function src(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M${cx-r*0.6},${cy} q${r*0.3},-${r*0.6} ${r*0.6},0 t${r*0.6},0" fill="none" stroke="${INK}" stroke-width="3.5"/>`}
+function coil(x,y1,y2,dir){const n=5,d=(y2-y1)/n;let p=`M${x},${y1}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 ${dir>0?1:0} 0,${d}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+const W=d=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+
+function resV(x,y1,y2){let p=`M${x},${y1}`;const n=6,d=(y2-y1)/n;for(let i=0;i<n;i++)p+=` L${x+(i%2?14:-14)},${y1+d*(i+0.5)}`;p+=` L${x},${y2}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function coilH(x1,x2,y){const n=4,d=(x2-x1)/n;let p=`M${x1},${y}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 1 ${d},0`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+function cap(x,y1,y2){const m=(y1+y2)/2;return W(`M${x},${y1} V${m-8} M${x},${m+8} V${y2}`)+`<line x1="${x-24}" y1="${m-8}" x2="${x+24}" y2="${m-8}" stroke="${INK}" stroke-width="5"/><line x1="${x-24}" y1="${m+8}" x2="${x+24}" y2="${m+8}" stroke="${INK}" stroke-width="5"/>`}
+function swH(x1,x2,y,cl){return `<circle cx="${x1}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x2}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x1}" y1="${y}" x2="${cl?x2:x2-8}" y2="${cl?y:y-34}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+function swV(x,y1,y2,cl){return `<circle cx="${x}" cy="${y1}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y2}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x}" y1="${y2}" x2="${cl?x:x+34}" y2="${cl?y1:y1+8}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${INK}"/>`;
+const lbl=(x,y,t,c,s)=>`<text x="${x}" y="${y}" font-size="${s||22}" font-weight="700" fill="${c||INK}">${t}</text>`;
+
+function tabsSet(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+function axes(x,L,B,Tp,R){x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();x.font='11px Inter,sans-serif';x.fillStyle=ink()}
+function quiz(pre,cases,opts){let i=Math.floor(Math.random()*cases.length);const up=()=>{const q=cases[i];$(pre+'_case').innerHTML=T(...q.s);$(pre+'_opts').innerHTML=opts.map((o,k)=>`<button class="ghost" data-i="${k}">${typeof o==='string'?o:T(...o)}</button>`).join('');$(pre+'_msg').className='msg';$(pre+'_msg').innerHTML=T('Pilih jawapan.','Choose an answer.');
+ document.querySelectorAll('#'+pre+'_opts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q.a;b.style.borderColor=ok?FG:FR;$(pre+'_msg').className='msg '+(ok?'ok':'no');$(pre+'_msg').innerHTML=ok?T('Betul. ','Correct. ')+T(...q.x):T('Belum tepat. Cuba lagi.','Not quite. Try again.')})};
+ $(pre+'_next').onclick=()=>{let n;do{n=Math.floor(Math.random()*cases.length)}while(n===i);i=n;up()};return up}
+
+const PI2=2*Math.PI;
+/* 1 power triangle */
+let pqT=0;function pqC(){const V=+$('pq_v').value,I=+$('pq_i').value,th=+$('pq_th').value,r=th*Math.PI/180;return{V,I,th,P:V*I*Math.cos(r),Q:V*I*Math.sin(r),S:V*I,pf:Math.cos(r)}}
+function pqUpd(){const c=pqC();$('pq_vv').textContent=c.V+' V';$('pq_iv').textContent=c.I+' A';$('pq_thv').textContent=c.th+'°';
+ outRows($('pq_out'),[['P = VI cos θ',fmt(c.P,0)+' W'],['Q = VI sin θ',fmt(c.Q,0)+' VAR'],['S = VI',fmt(c.S,0)+' VA'],['PF = P/S',fmt(c.pf,3)+(c.th>0?T(' susul',' lagging'):c.th<0?T(' mendahului',' leading'):'')]]);
+ const m=$('pq_msg');m.className='msg '+(c.pf>0.95?'ok':c.pf>0.8?'w':'no');m.innerHTML=c.th===0?T('PF = 1: voltan dan arus sefasa. Semua kuasa ketara ialah kuasa nyata.','PF = 1: voltage and current are in phase. All apparent power is real power.'):T(`${c.th>0?'Arus susul voltan (beban induktif, contohnya motor).':'Arus mendahului voltan (beban kapasitif).'} Untuk ${fmt(c.P,0)} W kerja berguna, punca mesti membekalkan ${fmt(c.S,0)} VA, iaitu ${fmt(1/c.pf,2)} kali arus yang diperlukan pada PF = 1.`,`${c.th>0?'Current lags voltage (inductive load, for example a motor).':'Current leads voltage (capacitive load).'} For ${fmt(c.P,0)} W of useful work, the source must supply ${fmt(c.S,0)} VA, that is ${fmt(1/c.pf,2)} times the current needed at PF = 1.`);
+ const cv=$('cv_pq');if(cv.offsetParent){const {x,w,h}=sizeCv(cv),k=Math.min((w-170)/Math.max(1,c.P),(h/2-26)/Math.max(1,Math.abs(c.Q)),(w-170)/Math.max(1,c.S)),x0=30,y0=h/2,px=x0+c.P*k,qy=y0-c.Q*k;x.lineWidth=3;
+  x.strokeStyle=FB;x.beginPath();x.moveTo(x0,y0);x.lineTo(px,y0);x.stroke();x.strokeStyle=FO;x.beginPath();x.moveTo(px,y0);x.lineTo(px,qy);x.stroke();x.strokeStyle='#6b2a5c';x.beginPath();x.moveTo(x0,y0);x.lineTo(px,qy);x.stroke();
+  x.font='bold 13px Inter,sans-serif';x.fillStyle=FB;x.fillText('P = '+fmt(c.P,0)+' W',x0+8,y0+(c.Q>=0?18:-8));x.fillStyle=FO;x.fillText('Q = '+fmt(c.Q,0)+' VAR',px+6,(y0+qy)/2);x.fillStyle='#6b2a5c';x.fillText('S = '+fmt(c.S,0)+' VA',(x0+px)/2-30,(y0+qy)/2-(c.Q>=0?10:-18));x.fillStyle=ink();x.fillText('θ',x0+34,y0-(c.Q>=0?6:-14))}
+ pqWave()}
+function pqWave(){const c=pqC(),r=c.th*Math.PI/180;lanes('cv_pqw',pqT,[['v',FB,t=>Math.sin(PI2*t),-1.1,1.1,''],['i',FO,t=>Math.sin(PI2*t-r),-1.1,1.1,'']],2)}
+['pq_v','pq_i','pq_th'].forEach(i=>$(i).oninput=pqUpd);
+
+/* 2 non-linear loads */
+let nlM='c',nlT=0;const NLF={r:t=>Math.sin(PI2*t),c:t=>{const s=Math.sin(PI2*t);return Math.abs(s)>0.88?Math.sign(s)*(Math.abs(s)-0.88)*8.3:0},t:t=>{const p=((t%1)+1)%1;return (p%0.5)>0.25?Math.sin(PI2*t):0}};
+const NLM={r:['Beban rintangan: arus mengikut voltan dengan bentuk sinus yang sama. Tiada harmonik.','Resistive load: the current follows the voltage with the same sine shape. No harmonics.'],c:['Penerus dengan kapasitor hanya mengecas berhampiran puncak voltan, jadi arus menjadi denyut sempit yang tinggi, kaya dengan harmonik ke-3, ke-5 dan ke-7.','A rectifier with a capacitor only charges near the voltage peak, so the current becomes tall narrow pulses, rich in 3rd, 5th and 7th harmonics.'],t:['Pemalap tiristor memotong bahagian awal setiap separuh kitar (α = 90°). Arus dicincang secara mendadak.','A thyristor dimmer cuts the early part of each half cycle (α = 90°). The current is chopped abruptly.']};
+function nlUpd(){tabsSet('nl_tabs',nlM);$('nl_msg').className='msg '+(nlM==='r'?'ok':'w');$('nl_msg').innerHTML=T(...NLM[nlM]);nlDraw()}
+function nlDraw(){lanes('cv_nl',nlT,[['v',FB,t=>Math.sin(PI2*t),-1.1,1.1,''],['i',FO,NLF[nlM],-1.1,1.1,'']],2)}
+document.querySelectorAll('#nl_tabs button').forEach(b=>b.onclick=()=>{nlM=b.dataset.m;nlUpd()});
+
+/* 3 Fourier */
+const FOP={sine:[0,0,0,0],sq:[33,20,14,11],pk:[-60,45,-30,15]};const FOH=[3,5,7,9];
+function foUpd(){const a=FOH.map(h=>+$('fo_'+h).value/100);FOH.forEach((h,i)=>$('fo_'+h+'v').textContent=fmt(a[i]*100,0)+' %');const thd=Math.sqrt(a.reduce((s,v)=>s+v*v,0))*100;
+ outRows($('fo_out'),[['THD',fmt(thd,1)+' %'],[T('Frekuensi','Frequencies'),'50, 150, 250, 350, 450 Hz']]);
+ const m=$('fo_msg');m.className='msg '+(thd<5?'ok':thd<=20?'w':'no');m.innerHTML=thd<0.5?T('Sinus tulen: hanya komponen asas 50 Hz.','Pure sine: only the 50 Hz fundamental.'):T('Garis tebal ialah hasil tambah. Setiap harmonik menambah lapisan herotannya sendiri. Ubah tanda harmonik untuk melihat bagaimana bentuk berubah daripada rata (segi empat) kepada berpuncak.','The thick line is the sum. Each harmonic adds its own layer of distortion. Change the harmonic signs to see the shape change from flat-topped (square) to peaky.');
+ let cv=$('cv_fo');if(cv.offsetParent){const {x,w,h}=sizeCv(cv),L=10,R=w-10,y0=h/2,A=h/2-14,X=t=>L+t*(R-L),Y=v=>y0-v/1.8*A;x.strokeStyle=css('--line');x.beginPath();x.moveTo(L,y0);x.lineTo(R,y0);x.stroke();
+  const fv=t=>Math.sin(PI2*t)+FOH.reduce((acc,hh,i)=>acc+a[i]*Math.sin(PI2*hh*t),0);let mx=1;for(let s=0;s<=300;s++)mx=Math.max(mx,Math.abs(fv(s/300)));const sc=1.8/Math.max(1.8,mx*1.05);const cols=[FB,'#8a5cc2',FG,'#c28a1c','#b0365a'];[[1,1]].concat(FOH.map((hh,i)=>[hh,a[i]])).forEach(([hh,am],k)=>{if(!am)return;x.strokeStyle=cols[k];x.lineWidth=1.2;x.globalAlpha=0.6;x.beginPath();for(let s=0;s<=300;s++){const t=s/300;s?x.lineTo(X(t),Y(sc*am*Math.sin(PI2*hh*t))):x.moveTo(X(t),Y(0))}x.stroke();x.globalAlpha=1});
+  x.strokeStyle=FO;x.lineWidth=3;x.beginPath();for(let s=0;s<=300;s++){const t=s/300,v=sc*(Math.sin(PI2*t))+sc*FOH.reduce((acc,hh,i)=>acc+a[i]*Math.sin(PI2*hh*t),0);s?x.lineTo(X(t),Y(v)):x.moveTo(X(t),Y(v))}x.stroke();x.fillStyle=FO;x.font='bold 12px Inter,sans-serif';x.fillText(T('hasil tambah','sum'),L+4,14)}
+ cv=$('cv_fs');if(cv.offsetParent){const {x,w,h}=sizeCv(cv),L=34,B=h-22,Tp=8,bw=(w-L-10)/5;axes(x,L,B,Tp,w-6);[[1,1]].concat(FOH.map((hh,i)=>[hh,Math.abs(a[i])])).forEach(([hh,am],k)=>{const bh=am*(B-Tp);x.fillStyle=k?FO:FB;x.fillRect(L+k*bw+bw*0.25,B-bh,bw*0.5,bh);x.fillStyle=ink();x.fillText(hh*50+' Hz',L+k*bw+bw*0.2,B+14)});x.fillText('100%',2,Tp+8)}}
+FOH.forEach(h=>$('fo_'+h).oninput=foUpd);document.querySelectorAll('#fo_pre button').forEach(b=>b.onclick=()=>{FOP[b.dataset.m].forEach((v,i)=>$('fo_'+FOH[i]).value=v);foUpd()});
+
+/* 4 THD */
+function thC(){const V1=+$('th_1').value,h=[3,5,7].map(k=>+$('th_'+k).value),rss=Math.sqrt(h.reduce((s,v)=>s+v*v,0));return{V1,h,rss,thd:rss/V1*100}}
+function thClass(t){return t===0?['sinus sempurna','perfect sine']:t<5?['herotan rendah (ilustrasi)','low distortion (illustrative)']:t<=20?['herotan meningkat (ilustrasi)','elevated distortion (illustrative)']:['herotan tinggi (ilustrasi)','high distortion (illustrative)']}
+function thUpd(){const c=thC();$('th_1v').textContent=c.V1+' V';[3,5,7].forEach((k,i)=>$('th_'+k+'v').textContent=c.h[i]+' V');
+ outRows($('th_out'),[[T('RMS harmonik','Harmonic RMS'),fmt(c.rss,2)+' V'],['THD',fmt(c.thd,2)+' %'],[T('Klasifikasi','Class'),T(...thClass(c.thd))]]);
+ const m=$('th_msg');m.className='msg '+(c.thd<5?'ok':c.thd<=20?'w':'no');m.innerHTML=T('Perhatikan harmonik digabungkan secara punca kuasa dua hasil tambah kuasa dua, bukan ditambah terus.','Notice the harmonics combine as the square root of the sum of squares, not by simple addition.');
+ const cv=$('cv_th');if(cv.offsetParent){const {x,w,h}=sizeCv(cv),cx=w/2,cy=h-20,r=Math.min(w/2-20,h-40),ang=t=>Math.PI*(1-Math.min(40,t)/40);[[0,5,FG],[5,20,'#d9a21b'],[20,40,FR]].forEach(([a,b,col])=>{x.strokeStyle=col;x.lineWidth=18;x.beginPath();x.arc(cx,cy,r,-ang(a),-ang(b),false);x.stroke()});
+  x.fillStyle=ink();x.font='11px Inter,sans-serif';[0,5,10,20,30,40].forEach(t=>{const a=ang(t);x.fillText(t+'%',cx+Math.cos(a)*(r+16)-10,cy-Math.sin(a)*(r+16)+4)});const a=ang(c.thd);x.strokeStyle=ink();x.lineWidth=3;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*(r-12),cy-Math.sin(a)*(r-12));x.stroke();x.beginPath();x.arc(cx,cy,6,0,7);x.fill();x.font='bold 15px Inter,sans-serif';x.fillText(fmt(c.thd,1)+' %',cx-24,cy-r/2.4)}
+ thS.reset()}
+const thS=stepper($('th_steps'),$('th_next'),()=>{const c=thC();return[[`V<sub>3</sub>² + V<sub>5</sub>² + V<sub>7</sub>² = ${c.h[0]}² + ${c.h[1]}² + ${c.h[2]}² = ${fmt(c.rss*c.rss,0)}`,T('Kuasa duakan setiap harmonik.','Square each harmonic.')],[`√${fmt(c.rss*c.rss,0)} = ${fmt(c.rss,2)} V`,T('Punca kuasa dua memberi RMS harmonik.','The square root gives the harmonic RMS.')],[`THD = ${fmt(c.rss,2)}/${c.V1} = <span class="rv">${fmt(c.thd,2)}%</span>`,T('Bahagi dengan V<sub>1</sub>, bukan dengan jumlah.','Divide by V<sub>1</sub>, not by the total.')]]});
+['th_1','th_3','th_5','th_7'].forEach(i=>$(i).oninput=thUpd);
+
+/* 5 true PF */
+function tpC(){const phi=+$('tp_phi').value,thd=+$('tp_thd').value/100,P=+$('tp_p').value*1e3,dpf=Math.cos(phi*Math.PI/180),df=1/Math.sqrt(1+thd*thd),pf=dpf*df;return{phi,thd,P,dpf,df,pf,I:P/(230*pf),I1:P/230}}
+function tpUpd(){const c=tpC();$('tp_phiv').textContent=c.phi+'°';$('tp_thdv').textContent=fmt(c.thd*100,0)+' %';$('tp_pv').textContent=fmt(c.P/1e3,1)+' kW';
+ outRows($('tp_out'),[[T('PF anjakan','Displacement PF'),fmt(c.dpf,3)],[T('Faktor herotan','Distortion factor'),fmt(c.df,3)],[T('PF sebenar','True PF'),fmt(c.pf,3)],[T('Arus RMS ditarik','RMS current drawn'),fmt(c.I,1)+' A'],[T('Arus pada PF = 1','Current at PF = 1'),fmt(c.I1,1)+' A']]);
+ const m=$('tp_msg');m.className='msg '+(c.pf>0.9?'ok':'no');m.innerHTML=c.dpf>0.95&&c.pf<0.9?T(`Perangkap! Meter anjakan membaca ${fmt(c.dpf,2)}, tetapi PF sebenar hanya ${fmt(c.pf,2)} kerana harmonik. Utiliti mengebil berdasarkan PF sebenar.`,`The trap! A displacement meter reads ${fmt(c.dpf,2)}, but the true PF is only ${fmt(c.pf,2)} because of harmonics. Utility requirements and charges depend on the applicable tariff and metering rules.`):T('PF sebenar ialah hasil darab masa (anjakan) dan bentuk (herotan).','True PF is the product of timing (displacement) and shape (distortion).');
+ const cv=$('cv_tp');if(cv.offsetParent){const {x,w,h}=sizeCv(cv),L=120,R=w-50,bh=(h-20)/3;[[T('Anjakan','Displacement'),c.dpf,FB],[T('Herotan','Distortion'),c.df,FO],[T('PF sebenar','True PF'),c.pf,c.pf>0.9?FG:FR]].forEach((b,i)=>{const y=10+i*bh;x.fillStyle=ink();x.font='12px Inter,sans-serif';x.fillText(b[0],4,y+bh/2+4);x.fillStyle='#e6ebf1';x.fillRect(L,y+6,R-L,bh-14);x.fillStyle=b[2];x.fillRect(L,y+6,b[1]*(R-L),bh-14);x.fillStyle=ink();x.fillText(fmt(b[1],2),R+6,y+bh/2+4)})}
+ tpS.reset()}
+const tpS=stepper($('tp_steps'),$('tp_next'),()=>{const c=tpC();return[[`cos ${c.phi}° = ${fmt(c.dpf,3)}`,T('PF anjakan daripada sudut fasa.','Displacement PF from the phase angle.')],[`1/√(1 + ${fmt(c.thd,2)}²) = ${fmt(c.df,3)}`,T('Faktor herotan daripada THD arus.','Distortion factor from the current THD.')],[`PF<sub>true</sub> = ${fmt(c.dpf,3)} × ${fmt(c.df,3)} = <span class="rv">${fmt(c.pf,3)}</span>`,T('Darab kedua-dua faktor.','Multiply both factors.')],[`I = P/(V × PF) = ${fmt(c.P,0)}/(230 × ${fmt(c.pf,3)}) = ${fmt(c.I,1)} A`,T('PF rendah bermaksud arus lebih besar untuk kuasa yang sama.','A low PF means more current for the same power.')]]});
+['tp_phi','tp_thd','tp_p'].forEach(i=>$(i).oninput=tpUpd);
+
+/* 6 cumulative */
+function cuUpd(){const N=Math.round(Math.pow(10,+$('cu_n').value)),I3=N*0.017,V3=I3*0.15,thd=V3/230*100;$('cu_nv').textContent=N.toLocaleString('en');
+ outRows($('cu_out'),[[T('Jumlah arus ke-3','Total 3rd harmonic current'),fmt(I3,2)+' A'],['V<sub>3</sub> = I<sub>3</sub> × Z<sub>3</sub>',fmt(V3,2)+' V'],[T('THD voltan di PCC','Voltage THD at PCC'),fmt(thd,2)+' %']]);
+ const m=$('cu_msg');m.className='msg '+(thd<1?'ok':thd<5?'w':'no');m.innerHTML=N<10?T('Satu pengecas: herotan boleh diabaikan.','One charger: negligible distortion.'):T(`${N.toLocaleString('en')} pengecas menyuntik ${fmt(I3,1)} A harmonik ke-3 yang sefasa. Ia menghasilkan ${fmt(V3,1)} V herotan pada voltan bekalan yang dikongsi oleh semua pengguna lain di PCC.`,`${N.toLocaleString('en')} chargers inject ${fmt(I3,1)} A of in-phase 3rd harmonic. This produces ${fmt(V3,1)} V of distortion on the supply voltage shared by every other user at the PCC.`);
+ const cv=$('cv_cu');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=10,R=w-10,y0=h/2,A=h/2-12,k=V3/230,X=t=>L+t*(R-L),Y=v=>y0-v*A;x.strokeStyle=css('--line');x.beginPath();x.moveTo(L,y0);x.lineTo(R,y0);x.stroke();
+ x.strokeStyle='#c5cdd6';x.lineWidth=1.5;x.beginPath();for(let s=0;s<=300;s++){const t=s/300*2;s?x.lineTo(X(t/2),Y(Math.sin(PI2*t))):x.moveTo(X(0),Y(0))}x.stroke();x.strokeStyle=FB;x.lineWidth=2.6;x.beginPath();for(let s=0;s<=300;s++){const t=s/300*2,v=(Math.sin(PI2*t)+k*Math.sin(3*PI2*t))/(1+k*0.6);s?x.lineTo(X(t/2),Y(v)):x.moveTo(X(0),Y(0))}x.stroke();x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(T('kelabu: sinus ideal; biru: voltan PCC (puncak menjadi rata)','grey: ideal sine; blue: PCC voltage (peaks flatten)'),L+4,12)}
+$('cu_n').oninput=cuUpd;
+
+/* 7 mitigation */
+const MIH=[5,7,11,13,17,19],MIS=[-1,-1,1,1,-1,-1];const MIX=[{a:[20,14,9,7.7,5.9,5.3],m:['Tanpa mitigasi, penerus enam denyut menyuntik harmonik ke-5 dan ke-7 yang kuat.','Without mitigation, the six-pulse rectifier injects strong 5th and 7th harmonics.']},{a:[12,7,4.5,3.5,2.5,2],m:['Reaktor talian bersiri melicinkan lonjakan arus dan mengurangkan semua harmonik secara sederhana. Murah dan ringkas.','A series line reactor smooths current spikes and reduces all harmonics moderately. Cheap and simple.']},{a:[3,3,7,6,4.5,4],m:['Penapis pasif ditala menyekat ke-5 dan ke-7 dengan kuat, tetapi harmonik lain kekal. Besar, dan boleh beresonans dengan punca jika tidak direka dengan teliti.','A tuned passive filter blocks the 5th and 7th strongly, but other harmonics remain. Bulky, and it can resonate with the source if not designed carefully.']},{a:[3,2.5,2,1.8,1.4,1.2],m:['Penapis aktif membaca herotan dan menyuntik arus anti-harmonik, jadi semua harmonik dikurangkan merentasi spektrum. Paling berkesan, tetapi kompleks dan mahal.','The active filter reads the distortion and injects anti-harmonic current, so all harmonics are reduced across the spectrum. Most effective, but complex and costly.']},{a:[2,1.4,9,7.7,1,0.9],m:['Penukar 12 denyut menggunakan dua penerus dengan anjakan fasa 30°, jadi harmonik ke-5, ke-7, ke-17 dan ke-19 saling membatalkan. Mitigasi di punca; ke-11 dan ke-13 kekal.','The 12-pulse converter uses two rectifiers shifted by 30°, so the 5th, 7th, 17th and 19th cancel. Mitigation at the source; the 11th and 13th remain.']}];
+let miM=0;function miUpd(){tabsSet('mi_tabs',String(miM));const c=MIX[miM],thd=Math.sqrt(c.a.reduce((s,v)=>s+v*v,0));outRows($('mi_out'),[['THD<sub>i</sub>',fmt(thd,1)+' %'],[T('Sebelum','Before'),fmt(Math.sqrt(MIX[0].a.reduce((s,v)=>s+v*v,0)),1)+' %']]);$('mi_msg').className='msg '+(thd<8?'ok':thd<20?'w':'no');$('mi_msg').innerHTML=T(...c.m);
+ let cv=$('cv_mi');if(cv.offsetParent){const {x,w,h}=sizeCv(cv),L=10,R=w-10,y0=h/2,A=h/2-12,X=t=>L+t*(R-L),Y=v=>y0-v/1.35*A;x.strokeStyle=css('--line');x.beginPath();x.moveTo(L,y0);x.lineTo(R,y0);x.stroke();x.strokeStyle=FO;x.lineWidth=2.6;x.beginPath();for(let s=0;s<=400;s++){const t=s/400*2,v=Math.sin(PI2*t)+MIH.reduce((acc,hh,i)=>acc+MIS[i]*c.a[i]/100*Math.sin(hh*PI2*t),0);s?x.lineTo(X(t/2),Y(v)):x.moveTo(X(0),Y(v))}x.stroke();x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(T('arus talian','line current'),L+4,12)}
+ cv=$('cv_ms');if(cv.offsetParent){const {x,w,h}=sizeCv(cv),L=34,B=h-22,Tp=8,bw=(w-L-10)/6;axes(x,L,B,Tp,w-6);x.fillText('20%',2,Tp+8);MIH.forEach((hh,i)=>{const bh=c.a[i]/22*(B-Tp),b0=MIX[0].a[i]/22*(B-Tp);x.strokeStyle='#c5cdd6';x.strokeRect(L+i*bw+bw*0.25,B-b0,bw*0.5,b0);x.fillStyle=FO;x.fillRect(L+i*bw+bw*0.25,B-bh,bw*0.5,bh);x.fillStyle=ink();x.fillText(hh+(T('','th')),L+i*bw+bw*0.35,B+14)})}}
+document.querySelectorAll('#mi_tabs button').forEach(b=>b.onclick=()=>{miM=+b.dataset.m;miUpd()});
+
+/* 8 diagnostic */
+const TRO=[['Arus harmonik tinggi menambah kehilangan dalaman','High harmonic currents compounding internal losses'],['Herotan menaikkan arus RMS sebenar','Distortion driving up the true RMS current'],['Tork harmonik melawan putaran asas','Harmonic torque fighting the fundamental rotation'],['Herotan mendominasi PF sebenar','Distortion dominating the true PF'],['Resonans antara kapasitor PFC dan induktans punca','Resonance between the PFC capacitor and source inductance']];
+const trUp=quiz('tr',[{s:['Pengubah menjadi panas pada 60% beban terkadar, dan gelombang arusnya kelihatan berpuncak.','A transformer runs hot at 60% of rated load, and its current waveform looks peaked.'],a:0,x:['Ukur THD dan semak gelombang arus. THD arus yang tinggi dengan arus asas di bawah kadaran mengesahkan harmonik, bukan beban lampau.','Measure THD and review the current waveform. A high current THD with fundamental current below rating confirms harmonics, not overloading.']},{s:['Pemutus litar terpelantik berulang kali walaupun meter apit membaca arus di bawah kadaran pelantik.','A breaker trips repeatedly although a clamp meter reads current below the trip rating.'],a:1,x:['Meter purata (bukan RMS sebenar) terlepas kandungan harmonik. Bandingkan RMS sebenar dengan arus asas.','An average-responding (not true-RMS) meter misses the harmonic content. Compare true RMS with the fundamental current.']},{s:['Motor bergetar di bawah beban dan tiada kerosakan mekanikal ditemui.','A motor vibrates under load and no mechanical fault can be found.'],a:2,x:['Harmonik ke-5 menghasilkan medan berputar songsang yang melawan putaran. Lakukan analisis spektrum voltan bekalan.','The 5th harmonic produces a reverse-rotating field that fights the rotation. Run a spectrum analysis of the supply voltage.']},{s:['PF anjakan 0.99, tetapi utiliti masih mengenakan penalti PF rendah.','Displacement PF is 0.99, yet the utility still applies a low power factor penalty.'],a:3,x:['Utiliti mengebil berdasarkan PF sebenar, yang diturunkan oleh herotan. Ukur PF anjakan dan PF sebenar.','The utility bills on true PF, which distortion drags down. Measure displacement PF and true PF.']},{s:['Selepas bank kapasitor pembetulan PF dipasang, voltan menjadi lebih herot dan kapasitor terlalu panas.','After a PF correction capacitor bank is installed, the voltage becomes more distorted and the capacitors overheat.'],a:4,x:['Kapasitor dan induktans pengubah membentuk litar resonans pada frekuensi harmonik, menguatkannya. Gunakan kapasitor bertala (dengan reaktor) atau penapis aktif.','The capacitors and the transformer inductance form a resonant circuit at a harmonic frequency, amplifying it. Use detuned capacitors (with reactors) or an active filter.']}],TRO);
+
+let last=0;function loop(t){if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');if(on(0)){pqT+=0.01;pqWave()}if(on(1)){nlT+=0.01;nlDraw()}}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){pqUpd();nlUpd();foUpd();thUpd();tpUpd();cuUpd();miUpd();trUp()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 9, kemudian cuba lagi.','Keep going. Reread sections 1 to 9, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+document.getElementById('section-picker').onchange=e=>show(+e.target.value);show(0);setLang(true);
+}
+</script>
+<script>
+(()=>{const root=document.getElementById('extra_lab');if(!root)return;
+ const n=+root.dataset.chapter, isEN=()=>document.body.classList.contains('en'), tr=(a,b)=>isEN()?a:b;
+ const data={
+  1:[['AC → DC','AU → AT','AC supply','Bekalan AU','Rectifier','Penerus','DC load','Beban AT'],['DC → DC','AT → AT','Battery','Bateri','DC–DC converter','Penukar AT–AT','DC load','Beban AT'],['DC → AC','AT → AU','Battery / PV','Bateri / PV','Inverter','Penyongsang','AC load','Beban AU'],['AC → AC','AU → AU','AC supply','Bekalan AU','AC converter','Penukar AU','AC load','Beban AU']],
+  2:[['Diode','Diod','Forward bias','Pincang depan','Diode conducts','Diod mengalir','Load receives energy','Beban menerima tenaga'],['MOSFET','MOSFET','Gate voltage','Voltan get','Channel enhanced','Saluran dipertingkat','Controlled current','Arus terkawal'],['IGBT','IGBT','Gate voltage','Voltan get','IGBT conducts','IGBT mengalir','Controlled current','Arus terkawal'],['SCR','SCR','Forward bias + gate pulse','Pincang depan + denyut get','SCR latches','SCR terkunci','Current until commutation','Arus sehingga komutasi']],
+  3:[['Line reactor','Reaktor talian','Nonlinear load','Beban tidak linear','Series inductance','Induktans siri','Reduced current peaks','Puncak arus berkurang'],['Passive filter','Penapis pasif','Harmonics at PCC','Harmonik di PCC','Tuned branch','Cabang tertala','Selected harmonics diverted','Harmonik terpilih dialihkan'],['Active filter','Penapis aktif','Load current measured','Arus beban diukur','Compensating current','Arus pampasan','Reduced source distortion','Herotan punca berkurang']],
+  6:[['Solar PV','Solar PV','DC source','Punca AT','Inverter','Penyongsang','AC grid / load','Grid / beban AU'],['Motor drive','Pemacu motor','DC link','Pautan AT','Three-phase inverter','Penyongsang tiga fasa','Three-phase motor','Motor tiga fasa'],['UPS','UPS','Battery','Bateri','Inverter','Penyongsang','AC equipment','Peralatan AU']],
+  7:[['Solar PV','Solar PV','Variable DC','AT berubah','MPPT DC–DC','MPPT AT–AT','DC bus','Bas AT'],['Wind generator','Penjana angin','Variable AC','AU berubah','Rectifier / DC link','Penerus / pautan AT','DC bus','Bas AT'],['Fuel cell','Sel bahan api','Variable DC','AT berubah','Regulated DC–DC','AT–AT terkawal','DC bus','Bas AT'],['Storage','Storan','Battery','Bateri','Bidirectional DC–DC','AT–AT dua hala','DC bus','Bas AT']]
+ };
+ let selected=0;
+ const title=n===4?['Six-diode bridge: trace the conducting pair','Jambatan enam diod: jejak pasangan mengalir']:n===5?['Ćuk converter: trace both energy paths','Penukar Ćuk: jejak kedua-dua laluan tenaga']:['Explore the energy and control path','Terokai laluan tenaga dan kawalan'];
+ function draw(){
+ root.innerHTML='<h3>'+tr(...title)+'</h3>';
+ if(n===4){
+   root.innerHTML+='<label>'+tr('Electrical angle','Sudut elektrik')+' <b id="exangle">0°</b><input id="exphase" type="range" min="0" max="359" step="1" value="'+selected+'"></label><svg id="exbridge" viewBox="0 0 640 365" role="img" aria-label="Three-phase six-diode bridge"></svg><div id="exout" class="out"></div>';
+   const upd=()=>{selected=+document.getElementById('exphase').value;document.getElementById('exangle').textContent=selected+'°';let v=[0,1,2].map(k=>Math.sqrt(2)*230*Math.sin((selected-120*k)*Math.PI/180)),hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));let x=[130,250,370],color='#dc6b21',ink='#24334b';let path=(d,c=ink,w=3)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';let t=(a,b,s)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" fill="'+ink+'" font-size="16">'+s+'</text>';let d=(a,b,on)=>'<g transform="translate('+a+' '+b+') rotate(-90)" stroke="'+(on?color:ink)+'" stroke-width="3" fill="white"><path d="M-15 -11L15 0L-15 11Z"/><path d="M15 -14V14"/></g>';let h=path('M130 40H530V120 M530 220V300H130')+'<rect x="518" y="120" width="24" height="100" fill="white" stroke="'+ink+'" stroke-width="3"/>'+t(567,172,'R')+t(550,40,'+')+t(550,300,'−');x.forEach((a,i)=>{h+=path('M'+a+' 40V90 M'+a+' 120V225 M'+a+' 255V300')+d(a,105,i===hi)+d(a,240,i===lo)+t(a-22,167,'ABC'[i])+path('M'+(a-42)+' 175H'+a,i===hi||i===lo?color:ink,i===hi||i===lo?5:3)+'<circle cx="'+a+'" cy="175" r="4" fill="'+ink+'"/><circle cx="'+a+'" cy="40" r="3.5" fill="'+ink+'"/><circle cx="'+a+'" cy="300" r="3.5" fill="'+ink+'"/>'});
+ h+=path('M'+(x[hi]-42)+' 175H'+x[hi]+'V40H530V300H'+x[lo]+'V175H'+(x[lo]-42),color,5)+t(320,343,tr('Orange: conducting path through load','Jingga: laluan pengaliran melalui beban'));document.getElementById('exbridge').innerHTML=h;document.getElementById('exout').innerHTML='<div>'+tr('Conducting upper / lower diode','Diod atas / bawah mengalir')+'<b>'+['A','B','C'][hi]+'+ / '+['A','B','C'][lo]+'−</b></div><div>vₒ = v(max) − v(min)<b>'+(v[hi]-v[lo]).toFixed(1)+' V</b></div>'};
+ document.getElementById('exphase').oninput=upd;upd();return}
+ if(n===5){root.innerHTML+='<button id="exswitch">'+tr('Toggle switching state','Tukar keadaan suis')+'</button><svg id="exCuk" viewBox="0 0 640 350" role="img" aria-label="Cuk converter circuit"></svg><p id="exmsg"></p>';const up=()=>{lessonCircuit('exCuk','cuk',!!selected);document.getElementById('exmsg').textContent=selected?tr('ON: source charges L1; C1 supplies L2 and the load.','HIDUP: punca mengecas L1; C1 membekalkan L2 dan beban.'):tr('OFF: input energy replenishes C1; diode carries the inductor currents.','MATI: tenaga input mengecas semula C1; diod membawa arus induktor.')};document.getElementById('exswitch').onclick=()=>{selected=1-selected;up()};up();return}
+ const list=data[n];if(!list)return;const d=list[selected];root.innerHTML+='<div class="extra-options">'+list.map((d,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===selected)+'">'+tr(d[0],d[1])+'</button>').join('')+'</div><div class="chain">'+[2,4,6].map((j,i)=>'<div>'+tr(d[j],d[j+1])+'</div>'+(i<2?'<span aria-hidden="true">→</span>':'')).join('')+'</div>'+ '<p>'+tr('Follow the stages from source or command to the controlled result. This is a functional block diagram, not a wiring diagram.','Ikuti peringkat dari punca atau arahan ke hasil terkawal. Ini ialah rajah blok fungsi, bukan rajah pendawaian.')+'</p>';root.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;draw()});
+ }
+ draw();document.getElementById('len').addEventListener('click',draw);document.getElementById('lbm').addEventListener('click',draw)
+})();
+</script></body>
+</html>
