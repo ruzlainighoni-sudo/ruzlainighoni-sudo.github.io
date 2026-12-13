@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research | Ruzlaini Ghoni</title><link rel="stylesheet" href="/site.css"><script defer src="/nav.js"></script></head>
+<body class="inside"><a href="#main" class="skip">Skip to content</a>
+<header><div class="bar"><a class="brand" href="/"><span>RG</span>Ruzlaini Ghoni</a>
+<button id="menu" aria-expanded="false" aria-controls="primary">Menu</button><nav id="primary" aria-label="Main"><a href="/">Home</a><a href="/teaching.html">Lessons</a><a href="/books.html">Books</a><a href="/research.html" aria-current="page">Research</a><a href="/postgraduate.html">Postgraduate Research Tools</a><a href="/achievements.html">Achievements</a><a href="/industry.html">Industry</a><a href="https://ruzlainighoni.wordpress.com/" target="_blank" rel="noopener">Blog</a><a href="/invite.html" class="invite">Invite me</a></nav></div></header>
+<main id="main"><section id="research"><h1>Research & articles</h1>
+<div class="profiles"><a href="https://scholar.google.com/citations?view_op=search_authors&mauthors=Ruzlaini+Ghoni">Google Scholar ↗<span>Find author profile</span></a><a href="https://www.scopus.com/authid/detail.uri?authorId=36677219200">Scopus ↗<span>h-index 6 · Reported Feb 2026</span></a><a href="https://www.webofscience.com/wos/author/record/IUO-0011-2023">Web of Science ↗<span>View profile and h-index</span></a><a href="https://orcid.org/0000-0003-0732-1336">ORCID ↗<span>0000-0003-0732-1336</span></a></div>
+<div class="tools"><input type="search" id="query" aria-label="Search publications" placeholder="Search by title, co-author or year"><select id="category" aria-label="Publication type"><option value="">All publications</option><option>Research</option><option>LinkedIn</option></select></div>
+<p id="matches" aria-live="polite"></p><div id="results"></div>
+<div class="row"><button class="btn" id="prev">Previous</button><span id="page"></span><button class="btn" id="next">Next</button></div>
+</section>
+<script src="articles.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+let num=0
+function render(){
+ const terms=el('query').value.toLowerCase().trim().split(/\s+/),kind=el('category').value
+ const items=articles.filter(x=>(!kind||kind==x.kind)&&terms.every(t=>[x.title,x.author,x.venue,x.year].join(' ').toLowerCase().includes(t))).sort((a,b)=>Number(b.year)-Number(a.year))
+ el('matches').textContent=items.length?items.length+' publication'+(items.length===1?'':'s'):'No matching publications. Try another name, topic or year.'
+ el('results').replaceChildren()
+ for(const item of items.slice(num*5,num*5+5)){
+ const a=document.createElement('a'),title=document.createElement('strong'),by=document.createElement('span'),action=document.createElement('b')
+ a.href=item.url
+ a.target='_blank';a.rel='noopener';title.textContent=item.title;by.textContent=[item.venue||item.year,item.author].filter(Boolean).join(' · ')
+ action.textContent='Read article ↗'
+ a.append(title,by,action);el('results').append(a)}
+ el('prev').disabled=num===0;el('next').disabled=(num+1)*5>=items.length;el('page').textContent=items.length?(num+1)+' / '+Math.ceil(items.length/5):''
+}
+el('query').oninput=el('category').onchange=()=>{num=0;render()}
+for(const [id,n] of [['prev',-1],['next',1]])el(id).onclick=()=>{num+=n;render();el('query').scrollIntoView({block:'start'})}
+render()
+</script></main><footer><div>© Ruzlaini Ghoni</div><nav aria-label="Social media"><a href="https://www.threads.com/@ruzlaini" aria-label="Threads" title="Threads" target="_blank" rel="noopener"><img alt="" src="social/Threads.svg"></a><a href="https://www.instagram.com/ruzlaini/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><img alt="" src="social/Instagram.svg"></a><a href="https://www.facebook.com/search/people/?q=Ruzlaini%20Ghoni" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><img alt="" src="social/Facebook.svg"></a><a href="https://my.linkedin.com/in/ts-dr-ruzlaini-ghoni-9b965261" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><img alt="" src="social/Linkedin.svg"></a><a href="https://www.tiktok.com/@ruzlaini_ghoni" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener"><img alt="" src="social/Tiktok.svg"></a></nav></footer></body></html>

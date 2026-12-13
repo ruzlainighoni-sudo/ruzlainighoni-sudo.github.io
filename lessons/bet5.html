@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BET 2143 Chapter 5: Kinematics of Particles</title>
+<meta name="claude:search" content="Interactive phone lesson for Static and Dynamic, Chapter 5: kinematics of particles. Students play a particle along a number line with live position, velocity and acceleration graphs, find distance and displacement, toss a ball, race a ball against a lift, move a pulley system and fire a projectile from a cliff, then solve school-zone stopping, drone-drop and crane-winch missions, an exam-style drill and a 30-mark mock test. Bilingual Malay and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1726);--ink:light-dark(#13233a,#e8eef6);--soft:light-dark(#eef3f9,#16233a);--line:light-dark(#cdd8e6,#2b3c58);--blue:light-dark(#1f5fa8,#7ab3ff);--green:light-dark(#11804a,#4fd18b);--red:light-dark(#d23b26,#ff7461);--navy:light-dark(#13233a,#0a1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:.2em 0 .4em}
+h1{font-size:clamp(32px,8vw,48px)}h2{font-size:clamp(26px,6.5vw,36px)}h3{font-size:20px}
+body.en .ms,body:not(.en) .en{display:none}
+.in{color:var(--blue);font-weight:600}.out{color:var(--green);font-weight:600}.f{color:var(--red);font-weight:600}
+button{font:600 16px Inter,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);padding:8px 16px;cursor:pointer}
+button.pri{background:var(--blue);color:var(--bg)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{font:16px Inter,sans-serif;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--blue);border:0;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px}
+header b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;color:#fff;min-width:52px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.bar{height:5px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.pg{display:none;max-width:760px;margin:0 auto;padding:18px 16px}.pg.on{display:block}
+.card{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.eg{border-left:5px solid var(--blue)}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.formula{font:600 18px "Space Grotesk",sans-serif;background:var(--bg);border:2px dashed var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+svg{width:100%;height:auto;display:block}
+.steps li{margin:6px 0}.steps li.h{display:none}.steps li small{display:block;opacity:.8}
+nav.bot{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:2px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 14px;z-index:5}
+nav.bot button{flex:1;min-height:52px}nav.bot span{font-weight:600;min-width:52px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.wide{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.ok{color:var(--green)}.no{color:var(--red)}
+
+.pil button{display:block;width:100%;text-align:left;border-color:var(--line);color:var(--ink)}.pil button[aria-expanded=true]{border-color:var(--blue);background:var(--soft)}.pil p{margin:6px 2px 0;display:none}.pil button[aria-expanded=true] p{display:block;font-weight:400}
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.tree div{border-radius:10px;padding:10px 6px;color:#fff;font-weight:600;font-size:15px;overflow-wrap:anywhere}.tree .top{grid-column:1/3;background:var(--navy)}.st{background:#1f5fa8}.dy{background:#c0392b}.tl{display:flex;justify-content:space-between;gap:8px;border-top:3px solid var(--line);padding-top:8px;font-size:14px}.sorter .row{border-bottom:1px solid var(--line);padding:10px 0}.sorter .chips button{flex:1 1 auto;padding:8px 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tabs button{flex:1 1 30%}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--bg)}.mp{display:none}.mp.on{display:block}#ctr{transition:transform 1.4s ease-in-out}#ctr.snap{transition:transform .5s ease-in}.sling{transition:stroke .2s}.lamp{display:inline-block;padding:4px 10px;border-radius:8px;font-weight:700}.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--green)}.meter i.hot{background:var(--red)}.dec{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.dec button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.q{background:var(--soft);border-radius:14px;padding:14px 16px;margin:16px 0;border-left:6px solid var(--line)}.q.right{border-left-color:var(--green)}.q.shown{border-left-color:#d9a400}.q .num{font:700 14px "Space Grotesk",system-ui,sans-serif;opacity:.75}.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ans input{flex:1 1 110px}.fb{margin-top:10px}.fb:empty{display:none}.fb .box{border-radius:10px;padding:10px 12px;background:var(--bg);border:2px solid var(--line)}.gs label{display:block;font-weight:600;margin-top:8px}.opt{display:grid;gap:8px}.opt button{text-align:left;border-color:var(--line);color:var(--ink)}.opt button[aria-pressed=true]{border-color:var(--blue);background:var(--bg)}.score{position:sticky;bottom:84px;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.score b{font:700 22px "Space Grotesk",system-ui,sans-serif;flex:1}.score button{border-color:#fff;color:#fff;background:transparent}
+.tbar{position:sticky;top:52px;z-index:4;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin:10px 0}.tbar b{font:700 20px "Space Grotesk",system-ui,sans-serif;flex:1}.tbar button{border-color:#fff;color:#fff;background:transparent}textarea{width:100%;font:16px Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);min-height:80px}.sec{font:700 18px "Space Grotesk",system-ui,sans-serif;margin:22px 0 4px;border-bottom:3px solid var(--red);padding-bottom:4px}.big{font:700 clamp(40px,12vw,64px)/1 "Space Grotesk",system-ui,sans-serif}.rev button{margin:4px 6px 4px 0}
+.ft{width:100%}.ft input,.ft select{width:100%;min-height:40px;padding:4px 6px}.ft td{padding:4px}
+</style>
+<style>
+#p0>svg,#cart,#hk,#sc,#crSvg,#lfSvg,#lrSvg,#bgSvg,#trkSvg,#cpSvg,#ssSvg,#bmSvg,#vtSvg,#elSvg,#dpSvg,#pjSvg,#pbSvg,#puSvg,#wkSvg,#m1Svg,#m2Svg,#m3Svg{border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 6%,var(--bg)),var(--soft));box-shadow:inset 0 0 0 1px var(--line)}
+.pg{scroll-margin-top:88px}svg text{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.pg.on .meIn{animation:meIn .65s ease both}.pg.on .meLater{animation:meIn .6s .6s ease both}.pg.on .meRise{animation:meRise 1.6s cubic-bezier(.45,0,.55,1) both}.pg.on .meTurn{transform-origin:90px 130px;animation:meTurn 1.25s ease both}.pg.on .meStream{animation:meStream 4s linear infinite}}
+@keyframes meIn{from{opacity:0}to{opacity:1}}@keyframes meRise{from{transform:translateY(24px)}to{transform:translateY(0)}}@keyframes meTurn{from{transform:rotate(-16deg)}to{transform:rotate(0)}}@keyframes meStream{to{stroke-dashoffset:80}}
+</style><style>
+.scene{margin:0 0 12px}.scene img,.field>div img{display:block;width:100%;border-radius:14px;max-height:380px;object-fit:cover}.scene img{height:clamp(195px,50vw,352px)}
+.scene figcaption{padding:11px 0 0;line-height:1.45;font-size:1rem}
+.mode{display:flex;gap:3px;padding:4px;margin:0 0 12px;background:var(--soft);border-radius:13px}
+.mode button{flex:1;background:transparent;border:none;color:var(--ink);font-size:.94rem;padding:7px 4px}.mode button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.sources,.field{margin:8px 0 14px}.sources{font-size:.82rem;color:var(--ink);overflow-wrap:anywhere}.sources a{color:var(--blue)}.sources summary{color:var(--blue);padding:4px 0;cursor:pointer}
+.field{border:1px solid var(--line);border-radius:12px;overflow:hidden}.field>summary{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:.96rem;line-height:1.25;padding:7px;background:var(--soft)}
+.field>summary img{width:72px;height:48px;object-fit:cover;border-radius:7px;flex:none}.field>summary:after{content:'+';margin-left:auto;color:var(--blue);padding:0 8px;font-size:1.35rem}.field[open]>summary:after{content:'−'}.field>div img{border-radius:0;object-fit:contain;background:var(--soft)}.field p,.field .sources{margin:10px 14px}
+#pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+#pl button{display:grid;justify-items:center;gap:4px;padding:10px 0;font-size:clamp(.88rem,3.6vw,1rem);border:1px solid var(--line);border-radius:14px}
+#pl button[aria-pressed=true]{background:#153762;color:#fff;border-color:#497ac1}
+#pl img{display:block;width:65%;max-width:90px;aspect-ratio:1;object-fit:cover;border-radius:50%;background:black}
+#pl small{font-weight:400;font-size:.82rem}
+</style></head>
+<body class="en">
+<header>
+  <button id="menuB" style="border-color:#fff;color:#fff;background:transparent;padding:6px 12px">Menu</button><b>BET 2143 · <span class="ms">Bab 5</span><span class="en">Chapter 5</span></b>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><button id="bEN" aria-pressed="true">EN</button><button id="bBM" aria-pressed="false">BM</button></div>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<div id="menu" hidden style="position:fixed;inset:56px 0 auto 0;z-index:6;background:var(--bg);border-bottom:3px solid var(--navy);max-height:75vh;overflow:auto;padding:10px 14px"><div id="menuL" style="display:grid;gap:6px"></div></div>
+<!-- P0 intro -->
+<section class="pg on" id="p0"><div class="mode"><button type="button" aria-pressed="true"><span class="ms">Foto sebenar</span><span class="en">Photograph</span></button><button type="button" aria-pressed="false"><span class="ms">Rajah mekanik</span><span class="en">Mechanics diagram</span></button></div><figure class="scene"><img src="photos/drone.webp" alt="Dron dalam penerbangan / Quadcopter in flight"><figcaption><span class="ms">Mengapakah bungkusan yang dilepaskan daripada dron yang sedang bergerak terus bergerak ke hadapan?</span><span class="en">Why does a package released from a moving drone continue to travel forwards?</span></figcaption><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Dron dalam penerbangan</span><span class="en">Quadcopter in flight</span> · <a href="https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg" target="_blank" rel="noopener">Josh Sorenson</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></div></details></figure>
+  <svg viewBox="0 0 360 230" role="img" aria-label="Peluru ditembak dari tebing dengan laluan parabola">
+    <rect width="360" height="230" fill="var(--soft)"/><path d="M0 168L147 105L228 157L295 126L360 150V220H0Z" fill="#759fae" opacity=".3"/><path d="M0 190L125 147L224 184L360 154V210H0Z" fill="#598f84" opacity=".45"/><path d="M0 90H68L63 122L75 149L71 181L92 210H0Z" fill="url(#meroad)"/><path d="M0 93L53 95L33 154L55 208H0Z" fill="#344353" opacity=".45"/><path d="M0 90H68M0 213H360" stroke="#618849" stroke-width="6"/><rect y="216" width="360" height="14" fill="url(#megrass)"/><path d="M60 86 Q195 -40 330 202" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 5"/><g transform="translate(152.45 42.86)"><circle r="8" fill="url(#meball)" class="meFlight"/><g class="meLater" transform="translate(-160 -34)">    <line x1="160" y1="34" x2="210" y2="34" stroke="var(--red)" stroke-width="4"/><path d="M206 27 220 34 206 41Z" fill="var(--red)"/><text x="190" y="26" fill="var(--red)" font-family="Space Grotesk" font-size="15">v</text>    <line x1="160" y1="44" x2="160" y2="80" stroke="#d9a400" stroke-width="4"/><path d="M153 76 160 90 167 76Z" fill="#d9a400"/><text x="168" y="74" fill="#b38600" font-family="Space Grotesk" font-size="15">a = g</text></g></g>    <text x="10" y="80" fill="var(--ink)" font-family="Space Grotesk" font-size="14">150 m</text><style>@media(prefers-reduced-motion:no-preference){.meFlight{animation:flight .8s linear}}@keyframes flight{0%{transform:translate(-92.45px,43.14px)}5%{transform:translate(-87.82771739130435px,38.93372282608696px)}10%{transform:translate(-83.2054347826087px,34.94315217391304px)}15%{transform:translate(-78.58315217391305px,31.168288043478263px)}20%{transform:translate(-73.9608695652174px,27.609130434782607px)}25%{transform:translate(-69.33858695652174px,24.265679347826087px)}30%{transform:translate(-64.71630434782608px,21.137934782608696px)}35%{transform:translate(-60.09402173913044px,18.225896739130437px)}40%{transform:translate(-55.471739130434784px,15.529565217391301px)}45%{transform:translate(-50.849456521739135px,13.048940217391308px)}50%{transform:translate(-46.22717391304349px,10.784021739130434px)}55%{transform:translate(-41.604891304347824px,8.734809782608695px)}60%{transform:translate(-36.982608695652175px,6.901304347826091px)}65%{transform:translate(-32.360326086956526px,5.283505434782608px)}70%{transform:translate(-27.738043478260877px,3.8814130434782648px)}75%{transform:translate(-23.11576086956522px,2.6950271739130507px)}80%{transform:translate(-18.493478260869566px,1.7243478260869516px)}85%{transform:translate(-13.87119565217391px,0.9693749999999959px)}90%{transform:translate(-9.248913043478268px,0.43010869565218px)}95%{transform:translate(-4.626630434782612px,0.10654891304348268px)}100%{transform:translate(-0.0043478260869704854px,-0.0013043478260925667px)}}</style>
+  </svg>
+  <h1><span class="ms">Kinematik Zarah</span><span class="en">Kinematics of Particles</span></h1>
+  <p><span class="ms">Kinematik menghuraikan gerakan tanpa merujuk daya yang menyebabkannya. Kita menganggap jasad sebagai zarah dan mengkaji geometri gerakannya: kedudukan, halaju, pecutan dan masa.</span><span class="en">Kinematics describes motion without referring to the forces that cause it. We treat bodies as particles and study the geometry of their motion: position, velocity, acceleration and time.</span></p>
+  <div class="card">
+    <h3><span class="ms">Dalam pelajaran ini anda akan</span><span class="en">In this lesson you will</span></h3>
+    <ul>
+      <li><span class="ms">Lihat x, v dan a bergerak bersama di garis nombor dan graf</span><span class="en">Watch x, v and a move together on a number line and graphs</span></li>
+      <li><span class="ms">Bezakan jarak dan sesaran apabila zarah berpatah balik</span><span class="en">Tell distance from displacement when a particle turns back</span></li>
+      <li><span class="ms">Selesaikan gerakan pecutan seragam: bola dilambung ke atas</span><span class="en">Solve uniformly accelerated motion: a ball tossed upward</span></li>
+      <li><span class="ms">Kira gerakan relatif dan gerakan bersandar (takal)</span><span class="en">Work out relative motion and dependent motion (pulleys)</span></li>
+      <li><span class="ms">Ramal laluan peluru dari tebing</span><span class="en">Predict a projectile's path from a cliff</span></li>
+      <li><span class="ms">Selesaikan 3 misi kerja sebenar, latih tubi dan ujian simulasi 30 markah</span><span class="en">Solve 3 real work missions, an exam drill and a 30-mark mock test</span></li>
+    </ul>
+  </div>
+  <p><small class="ms">Warna: <span style="color:var(--blue);font-weight:600">biru = kedudukan x</span>, <span style="color:var(--red);font-weight:600">merah = halaju v</span>, <span style="color:#b38600;font-weight:600">oker = pecutan a</span>.</small><small class="en">Colours: <span style="color:var(--blue);font-weight:600">blue = position x</span>, <span style="color:var(--red);font-weight:600">red = velocity v</span>, <span style="color:#b38600;font-weight:600">ochre = acceleration a</span>.</small></p>
+</section>
+
+<!-- P1 x v a -->
+<section class="pg" id="p1">
+  <h2><span class="ms">Tiga tiang kinematik</span><span class="en">The three pillars of kinematics</span></h2>
+  <div class="grid2">
+    <div class="card"><h3 style="color:var(--blue)">x</h3><p><small class="ms">Kedudukan pada garis lurus pada masa t</small><small class="en">Position on a straight line at time t</small></p></div>
+    <div class="card"><h3 style="color:var(--red)">v = dx/dt</h3><p><small class="ms">Kadar perubahan kedudukan</small><small class="en">Rate of change of position</small></p></div>
+    <div class="card"><h3 style="color:#b38600">a = dv/dt</h3><p><small class="ms">Kadar perubahan halaju. Juga a = v dv/dx.</small><small class="en">Rate of change of velocity. Also a = v dv/dx.</small></p></div>
+  </div>
+  <p><span class="ms">Pembezaan turun tangga x → v → a. Pengamiran naik semula a → v → x.</span><span class="en">Differentiation steps down x → v → a. Integration steps back up a → v → x.</span></p>
+  <div class="card">
+    <h3><span class="ms">Cuba: zarah dengan x = 6t² − t³</span><span class="en">Try it: a particle with x = 6t² − t³</span></h3>
+    <svg id="nlSvg" viewBox="0 0 340 150" role="img" aria-label="Zarah di garis nombor dengan anak panah halaju dan pecutan"></svg>
+    <div class="ctl"><label for="nlT"><span><span class="ms">Masa</span><span class="en">Time</span> t</span><span class="in" id="nlTV"></span></label><input type="range" id="nlT" min="0" max="6.5" step="0.05" value="0"></div>
+    <p><button class="pri" id="nlPlay"><span class="ms">Main</span><span class="en">Play</span></button></p>
+    <div class="formula" id="nlF"></div>
+    <p id="nlN"></p>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Matriks tanda: laju bertambah atau berkurang?</span><span class="en">Sign matrix: speeding up or slowing down?</span></h3>
+    <table><thead><tr><th></th><th>a &gt; 0</th><th>a &lt; 0</th></tr></thead><tbody>
+      <tr><th>v &gt; 0</th><td id="sm00"><span class="ms">laju bertambah</span><span class="en">speeding up</span></td><td id="sm01"><span class="ms">laju berkurang</span><span class="en">slowing down</span></td></tr>
+      <tr><th>v &lt; 0</th><td id="sm10"><span class="ms">laju berkurang</span><span class="en">slowing down</span></td><td id="sm11"><span class="ms">laju bertambah</span><span class="en">speeding up</span></td></tr>
+    </tbody></table>
+    <p><small class="ms">Pecutan negatif tidak semestinya bermaksud perlahan. Laju bertambah apabila v dan a sama tanda.</small><small class="en">Negative acceleration does not always mean slowing down. Speed increases when v and a have the same sign.</small></p>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Daripada selang masa kepada satu ketika</span><span class="en">From an interval to an instant</span></h3>
+    <p><span class="ms">Bagi x = 6t² − t³, bandingkan t = 1 s dengan t = 2 s. Kedudukan berubah daripada 5 m kepada 16 m, maka halaju purata ialah 11 m/s. Apabila selang masa dikecilkan menghampiri t = 1 s, kecerunan tangen memberikan v(1) = 12(1) − 3(1)² = <b>9 m/s</b>.</span><span class="en">For x = 6t² − t³, compare t = 1 s and t = 2 s. The position changes from 5 m to 16 m, so the average velocity is 11 m/s. Shrinking the interval towards t = 1 s gives the tangent slope, v(1) = 12(1) − 3(1)² = <b>9 m/s</b>.</span></p>
+    <p><span class="ms">Gunakan idea yang sama pada halaju. Pecutan purata ialah Δv/Δt. Hadnya apabila Δt menghampiri sifar ialah dv/dt = 12 − 6t, iaitu 6 m/s² pada t = 1 s.</span><span class="en">Apply the same idea to velocity. Average acceleration is Δv/Δt. Its limit as Δt approaches zero is dv/dt = 12 − 6t, giving 6 m/s² at t = 1 s.</span></p>
+  </div>
+</section>
+
+<!-- P2 graphs -->
+<section class="pg" id="p2">
+  <h2><span class="ms">Anatomi lengkung kinematik</span><span class="en">Anatomy of the kinematic curves</span></h2>
+  <p><span class="ms">Kecerunan graf x-t ialah v. Kecerunan graf v-t ialah a. Gerakkan masa dan perhatikan ketiga-tiga graf.</span><span class="en">The slope of the x-t graph is v. The slope of the v-t graph is a. Move the time and watch all three graphs.</span></p>
+  <div class="card">
+    <svg id="grSvg" viewBox="0 0 340 360" role="img" aria-label="Graf x-t, v-t dan a-t"></svg>
+    <div class="ctl"><label for="grT"><span>t</span><span class="in" id="grTV"></span></label><input type="range" id="grT" min="0" max="6" step="0.05" value="2"></div>
+    <div class="formula" id="grF"></div>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Empat nod perjalanan</span><span class="en">Four nodes of the journey</span></h3>
+    <table class="stack"><thead><tr><th>t</th><th>x</th><th>v</th><th>a</th><th><span class="ms">Maksud</span><span class="en">Meaning</span></th></tr></thead><tbody>
+      <tr><td>0 s</td><td>0</td><td>0</td><td>12</td><td><span class="ms">Bermula dari rehat</span><span class="en">Starts from rest</span></td></tr>
+      <tr><td>2 s</td><td>16</td><td>12</td><td>0</td><td><span class="ms">Halaju maksimum</span><span class="en">Maximum velocity</span></td></tr>
+      <tr><td>4 s</td><td>32</td><td>0</td><td>−12</td><td><span class="ms">Kedudukan maksimum, berpatah balik</span><span class="en">Maximum position, turns back</span></td></tr>
+      <tr><td>6 s</td><td>0</td><td>−36</td><td>−24</td><td><span class="ms">Kembali ke asalan</span><span class="en">Back at the origin</span></td></tr>
+    </tbody></table>
+    <p><span class="ms">Jumlah jarak dari t = 0 hingga 6 s = 32 + 32 = <b>64 m</b>, tetapi sesaran = <b>0</b>.</span><span class="en">Total distance from t = 0 to 6 s = 32 + 32 = <b>64 m</b>, but displacement = <b>0</b>.</span></p>
+  </div>
+</section>
+
+<!-- P3 distance -->
+<section class="pg" id="p3">
+  <h2><span class="ms">Jarak dan sesaran</span><span class="en">Distance and displacement</span></h2>
+  <p><span class="ms">Sesaran = x<sub>akhir</sub> − x<sub>awal</sub>. Untuk jarak, cari dahulu titik patah balik (v = 0) dalam selang masa, kemudian jumlahkan setiap bahagian sebagai nilai positif.</span><span class="en">Displacement = x<sub>final</sub> − x<sub>initial</sub>. For distance, first find the turning points (v = 0) inside the time interval, then add each part as a positive value.</span></p>
+  <div class="card">
+    <h3><span class="ms">Cuba: kalkulator jarak</span><span class="en">Try it: the distance calculator</span></h3>
+    <div class="chips" id="dcP"><button aria-pressed="true" data-k="0">x = 6t² − t³</button><button aria-pressed="false" data-k="1">x = t³ − 6t² − 15t + 40</button></div>
+    <div class="ctl"><label for="dc1"><span>t₁</span><span class="in" id="dc1V"></span></label><input type="range" id="dc1" min="0" max="7" step="0.5" value="4"></div>
+    <div class="ctl"><label for="dc2"><span>t₂</span><span class="in" id="dc2V"></span></label><input type="range" id="dc2" min="0" max="7" step="0.5" value="6"></div>
+    <svg id="dcSvg" viewBox="0 0 340 120" role="img" aria-label="Laluan zarah di garis nombor"></svg>
+    <div class="formula" id="dcF"></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh slaid: x = t³ − 6t² − 15t + 40</span><span class="en">Slide example: x = t³ − 6t² − 15t + 40</span></h3>
+    <ol class="steps">
+      <li><b>v = 3t² − 12t − 15, a = 6t − 12</b><small class="ms">Bezakan sekali untuk v, dua kali untuk a.</small><small class="en">Differentiate once for v, twice for a.</small></li>
+      <li class="h">v = 0: t² − 4t − 5 = 0 → (t − 5)(t + 1) = 0 → <span class="out">t = 5 s</span><small class="ms">Tolak masa negatif.</small><small class="en">Reject the negative time.</small></li>
+      <li class="h">x₅ = 125 − 150 − 75 + 40 = <span class="out">−60 m</span>, Δx = −60 − 40 = <span class="out">−100 m</span></li>
+      <li class="h">a₅ = 6(5) − 12 = <span class="out">18 m/s²</span></li>
+      <li class="h"><span class="ms">t = 4 hingga 6 s: x₄ = −52, x₅ = −60, x₆ = −50. Jarak = 8 + 10 = </span><span class="en">t = 4 to 6 s: x₄ = −52, x₅ = −60, x₆ = −50. Distance = 8 + 10 = </span><span class="out">18 m</span><small class="ms">Sesaran bersih hanya +2 m.</small><small class="en">The net displacement is only +2 m.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<!-- P4 vertical toss -->
+<section class="pg" id="p4">
+  <h2><span class="ms">Pecutan seragam: bola dilambung ke atas</span><span class="en">Uniform acceleration: a ball tossed upward</span></h2>
+  <div class="formula">v = v₀ + at &nbsp; y = y₀ + v₀t + ½at² &nbsp; v² = v₀² + 2a(y − y₀)</div>
+  <div class="card">
+    <h3><span class="ms">Cuba: lambung bola dari tingkap</span><span class="en">Try it: toss a ball from a window</span></h3>
+    <svg id="vtSvg" viewBox="0 0 340 260" role="img" aria-label="Bola dilambung dari tingkap bangunan"></svg>
+    <div class="ctl"><label for="vtV"><span>v₀ (<span class="ms">ke atas</span><span class="en">upward</span>)</span><span class="in" id="vtVV"></span></label><input type="range" id="vtV" min="0" max="20" step="0.5" value="10"></div>
+    <div class="ctl"><label for="vtH"><span><span class="ms">Tinggi tingkap</span><span class="en">Window height</span> y₀</span><span class="in" id="vtHV"></span></label><input type="range" id="vtH" min="5" max="40" step="1" value="20"></div>
+    <p><button class="pri" id="vtGo"><span class="ms">Lambung</span><span class="en">Toss</span></button></p>
+    <div class="formula" id="vtF"></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh slaid: v₀ = 10 m/s dari 20 m</span><span class="en">Slide example: v₀ = 10 m/s from 20 m</span></h3>
+    <ol class="steps">
+      <li><b>v = 10 − 9.81t, y = 20 + 10t − 4.905t²</b><small class="ms">Paksi y dari tanah, positif ke atas, a = −9.81 m/s².</small><small class="en">The y axis starts at the ground, positive upward, a = −9.81 m/s².</small></li>
+      <li class="h"><span class="ms">Puncak: v = 0 → t = 10 / 9.81 = </span><span class="en">Apex: v = 0 → t = 10 / 9.81 = </span><span class="out">1.019 s</span></li>
+      <li class="h">y = 20 + 10(1.019) − 4.905(1.019)² = <span class="out">25.1 m</span></li>
+      <li class="h"><span class="ms">Ke tanah: y = 0 → 20 + 10t − 4.905t² = 0 → </span><span class="en">Ground: y = 0 → 20 + 10t − 4.905t² = 0 → </span><span class="out">t = 3.28 s</span><small class="ms">Tolak punca negatif.</small><small class="en">Reject the negative root.</small></li>
+      <li class="h">v = 10 − 9.81(3.28) = <span class="out">−22.2 m/s</span><small class="ms">Negatif bermaksud bola bergerak ke bawah.</small><small class="en">Negative means the ball is moving down.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Menghapuskan masa daripada persamaan gerakan</span><span class="en">Eliminating time from the motion equations</span></h3>
+    <p><span class="ms">Apabila soalan memberikan sesaran dan meminta laju, gunakan a = (dv/dx)(dx/dt) = v dv/dx. Bagi pecutan seragam, kamirkan v dv = a dx dari keadaan awal hingga keadaan akhir.</span><span class="en">When the question gives displacement and asks for speed, use a = (dv/dx)(dx/dt) = v dv/dx. For constant acceleration, integrate v dv = a dx from the initial state to the final state.</span></p>
+    <p>½(v² − v₀²) = a(x − x₀)</p>
+    <p><span class="ms">Bagi bola yang dilontar ke atas pada 10 m/s, tetapkan v = 0 di puncak. Ketinggian tambahan dari titik pelepasan ialah 100/(2 × 9.81) = <b>5.10 m</b>.</span><span class="en">For the ball thrown upwards at 10 m/s, set v = 0 at the top. The rise above the release point is 100/(2 × 9.81) = <b>5.10 m</b>.</span></p>
+  </div>
+</section>
+
+<!-- P5 relative -->
+<section class="pg" id="p5">
+  <h2><span class="ms">Gerakan seragam dan gerakan relatif</span><span class="en">Uniform motion and relative motion</span></h2>
+  <p><span class="ms">Jika a = 0, halaju malar dan x = x₀ + vt. Halaju relatif B terhadap E: v<sub>B/E</sub> = v<sub>B</sub> − v<sub>E</sub>.</span><span class="en">If a = 0, velocity is constant and x = x₀ + vt. The relative velocity of B with respect to E: v<sub>B/E</sub> = v<sub>B</sub> − v<sub>E</sub>.</span></p>
+  <div class="card">
+    <h3><span class="ms">Contoh slaid: bola dan lif terbuka</span><span class="en">Slide example: a ball and an open lift</span></h3>
+    <p><span class="ms">Bola dilontar ke atas dari aras 12 m dengan 18 m/s. Pada masa yang sama, lif melepasi aras 5 m, naik dengan halaju malar 2 m/s.</span><span class="en">A ball is thrown up from the 12 m level at 18 m/s. At the same instant, a lift passes the 5 m level, rising at a constant 2 m/s.</span></p>
+    <svg id="elSvg" viewBox="0 0 340 260" role="img" aria-label="Bola dan lif dalam aci"></svg>
+    <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="elGo"><span class="ms">Mula</span><span class="en">Start</span></button></p>
+    <div class="formula" id="elF"></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Penyelesaian</span><span class="en">Solution</span></h3>
+    <ol class="steps">
+      <li><b><span class="ms">Bola:</span><span class="en">Ball:</span> y<sub>B</sub> = 12 + 18t − 4.905t², v<sub>B</sub> = 18 − 9.81t</b></li>
+      <li class="h"><span class="ms">Lif:</span><span class="en">Lift:</span> y<sub>E</sub> = 5 + 2t</li>
+      <li class="h"><span class="ms">Bertemu: y<sub>E</sub> = y<sub>B</sub> → 5 + 2t = 12 + 18t − 4.905t² → </span><span class="en">Meet: y<sub>E</sub> = y<sub>B</sub> → 5 + 2t = 12 + 18t − 4.905t² → </span><span class="out">t = 3.65 s</span></li>
+      <li class="h">y<sub>E</sub> = 5 + 2(3.65) = <span class="out">12.30 m</span></li>
+      <li class="h">v<sub>B/E</sub> = (18 − 9.81t) − 2 = 16 − 9.81(3.65) = <span class="out">−19.81 m/s</span><small class="ms">Bola menghentam lif sambil bergerak ke bawah relatif kepada lif.</small><small class="en">The ball hits the lift while moving down relative to it.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Gerakan relatif dalam satah</span><span class="en">Relative motion in a plane</span></h3>
+    <p><span class="ms">Bagi pemerhati di A yang menggunakan paksi tanpa putaran, tolak setiap komponen vektor kedudukan, halaju dan pecutan A daripada komponen sepadan bagi B.</span><span class="en">For an observer at A using axes that do not rotate, subtract A’s position, velocity and acceleration from B’s corresponding vectors, component by component.</span></p>
+    <p>r<sub>B/A</sub> = r<sub>B</sub> − r<sub>A</sub>, v<sub>B/A</sub> = v<sub>B</sub> − v<sub>A</sub>, a<sub>B/A</sub> = a<sub>B</sub> − a<sub>A</sub></p>
+    <p><span class="ms">Jika A bergerak ke timur pada 3 m/s dan B ke utara pada 4 m/s, A melihat B bergerak pada (−3, 4) m/s. Laju relatif ialah <b>5 m/s</b> ke arah barat laut.</span><span class="en">If A travels east at 3 m/s and B north at 4 m/s, A sees B moving at (−3, 4) m/s. The relative speed is <b>5 m/s</b> towards the north-west.</span></p>
+  </div>
+</section>
+
+<!-- P6 dependent -->
+<section class="pg" id="p6">
+  <h2><span class="ms">Gerakan bersandar: sistem takal</span><span class="en">Dependent motion: pulley systems</span></h2>
+  <p><span class="ms">Panjang kabel tetap, jadi kedudukan blok saling bergantung. Untuk sistem slaid (kolar A, takal D bergerak, blok B): x<sub>A</sub> + 2x<sub>D</sub> + x<sub>B</sub> = pemalar. Bezakan: v<sub>A</sub> + 2v<sub>D</sub> + v<sub>B</sub> = 0 dan a<sub>A</sub> + 2a<sub>D</sub> + a<sub>B</sub> = 0.</span><span class="en">The cable length is fixed, so the block positions depend on each other. For the slide system (collar A, moving pulley D, block B): x<sub>A</sub> + 2x<sub>D</sub> + x<sub>B</sub> = constant. Differentiate: v<sub>A</sub> + 2v<sub>D</sub> + v<sub>B</sub> = 0 and a<sub>A</sub> + 2a<sub>D</sub> + a<sub>B</sub> = 0.</span></p>
+  <div class="card">
+    <h3><span class="ms">Cuba: ubah halaju A dan D (ke bawah positif)</span><span class="en">Try it: change the velocities of A and D (downward positive)</span></h3>
+    <details class="field"><summary><img src="photos/pulley.webp" loading="lazy" alt=""><span><span class="ms">Tali dan takal</span><span class="en">Rope and pulley blocks</span></span></summary><div><img src="photos/pulley.webp" alt="Tali dan takal / Rope and pulley blocks" loading="lazy"><p><span class="ms">Dalam rajah, berapa segmen tali yang menyokong takal bergerak?</span><span class="en">In the diagram, how many rope segments support the moving pulley?</span></p></div><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Tali dan takal</span><span class="en">Rope and pulley blocks</span> · <a href="https://commons.wikimedia.org/wiki/File:PulleyShip.JPG" target="_blank" rel="noopener">GK Bloemsma</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></details></details><svg id="dpSvg" viewBox="0 0 340 250" role="img" aria-label="Sistem takal dengan kolar A, takal D dan blok B"></svg>
+    <div class="ctl"><label for="dpA"><span>v<sub>A</sub></span><span class="in" id="dpAV"></span></label><input type="range" id="dpA" min="-0.3" max="0.3" step="0.025" value="0.3"></div>
+    <div class="ctl"><label for="dpD"><span>v<sub>D</sub></span><span class="in" id="dpDV"></span></label><input type="range" id="dpD" min="-0.15" max="0.15" step="0.025" value="0.075"></div>
+    <p><button class="pri" id="dpGo"><span class="ms">Gerakkan 2 saat</span><span class="en">Move for 2 seconds</span></button></p>
+    <div class="formula" id="dpF"></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh slaid: kolar A melalui L</span><span class="en">Slide example: collar A passing L</span></h3>
+    <ol class="steps">
+      <li><b>v<sub>A</sub>² = 0 + 2a<sub>A</sub>(0.2) → 0.3² = 0.4a<sub>A</sub> → a<sub>A</sub> = 0.225 m/s²</b></li>
+      <li class="h">t = v<sub>A</sub> / a<sub>A</sub> = 0.3 / 0.225 = <span class="out">1.333 s</span></li>
+      <li class="h">Δx<sub>D</sub> = 0.075(1.333) = 0.1 m</li>
+      <li class="h">0.2 + 2(0.1) + Δx<sub>B</sub> = 0 → Δx<sub>B</sub> = <span class="out">−0.4 m (B naik / rises 0.4 m)</span></li>
+      <li class="h">v<sub>B</sub> = −(0.3 + 2 × 0.075) = <span class="out">−0.45 m/s</span>, a<sub>B</sub> = −(0.225 + 0) = <span class="out">−0.225 m/s²</span><small class="ms">Negatif bermaksud ke atas.</small><small class="en">Negative means upward.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<!-- P7 projectile -->
+<section class="pg" id="p7">
+  <h2><span class="ms">Gerakan peluru</span><span class="en">Projectile motion</span></h2>
+  <p><span class="ms">Pecahkan gerakan kepada dua: <b>mendatar</b> dengan halaju malar (v<sub>x</sub> = v₀ kos θ, x = v<sub>x</sub>t) dan <b>menegak</b> dengan pecutan seragam (v<sub>y</sub> = v₀ sin θ − 9.81t, y = v₀ sin θ·t − 4.905t²).</span><span class="en">Split the motion in two: <b>horizontal</b> at constant velocity (v<sub>x</sub> = v₀ cos θ, x = v<sub>x</sub>t) and <b>vertical</b> with uniform acceleration (v<sub>y</sub> = v₀ sin θ − 9.81t, y = v₀ sin θ·t − 4.905t²).</span></p>
+  <div class="card">
+    <h3><span class="ms">Cuba: tembak dari tebing</span><span class="en">Try it: fire from the cliff</span></h3>
+    <svg id="pjSvg" viewBox="0 0 340 230" role="img" aria-label="Laluan peluru dari tebing"></svg>
+    <div class="ctl"><label for="pjV"><span>v₀</span><span class="in" id="pjVV"></span></label><input type="range" id="pjV" min="20" max="200" step="5" value="180"></div>
+    <div class="ctl"><label for="pjA"><span>θ</span><span class="in" id="pjAV"></span></label><input type="range" id="pjA" min="0" max="80" step="1" value="30"></div>
+    <div class="ctl"><label for="pjH"><span><span class="ms">Tinggi tebing</span><span class="en">Cliff height</span></span><span class="in" id="pjHV"></span></label><input type="range" id="pjH" min="0" max="300" step="10" value="150"></div>
+    <p><button class="pri" id="pjGo"><span class="ms">Tembak</span><span class="en">Fire</span></button></p>
+    <div class="formula" id="pjF"></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh slaid: 180 m/s pada 30° dari tebing 150 m</span><span class="en">Slide example: 180 m/s at 30° from a 150 m cliff</span></h3>
+    <ol class="steps">
+      <li><b>v<sub>x</sub> = 180 cos 30° = 155.9 m/s, v<sub>y0</sub> = 180 sin 30° = 90 m/s</b></li>
+      <li class="h"><span class="ms">Menghentam tanah: y = −150 → −150 = 90t − 4.905t² → </span><span class="en">Hits the ground: y = −150 → −150 = 90t − 4.905t² → </span><span class="out">t = 19.91 s</span></li>
+      <li class="h">x = 155.9 × 19.91 = <span class="out">3100 m</span></li>
+      <li class="h"><span class="ms">Puncak: v<sub>y</sub> = 0 → y = 90² / (2 × 9.81) = 413 m di atas senapang</span><span class="en">Apex: v<sub>y</sub> = 0 → y = 90² / (2 × 9.81) = 413 m above the gun</span></li>
+      <li class="h"><span class="ms">Ketinggian maksimum dari tanah = 150 + 413 = </span><span class="en">Greatest elevation above the ground = 150 + 413 = </span><span class="out">563 m</span></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Menelusuri lintasan melengkung</span><span class="en">Following a curved path</span></h3>
+    <p><span class="ms">Antara dua titik, Δs mengukur jarak sepanjang lengkok. Sesaran Δr menghala terus dari titik pertama ke titik kedua. Apabila Δt menghampiri sifar, arah perentas menghampiri arah tangen. Halaju mengikut arah tangen itu dan laju ialah ds/dt.</span><span class="en">Between two points, Δs measures the distance along the arc. The displacement Δr points directly from the first point to the second. As Δt approaches zero, the chord approaches the tangent. Velocity points along that tangent and speed is ds/dt.</span></p>
+    <p><span class="ms">Bezakan x dan y secara berasingan. Halaju ialah (dx/dt, dy/dt) dan pecutan ialah (dvₓ/dt, dvᵧ/dt). Walaupun laju malar, perubahan arah mengubah vektor halaju. Di puncak lintasan projektil, vᵧ = 0 manakala aᵧ = −9.81 m/s² jika rintangan udara diabaikan dan arah ke atas positif.</span><span class="en">Differentiate x and y separately. Velocity is (dx/dt, dy/dt) and acceleration is (dvₓ/dt, dvᵧ/dt). Even at constant speed, a turn changes the velocity vector. At the top of a projectile’s path, vᵧ = 0 while aᵧ = −9.81 m/s² if air resistance is negligible and upwards is positive.</span></p>
+  </div>
+</section>
+
+<!-- P8 missions -->
+<section class="pg" id="p8">
+  <h2><span class="ms">Misi kerja sebenar</span><span class="en">Real work missions</span></h2>
+  <p><span class="ms">Selesaikan setiap misi, buat keputusan, kemudian lihat akibatnya.</span><span class="en">Solve each mission, make a decision, then see what it leads to.</span></p>
+  <div class="tabs" data-g="m">
+    <button aria-pressed="true" data-t="0"><span class="ms">Zon sekolah</span><span class="en">School zone</span></button>
+    <button aria-pressed="false" data-t="1"><span class="ms">Dron penghantar</span><span class="en">Delivery drone</span></button>
+    <button aria-pressed="false" data-t="2"><span class="ms">Win kren</span><span class="en">Crane winch</span></button>
+  </div>
+  <div class="mp on" data-g="m">
+    <div class="card">
+      <h3><span class="ms">Misi 1: Jarak berhenti di zon sekolah</span><span class="en">Mission 1: Stopping distance in a school zone</span></h3>
+      <p><span class="ms">Pemandu melihat kanak-kanak melintas. Jarak berhenti = jarak tindak balas (laju malar selama masa tindak balas 1.0 s) + jarak brek (nyahpecutan seragam).</span><span class="en">A driver sees a child crossing. Stopping distance = reaction distance (constant speed for a 1.0 s reaction time) + braking distance (uniform deceleration).</span></p>
+    </div>
+    <div class="q" id="m1Q"></div>
+    <div class="card">
+      <h3><span class="ms">Teroka: laju dan keadaan jalan</span><span class="en">Explore: speed and road condition</span></h3>
+      <svg id="m1Svg" viewBox="0 0 340 120" role="img" aria-label="Kereta membrek sebelum lintasan"></svg>
+      <div class="ctl"><label for="m1V"><span><span class="ms">Laju</span><span class="en">Speed</span></span><span class="in" id="m1VV"></span></label><input type="range" id="m1V" min="20" max="90" step="5" value="50"></div>
+      <div class="chips" id="m1R"><button aria-pressed="true" data-a="7"><span class="ms">Jalan kering (7 m/s²)</span><span class="en">Dry road (7 m/s²)</span></button><button aria-pressed="false" data-a="4"><span class="ms">Jalan basah (4 m/s²)</span><span class="en">Wet road (4 m/s²)</span></button></div>
+      <div class="formula" id="m1F"></div>
+      <p id="m1N"></p>
+    </div>
+  </div>
+  <div class="mp" data-g="m">
+    <div class="card">
+      <h3><span class="ms">Misi 2: Bila dron perlu melepaskan bungkusan?</span><span class="en">Mission 2: When should the drone release the parcel?</span></h3>
+      <p><span class="ms">Dron terbang mendatar. Bungkusan yang dilepaskan mengekalkan halaju mendatar dron sambil jatuh bebas. Ia mesti dilepaskan sebelum dron berada tepat di atas sasaran.</span><span class="en">The drone flies horizontally. A released parcel keeps the drone's horizontal velocity while falling freely. It must be released before the drone is directly above the target.</span></p>
+    </div>
+    <div class="q" id="m2Q"></div>
+    <div class="card">
+      <h3><span class="ms">Keputusan: lepaskan pada jarak berapa sebelum sasaran?</span><span class="en">Decision: release how far before the target?</span></h3>
+      <div class="dec" id="m2D"></div>
+      <div class="ans"><button class="pri" id="m2Go"><span class="ms">Lepaskan bungkusan</span><span class="en">Release the parcel</span></button><button id="m2New"><span class="ms">Penghantaran lain</span><span class="en">Another delivery</span></button></div>
+      <details class="field"><summary><img src="photos/drone.webp" loading="lazy" alt=""><span><span class="ms">Dron dalam penerbangan</span><span class="en">Quadcopter in flight</span></span></summary><div><img src="photos/drone.webp" alt="Dron dalam penerbangan / Quadcopter in flight" loading="lazy"><p><span class="ms">Mengapakah bungkusan yang dilepaskan daripada dron yang sedang bergerak terus bergerak ke hadapan?</span><span class="en">Why does a package released from a moving drone continue to travel forwards?</span></p></div><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Dron dalam penerbangan</span><span class="en">Quadcopter in flight</span> · <a href="https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg" target="_blank" rel="noopener">Josh Sorenson</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></div></details></details><svg id="m2Svg" viewBox="0 0 340 200" role="img" aria-label="Dron melepaskan bungkusan ke arah sasaran"></svg>
+      <div class="fb" id="m2R"></div>
+    </div>
+  </div>
+  <div class="mp" data-g="m">
+    <div class="card">
+      <h3><span class="ms">Misi 3: Kelajuan win untuk takal bergerak</span><span class="en">Mission 3: Winch speed for a moving pulley</span></h3>
+      <p><span class="ms">Beban digantung pada takal bergerak dengan dua bahagian kabel. Jika win menarik kabel pada v<sub>w</sub>, beban naik pada v<sub>w</sub> / 2 (daripada 2y<sub>B</sub> + x<sub>w</sub> = pemalar).</span><span class="en">The load hangs on a moving pulley with two cable parts. If the winch pulls cable at v<sub>w</sub>, the load rises at v<sub>w</sub> / 2 (from 2y<sub>B</sub> + x<sub>w</sub> = constant).</span></p>
+    </div>
+    <div class="q" id="m3Q"></div>
+    <div class="card">
+      <h3><span class="ms">Keputusan: pilih tetapan kelajuan win</span><span class="en">Decision: choose the winch speed setting</span></h3>
+      <div class="dec" id="m3D"></div>
+      <div class="ans"><button class="pri" id="m3Go"><span class="ms">Angkat beban</span><span class="en">Lift the load</span></button><button id="m3New"><span class="ms">Beban lain</span><span class="en">Another load</span></button></div>
+      <details class="field"><summary><img src="photos/crane.webp" loading="lazy" alt=""><span><span class="ms">Sistem takal kren</span><span class="en">Crane pulley system</span></span></summary><div><img src="photos/crane.webp" alt="Sistem takal kren / Crane pulley system" loading="lazy"><p><span class="ms">Jejaki laluan kabel dan kenal pasti bahagian yang bergerak bersama beban.</span><span class="en">Trace the cable and identify the parts that move with the load.</span></p></div><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Sistem takal kren</span><span class="en">Crane pulley system</span> · <a href="https://commons.wikimedia.org/wiki/File:Crane_pulley_4x.jpg" target="_blank" rel="noopener">Audriusa</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></details></details><svg id="m3Svg" viewBox="0 0 340 220" role="img" aria-label="Win, takal bergerak dan beban"></svg>
+      <div class="fb" id="m3R"></div>
+    </div>
+  </div>
+</section>
+
+<!-- P9 concept practice -->
+<section class="pg" id="p9">
+  <h2><span class="ms">Latihan konsep</span><span class="en">Concept practice</span></h2>
+  <p><span class="ms">Soalan ini menggunakan contoh dalam slaid. Gunakan g = 9.81 m/s². Jawapan dalam lingkungan 1% diterima.</span><span class="en">These questions use the slide examples. Use g = 9.81 m/s². Answers within 1% are accepted.</span></p>
+  <div id="cp"></div>
+  <div class="score"><b id="cpSc">0 / 0</b><span><span class="ms">markah percubaan pertama</span><span class="en">first-attempt marks</span></span></div>
+</section>
+
+<!-- PD drill -->
+<section class="pg" id="pd">
+  <h2><span class="ms">Latih tubi gaya peperiksaan</span><span class="en">Exam-style drill</span></h2>
+  <p><span class="ms">Setiap kali anda tekan <b>Soalan baharu</b>, nombornya berubah. Markah diberi langkah demi langkah seperti skema pemarkahan ujian dan peperiksaan akhir.</span><span class="en">Each time you tap <b>New question</b>, the numbers change. Marks are given step by step like the marking scheme in the test and final exam.</span></p>
+  <div class="card" style="border-left:5px solid var(--green)">
+    <h3><span class="ms">Cara mendapat markah penuh</span><span class="en">How to get full marks</span></h3>
+    <ol>
+      <li><span class="ms">Tulis formula dahulu (W = mg, F = ma, ΣF = 0). Formula sahaja sudah membawa markah kaedah.</span><span class="en">Write the formula first (W = mg, F = ma, ΣF = 0). The formula alone earns a method mark.</span></li>
+      <li><span class="ms">Tukar unit ke SI sebelum menggantikan nilai: t ke kg, kN ke N, g ke kg.</span><span class="en">Convert to SI before substituting: t to kg, kN to N, g to kg.</span></li>
+      <li><span class="ms">Tunjukkan penggantian dengan unit, contohnya (12 kg)(9.81 m/s²).</span><span class="en">Show the substitution with units, for example (12 kg)(9.81 m/s²).</span></li>
+      <li><span class="ms">Simpan 3 hingga 4 angka bererti sehingga jawapan akhir.</span><span class="en">Keep 3 to 4 significant figures until the final answer.</span></li>
+      <li><span class="ms">Jawapan akhir mesti ada unit. Tanpa unit, markah jawapan hilang.</span><span class="en">The final answer must have a unit. Without it, the answer mark is lost.</span></li>
+    </ol>
+  </div>
+  <p><b><span class="ms">Pilih topik:</span><span class="en">Choose a topic:</span></b></p>
+  <div class="chips" id="dTop"></div>
+  <div class="q" id="dQ" style="margin-top:14px"></div>
+  <div class="ans"><button class="pri" id="dNew"><span class="ms">Soalan baharu</span><span class="en">New question</span></button></div>
+  <div class="score" style="margin-top:14px"><b id="dSc">0 / 0</b><span><span class="ms">markah percubaan pertama</span><span class="en">first-attempt marks</span></span></div>
+</section>
+
+<!-- PT mock test -->
+<style>.tbar{position:sticky;top:52px;z-index:4;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin:10px 0}.tbar b{font:700 20px "Space Grotesk",system-ui,sans-serif;flex:1}.tbar button{border-color:#fff;color:#fff;background:transparent}textarea{width:100%;font:16px Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);min-height:80px}.sec{font:700 18px "Space Grotesk",system-ui,sans-serif;margin:22px 0 4px;border-bottom:3px solid var(--red);padding-bottom:4px}.big{font:700 clamp(40px,12vw,64px)/1 "Space Grotesk",system-ui,sans-serif}.rev button{margin:4px 6px 4px 0}</style>
+<section class="pg" id="pt">
+  <h2><span class="ms">Ujian simulasi 30 markah</span><span class="en">30-mark mock test</span></h2>
+  <p><span class="ms">Format seperti ujian sebenar: <b>Bahagian A</b> konsep (6 markah), <b>Bahagian B</b> takrif (4 markah), <b>Bahagian C</b> pengiraan (20 markah). Masa dicadangkan: 30 minit. Lulus: 15 markah (50%). Jawapan hanya disemak selepas anda hantar.</span><span class="en">Same format as a real test: <b>Section A</b> concepts (6 marks), <b>Section B</b> definitions (4 marks), <b>Section C</b> calculations (20 marks). Suggested time: 30 minutes. Pass: 15 marks (50%). Answers are only checked after you submit.</span></p>
+  <button class="pri" id="tStart"><span class="ms">Mula ujian baharu</span><span class="en">Start a new test</span></button>
+  <div id="tWrap" hidden>
+    <div class="tbar"><b id="tClock">00:00</b><button id="tSub"><span class="ms">Hantar</span><span class="en">Submit</span></button></div>
+    <div id="tBody"></div>
+    <p><button class="pri" id="tSub2"><span class="ms">Hantar jawapan</span><span class="en">Submit answers</span></button></p>
+  </div>
+  <div id="tRes"></div>
+</section>
+
+<nav class="bot">
+  <button id="back"><span class="ms">Kembali</span><span class="en">Back</span></button>
+  <span id="pn">1/12</span>
+  <button id="next" class="pri"><span class="ms">Seterusnya</span><span class="en">Next</span></button>
+</nav>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="mechrome" x2="0" y2="1"><stop offset="0.000" stop-color="#35465a"/><stop offset="0.167" stop-color="#a9bcc9"/><stop offset="0.333" stop-color="#f8fcff"/><stop offset="0.500" stop-color="#95adbf"/><stop offset="0.667" stop-color="#526982"/><stop offset="0.833" stop-color="#263e56"/><stop offset="1.000" stop-color="#8396a3"/></linearGradient><linearGradient id="merod" x2="1" y2="0"><stop offset="0.000" stop-color="#35465a"/><stop offset="0.167" stop-color="#a9bcc9"/><stop offset="0.333" stop-color="#f8fcff"/><stop offset="0.500" stop-color="#95adbf"/><stop offset="0.667" stop-color="#526982"/><stop offset="0.833" stop-color="#263e56"/><stop offset="1.000" stop-color="#8396a3"/></linearGradient><linearGradient id="meblue" x2="0" y2="1"><stop offset="0.000" stop-color="#94d6f9"/><stop offset="0.250" stop-color="#348ac4"/><stop offset="0.500" stop-color="#1162a2"/><stop offset="0.750" stop-color="#0d4681"/><stop offset="1.000" stop-color="#10345a"/></linearGradient><linearGradient id="merust" x2="0" y2="1"><stop offset="0.000" stop-color="#ffb282"/><stop offset="0.250" stop-color="#e65729"/><stop offset="0.500" stop-color="#b63513"/><stop offset="0.750" stop-color="#852713"/><stop offset="1.000" stop-color="#491b14"/></linearGradient><linearGradient id="megold" x2="0" y2="1"><stop offset="0.000" stop-color="#ffe7a0"/><stop offset="0.250" stop-color="#ffc443"/><stop offset="0.500" stop-color="#f49913"/><stop offset="0.750" stop-color="#d86d0a"/><stop offset="1.000" stop-color="#96450a"/></linearGradient><linearGradient id="megreen" x2="0" y2="1"><stop offset="0.000" stop-color="#80e3c7"/><stop offset="0.333" stop-color="#11947d"/><stop offset="0.667" stop-color="#106251"/><stop offset="1.000" stop-color="#103e40"/></linearGradient><linearGradient id="meglass" x2="0" y2="1"><stop offset="0.000" stop-color="#0d273b"/><stop offset="0.333" stop-color="#2b5670"/><stop offset="0.667" stop-color="#6399b3"/><stop offset="1.000" stop-color="#b4e0f2"/></linearGradient><linearGradient id="medark" x2="0" y2="1"><stop offset="0.000" stop-color="#627385"/><stop offset="0.333" stop-color="#273447"/><stop offset="0.667" stop-color="#101b29"/><stop offset="1.000" stop-color="#38485a"/></linearGradient><linearGradient id="meroad" x2="0" y2="1"><stop offset="0.000" stop-color="#a5b2be"/><stop offset="0.333" stop-color="#626f7e"/><stop offset="0.667" stop-color="#505961"/><stop offset="1.000" stop-color="#8b99a5"/></linearGradient><linearGradient id="mewater" x2="0" y2="1"><stop offset="0.000" stop-color="#b3def0"/><stop offset="0.333" stop-color="#80cada"/><stop offset="0.667" stop-color="#4a9fb5"/><stop offset="1.000" stop-color="#8dcadd"/></linearGradient><linearGradient id="mesky" x2="0" y2="1"><stop offset="0.000" stop-color="#b4dafa"/><stop offset="0.500" stop-color="#e8f6ff"/><stop offset="1.000" stop-color="#ffffff"/></linearGradient><linearGradient id="megrass" x2="0" y2="1"><stop offset="0.000" stop-color="#83a468"/><stop offset="0.500" stop-color="#577e54"/><stop offset="1.000" stop-color="#365941"/></linearGradient><radialGradient id="meball" cx=".3" cy=".25" r=".76"><stop stop-color="#fff4cc"/><stop offset=".22" stop-color="#ffab46"/><stop offset=".62" stop-color="#ec4f18"/><stop offset="1" stop-color="#7c210e"/></radialGradient><pattern id="mestripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="12" height="12" fill="#ffbf21"/><rect width="6" height="12" fill="#23303a"/></pattern><g id="metyre"><circle r="10" fill="url(#medark)" stroke="#121b28" stroke-width=".8"/><circle r="9" fill="none" stroke="#75899a" stroke-dasharray="1 2" stroke-width=".6"/><circle r="6.6" fill="url(#mechrome)" stroke="#111c28"/><circle r="4.5" fill="#172537"/><path transform="rotate(0)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(60)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(120)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(180)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(240)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(300)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><circle r="2.2" fill="#23364d" stroke="#cbdae3"/></g><g id="mehub"><circle r="12" fill="url(#medark)" stroke="#1e3346" stroke-width="1.3"/><circle r="9" fill="url(#mechrome)" stroke="#a0bbce"/><circle r="7" fill="#36485b"/><path transform="rotate(0)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(72)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(144)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(216)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(288)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><circle r="3.4" fill="url(#megold)" stroke="#442909"/></g><g id="mehoist"><path d="M0-18V-8" stroke="#283442" stroke-width="5"/><path d="M-11-23H11V-12L5-5H-5L-11-12Z" fill="url(#megold)" stroke="#473923"/><path d="M-10-20H10V-14H-10Z" fill="url(#mestripe)"/><path d="M0-6C0-2-6-3-5 2S5 8 6-1" fill="none" stroke="#172a42" stroke-width="4.4" stroke-linecap="round"/><path d="M0-6C0-2-6-3-5 2S5 8 6-1" fill="none" stroke="url(#mechrome)" stroke-width="2.5"/></g><g id="melorry"><rect x="-14" y="-40" width="72" height="35" rx="2" fill="url(#meblue)" stroke="#214464"/><path d="M-11.0 -37v28" stroke="#183d64" stroke-width="2"/><path d="M-10.0 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M-4.7 -37v28" stroke="#183d64" stroke-width="2"/><path d="M-3.7 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M1.5999999999999996 -37v28" stroke="#183d64" stroke-width="2"/><path d="M2.5999999999999996 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M7.899999999999999 -37v28" stroke="#183d64" stroke-width="2"/><path d="M8.899999999999999 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M14.2 -37v28" stroke="#183d64" stroke-width="2"/><path d="M15.2 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M20.5 -37v28" stroke="#183d64" stroke-width="2"/><path d="M21.5 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M26.799999999999997 -37v28" stroke="#183d64" stroke-width="2"/><path d="M27.799999999999997 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M33.1 -37v28" stroke="#183d64" stroke-width="2"/><path d="M34.1 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M39.4 -37v28" stroke="#183d64" stroke-width="2"/><path d="M40.4 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M45.699999999999996 -37v28" stroke="#183d64" stroke-width="2"/><path d="M46.699999999999996 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M52.0 -37v28" stroke="#183d64" stroke-width="2"/><path d="M53.0 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M-14-40H58M-14-6H58" stroke="#bfced8" stroke-width="2"/><path d="M59-6V-30Q60-34 63-34H76Q83-32 85-14V-5Z" fill="url(#megold)" stroke="#674314"/><path d="M64-30H77L82-18H64Z" fill="url(#meglass)" stroke="#1d2b36"/><path d="M76-30L79-18M62-14H83M61-32V-9" stroke="#534631"/><path d="M-15-5H86V0H-15Z" fill="url(#medark)"/><path d="M-16-7h4v4h-4" fill="#ed433d"/><path d="M81-10h4v4h-4" fill="#ffffc9"/><rect x="16" y="-3" width="35" height="7" rx="2" fill="url(#mechrome)"/><path d="M-9-5H56" stroke="#fae6ab" stroke-dasharray="7 4" stroke-width="1.6"/></g><g id="meworker"><path d="M-5-18L-6-3H-11V0H-2L0-14 4-1H12V-4H8L6-19Z" fill="#243b53"/><path d="M-8-27L-5-32H5L8-25 6-14H-6Z" fill="url(#megold)" stroke="#824420"/><path d="M-4-31L-2-17M4-31L2-17M-6-21H6" stroke="#f8ffdc" stroke-width="2"/><path d="M-7-28L-10-15M7-28L10-15" stroke="#145481" stroke-width="4" stroke-linecap="round"/><ellipse cy="-36" rx="5" ry="6" fill="#ac6842"/><path d="M-6-38Q-5-49 5-42L6-38H9V-36H-6Z" fill="#ffc233" stroke="#a96c0d"/></g><g id="medrone"><path d="M-20 -7L0 -2 20 -7M-10-4L-14 4M10-4L14 4" fill="none" stroke="#213146" stroke-width="2.4"/><rect x="-12" y="-8" width="24" height="9" rx="4" fill="url(#mechrome)" stroke="#183047"/><rect x="-4" y="-6" width="8" height="5" rx="2" fill="#102536"/><circle cy="-4" r="1.4" fill="#69dfff"/><g transform="translate(-20 -10)"><rect x="-3" width="6" height="6" fill="url(#merod)"/><ellipse rx="15" ry="1.8" fill="#3a566d" opacity=".5"/><path d="M-12 0H12" stroke="#11283f"/><circle r="1.6" fill="#f66b29"/></g><g transform="translate(20 -10)"><rect x="-3" width="6" height="6" fill="url(#merod)"/><ellipse rx="15" ry="1.8" fill="#3a566d" opacity=".5"/><path d="M-12 0H12" stroke="#11283f"/><circle r="1.6" fill="#f66b29"/></g></g></defs></svg>
+<script>
+function prop(name,x,y,w,h){
+ return `<image href="objects/${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+}
+
+const views=document.querySelectorAll('#p0 .mode button');
+function swapScene(index){
+ document.querySelector('#p0 .scene').hidden=index!==0;
+ document.querySelector('#p0 > svg').toggleAttribute('hidden',index===0);
+ views.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+views.forEach((b,i)=>b.addEventListener('click',()=>swapScene(i)));
+swapScene(0);
+
+const ME=(()=>{
+const use=(name,x,y,s=1,a=0)=>'<use href="#me'+name+'" transform="translate('+x+' '+y+') scale('+s+') rotate('+a+')"/>'
+const wheel=(x,y,r,travel=0,p=false)=>use(p?'hub':'tyre',x,y,r/(p?12:10),travel/r*180/Math.PI)
+const truck=(x,y,span,travel=0)=>{let z=span/70;return '<g transform="translate('+x+' '+y+') scale('+z+')"><ellipse cx="34" cy="9" rx="53" ry="2.4" fill="#091829" opacity=".2"/><use href="#melorry"/>'+wheel(0,0,10,travel/z)+wheel(70,0,10,travel/z)+'</g>'}
+function beam(x,y,w,h=12,c="chrome"){return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="1" fill="url(#me${c})" stroke="#243849" stroke-width=".8"/><path d="M0 2h${w}M0 ${h-2}h${w}" stroke="#172d44" opacity=".56"/><path d="M0 3h${w}" stroke="#fff" opacity=".53"/><path d="M5 ${h/2}h${w-8}" stroke="#102637" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 17" opacity=".65"/></g>`}
+function box(x,y,w,h,c="blue"){return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="2" stroke="#21364d" stroke-width="1" fill="url(#me${c})"/><path d="M3 3H${w-3}V${h-3}H3Z" stroke="#fff" opacity=".32" fill="none"/><path d="M6 2v${h-4}M${w-6} 2v${h-4}" stroke="#11273b" opacity=".65" stroke-width="3"/><path d="M7 2v${h-4}M${w-5} 2v${h-4}" stroke="#e4f4ff" opacity=".7"/><path d="M9 5h${w-18}M9 ${h-5}h${w-18}" stroke="#0c2540" opacity=".5" stroke-width="4" stroke-dasharray="2 4"/><path d="M0 ${h-1}h${w}" stroke="#152b41" stroke-width="2"/></g>`}
+function spring(x,y,len,angle=0){let pitch=(len-12)/11,d='M0 0H6';for(let i=0;i<=220;i++){let t=i/20,a=t*2*Math.PI;d+='L'+(6+pitch*t+3*(1-Math.cos(a))).toFixed(2)+' '+(11*Math.sin(a)).toFixed(2)}d+='H'+len;return `<g transform="translate(${x} ${y}) rotate(${angle})" fill="none"><path d="${d}" stroke="#213244" stroke-width="3.4"/><path d="${d}" stroke="#aec6d6" stroke-width="1.35" transform="translate(0 -.55)"/></g>`}
+function shaft(y,h){return `<rect x="120" y="${y}" width="100" height="${h}" fill="url(#medark)"/><path d="M125 ${y}v${h}M215 ${y}v${h}" stroke="url(#mechrome)" stroke-width="5"/><path d="M130 ${y}v${h}M210 ${y}v${h}" stroke="#91a3b4" stroke-dasharray="2 14" stroke-width="4"/>`}
+function rim(x,y,r,a,n){return `<g transform="translate(${x} ${y})"><circle r="${r}" stroke="#273445" stroke-width="13" fill="none"/><circle r="${r}" stroke="url(#me${n===4?'rust':'chrome'})" stroke-width="10" fill="none"/><g transform="rotate(${a*180/Math.PI})">${Array.from({length:n},(_,i)=>`<g transform="rotate(${360*i/n})"><rect y="-4" width="${r}" height="8" rx="3" fill="url(#me${n===4?'rust':'chrome'})"/><circle cx="${r}" r="3.3" fill="#182b39" stroke="#abc2cc"/></g>`).join('')}<circle r="14" fill="url(#mechrome)" stroke="#17283f"/><path d="M-8 0L-4 -7H4L8 0 4 7H-4Z" fill="url(#medark)"/><circle r="4" fill="url(#mechrome)"/></g></g>`}
+function wrench(x,y,len,r){return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#medark)" stroke="#1a2c39"/><circle r="${r*.85}" fill="url(#mechrome)"/><circle r="${r*.73}" fill="#314352"/>${Array.from({length:8},(_,i)=>`<circle transform="rotate(${i*45})" cx="${r*.61}" r="3" fill="#0c1d2b" stroke="#8497a6"/>`).join('')}<path d="M10-11L30-6H${len}a6 6 0 0 1 0 12H30L10 11Z" fill="url(#mechrome)" stroke="#243544"/><rect x="${len*.55}" y="-8" width="${len*.45+5}" height="16" rx="5" fill="url(#meblue)" stroke="#1f3446"/><path d="M${len*.55+6} 0H${len}" stroke="#163350" stroke-dasharray="2 4" stroke-width="11"/><circle r="17" fill="url(#mechrome)" stroke="#23364a"/><path d="M-13 0L-7-11H7L13 0 7 11H-7Z" fill="url(#megold)" stroke="#664723"/><circle r="7" fill="url(#medark)" stroke="#ffeb8c"/></g>`}
+return {use,wheel,truck,beam,box,spring,shaft,rim,wrench}
+})();
+
+
+{
+const L=(m,e)=>`<span class="ms">${m}</span><span class="en">${e}</span>`;
+const Ls=(m,e)=>`<tspan class="ms">${m}</tspan><tspan class="en">${e}</tspan>`;
+const $=id=>document.getElementById(id);
+const fx=(v,d=2)=>Number(v).toFixed(d);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const isEN=()=>document.body.classList.contains('en');
+
+/* language */
+function setLang(en){document.body.classList.toggle('en',en);$('bBM').setAttribute('aria-pressed',!en);$('bEN').setAttribute('aria-pressed',en);document.documentElement.lang=en?'en':'ms';document.dispatchEvent(new Event('langchange'));}
+$('bBM').onclick=()=>setLang(false);$('bEN').onclick=()=>setLang(true);
+
+
+/* paging */
+const pages=[...document.querySelectorAll('.pg')];let cur=0;
+function go(i){cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,k)=>p.classList.toggle('on',k===cur));$('pn').textContent=(cur+1)+'/'+pages.length;$('prog').style.width=(100*cur/(pages.length-1))+'%';$('back').disabled=cur===0;$('next').style.visibility=cur===pages.length-1?'hidden':'visible';scrollTo(0,0);location.hash='p'+cur;}
+$('back').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+
+/* step reveal */
+document.querySelectorAll('.ns').forEach(b=>{b.onclick=()=>{const ol=b.previousElementSibling;const n=ol.querySelector('li.h');if(n)n.classList.remove('h');if(!ol.querySelector('li.h'))b.disabled=true;}});
+
+/* numbers and units */
+function parse(s){s=(s||'').trim().replace(',','.').replace('−','-');if(s==='')return null;const v=Number(s);return isNaN(v)?NaN:v;}
+const near=(v,a,tol)=>Math.abs(v-a)<=(tol!=null?tol:Math.max(0.01*Math.abs(a),0.02));
+const UD={N:[['N',1],['kN',1000],['kg',NaN]],kg:[['kg',1],['t',1000],['N',NaN]],ms2:[['m/s²',1],['m/s',NaN],['N',NaN]],deg:[['°',1],['rad',180/Math.PI],['N',NaN]],m:[['m',1],['mm',0.001],['N',NaN]],ms:[['m/s',1],['km/h',1/3.6],['m/s²',NaN]],s:[['s',1],['min',60],['m',NaN]],Nm:[['N·m',1],['kN·m',1000],['N',NaN]],J:[['J',1],['kJ',1000],['N',NaN]],W:[['W',1],['kW',1000],['J',NaN]]};
+const UMIS={N:L('Unit salah: daya diukur dalam newton (N).','Wrong unit: force is measured in newtons (N).'),kg:L('Unit salah: jisim diukur dalam kg.','Wrong unit: mass is measured in kg.'),ms2:L('Unit salah: pecutan diukur dalam m/s².','Wrong unit: acceleration is measured in m/s².'),deg:L('Unit salah: sudut diberi dalam darjah (°).','Wrong unit: angles are given in degrees (°).'),m:L('Unit salah: jarak diukur dalam meter (m).','Wrong unit: distance is measured in metres (m).'),ms:L('Unit salah: halaju diukur dalam m/s.','Wrong unit: velocity is measured in m/s.'),s:L('Unit salah: masa diukur dalam saat (s).','Wrong unit: time is measured in seconds (s).'),Nm:L('Unit salah: momen diukur dalam N·m.','Wrong unit: moment is measured in N·m.'),J:L('Unit salah: kerja dan tenaga diukur dalam joule (J).','Wrong unit: work and energy are measured in joules (J).'),W:L('Unit salah: kuasa diukur dalam watt (W).','Wrong unit: power is measured in watts (W).')};
+const MK=n=>L(n+' markah',n+(n>1?' marks':' mark'));
+
+/* step-marked question widget */
+function stepDiag(v,base,s){
+ for(const m of (s.mis||[])){if(near(v,m[0],s.tol)||near(base,m[0],s.tol))return m[1];}
+ if(Math.abs(s.ans)>0.01&&near(-base,s.ans,s.tol))return L('Magnitud betul tetapi tanda salah. Semak arah positif yang anda pilih.','The magnitude is right but the sign is wrong. Check which direction you took as positive.');
+ if(near(base*1000,s.ans,s.tol)||near(base/1000,s.ans,s.tol))return L('Berbeza faktor 1000. Semak penukaran unit (t ke kg, kN ke N, mm ke m).','Off by a factor of 1000. Check the unit conversion (t to kg, kN to N, mm to m).');
+ if(Math.abs(base-s.ans)<=0.05*Math.abs(s.ans))return L('Hampir. Mungkin anda membundarkan terlalu awal.','Close. You may have rounded too early.');
+ return L('Semak formula dan nilai yang digantikan.','Check the formula and the values you substituted.');}
+let SQn=0;
+function SQ(host,spec,mode,onScore){
+ host.__spec=spec;const id='w'+(++SQn),last=spec.steps.length-1;
+ host.innerHTML=`<p>${spec.q}</p>${spec.fig||''}<div class="gs">${spec.steps.map((s,j)=>{const isU=j===last&&spec.unit;const mk=s.marks+(isU?spec.unit.marks:0);
+  return `<label for="${id}_${j}">${s.lab} <small>[${MK(mk)}]</small></label><div class="ans"><input id="${id}_${j}" inputmode="decimal" autocomplete="off" placeholder="?">${isU?`<select id="${id}_u" aria-label="unit">${UD[spec.unit.dim].map(u=>`<option>${u[0]}</option>`).join('')}</select>`:`<span>${s.u||''}</span>`}</div>`;}).join('')}</div>
+  ${mode==='practice'?`<div class="ans" style="margin-top:10px"><button class="pri" id="${id}_c">${L('Semak','Check')}</button><button id="${id}_s" hidden>${L('Tunjuk jawapan','Show answer')}</button></div>`:''}<div class="fb" id="${id}_f"></div>`;
+ let tries=0,scored=false;
+ const sol=()=>`<p><b>${L('Jalan kerja:','Working:')}</b></p><ol>${spec.sol.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ function grade(){let got=0,total=0,empty=false,lines=[];
+  spec.steps.forEach((s,j)=>{const el=$(id+'_'+j),v=parse(el.value),isU=j===last&&spec.unit;let f=1,uok=true,stT=s.marks,stG=0;
+   if(isU){f=UD[spec.unit.dim][$(id+'_u').selectedIndex][1];uok=!isNaN(f);stT+=spec.unit.marks;}
+   total+=stT;
+   if(v===null||isNaN(v)){empty=true;el.style.borderColor='var(--red)';lines.push(`<li class="no">✗ ${s.lab}: ${L('tiada jawapan','no answer')} <b>0/${stT}</b></li>`);return;}
+   const base=uok?v*f:v,ok=near(base,s.ans,s.tol);let msg='';
+   if(ok){stG+=s.marks;if(isU){if(uok)stG+=spec.unit.marks;else msg=UMIS[spec.unit.dim]+' '+L('(markah unit hilang)','(unit mark lost)');}}
+   else msg=stepDiag(v,base,s);
+   got+=stG;el.style.borderColor=ok?'var(--green)':'var(--red)';
+   lines.push(`<li class="${stG===stT?'ok':'no'}">${stG===stT?'✓':'✗'} ${s.lab}${msg?': '+msg:''} <b>${stG}/${stT}</b></li>`);});
+  return{got,total,empty,html:`<ul>${lines.join('')}</ul><p><b>${L('Markah','Marks')}: ${got} / ${total}</b></p>`};}
+ function lock(){host.querySelectorAll('input,select').forEach(e=>e.disabled=true);}
+ if(mode==='practice'){
+  $(id+'_c').onclick=()=>{const r=grade();const fb=$(id+'_f');
+   if(r.empty&&r.got===0){fb.innerHTML=`<div class="box">${L('Isi jawapan untuk setiap langkah dahulu.','Fill in an answer for every step first.')}</div>`;return;}
+   if(!scored){scored=true;onScore&&onScore(r.got,r.total);}
+   tries++;
+   if(r.got===r.total){fb.innerHTML=`<div class="box"><b class="ok">${L('Markah penuh!','Full marks!')}</b>${r.html}${sol()}</div>`;$(id+'_s').hidden=true;host.closest('.q')&&host.closest('.q').classList.add('right');spec.onRight&&spec.onRight();}
+   else{fb.innerHTML=`<div class="box"><b class="no">${L('Belum penuh.','Not full marks yet.')}</b>${r.html}${spec.hint?`<p><b>${L('Petunjuk:','Hint:')}</b> ${spec.hint}</p>`:''}</div>`;if(tries>=2)$(id+'_s').hidden=false;}};
+  $(id+'_s').onclick=()=>{$(id+'_f').innerHTML=`<div class="box">${sol()}</div>`;host.closest('.q')&&host.closest('.q').classList.add('shown');spec.onRight&&spec.onRight();};
+ }
+ return{grade,lock,show:()=>{$(id+'_f').innerHTML=`<div class="box">${grade().html}${sol()}</div>`;}};}
+
+/* multiple-choice practice widget: item = {q, o:[[html, correct?, why]]} */
+function MCW(host,item,onScore){let scored=false;
+ host.innerHTML=`<p>${item.q}</p>${item.fig||''}<div class="opt">${item.o.map((o,j)=>`<button data-j="${j}">${o[0]}</button>`).join('')}</div><div class="fb"></div>`;
+ host.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const o=item.o[+b.dataset.j];host.querySelectorAll('[data-j]').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  if(!scored){scored=true;onScore&&onScore(o[1]?1:0,1);}
+  host.querySelector('.fb').innerHTML=`<div class="box"><b class="${o[1]?'ok':'no'}">${o[1]?L('Tepat!','Correct!'):L('Belum tepat.','Not quite.')}</b> ${o[2]}</div>`;
+  if(o[1])host.closest('.q')&&host.closest('.q').classList.add('right');});}
+
+/* animation loop: chapters push {p:pageIndex, f:(dt)=>{}} */
+const TICK=[];let lastTs=0;
+function tickLoop(ts){const dt=Math.min(0.05,(ts-lastTs)/1000||0);lastTs=ts;for(const t of TICK){if(t.p===cur&&(!t.on||t.on()))t.f(dt);}requestAnimationFrame(tickLoop);}
+requestAnimationFrame(tickLoop);
+document.querySelectorAll('.tabs').forEach(tb=>{tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tb.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));const grp=tb.dataset.g;document.querySelectorAll(`.mp[data-g="${grp}"]`).forEach((p,k)=>p.classList.toggle('on',k===+b.dataset.t));tb.dataset.cur=b.dataset.t;});});
+
+/* drawing helpers */
+const arrow=(x1,y1,x2,y2,col,w=4,lab='',lx=0,ly=0)=>{const a=Math.atan2(y2-y1,x2-x1),h=10;const len=Math.hypot(x2-x1,y2-y1);if(len<2)return '';
+ return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x2-Math.cos(a)*h*0.8).toFixed(1)}" y2="${(y2-Math.sin(a)*h*0.8).toFixed(1)}" stroke="${col}" stroke-width="${w}"/><path d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${(x2-h*Math.cos(a-0.45)).toFixed(1)} ${(y2-h*Math.sin(a-0.45)).toFixed(1)} L${(x2-h*Math.cos(a+0.45)).toFixed(1)} ${(y2-h*Math.sin(a+0.45)).toFixed(1)}Z" fill="${col}"/>${lab?`<text x="${(x2+lx).toFixed(1)}" y="${(y2+ly).toFixed(1)}" fill="${col}" font-size="14" font-weight="600">${lab}</text>`:''}`;};
+
+const arcArrow=(cx,cy,r,ccw,col,w=4)=>{const P=a=>[cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a))];const a0=ccw?-30:210,a1=ccw?210:-30,s=P(a0),e=P(a1);
+ const u=ccw?[-Math.sin(rad(a1)),-Math.cos(rad(a1))]:[Math.sin(rad(a1)),Math.cos(rad(a1))],n=[-u[1],u[0]],t=[e[0]+u[0]*9,e[1]+u[1]*9];
+ return `<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 1 ${ccw?0:1} ${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}"/><path d="M${t[0].toFixed(1)} ${t[1].toFixed(1)} L${(e[0]+n[0]*7).toFixed(1)} ${(e[1]+n[1]*7).toFixed(1)} L${(e[0]-n[0]*7).toFixed(1)} ${(e[1]-n[1]*7).toFixed(1)}Z" fill="${col}"/>`;};
+
+const g=9.81;
+const TITLES=['Pengenalan|Introduction','Kedudukan, halaju, pecutan|Position, velocity, acceleration','Lengkung kinematik|Kinematic curves','Jarak dan sesaran|Distance and displacement','Bola dilambung ke atas|Ball tossed upward','Gerakan relatif|Relative motion','Gerakan bersandar|Dependent motion','Gerakan peluru|Projectile motion','Misi kerja sebenar|Real work missions','Latihan konsep|Concept practice','Latih tubi peperiksaan|Exam drill','Ujian simulasi 30 markah|30-mark mock test'];
+const OCH='#b38600';
+const X1=t=>6*t*t-t**3,V1=t=>12*t-3*t*t,A1=t=>12-6*t;
+const X2=t=>t**3-6*t*t-15*t+40,V2=t=>3*t*t-12*t-15;
+const spd=(v,a)=>Math.abs(v)<0.05?L('diam seketika','momentarily at rest'):Math.abs(a)<0.05?L('pecutan sifar, halaju maksimum','zero acceleration, maximum velocity'):(v*a>0?L('laju bertambah','speeding up'):L('laju berkurang','slowing down'));
+
+/* P1 number line */
+let nlRun=false;
+function nl(){const t=+$('nlT').value,x=X1(t),v=V1(t),a=A1(t),X=u=>20+(u+30)*300/70,px=X(x);$('nlTV').textContent=fx(t,2)+' s';
+ let ticks='';for(let u=-30;u<=40;u+=10)ticks+=`<line x1="${X(u)}" y1="62" x2="${X(u)}" y2="70" stroke="var(--ink)"/><text x="${X(u)}" y="84" text-anchor="middle" fill="var(--ink)" font-size="11">${u}</text>`;
+ $('nlSvg').innerHTML=`<line x1="15" y1="66" x2="325" y2="66" stroke="var(--ink)" stroke-width="2"/>${ticks}<circle cx="${px}" cy="50" r="9" fill="var(--blue)"/>
+ ${Math.abs(v)>0.1?arrow(px,30,px+v*2,30,'var(--red)',4,'v',4,-4):''}${Math.abs(a)>0.1?arrow(px,110,px+a*3,110,OCH,4,'a',4,-4):''}`;
+ $('nlF').innerHTML=`<span style="color:var(--blue)">x = 6t² − t³ = ${fx(x,2)} m</span><br><span style="color:var(--red)">v = 12t − 3t² = ${fx(v,2)} m/s</span><br><span style="color:${OCH}">a = 12 − 6t = ${fx(a,2)} m/s²</span>`;
+ $('nlN').innerHTML='<b>'+spd(v,a)+'</b>';
+ ['sm00','sm01','sm10','sm11'].forEach(id=>$(id).style.background='');if(Math.abs(v)>0.05&&Math.abs(a)>0.05)$('sm'+(v>0?0:1)+(a>0?0:1)).style.background='var(--soft)';}
+$('nlT').oninput=()=>{nlRun=false;nl();};$('nlPlay').onclick=()=>{if(+$('nlT').value>=6.5)$('nlT').value=0;nlRun=true;};nl();
+TICK.push({p:1,on:()=>nlRun,f(dt){let t=+$('nlT').value+dt*(reduce?10:0.8);if(t>=6.5){t=6.5;nlRun=false;}$('nlT').value=t;nl();}});
+
+/* P2 graphs */
+function graphs(){const t=+$('grT').value;$('grTV').textContent=fx(t,2)+' s';
+ const P=[[X1,-10,35,'x (m)','var(--blue)',V1],[V1,-40,15,'v (m/s)','var(--red)',A1],[A1,-25,15,'a (m/s²)',OCH,null]],T=u=>40+u*290/6;let h='';
+ P.forEach((p,i)=>{const y0=10+i*118,H=100,Y=v=>y0+H-(v-p[1])/(p[2]-p[1])*H;let d='';for(let u=0;u<=6.001;u+=0.1)d+=(u?'L':'M')+T(u).toFixed(1)+' '+Y(p[0](u)).toFixed(1);
+  h+=`<line x1="40" y1="${Y(0)}" x2="332" y2="${Y(0)}" stroke="var(--line)"/><line x1="40" y1="${y0}" x2="40" y2="${y0+H}" stroke="var(--line)"/><text x="2" y="${y0+10}" fill="${p[4]}" font-size="11">${p[3]}</text>
+  ${[2,4,6].map(u=>`<text x="${T(u)-4}" y="${Y(0)+12}" fill="var(--ink)" font-size="10">${u}</text>`).join('')}<path d="${d}" fill="none" stroke="${p[4]}" stroke-width="2.5"/>
+  <line x1="${T(t)}" y1="${y0}" x2="${T(t)}" y2="${y0+H}" stroke="var(--ink)" stroke-dasharray="3 3"/><circle cx="${T(t)}" cy="${Y(p[0](t))}" r="5" fill="${p[4]}"/>`;
+  if(p[5]){const s=p[5](t),dx=0.6;h+=`<line x1="${T(t-dx)}" y1="${Y(p[0](t)-s*dx)}" x2="${T(t+dx)}" y2="${Y(p[0](t)+s*dx)}" stroke="var(--ink)" stroke-width="1.5"/>`;}});
+ $('grSvg').innerHTML=h;
+ $('grF').innerHTML=`t = ${fx(t,2)} s: x = ${fx(X1(t),2)} m, ${L('kecerunan x-t','x-t slope')} = v = ${fx(V1(t),2)} m/s, ${L('kecerunan v-t','v-t slope')} = a = ${fx(A1(t),2)} m/s²<br><b>${spd(V1(t),A1(t))}</b>`;}
+$('grT').oninput=graphs;graphs();
+
+/* P3 distance calculator */
+let dcK=0;const DCF=[[X1,V1,[0,4]],[X2,V2,[5]]];
+document.querySelectorAll('#dcP button').forEach(b=>b.onclick=()=>{dcK=+b.dataset.k;document.querySelectorAll('#dcP button').forEach(c=>c.setAttribute('aria-pressed',c===b));dcalc();});
+function dcalc(){let t1=+$('dc1').value,t2=+$('dc2').value;if(t1>t2)[t1,t2]=[t2,t1];$('dc1V').textContent=$('dc1').value+' s';$('dc2V').textContent=$('dc2').value+' s';
+ const [Xf,,roots]=DCF[dcK],pts=[t1,...roots.filter(r=>r>t1&&r<t2),t2],xs=pts.map(Xf);let dist=0,parts=[];
+ for(let i=1;i<pts.length;i++){const d=Math.abs(xs[i]-xs[i-1]);dist+=d;parts.push(fx(d,1));}
+ const mn=Math.min(...xs),mx=Math.max(...xs),span=Math.max(1,mx-mn),Xp=u=>30+(u-mn)/span*280;let h=`<line x1="20" y1="100" x2="320" y2="100" stroke="var(--ink)" stroke-width="2"/>`;
+ xs.forEach((x,i)=>{h+=`<circle cx="${Xp(x)}" cy="100" r="5" fill="var(--blue)"/><text x="${Xp(x)}" y="116" text-anchor="middle" fill="var(--ink)" font-size="10">${fx(x,0)}</text>`;if(i){const y=88-i*20,lx=Math.min(Xp(xs[i-1]),Xp(x));h+=arrow(Xp(xs[i-1]),y,Xp(x),y,'var(--red)',3)+`<text x="${Math.max(4,Math.min(lx,250))}" y="${y-6}" fill="var(--red)" font-size="11">t: ${pts[i-1]} → ${fx(pts[i],1)} s</text>`;}});
+ $('dcSvg').innerHTML=h;
+ $('dcF').innerHTML=`${L('Titik patah balik dalam selang','Turning points in the interval')}: ${pts.length>2?pts.slice(1,-1).map(p=>'t = '+p+' s').join(', '):L('tiada','none')}<br>${pts.map((p,i)=>`x(${fx(p,1)}) = ${fx(xs[i],2)} m`).join(', ')}<br>${L('Sesaran','Displacement')} = <span class="out">${fx(xs[xs.length-1]-xs[0],2)} m</span><br>${L('Jarak','Distance')} = ${parts.join(' + ')} = <span class="out">${fx(dist,2)} m</span>`;}
+['dc1','dc2'].forEach(i=>$(i).oninput=dcalc);dcalc();
+
+/* P4 vertical toss */
+let vt={run:false,t:0};
+function vtk(){const v0=+$('vtV').value,y0=+$('vtH').value,ta=v0/g,ym=y0+v0*v0/(2*g),tg=(v0+Math.sqrt(v0*v0+2*g*y0))/g,vg=-Math.sqrt(v0*v0+2*g*y0);return{v0,y0,ta,ym,tg,vg};}
+function vtDraw(){const k=vtk(),top=Math.max(k.ym,k.y0)+3,Y=y=>240-y/top*220,t=vt.t,y=Math.max(0,k.y0+k.v0*t-4.905*t*t);$('vtVV').textContent=k.v0+' m/s';$('vtHV').textContent=k.y0+' m';
+ let path='';for(let u=0;u<=Math.min(t,k.tg);u+=k.tg/40)path+=`<circle cx="${190}" cy="${Y(Math.max(0,k.y0+k.v0*u-4.905*u*u))-8}" r="1.8" fill="var(--line)"/>`;
+ $('vtSvg').innerHTML=`<defs><pattern id="panes" width="24" height="26" patternUnits="userSpaceOnUse"><rect width="24" height="26" fill="#94a8b4"/><rect x="3" y="3" width="18" height="18" fill="url(#meglass)"/><path d="M12 3V21M2 22H22" stroke="#d6dee4" stroke-width="2"/></pattern></defs><rect x="36" y="${Y(k.y0)}" width="110" height="${240-Y(k.y0)}" fill="url(#panes)"/><rect x="24" y="${Y(k.y0)}" width="22" height="${240-Y(k.y0)}" fill="url(#medark)"/>${ME.beam(20,Y(k.y0)-3,134,6)}<line x1="0" y1="240" x2="340" y2="240" stroke="var(--ink)" stroke-width="3"/>
+ <line x1="160" y1="${Y(k.ym)}" x2="330" y2="${Y(k.ym)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="250" y="${Y(k.ym)-4}" fill="var(--ink)" font-size="11">y<tspan font-size="8">max</tspan> = ${fx(k.ym,1)} m</text>
+ ${path}${prop('ball',182,Y(y)-16,16,16)}<text x="206" y="${Y(y)+4}" fill="var(--ink)" font-size="12">t = ${fx(Math.min(t,k.tg),2)} s</text>`;
+ $('vtF').innerHTML=`${L('Puncak','Apex')}: t = v₀/g = <span class="out">${fx(k.ta,3)} s</span>, y<sub>max</sub> = y₀ + v₀²/(2g) = <span class="out">${fx(k.ym,2)} m</span><br>${L('Ke tanah','Ground')}: t = <span class="out">${fx(k.tg,2)} s</span>, v = <span class="out">${fx(k.vg,2)} m/s</span>`;}
+['vtV','vtH'].forEach(i=>$(i).oninput=()=>{vt={run:false,t:0};vtDraw();});$('vtGo').onclick=()=>{vt={run:true,t:0};if(reduce){vt={run:false,t:vtk().tg};vtDraw();}};vtDraw();
+TICK.push({p:4,on:()=>vt.run,f(dt){vt.t+=dt;if(vt.t>=vtk().tg){vt.t=vtk().tg;vt.run=false;}vtDraw();}});
+
+/* P5 elevator */
+let el={run:false,t:0};const TM=(16+Math.sqrt(256+4*4.905*7))/(2*4.905);
+function elDraw(){const t=Math.min(el.t,TM),yB=12+18*t-4.905*t*t,yE=5+2*t,Y=y=>250-y*7.5;
+ $('elSvg').innerHTML=`${ME.shaft(10,240)}${[5,12,20,28].map(l=>`<line x1="112" y1="${Y(l)}" x2="120" y2="${Y(l)}" stroke="var(--ink)"/><text x="80" y="${Y(l)+4}" fill="var(--ink)" font-size="11">${l} m</text>`).join('')}
+ ${ME.beam(128,Y(yE),84,10,"gold")}<line x1="170" y1="10" x2="170" y2="${Y(yE)}" stroke="var(--ink)"/>
+ ${prop('ball',183,Y(yB)-14,14,14)}
+ <text x="232" y="40" fill="var(--ink)" font-size="12">t = ${fx(t,2)} s</text><text x="232" y="60" fill="var(--red)" font-size="12">y<tspan font-size="9">B</tspan> = ${fx(yB,2)} m</text><text x="232" y="80" fill="var(--blue)" font-size="12">y<tspan font-size="9">E</tspan> = ${fx(yE,2)} m</text>`;
+ $('elF').innerHTML=`v<sub>B</sub> = 18 − 9.81t = ${fx(18-9.81*t,2)} m/s, v<sub>E</sub> = 2 m/s<br>v<sub>B/E</sub> = v<sub>B</sub> − v<sub>E</sub> = <span class="out">${fx(16-9.81*t,2)} m/s</span>${el.t>=TM?`<br><b class="ok">${L('Bertemu pada t = 3.65 s, y = 12.30 m.','They meet at t = 3.65 s, y = 12.30 m.')}</b>`:''}`;}
+$('elGo').onclick=()=>{el={run:true,t:0};if(reduce){el={run:false,t:TM};elDraw();}};elDraw();
+TICK.push({p:5,on:()=>el.run,f(dt){el.t+=dt*1.2;if(el.t>=TM){el.t=TM;el.run=false;}elDraw();}});
+
+/* P6 dependent */
+let dp={run:false,t:0};
+function dpDraw(){const vA=+$('dpA').value,vD=+$('dpD').value,vB=-(vA+2*vD),t=dp.t,k=50,yA=90+vA*t*k,yD=140+vD*t*k,yB=150+vB*t*k;
+ $('dpAV').textContent=fx(vA,3)+' m/s';$('dpDV').textContent=fx(vD,3)+' m/s';
+
+  $('dpSvg').innerHTML=`${ME.beam(20,6,300,10)}<path d="M134 16V240M146 16V30M194 16V30" stroke="#91a4b6" stroke-width="5"/>
+ <path d="M134 ${yA}V30A12 12 0 0 1 158 30V${yD}a12 12 0 0 0 24 0V30a12 12 0 0 1 24 0V${yB}" stroke="var(--ink)" fill="none" stroke-width="2.5"/>
+ ${ME.wheel(146,30,12,90-yA,true)}${ME.wheel(194,30,12,yB-150,true)}
+ ${ME.box(122,yA-14,24,28)}<text x="130" y="${yA+5}" fill="#fff" font-size="12">A</text>
+ ${ME.wheel(170,yD,12,90-yA-(yD-140),true)}<line x1="170" y1="${yD+12}" x2="170" y2="240" stroke="#8a96a3" stroke-width="2"/><circle cx="170" cy="${yD}" r="6.8" fill="#1b3249"/><text x="170" y="${yD+3.6}" fill="#fff" text-anchor="middle" font-weight="bold" font-size="10">D</text>
+ ${prop("parcel",193,yB,26,26)}<text stroke="#31231a" stroke-width="3" paint-order="stroke" x="202" y="${yB+18}" fill="#fff" font-size="12">B</text>`;
+ $('dpF').innerHTML=`v<sub>B</sub> = −(v<sub>A</sub> + 2v<sub>D</sub>) = −(<span class="in">${fx(vA,3)}</span> + 2 × <span class="in">${fx(vD,3)}</span>) = <span class="out">${fx(vB,3)} m/s</span> (${vB<-0.0005?L('B naik','B rises'):vB>0.0005?L('B turun','B falls'):L('B diam','B is still')})${dp.t>0?`<br>${L('Selepas','After')} ${fx(t,1)} s: Δx<sub>B</sub> = <span class="out">${fx(vB*t,3)} m</span>`:''}`;}
+['dpA','dpD'].forEach(i=>$(i).oninput=()=>{dp={run:false,t:0};dpDraw();});$('dpGo').onclick=()=>{dp={run:true,t:0};if(reduce){dp={run:false,t:2};dpDraw();}};dpDraw();
+TICK.push({p:6,on:()=>dp.run,f(dt){dp.t+=dt;if(dp.t>=2){dp.t=2;dp.run=false;}dpDraw();}});
+
+/* P7 projectile */
+let pj={run:false,u:1};
+function pjk(){const v0=+$('pjV').value,th=+$('pjA').value,h=+$('pjH').value,vx=v0*Math.cos(rad(th)),vy=v0*Math.sin(rad(th)),tf=(vy+Math.sqrt(vy*vy+2*g*h))/g,R=vx*tf,rise=vy>0?vy*vy/(2*g):0;return{v0,th,h,vx,vy,tf,R,rise};}
+function pjDraw(){const k=pjk();$('pjVV').textContent=k.v0+' m/s';$('pjAV').textContent=k.th+'°';$('pjHV').textContent=k.h+' m';
+ const W=Math.max(k.R,1),Ht=Math.max(k.h+k.rise,1),s=Math.min(280/W,190/Ht),O=[40,15+k.rise*s],G=O[1]+k.h*s,P=t=>[O[0]+k.vx*t*s,O[1]-(k.vy*t-4.905*t*t)*s];
+ let d='';const tn=k.tf*pj.u;for(let i=0;i<=40;i++){const t=tn*i/40,p=P(t);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}
+ const e=P(tn);
+ $('pjSvg').innerHTML=`<rect y="${G}" width="340" height="16" fill="url(#megrass)"/><polygon points="0,${O[1]} ${O[0]},${O[1]} ${O[0]+6},${G} 0,${G}" fill="url(#meroad)"/><line x1="0" y1="${G}" x2="340" y2="${G}" stroke="var(--ink)" stroke-width="3"/>
+ <path transform="translate(0 -6)" d="${d}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 4"/>${prop('ball',e[0]-6,e[1]-12,12,12)}
+ <text x="${O[0]+8}" y="${G-6}" fill="var(--ink)" font-size="11">${k.h} m</text>${pj.u>=1?`<text x="${Math.min(e[0],300)-40}" y="${G-8}" fill="var(--green)" font-size="12" font-weight="600">${fx(k.R,0)} m</text>`:''}`;
+ $('pjF').innerHTML=`v<sub>x</sub> = ${fx(k.vx,1)} m/s, v<sub>y0</sub> = ${fx(k.vy,1)} m/s<br>${L('Masa penerbangan','Time of flight')} = <span class="out">${fx(k.tf,2)} s</span><br>${L('Jarak mendatar','Horizontal distance')} = <span class="out">${fx(k.R,0)} m</span><br>${L('Ketinggian maksimum dari tanah','Greatest elevation above ground')} = <span class="out">${fx(k.h+k.rise,0)} m</span>`;}
+['pjV','pjA','pjH'].forEach(i=>$(i).oninput=()=>{pj={run:false,u:1};pjDraw();});$('pjGo').onclick=()=>{pj={run:!reduce,u:reduce?1:0};pjDraw();};pjDraw();
+TICK.push({p:7,on:()=>pj.run,f(dt){pj.u+=dt/2.5;if(pj.u>=1){pj.u=1;pj.run=false;}pjDraw();}});
+
+/* ===== templates (5 marks each) ===== */
+const tolV=a=>Math.max(0.01*Math.abs(a),0.02);
+const TPL=[
+{p:1,n:L('Halaju dan pecutan daripada x(t)','Velocity and acceleration from x(t)'),f(){const p=pick([1,2]),q=pick([-6,-3,2,4]),r=pick([-9,5,8,0]),s=pick([0,10,20]),t=pick([1,2,3]),v=3*p*t*t+2*q*t+r,a=6*p*t+2*q;
+ const xs=`${p===1?'':p}t³ ${q<0?'−':'+'} ${Math.abs(q)}t² ${r<0?'−':'+'} ${Math.abs(r)}t + ${s}`;
+ return{q:L(`Kedudukan zarah diberi oleh x = ${xs} (x dalam m, t dalam s). Cari halaju dan pecutan pada t = ${t} s.`,`A particle's position is x = ${xs} (x in m, t in s). Find the velocity and acceleration at t = ${t} s.`),
+ steps:[{lab:'v',u:'m/s',ans:v,marks:2,tol:tolV(v),mis:[[p*t**3+q*t*t+r*t+s,L('Itu kedudukan x. Bezakan dahulu: v = dx/dt.','That is position x. Differentiate first: v = dx/dt.')]]},{lab:'a',ans:a,marks:2,tol:tolV(a),mis:[[v,L('Itu halaju. Bezakan sekali lagi: a = dv/dt.','That is velocity. Differentiate again: a = dv/dt.')]]}],unit:{dim:'ms2',marks:1},
+ hint:L('v = dx/dt, a = dv/dt. Turunkan kuasa dan darab dengan pekali.','v = dx/dt, a = dv/dt. Bring the power down and multiply.'),
+ sol:[`v = ${3*p}t² ${2*q<0?'−':'+'} ${Math.abs(2*q)}t ${r<0?'−':'+'} ${Math.abs(r)} → v(${t}) = ${fx(v,2)} m/s`,`a = ${6*p}t ${2*q<0?'−':'+'} ${Math.abs(2*q)} → a(${t}) = <span class="out">${fx(a,2)} m/s²</span>`]};}},
+{p:3,n:L('Masa v = 0 dan kedudukan','Time when v = 0 and position'),f(){const t1=pick([3,4,5,6]),r=pick([10,20,40]),p=1.5*(t1-1),q=3*t1,X=t=>t**3-p*t*t-q*t+r,x1=X(t1);
+ return{q:L(`Zarah bergerak mengikut x = t³ − ${p}t² − ${q}t + ${r}. Cari masa apabila halaju sifar dan kedudukan pada masa itu.`,`A particle moves with x = t³ − ${p}t² − ${q}t + ${r}. Find the time when the velocity is zero and the position at that time.`),
+ steps:[{lab:'t',u:'s',ans:t1,marks:2,mis:[[-1,L('Tolak masa negatif.','Reject the negative time.')]]},{lab:'x',ans:x1,marks:2,tol:tolV(x1),mis:[[r,L('Itu kedudukan awal (t = 0). Gantikan t yang anda dapati.','That is the initial position (t = 0). Substitute the t you found.')]]}],unit:{dim:'m',marks:1},
+ hint:L('v = 3t² − 2pt − q = 0, faktorkan, ambil punca positif, kemudian gantikan ke dalam x.','v = 3t² − 2pt − q = 0, factorise, take the positive root, then substitute into x.'),
+ sol:[`v = 3t² − ${2*p}t − ${q} = 3(t − ${t1})(t + 1) = 0 → t = ${t1} s`,`x(${t1}) = <span class="out">${fx(x1,2)} m</span>`]};}},
+{p:4,n:L('Puncak dan masa jatuh','Apex and fall time'),f(){const v0=pick([8,10,12,15]),y0=pick([10,15,20,25]),ta=v0/g,ym=y0+v0*v0/(2*g),tg=(v0+Math.sqrt(v0*v0+2*g*y0))/g;
+ return{q:L(`Bola dilambung tegak ke atas dengan ${v0} m/s dari tingkap ${y0} m di atas tanah. Cari masa ke puncak, ketinggian maksimum, dan masa bola sampai ke tanah.`,`A ball is tossed straight up at ${v0} m/s from a window ${y0} m above the ground. Find the time to the apex, the maximum height, and the time for the ball to reach the ground.`),
+ steps:[{lab:L('t ke puncak','t to apex'),u:'s',ans:ta,marks:1,mis:[[v0*g,L('t = v₀ / g.','t = v₀ / g.')]]},{lab:'y<sub>max</sub>',u:'m',ans:ym,marks:2,mis:[[v0*v0/(2*g),L('Itu ketinggian di atas tingkap. Tambah y₀.','That is the height above the window. Add y₀.')]]},{lab:L('t ke tanah','t to ground'),ans:tg,marks:1,mis:[[2*ta,L('2t<sub>puncak</sub> hanya membawa bola kembali ke aras tingkap. Selesaikan y = 0.','2t<sub>apex</sub> only brings the ball back to window level. Solve y = 0.')]]}],unit:{dim:'s',marks:1},
+ hint:L('Puncak: v = 0. Tanah: y₀ + v₀t − 4.905t² = 0, ambil punca positif.','Apex: v = 0. Ground: y₀ + v₀t − 4.905t² = 0, take the positive root.'),
+ sol:[`t = ${v0}/9.81 = ${fx(ta,3)} s`,`y<sub>max</sub> = ${y0} + ${v0}²/19.62 = ${fx(ym,2)} m`,`${y0} + ${v0}t − 4.905t² = 0 → <span class="out">t = ${fx(tg,2)} s</span>`]};}},
+{p:4,n:L('Halaju hentaman','Impact velocity'),f(){const v0=pick([5,8,10,12]),y0=pick([15,20,30,40]),tg=(v0+Math.sqrt(v0*v0+2*g*y0))/g,vg=v0-g*tg;
+ return{q:L(`Batu dilontar tegak ke atas dengan ${v0} m/s dari bumbung ${y0} m tinggi. Ambil ke atas positif. Cari masa batu sampai ke tanah dan halajunya ketika itu.`,`A stone is thrown straight up at ${v0} m/s from a roof ${y0} m high. Take upward as positive. Find the time for the stone to reach the ground and its velocity then.`),
+ steps:[{lab:'t',u:'s',ans:tg,marks:2},{lab:'v',ans:vg,marks:2,tol:tolV(vg),mis:[[-vg,L('Bola bergerak ke bawah, jadi v negatif.','The ball moves downward, so v is negative.')],[-Math.sqrt(2*g*y0),L('Halaju awal ke atas juga perlu diambil kira: v² = v₀² + 2g·y₀.','The initial upward velocity also counts: v² = v₀² + 2g·y₀.')]]}],unit:{dim:'ms',marks:1},
+ hint:L('y = 0: y₀ + v₀t − 4.905t² = 0. Kemudian v = v₀ − 9.81t.','y = 0: y₀ + v₀t − 4.905t² = 0. Then v = v₀ − 9.81t.'),
+ sol:[`${y0} + ${v0}t − 4.905t² = 0 → t = ${fx(tg,2)} s`,`v = ${v0} − 9.81(${fx(tg,2)}) = <span class="out">${fx(vg,2)} m/s</span>`]};}},
+{p:4,n:L('Kereta memecut (km/j)','Car accelerating (km/h)'),f(){const v0k=pick([36,54,72]),v1k=v0k+pick([18,36]),s=pick([50,100,150]),v0=v0k/3.6,v1=v1k/3.6,a=(v1*v1-v0*v0)/(2*s),t=(v1-v0)/a;
+ return{q:L(`Sebuah kereta memecut secara seragam dari ${v0k} km/j ke ${v1k} km/j dalam jarak ${s} m di lebuh raya. Cari halaju awal dalam m/s, pecutan, dan masa yang diambil.`,`A car accelerates uniformly from ${v0k} km/h to ${v1k} km/h over ${s} m on a highway. Find the initial velocity in m/s, the acceleration, and the time taken.`),
+ steps:[{lab:'v₀',u:'m/s',ans:v0,marks:1,mis:[[v0k,L('Tukar km/j ke m/s: bahagi 3.6.','Convert km/h to m/s: divide by 3.6.')]]},{lab:'a',u:'m/s²',ans:a,marks:2,mis:[[(v1k*v1k-v0k*v0k)/(2*s),L('Tukar kedua-dua halaju ke m/s dahulu.','Convert both velocities to m/s first.')]]},{lab:'t',ans:t,marks:1}],unit:{dim:'s',marks:1},
+ hint:L('v² = v₀² + 2as, kemudian v = v₀ + at.','v² = v₀² + 2as, then v = v₀ + at.'),
+ sol:[`v₀ = ${v0k}/3.6 = ${fx(v0,2)} m/s, v = ${v1k}/3.6 = ${fx(v1,2)} m/s`,`a = (${fx(v1,2)}² − ${fx(v0,2)}²)/(2 × ${s}) = ${fx(a,3)} m/s²`,`t = (${fx(v1,2)} − ${fx(v0,2)})/${fx(a,3)} = <span class="out">${fx(t,2)} s</span>`]};}},
+{p:7,n:L('Jarak peluru dari tebing','Projectile range from a cliff'),f(){const v0=pick([20,30,40,50]),th=pick([20,30,40,45]),h=pick([20,40,60,80]),vx=v0*Math.cos(rad(th)),vy=v0*Math.sin(rad(th)),tf=(vy+Math.sqrt(vy*vy+2*g*h))/g,R=vx*tf;
+ return{q:L(`Peluru ditembak dari tebing ${h} m dengan ${v0} m/s pada ${th}° di atas ufuk. Cari v<sub>x</sub>, masa penerbangan dan jarak mendatar ke titik hentaman.`,`A projectile is fired from a ${h} m cliff at ${v0} m/s, ${th}° above the horizontal. Find v<sub>x</sub>, the time of flight and the horizontal distance to impact.`),
+ steps:[{lab:'v<sub>x</sub>',u:'m/s',ans:vx,marks:1,mis:[[vy,L('v<sub>x</sub> = v₀ kos θ.','v<sub>x</sub> = v₀ cos θ.')]]},{lab:'t',u:'s',ans:tf,marks:2,mis:[[2*vy/g,L('Itu masa untuk kembali ke aras tebing. Peluru jatuh lagi ' + h + ' m.','That is the time to return to cliff level. The projectile falls another ' + h + ' m.')]]},{lab:'x',ans:R,marks:1,tol:Math.max(0.01*R,1)}],unit:{dim:'m',marks:1},
+ hint:L('Menegak: −h = v₀ sin θ·t − 4.905t². Mendatar: x = v<sub>x</sub>t.','Vertical: −h = v₀ sin θ·t − 4.905t². Horizontal: x = v<sub>x</sub>t.'),
+ sol:[`v<sub>x</sub> = ${v0} cos ${th}° = ${fx(vx,2)} m/s, v<sub>y0</sub> = ${fx(vy,2)} m/s`,`−${h} = ${fx(vy,2)}t − 4.905t² → t = ${fx(tf,2)} s`,`x = ${fx(vx,2)} × ${fx(tf,2)} = <span class="out">${fx(R,1)} m</span>`]};}},
+{p:7,n:L('Ketinggian maksimum peluru','Projectile maximum height'),f(){const v0=pick([20,30,40,60]),th=pick([30,40,45,60]),h=pick([0,20,50,100]),vy=v0*Math.sin(rad(th)),rise=vy*vy/(2*g);
+ return{q:L(`Peluru ditembak dari ketinggian ${h} m dengan ${v0} m/s pada ${th}°. Cari v<sub>y0</sub>, kenaikan di atas titik tembakan, dan ketinggian maksimum dari tanah.`,`A projectile is fired from a height of ${h} m at ${v0} m/s and ${th}°. Find v<sub>y0</sub>, the rise above the launch point, and the greatest height above the ground.`),
+ steps:[{lab:'v<sub>y0</sub>',u:'m/s',ans:vy,marks:1,mis:[[v0*Math.cos(rad(th)),L('v<sub>y0</sub> = v₀ sin θ.','v<sub>y0</sub> = v₀ sin θ.')]]},{lab:L('Kenaikan','Rise'),u:'m',ans:rise,marks:2,mis:[[v0*v0/(2*g),L('Guna v<sub>y0</sub>, bukan v₀: y = v<sub>y0</sub>²/(2g).','Use v<sub>y0</sub>, not v₀: y = v<sub>y0</sub>²/(2g).')]]},{lab:L('Tinggi dari tanah','Height above ground'),ans:h+rise,marks:1,mis:[[rise,L('Tambah ketinggian tebing.','Add the cliff height.')]]}],unit:{dim:'m',marks:1},
+ hint:L('Di puncak v<sub>y</sub> = 0: 0 = v<sub>y0</sub>² − 2g·y.','At the apex v<sub>y</sub> = 0: 0 = v<sub>y0</sub>² − 2g·y.'),
+ sol:[`v<sub>y0</sub> = ${v0} sin ${th}° = ${fx(vy,2)} m/s`,`y = ${fx(vy,2)}²/19.62 = ${fx(rise,2)} m`,`${L('Tinggi','Height')} = ${h} + ${fx(rise,2)} = <span class="out">${fx(h+rise,2)} m</span>`]};}},
+{p:6,n:L('Gerakan bersandar','Dependent motion'),f(){const vA=pick([0.2,0.3,0.4]),vD=pick([0.05,0.075,0.1]),aA=pick([0.1,0.15,0.225]),vB=-(vA+2*vD),aB=-aA;
+ return{q:L(`Dalam sistem takal dengan x<sub>A</sub> + 2x<sub>D</sub> + x<sub>B</sub> = pemalar (ke bawah positif), kolar A turun pada ${vA} m/s dengan pecutan ${aA} m/s², dan takal D turun pada halaju malar ${vD} m/s. Cari halaju dan pecutan blok B.`,`In a pulley system with x<sub>A</sub> + 2x<sub>D</sub> + x<sub>B</sub> = constant (downward positive), collar A moves down at ${vA} m/s with acceleration ${aA} m/s², and pulley D moves down at a constant ${vD} m/s. Find the velocity and acceleration of block B.`),
+ steps:[{lab:'v<sub>B</sub>',u:'m/s',ans:vB,marks:2,tol:0.005,mis:[[-(vA+vD),L('D mempunyai pekali 2: v<sub>B</sub> = −(v<sub>A</sub> + 2v<sub>D</sub>).','D has a coefficient of 2: v<sub>B</sub> = −(v<sub>A</sub> + 2v<sub>D</sub>).')]]},{lab:'a<sub>B</sub>',ans:aB,marks:2,tol:0.005,mis:[[-(aA+2*vD),L('D bergerak pada halaju malar, jadi a<sub>D</sub> = 0.','D moves at constant velocity, so a<sub>D</sub> = 0.')]]}],unit:{dim:'ms2',marks:1},
+ hint:L('Bezakan: v<sub>A</sub> + 2v<sub>D</sub> + v<sub>B</sub> = 0, a<sub>A</sub> + 2a<sub>D</sub> + a<sub>B</sub> = 0.','Differentiate: v<sub>A</sub> + 2v<sub>D</sub> + v<sub>B</sub> = 0, a<sub>A</sub> + 2a<sub>D</sub> + a<sub>B</sub> = 0.'),
+ sol:[`v<sub>B</sub> = −(${vA} + 2 × ${vD}) = ${fx(vB,3)} m/s (${L('ke atas','upward')})`,`a<sub>B</sub> = −(${aA} + 0) = <span class="out">${fx(aB,3)} m/s²</span> (${L('ke atas','upward')})`]};}},
+{p:7,n:L('Peluru mendatar (dron)','Horizontal projectile (drone)'),f(){const h=pick([20,30,45,60]),v=pick([5,8,10,12]),t=Math.sqrt(2*h/g),d=v*t;
+ return{q:L(`Dron terbang mendatar pada ${v} m/s, ${h} m di atas tanah, dan melepaskan bungkusan. Cari masa bungkusan jatuh dan jarak mendatar yang dilaluinya.`,`A drone flies horizontally at ${v} m/s, ${h} m above the ground, and releases a parcel. Find the fall time and the horizontal distance the parcel travels.`),
+ steps:[{lab:'t',u:'s',ans:t,marks:2,mis:[[h/v,L('Masa jatuh hanya bergantung pada ketinggian: h = ½gt².','The fall time depends only on the height: h = ½gt².')],[2*h/g,L('Ambil punca kuasa dua: t = √(2h/g).','Take the square root: t = √(2h/g).')]]},{lab:'d',ans:d,marks:2}],unit:{dim:'m',marks:1},
+ hint:L('Menegak: h = ½gt² (v<sub>y0</sub> = 0). Mendatar: d = vt.','Vertical: h = ½gt² (v<sub>y0</sub> = 0). Horizontal: d = vt.'),
+ sol:[`t = √(2 × ${h} / 9.81) = ${fx(t,3)} s`,`d = ${v} × ${fx(t,3)} = <span class="out">${fx(d,2)} m</span>`]};}}
+];
+
+/* ===== missions ===== */
+let M1a=7;
+function m1Draw(){const vk=+$('m1V').value,v=vk/3.6,dr=v*1,db=v*v/(2*M1a),tot=dr+db,s=300/60,x0=20,X=d=>x0+Math.min(d,60)*s,stop=tot<=30;$('m1VV').textContent=vk+' km/j · '+fx(v,1)+' m/s';
+ $('m1Svg').innerHTML=`<rect x="0" y="40" width="340" height="50" fill="url(#meroad)"/>${[0,1,2,3,4,5].map(k=>`<rect x="${X(30)+2}" y="${44+k*8}" width="16" height="5" fill="#fff" opacity=".7"/>`).join('')}<text x="${X(30)-6}" y="34" fill="var(--red)" font-size="12">30 m</text>
+ <rect x="${X(0)}" y="96" width="${X(dr)-X(0)}" height="10" fill="var(--blue)"/><rect x="${X(dr)}" y="96" width="${X(tot)-X(dr)}" height="10" fill="var(--red)"/>
+ <g transform="translate(${X(tot)} 0)"><ellipse cx="-24" cy="82" rx="24" ry="2" fill="#101827" opacity=".4"/>${prop('car',-48,64,48,18)}<path d="M0 56V88" stroke="${stop?'#50f7b8':'#ff6857'}" stroke-width="2.5"/></g>
+ <text x="${X(0)}" y="118" fill="var(--blue)" font-size="11">${L('tindak balas','reaction')}</text>${tot>60?`<text x="250" y="30" fill="var(--red)" font-size="12">&gt; 60 m</text>`:''}`;
+ $('m1F').innerHTML=`${L('Jarak tindak balas','Reaction distance')} = v × 1.0 = <span class="out">${fx(dr,1)} m</span><br>${L('Jarak brek','Braking distance')} = v²/(2a) = <span class="out">${fx(db,1)} m</span><br>${L('Jarak berhenti','Stopping distance')} = <span class="out">${fx(tot,1)} m</span>`;
+ $('m1N').innerHTML=stop?`<b class="ok">${L('Berhenti sebelum lintasan 30 m.','Stops before the crossing at 30 m.')}</b>`:`<b class="no">${L('Melepasi lintasan! Kurangkan laju.','Passes the crossing! Slow down.')}</b>`;}
+$('m1V').oninput=m1Draw;document.querySelectorAll('#m1R button').forEach(b=>b.onclick=()=>{M1a=+b.dataset.a;document.querySelectorAll('#m1R button').forEach(c=>c.setAttribute('aria-pressed',c===b));m1Draw();});
+function newM1(){const vk=pick([40,50,60,70]),a=pick([7,4]),v=vk/3.6,dr=v,db=v*v/(2*a);
+ SQ($('m1Q'),{q:L(`Kereta bergerak pada ${vk} km/j. Masa tindak balas pemandu 1.0 s dan nyahpecutan brek ${a} m/s². Cari halaju dalam m/s, jarak tindak balas, jarak brek dan jumlah jarak berhenti.`,`A car travels at ${vk} km/h. The driver's reaction time is 1.0 s and the braking deceleration is ${a} m/s². Find the speed in m/s, the reaction distance, the braking distance and the total stopping distance.`),
+  steps:[{lab:'v',u:'m/s',ans:v,marks:1,mis:[[vk,L('Bahagi 3.6 untuk m/s.','Divide by 3.6 for m/s.')]]},{lab:L('Jarak tindak balas','Reaction distance'),u:'m',ans:dr,marks:1},{lab:L('Jarak brek','Braking distance'),u:'m',ans:db,marks:1,mis:[[v*v/a,L('Jarak brek = v²/(2a). Jangan lupa faktor 2.','Braking distance = v²/(2a). Do not forget the factor 2.')]]},{lab:L('Jumlah jarak berhenti','Total stopping distance'),ans:dr+db,marks:1,mis:[[db,L('Tambah jarak tindak balas.','Add the reaction distance.')]]}],unit:{dim:'m',marks:1},
+  hint:L('Tindak balas: d = vt. Brek: 0 = v² − 2as.','Reaction: d = vt. Braking: 0 = v² − 2as.'),sol:[`v = ${vk}/3.6 = ${fx(v,2)} m/s`,`d<sub>r</sub> = ${fx(v,2)} × 1.0 = ${fx(dr,2)} m`,`d<sub>b</sub> = ${fx(v,2)}²/(2 × ${a}) = ${fx(db,2)} m`,`${L('Jumlah','Total')} = <span class="out">${fx(dr+db,2)} m</span>`]},'practice');m1Draw();}
+let M2={},m2u=0,m2run=false;
+function m2Draw(){const k=M2,s=Math.min(250/(k.d*2+10),6),T=[300,180],rel=k.pick!=null?k.pick:k.d,Rx=T[0]-rel*s,land=Rx+k.d*s,Y0=30,Yg=180;
+ let path='';if(k.pick!=null){for(let i=0;i<=30;i++){const u=Math.min(m2u,1)*i/30,x=Rx+k.d*s*u,y=Y0+(Yg-Y0)*u*u;path+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}}
+ const u=Math.min(m2u,1),px=Rx+k.d*s*u,py=Y0+(Yg-Y0)*u*u;
+ $('m2Svg').innerHTML=`<line x1="0" y1="${Yg+6}" x2="340" y2="${Yg+6}" stroke="var(--ink)" stroke-width="3"/><circle cx="${T[0]}" cy="${Yg}" r="10" fill="none" stroke="var(--red)" stroke-width="3"/><circle cx="${T[0]}" cy="${Yg}" r="3" fill="var(--red)"/>
+ ${prop('drone',px-29,Y0-26,58,21)}
+ <path d="${path}" fill="none" stroke="var(--blue)" stroke-dasharray="4 4"/>${k.pick!=null?`${prop('parcel',px-7,py-6,14,12 )}`:''}
+ <text x="8" y="52" fill="var(--ink)" font-size="12">h = ${k.h} m, v = ${k.v} m/s</text>`;}
+function newM2(){const h=pick([20,30,45,60]),v=pick([5,8,10,12]),t=Math.sqrt(2*h/g),d=v*t;M2={h,v,t,d,pick:null};m2u=0;$('m2R').innerHTML='';
+ const opts=shuf([0,Math.round(d),Math.round(d*1.8)]);$('m2D').innerHTML=opts.map(o=>`<button data-v="${o}" aria-pressed="false">${o} m</button>`).join('');
+ $('m2D').querySelectorAll('button').forEach(b=>b.onclick=()=>{M2.pick=+b.dataset.v;m2u=0;$('m2D').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));m2Draw();});
+ SQ($('m2Q'),TPL[8].f(),'practice');const sp=$('m2Q').__spec;
+ SQ($('m2Q'),{...sp,q:L(`Dron terbang mendatar pada ${v} m/s, ${h} m di atas tanah. Cari masa bungkusan jatuh dan jarak mendatar yang dilaluinya selepas dilepaskan.`,`The drone flies horizontally at ${v} m/s, ${h} m above the ground. Find the parcel's fall time and the horizontal distance it travels after release.`),steps:[{...sp.steps[0],ans:t},{...sp.steps[1],ans:d}],sol:[`t = √(2 × ${h} / 9.81) = ${fx(t,3)} s`,`d = ${v} × ${fx(t,3)} = <span class="out">${fx(d,2)} m</span>`]},'practice');
+ m2Draw();}
+$('m2New').onclick=newM2;
+$('m2Go').onclick=()=>{if(M2.pick==null){$('m2R').innerHTML=`<div class="box">${L('Pilih jarak dahulu.','Choose a distance first.')}</div>`;return;}m2u=0;m2run=true;const miss=M2.pick-M2.d,ok=Math.abs(miss)<1;
+ $('m2R').innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?L('Tepat ke sasaran!','Right on target!'):L('Tersasar.','Missed.')}</b> ${L(`Bungkusan bergerak ${fx(M2.d,1)} m ke hadapan semasa jatuh selama ${fx(M2.t,2)} s.`,`The parcel moves ${fx(M2.d,1)} m forward while falling for ${fx(M2.t,2)} s.`)} ${ok?'':L(`Ia mendarat ${fx(Math.abs(miss),1)} m ${miss>0?'sebelum':'selepas'} sasaran.`,`It lands ${fx(Math.abs(miss),1)} m ${miss>0?'short of':'past'} the target.`)} ${M2.pick===0?L('Melepaskan tepat di atas sasaran ialah kesilapan biasa: bungkusan masih bergerak ke hadapan.','Releasing right above the target is a common mistake: the parcel keeps moving forward.'):''}</div>`;};
+TICK.push({p:8,on:()=>m2run,f(dt){m2u+=dt/Math.max(1,M2.t)*1.2;if(m2u>=1||reduce){m2u=1;m2run=false;}m2Draw();}});
+let M3={},m3y=0,m3run=false;const WS=[0.3,0.5,0.8,1.2];
+function m3Draw(){const k=M3,top=30,base=200,y=base-m3y*(116/k.H);
+  $('m3Svg').innerHTML=`${ME.beam(20,8,300,10)}${prop("winch",193,184,88,36)}<text x="224" y="177" fill="var(--ink)" font-size="12">${Ls("Win","Winch")}</text>
+ <path d="M138 18V${y-24}a12 12 0 0 0 24 0V30a12 12 0 0 1 24 0V201M150 ${y-24}v16M174 18V30" fill="none" stroke="var(--ink)" stroke-width="2.6"/>${ME.wheel(174,30,12,2*(base-y),true)}${ME.wheel(198,201,12,-2*(base-y),true)}
+ ${ME.wheel(150,y-24,12,y-base,true)}${prop('crate',128,y-10,44,30 )}<line x1="0" y1="${base+20}" x2="296" y2="${base+20}" stroke="var(--ink)" stroke-width="2"/>
+ <text x="20" y="40" fill="var(--ink)" font-size="12">H = ${k.H} m, T = ${k.T} s</text>`;}
+function newM3(){const H=pick([6,8,10,12]),T=pick([20,25,30,40]),vB=H/T,vw=2*H/T;M3={H,T,vB,vw,pick:null,best:WS.find(w=>w>=vw-1e-9)};m3y=0;m3Draw();$('m3R').innerHTML='';
+ $('m3D').innerHTML=WS.map(w=>`<button data-v="${w}" aria-pressed="false">${w} m/s</button>`).join('');
+ $('m3D').querySelectorAll('button').forEach(b=>b.onclick=()=>{M3.pick=+b.dataset.v;$('m3D').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));});
+ SQ($('m3Q'),{q:L(`Beban mesti diangkat ${H} m dalam ${T} s menggunakan takal bergerak (2 bahagian kabel). Cari halaju naik beban yang diperlukan dan kelajuan win yang diperlukan.`,`A load must be raised ${H} m in ${T} s using a moving pulley (2 cable parts). Find the required rising speed of the load and the required winch speed.`),
+  steps:[{lab:'v<sub>B</sub>',u:'m/s',ans:vB,marks:2,tol:0.005},{lab:'v<sub>w</sub>',ans:vw,marks:2,tol:0.005,mis:[[vB,L('Win menarik dua kali panjang kabel: v<sub>w</sub> = 2v<sub>B</sub>.','The winch pulls twice the cable length: v<sub>w</sub> = 2v<sub>B</sub>.')],[vB/2,L('Terbalik. v<sub>w</sub> = 2v<sub>B</sub>, bukan v<sub>B</sub>/2.','Reversed. v<sub>w</sub> = 2v<sub>B</sub>, not v<sub>B</sub>/2.')]]}],unit:{dim:'ms',marks:1},
+  hint:L('Kekangan: 2y<sub>B</sub> + x<sub>w</sub> = pemalar, jadi v<sub>w</sub> = 2v<sub>B</sub>.','Constraint: 2y<sub>B</sub> + x<sub>w</sub> = constant, so v<sub>w</sub> = 2v<sub>B</sub>.'),sol:[`v<sub>B</sub> = ${H}/${T} = ${fx(vB,3)} m/s`,`v<sub>w</sub> = 2 × ${fx(vB,3)} = <span class="out">${fx(vw,3)} m/s</span>`]},'practice');}
+$('m3New').onclick=newM3;
+$('m3Go').onclick=()=>{if(!M3.pick){$('m3R').innerHTML=`<div class="box">${L('Pilih kelajuan dahulu.','Choose a speed first.')}</div>`;return;}const tt=2*M3.H/M3.pick,ok=M3.pick===M3.best,late=tt>M3.T+1e-9;m3y=0;m3run=true;
+ $('m3R').innerHTML=`<div class="box"><b class="${ok?'ok':late?'no':'ok'}">${ok?L('Pilihan terbaik!','Best choice!'):late?L('Terlambat.','Too slow.'):L('Cukup, tetapi lebih laju daripada perlu.','Enough, but faster than needed.')}</b> ${L(`Beban naik pada ${fx(M3.pick/2,2)} m/s dan mengambil ${fx(tt,1)} s (had ${M3.T} s).`,`The load rises at ${fx(M3.pick/2,2)} m/s and takes ${fx(tt,1)} s (limit ${M3.T} s).`)} ${!ok&&!late?L('Kelajuan lebih tinggi mengurangkan kawalan beban. Pilih tetapan terendah yang memenuhi masa.','A higher speed reduces control of the load. Choose the lowest setting that meets the time.'):''}</div>`;};
+TICK.push({p:8,on:()=>m3run,f(dt){m3y+=dt*M3.H/3;if(m3y>=M3.H||reduce){m3y=M3.H;m3run=false;}m3Draw();}});
+newM1();newM2();newM3();
+
+/* ===== concept practice ===== */
+const tB=(18-2+Math.sqrt(16*16+4*4.905*7))/(2*4.905),pv=180*Math.cos(rad(30)),pt=(90+Math.sqrt(8100+2*g*150))/g;
+const CP=[
+{mc:1,q:L('Kinematik mengkaji:','Kinematics studies:'),o:[[L('geometri gerakan tanpa merujuk daya','the geometry of motion without referring to forces'),1,L('Betul. Kinetik pula mengkaji punca gerakan.','Right. Kinetics studies the cause of motion.')],[L('daya yang menyebabkan gerakan','the forces causing motion'),0,L('Itu kinetik.','That is kinetics.')],[L('jasad yang diam','bodies at rest'),0,L('Itu statik.','That is statics.')],[L('tenaga haba','heat energy'),0,L('Itu termodinamik.','That is thermodynamics.')]]},
+{q:L('Contoh slaid: x = 6t² − t³. Cari x, v dan a pada t = 2 s.','Slide example: x = 6t² − t³. Find x, v and a at t = 2 s.'),steps:[{lab:'x',u:'m',ans:16,marks:1},{lab:'v',u:'m/s',ans:12,marks:2,mis:[[16,L('Itu x. v = 12t − 3t².','That is x. v = 12t − 3t².')]]},{lab:'a',ans:0,marks:1,tol:0.05}],unit:{dim:'ms2',marks:1},sol:['x = 6(4) − 8 = 16 m','v = 12(2) − 3(4) = 12 m/s','a = 12 − 6(2) = <span class="out">0</span>']},
+{mc:1,q:L('Zarah mempunyai v = −20 m/s dan a = −8 m/s². Zarah itu:','A particle has v = −20 m/s and a = −8 m/s². The particle is:'),o:[[L('laju bertambah','speeding up'),1,L('Betul. v dan a sama tanda.','Right. v and a have the same sign.')],[L('laju berkurang','slowing down'),0,L('Pecutan negatif tidak semestinya perlahan. Lihat tanda v juga.','Negative acceleration does not always mean slowing. Check the sign of v too.')],[L('diam','at rest'),0,L('v ≠ 0.','v ≠ 0.')],[L('halaju malar','at constant velocity'),0,L('a ≠ 0.','a ≠ 0.')]]},
+{q:L('Contoh slaid: x = 6t² − t³ dari t = 0 hingga 6 s. Cari sesaran dan jumlah jarak.','Slide example: x = 6t² − t³ from t = 0 to 6 s. Find the displacement and the total distance.'),steps:[{lab:L('Sesaran','Displacement'),u:'m',ans:0,marks:2,tol:0.05},{lab:L('Jarak','Distance'),ans:64,marks:2,mis:[[0,L('Zarah berpatah balik pada t = 4 s (x = 32 m). Jarak = 32 + 32.','The particle turns back at t = 4 s (x = 32 m). Distance = 32 + 32.')],[32,L('Tambah perjalanan balik dari 32 m ke 0.','Add the return trip from 32 m to 0.')]]}],unit:{dim:'m',marks:1},sol:['x(0) = 0, x(4) = 32, x(6) = 0','Δx = 0','<span class="out">d = 32 + 32 = 64 m</span>']},
+{q:L('Contoh slaid: x = t³ − 6t² − 15t + 40. Cari masa v = 0, kedudukan ketika itu, dan sesaran dari t = 0.','Slide example: x = t³ − 6t² − 15t + 40. Find the time when v = 0, the position then, and the displacement from t = 0.'),steps:[{lab:'t',u:'s',ans:5,marks:2},{lab:'x₅',u:'m',ans:-60,marks:1},{lab:'Δx',ans:-100,marks:1,mis:[[-60,L('Sesaran = x₅ − x₀ = −60 − 40.','Displacement = x₅ − x₀ = −60 − 40.')]]}],unit:{dim:'m',marks:1},sol:['3t² − 12t − 15 = 0 → t = 5 s','x₅ = −60 m','Δx = −60 − 40 = <span class="out">−100 m</span>']},
+{q:L('Contoh slaid yang sama: cari pecutan pada t = 5 s dan jarak dari t = 4 hingga 6 s.','Same slide example: find the acceleration at t = 5 s and the distance from t = 4 to 6 s.'),steps:[{lab:'a₅',u:'m/s²',ans:18,marks:2},{lab:L('Jarak','Distance'),ans:18,marks:2,mis:[[2,L('Itu sesaran. Zarah berpatah balik pada t = 5 s: 8 + 10.','That is displacement. The particle turns back at t = 5 s: 8 + 10.')]]}],unit:{dim:'m',marks:1},sol:['a₅ = 6(5) − 12 = 18 m/s²','x₄ = −52, x₅ = −60, x₆ = −50','d = 8 + 10 = <span class="out">18 m</span>']},
+{q:L('Contoh slaid: bola dilambung 10 m/s dari 20 m. Cari t ke puncak, y<sub>max</sub>, t ke tanah dan halaju hentaman.','Slide example: ball tossed at 10 m/s from 20 m. Find t to the apex, y<sub>max</sub>, t to the ground and the impact velocity.'),steps:[{lab:L('t puncak','t apex'),u:'s',ans:10/g,marks:1},{lab:'y<sub>max</sub>',u:'m',ans:20+100/(2*g),marks:1},{lab:L('t tanah','t ground'),u:'s',ans:(10+Math.sqrt(100+2*g*20))/g,marks:1},{lab:'v',ans:10-g*(10+Math.sqrt(100+2*g*20))/g,marks:1,mis:[[22.2,L('Bola bergerak ke bawah: v negatif.','The ball moves down: v is negative.')]]}],unit:{dim:'ms',marks:1},sol:['t = 1.019 s','y<sub>max</sub> = 25.1 m','t = 3.28 s','v = <span class="out">−22.2 m/s</span>']},
+{q:L('Contoh slaid: bola 18 m/s dari 12 m dan lif 2 m/s dari 5 m. Cari masa bertemu, aras bertemu, dan halaju relatif bola terhadap lif.','Slide example: a ball at 18 m/s from 12 m and a lift at 2 m/s from 5 m. Find the meeting time, the meeting level, and the relative velocity of the ball to the lift.'),steps:[{lab:'t',u:'s',ans:tB,marks:2},{lab:'y',u:'m',ans:5+2*tB,marks:1},{lab:'v<sub>B/E</sub>',ans:16-g*tB,marks:1,mis:[[18-g*tB,L('Tolak halaju lif: v<sub>B/E</sub> = v<sub>B</sub> − v<sub>E</sub>.','Subtract the lift\'s velocity: v<sub>B/E</sub> = v<sub>B</sub> − v<sub>E</sub>.')]]}],unit:{dim:'ms',marks:1},sol:['5 + 2t = 12 + 18t − 4.905t² → t = 3.65 s','y = 12.30 m','v<sub>B/E</sub> = 16 − 9.81(3.65) = <span class="out">−19.81 m/s</span>']},
+{q:L('Contoh slaid: kolar A dari rehat, v<sub>A</sub> = 0.3 m/s selepas 0.2 m; takal D turun 0.075 m/s. Cari a<sub>A</sub>, perubahan kedudukan B, dan v<sub>B</sub> (ke bawah positif).','Slide example: collar A from rest, v<sub>A</sub> = 0.3 m/s after 0.2 m; pulley D moves down at 0.075 m/s. Find a<sub>A</sub>, the change in position of B, and v<sub>B</sub> (downward positive).'),steps:[{lab:'a<sub>A</sub>',u:'m/s²',ans:0.225,marks:1,tol:0.003},{lab:'Δx<sub>B</sub>',u:'m',ans:-0.4,marks:2,tol:0.005,mis:[[0.4,L('B naik, jadi Δx<sub>B</sub> negatif (ke bawah positif).','B rises, so Δx<sub>B</sub> is negative (downward positive).')],[-0.3,L('D mempunyai pekali 2: 0.2 + 2(0.1) + Δx<sub>B</sub> = 0.','D has a coefficient of 2: 0.2 + 2(0.1) + Δx<sub>B</sub> = 0.')]]},{lab:'v<sub>B</sub>',ans:-0.45,marks:1,tol:0.005}],unit:{dim:'ms',marks:1},sol:['0.3² = 2a(0.2) → a<sub>A</sub> = 0.225 m/s²','t = 1.333 s, Δx<sub>D</sub> = 0.1 m','Δx<sub>B</sub> = −(0.2 + 0.2) = −0.4 m (0.4 m ↑)','v<sub>B</sub> = −(0.3 + 0.15) = <span class="out">−0.45 m/s</span>']},
+{q:L('Contoh slaid: peluru 180 m/s pada 30° dari tebing 150 m. Cari masa penerbangan, jarak mendatar, dan ketinggian maksimum dari tanah.','Slide example: a projectile at 180 m/s and 30° from a 150 m cliff. Find the time of flight, the horizontal distance, and the greatest height above the ground.'),steps:[{lab:'t',u:'s',ans:pt,marks:1},{lab:'x',u:'m',ans:pv*pt,marks:2,tol:pv*pt*0.01},{lab:L('Tinggi maksimum','Greatest height'),ans:150+8100/(2*g),marks:1,mis:[[8100/(2*g),L('Tambah 150 m tebing.','Add the 150 m cliff.')]]}],unit:{dim:'m',marks:1},sol:['−150 = 90t − 4.905t² → t = 19.91 s','x = 155.9 × 19.91 = 3100 m','y = 90²/19.62 = 413 m → <span class="out">150 + 413 = 563 m</span>']}
+];
+$('cp').innerHTML=CP.map((c,i)=>`<div class="q"><div class="num">${L('Soalan','Question')} ${i+1}</div><div id="cpq${i}"></div></div>`).join('');
+CP.forEach((c,i)=>{if(c.mc)MCW($('cpq'+i),c,(a,b)=>cpScore(a,b));else SQ($('cpq'+i),c,'practice',(a,b)=>cpScore(a,b));});
+
+/* ===== mock test banks ===== */
+const MCB=[
+[1,L('Kinematik menghuraikan gerakan:','Kinematics describes motion:'),[L('tanpa merujuk daya','without referring to forces'),L('bersama daya penyebab','with the causing forces'),L('jasad diam sahaja','of bodies at rest only'),L('tenaga sahaja','in terms of energy only')],L('Ia geometri gerakan.','It is the geometry of motion.')],
+[1,L('Halaju ialah:','Velocity is:'),['dx/dt','dv/dt','d²v/dt²','∫x dt'],L('Kadar perubahan kedudukan.','The rate of change of position.')],
+[1,L('Pecutan ialah:','Acceleration is:'),['dv/dt','dx/dt','x/t','∫a dt'],L('Kadar perubahan halaju.','The rate of change of velocity.')],
+[1,L('Untuk naik dari a ke v, kita:','To go from a to v, we:'),[L('mengamir terhadap t','integrate with respect to t'),L('membeza terhadap t','differentiate with respect to t'),L('mendarab dengan t²','multiply by t²'),L('membahagi dengan x','divide by x')],L('Pengamiran naik tangga.','Integration steps up.')],
+[1,L('Jika v > 0 dan a < 0, zarah:','If v > 0 and a < 0, the particle is:'),[L('laju berkurang','slowing down'),L('laju bertambah','speeding up'),L('diam','at rest'),L('bergerak ke kiri','moving left')],L('v dan a berlainan tanda.','v and a have opposite signs.')],
+[2,L('Pada titik maksimum graf x-t, halaju ialah:','At the maximum of the x-t graph, the velocity is:'),[L('sifar','zero'),L('maksimum','maximum'),L('negatif','negative'),'9.81 m/s'],L('Tangen mendatar bermaksud v = 0.','A horizontal tangent means v = 0.')],
+[2,L('Kecerunan graf v-t memberi:','The slope of the v-t graph gives:'),[L('pecutan','acceleration'),L('kedudukan','position'),L('jarak','distance'),L('masa','time')],L('a = dv/dt.','a = dv/dt.')],
+[3,L('Jarak berbeza daripada sesaran apabila zarah:','Distance differs from displacement when the particle:'),[L('berpatah balik','turns back'),L('bergerak laju','moves fast'),L('memecut','accelerates'),L('bermula dari rehat','starts from rest')],L('Perjalanan balik ditambah dalam jarak tetapi ditolak dalam sesaran.','The return trip adds to distance but cancels in displacement.')],
+[4,L('Di puncak lambungan menegak:','At the top of a vertical toss:'),['v = 0, a = −9.81 m/s²','v = 0, a = 0','v = max, a = 0','v = −9.81 m/s'],L('Graviti masih bertindak di puncak.','Gravity still acts at the top.')],
+[4,L('Persamaan v² = v₀² + 2a(x − x₀) sah untuk:','The equation v² = v₀² + 2a(x − x₀) is valid for:'),[L('pecutan malar','constant acceleration'),L('sebarang gerakan','any motion'),L('halaju malar sahaja','constant velocity only'),L('gerakan bulat','circular motion')],L('Persamaan gerakan seragam hanya untuk a malar.','The uniform-motion equations apply only for constant a.')],
+[5,L('Dalam gerakan seragam (a = 0):','In uniform motion (a = 0):'),['x = x₀ + vt','v = v₀ + at','x = ½at²','v = 0'],L('Halaju malar.','Constant velocity.')],
+[5,L('Halaju relatif B terhadap A ialah:','The velocity of B relative to A is:'),['v_B − v_A','v_A − v_B','v_A + v_B','v_A × v_B'],L('v<sub>B/A</sub> = v<sub>B</sub> − v<sub>A</sub>.','v<sub>B/A</sub> = v<sub>B</sub> − v<sub>A</sub>.')],
+[6,L('Gerakan bersandar berlaku kerana:','Dependent motion happens because:'),[L('panjang kabel tetap','the cable length is constant'),L('graviti berubah','gravity changes'),L('takal tanpa geseran','pulleys are frictionless'),L('blok sama berat','the blocks weigh the same')],L('Kekangan panjang kabel menghubungkan kedudukan.','The cable-length constraint links the positions.')],
+[7,L('Dalam gerakan peluru (tanpa rintangan udara), halaju mendatar:','In projectile motion (no air resistance), the horizontal velocity:'),[L('kekal malar','stays constant'),L('bertambah','increases'),L('berkurang','decreases'),L('sifar di puncak','is zero at the top')],L('Tiada daya mendatar.','There is no horizontal force.')],
+[7,L('Di puncak laluan peluru:','At the top of a projectile\'s path:'),[L('v_y = 0, v_x tidak berubah','v_y = 0, v_x unchanged'),L('v = 0','v = 0'),L('v_x = 0','v_x = 0'),L('a = 0','a = 0')],L('Hanya komponen menegak menjadi sifar.','Only the vertical component becomes zero.')]];
+const DEF=[
+[1,L('Takrifkan halaju.','Define velocity.'),[['kadar','rate'],['kedudukan','position','sesaran','displacement']],L('Halaju ialah kadar perubahan kedudukan terhadap masa, v = dx/dt.','Velocity is the rate of change of position with time, v = dx/dt.'),['dx/dt']],
+[1,L('Takrifkan pecutan.','Define acceleration.'),[['kadar','rate'],['halaju','velocity']],L('Pecutan ialah kadar perubahan halaju terhadap masa, a = dv/dt.','Acceleration is the rate of change of velocity with time, a = dv/dt.'),['dv/dt']],
+[3,L('Bezakan jarak dan sesaran.','Distinguish distance from displacement.'),[['jumlah','total','panjang laluan','path'],['akhir','final','awal','initial','perubahan kedudukan','change in position']],L('Jarak ialah jumlah panjang laluan yang dilalui. Sesaran ialah perubahan kedudukan, x<sub>akhir</sub> − x<sub>awal</sub>.','Distance is the total length of path travelled. Displacement is the change in position, x<sub>final</sub> − x<sub>initial</sub>.')],
+[5,L('Apakah gerakan rectilinear seragam?','What is uniform rectilinear motion?'),[['halaju malar','constant velocity','halaju tetap'],['pecutan sifar','zero acceleration','a = 0','garis lurus','straight line']],L('Gerakan dalam garis lurus dengan halaju malar dan pecutan sifar, x = x₀ + vt.','Motion in a straight line with constant velocity and zero acceleration, x = x₀ + vt.')],
+[6,L('Apakah gerakan bersandar?','What is dependent motion?'),[['bergantung','depend','berkait','related','linked'],['kabel','cable','tali','rope','panjang','length']],L('Gerakan beberapa zarah yang kedudukannya bergantung antara satu sama lain kerana disambung oleh kabel yang panjangnya tetap.','Motion of several particles whose positions depend on each other because they are connected by a cable of fixed length.')],
+[7,L('Nyatakan dua komponen gerakan peluru.','State the two components of projectile motion.'),[['mendatar','horizontal'],['menegak','vertical']],L('Gerakan mendatar dengan halaju malar, dan gerakan menegak dengan pecutan seragam g ke bawah.','Horizontal motion at constant velocity, and vertical motion with uniform acceleration g downward.')]];
+
+/* ===== concept practice score ===== */
+let cpG=0,cpT=0;const cpScore=(g,t)=>{cpG+=g;cpT+=t;if($('cpSc'))$('cpSc').textContent=cpG+' / '+cpT;};
+
+/* ===== drill ===== */
+let dT=-1,dG=0,dTot=0;
+$('dTop').innerHTML=`<button aria-pressed="true" data-k="-1">${L('Rawak','Random')}</button>`+TPL.map((t,k)=>`<button aria-pressed="false" data-k="${k}">${t.n}</button>`).join('');
+$('dTop').querySelectorAll('button').forEach(b=>b.onclick=()=>{dT=+b.dataset.k;$('dTop').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));newD();});
+function newD(){const t=dT<0?pick(TPL):TPL[dT];SQ($('dQ'),t.f(),'practice',(a,b)=>{dG+=a;dTot+=b;$('dSc').textContent=dG+' / '+dTot;});}
+$('dNew').onclick=newD;newD();
+
+/* ===== mock test ===== */
+let TS=null,tTimer=null,tStartMs=0;
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+const tName=p=>{const t=TITLES[p].split('|');return L(t[0],t[1]);};
+$('tStart').onclick=()=>{
+ const mc=shuf(MCB).slice(0,6).map(it=>({it,ord:shuf([0,1,2,3]),sel:null})),df=shuf(DEF).slice(0,2),cs=shuf(TPL).slice(0,4).map(t=>({t,spec:t.f()}));
+ TS={mc,df,cs,wid:[],done:false};$('tRes').innerHTML='';$('tWrap').hidden=false;$('tStart').hidden=true;$('tWrap').querySelector('.tbar').hidden=false;$('tSub2').hidden=false;
+ let h=`<div class="sec">${L('Bahagian A: Konsep (6 markah)','Section A: Concepts (6 marks)')}</div>`;
+ h+=mc.map((m,i)=>`<div class="q" id="ta${i}"><div class="num">A${i+1} [1]</div><p>${m.it[1]}</p><div class="opt">${m.ord.map(o=>`<button data-a="${i}" data-o="${o}">${m.it[2][o]}</button>`).join('')}</div><div class="fb" id="taf${i}"></div></div>`).join('');
+ h+=`<div class="sec">${L('Bahagian B: Takrif (4 markah)','Section B: Definitions (4 marks)')}</div>`;
+ h+=df.map((d,i)=>`<div class="q" id="tb${i}"><div class="num">B${i+1} [2]</div><p>${d[1]}</p><textarea id="tbt${i}" aria-label="jawapan / answer"></textarea><div class="fb" id="tbf${i}"></div></div>`).join('');
+ h+=`<div class="sec">${L('Bahagian C: Pengiraan (20 markah)','Section C: Calculations (20 marks)')}</div>`;
+ h+=cs.map((c,i)=>`<div class="q"><div class="num">C${i+1} [5]</div><div id="tc${i}"></div></div>`).join('');
+ $('tBody').innerHTML=h;
+ $('tBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(TS.done)return;TS.mc[+b.dataset.a].sel=+b.dataset.o;b.parentNode.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));});
+ TS.wid=cs.map((c,i)=>SQ($('tc'+i),c.spec,'test'));
+ tStartMs=Date.now();clearInterval(tTimer);tTimer=setInterval(()=>{const s=Math.floor((Date.now()-tStartMs)/1000);$('tClock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+(s>1800?' ⚠':'');},1000);
+ $('tWrap').scrollIntoView();};
+function submitTest(){if(!TS||TS.done)return;TS.done=true;clearInterval(tTimer);
+ let A=0,B=0,C=0;const weak={};
+ TS.mc.forEach((m,i)=>{const ok=m.sel===0;if(ok)A++;else weak[m.it[0]]=1;
+  $('ta'+i).classList.add(ok?'right':'shown');$('taf'+i).innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?'1/1':'0/1'}</b> ${m.sel===null?L('Tiada jawapan. ','No answer. '):''}${ok?'':L('Jawapan: ','Answer: ')+m.it[2][0]+'. '}${m.it[3]}</div>`;});
+ TS.df.forEach((d,i)=>{const n=norm($('tbt'+i).value);let got=d[2].map(gp=>gp.some(k=>n.includes(norm(k))));if(d[4]&&d[4].some(k=>n.includes(norm(k))))got=got.map(()=>true);const s=got.filter(Boolean).length;B+=s;if(s<2)weak[d[0]]=1;
+  $('tb'+i).classList.add(s===2?'right':'shown');$('tbt'+i).disabled=true;
+  $('tbf'+i).innerHTML=`<div class="box"><b class="${s===2?'ok':'no'}">${s}/2</b> ${s<2?L('Kata kunci yang tiada: ','Missing key words: ')+d[2].filter((gp,k)=>!got[k]).map(gp=>gp.slice(0,2).join(' / ')).join(', ')+'. ':''}<br><b>${L('Jawapan model:','Model answer:')}</b> ${d[3]}<br><small>${L('Semakan automatik mencari kata kunci. Pensyarah mungkin menilai secara berbeza.','The automatic check looks for key words. Your lecturer may mark differently.')}</small></div>`;});
+ TS.cs.forEach((c,i)=>{const w=TS.wid[i],r=w.grade();C+=r.got;if(r.got<r.total)weak[c.t.p]=1;w.lock();w.show();});
+ const tot=A+B+C,pass=tot>=15,rv=Object.keys(weak).map(Number).sort((a,b)=>a-b);
+ $('tRes').innerHTML=`<div class="card" style="border-left:6px solid ${pass?'var(--green)':'var(--red)'}"><div class="big ${pass?'ok':'no'}">${tot} / 30</div><p><b>${fx(tot/30*100,0)}% · ${pass?L('LULUS','PASS'):L('BELUM LULUS','NOT YET A PASS')}</b></p>
+  <table><tbody><tr><td>${L('A: Konsep','A: Concepts')}</td><td>${A} / 6</td></tr><tr><td>${L('B: Takrif','B: Definitions')}</td><td>${B} / 4</td></tr><tr><td>${L('C: Pengiraan','C: Calculations')}</td><td>${C} / 20</td></tr></tbody></table>
+  ${rv.length?`<p><b>${L('Ulang kaji topik ini:','Revise these topics:')}</b></p><div class="rev">${rv.map(p=>`<button data-go="${p}">${tName(p)}</button>`).join('')}</div>`:`<p>${L('Semua topik dikuasai. Cuba ujian baharu untuk nombor lain.','All topics mastered. Try a new test with different numbers.')}</p>`}
+  <p>${L('Semak setiap soalan di atas untuk jalan kerja penuh.','Scroll up to see the full working for every question.')}</p></div>`;
+ $('tRes').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+ $('tWrap').querySelector('.tbar').hidden=true;$('tSub2').hidden=true;$('tStart').hidden=false;$('tRes').scrollIntoView({behavior:reduce?'auto':'smooth'});}
+$('tSub').onclick=submitTest;$('tSub2').onclick=submitTest;
+
+/* ===== menu ===== */
+$('menuL').innerHTML=TITLES.map((t,i)=>`<button data-p="${i}">${i+1}. ${tName(i)}</button>`).join('');
+$('menuL').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('menu').hidden=true;go(+b.dataset.p);});
+$('menuB').onclick=()=>{$('menu').hidden=!$('menu').hidden;};
+
+const h0=parseInt((location.hash||'').replace('#p',''));go(isNaN(h0)?0:h0);
+
+window.__T={TPL,MCB,DEF,SQ,near};
+}
+</script>
+</body>
+</html>

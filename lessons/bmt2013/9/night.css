@@ -1,0 +1,29 @@
+#arduino{scroll-margin-top:20px}
+#arduino figure{margin:0 0 22px}
+.nightHero img{display:block;width:100%;height:auto;aspect-ratio:2.4;object-fit:cover;object-position:center 58%;border-radius:14px}
+.nightHero figcaption,.nightRefs{font-size:14px;color:var(--mute);margin-top:5px}
+.nightBench{background:var(--zone);padding:18px;border-radius:16px}
+.nightHead,.nightPresets,.nightSwitch{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#arduino button{font-size:15px;padding:7px 12px}
+.nightHead label{font-size:18px;font-weight:bold}
+.nightPresets button,.nightSwitch button{flex:1;background:var(--bg);color:var(--in);border:1px solid var(--line)}
+.nightSwitch button[aria-pressed=true]{background:var(--co);color:white;border-color:var(--co)}
+.nightChain{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px}
+.nightChain div{border-radius:10px;background:var(--bg);padding:12px 9px}
+.nightChain small,.nightChain b{display:block;font-variant-numeric:tabular-nums}
+.nightChain small{font-size:14px;color:var(--mute)}
+.nightChain b{font-size:20px;color:var(--in)}
+.nightCalc{font:15px/1.65 ui-monospace,monospace;margin:14px 0;overflow-wrap:anywhere}
+.nightScope{background:#0a2038;color:#f3f8ff;border-radius:14px;padding:16px;margin:12px 0;font-size:16px}
+.nightScope svg,.nightWire{display:block;width:100%;height:auto;margin:12px auto;max-width:530px}
+.nightScope button{margin-top:10px}
+#bulb{flex:none;width:32px;height:32px;border-radius:50%;margin-right:10px;background:red}
+#voltageOut{color:#ffc671}
+#arduino details{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+#arduino summary{font-weight:bold;color:var(--in);cursor:pointer}
+#arduino a{color:var(--in)}
+#arduino pre{font:15px/1.6 monospace;overflow:auto;background:#0a2038;color:#cff9ea;padding:14px;border-radius:10px}
+#arduino details{scroll-margin-top:90px}
+#nightJump{background:white;color:#1240e0;border:0;margin:4px 0 10px}
+@media(max-width:600px){.nightChain{grid-template-columns:1fr 1fr}.nightBench,.nightScope{padding:12px}.nightHero img{aspect-ratio:1.65}#arduino button{padding:7px 9px;font-size:14px}.nightScope .nightHead>div{max-width:78%}}
+

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 2: Algebra | DIA 2023 Technical Mathematics</title>
+<meta name="claude:search" content="An interactive mobile lesson on basic algebra for diploma technical mathematics, in English with Malay below. Students evaluate expressions in a number machine, sort like-term tiles, expand brackets with an area model, factorise using HCF and algebra tiles, simplify algebraic fractions and use Ohm's law V = IR, then answer self-checking practice questions. A bilingual phone-friendly algebra tutorial and quiz.">
+<style>
+
+:root{color-scheme:light;
+  --navy:#12263f; --ink:#1f2937; --muted:#5b6575; --line:#d9dee7; --bg:#f4f6fa; --card:#ffffff;
+  --in:#1d5fd1; --in-soft:#e6efff; --out:#13874b; --out-soft:#e3f6ec; --warn:#c2410c; --warn-soft:#fff1e6;
+  --bad:#b91c1c; --bad-soft:#fdecec; --hl:#fde68a; --accent:#ea7a1e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+.bm{font-style:italic;font-size:.86em;opacity:.78;font-weight:400}
+span.bm{display:block}
+p.bm,li.bm{margin-top:-4px}
+span.bm.i,.sl span.bm,.row label span.bm,.legend span.bm,.formula span.bm,.lvl span.bm,.status span.bm,.fr span.bm,.qn span.bm,.result span.bm.i,.ex span.bm.i{display:inline}
+span.bm.i::before,.sl span.bm::before,.row label span.bm::before,.legend span.bm::before,.formula span.bm::before,.lvl span.bm::before,.status span.bm::before,.fr span.bm::before,.qn span.bm::before{content:" / ";font-style:normal}
+.btn{flex-direction:column;line-height:1.2;gap:1px}
+.btn span.bm{font-size:.76em}
+li.bm{list-style:none}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:640px;margin:0 auto}
+.brand{font-size:14px;line-height:1.25;opacity:.95}
+.brand b{display:block;font-size:16px}
+.lang{display:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden;flex-shrink:0}
+.lang button{background:transparent;color:#fff;border:0;min-height:40px;min-width:52px;font-size:15px;font-weight:700;cursor:pointer}
+.lang button.on{background:#fff;color:var(--navy)}
+.prog{max-width:640px;margin:8px auto 0;height:6px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.secname{max-width:640px;margin:4px auto 0;font-size:13px;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:14px 14px 110px}
+.sec{display:none;animation:fade .35s ease}
+.sec.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:25px;line-height:1.25;margin:6px 0 10px;color:var(--navy)}
+h2{font-size:21px;line-height:1.3;margin:4px 0 10px;color:var(--navy)}
+h3{font-size:18px;margin:16px 0 6px;color:var(--navy)}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.real{background:var(--warn-soft);border-color:#f6c9a3}
+.real .tag{color:var(--warn)}
+.tag{display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.legend{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.vin{color:var(--in);font-weight:700}
+.vout{color:var(--out);font-weight:700}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.big{font-size:20px}
+.formula{background:#f7f9fc;border:1px dashed #c5cede;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:19px;overflow-x:auto}
+label.sl{display:block;margin:12px 0 4px;font-weight:600}
+input[type=range]{width:100%;height:36px;accent-color:var(--in)}
+input.num{font-size:18px;min-height:46px;width:110px;padding:6px 10px;border:2px solid #b7c3d6;border-radius:10px;color:var(--in);font-weight:700;background:#fff}
+input.num:focus{outline:3px solid #bcd3ff;border-color:var(--in)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:16px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.ok{background:var(--out);border-color:var(--out);color:#fff}
+.btn.ghost{border-color:#c5cede;color:var(--muted)}
+.btn:disabled{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#f3f4f6;color:#6b7280;opacity:0;animation:pop .3s forwards}
+.chip.yes{background:var(--out-soft);border-color:#9fd8b8;color:var(--out);font-weight:700}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.keys{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}
+.key{display:inline-block;min-width:28px;padding:3px 7px;text-align:center;border:1.5px solid #8a97ab;border-bottom-width:3px;border-radius:7px;background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:700;color:var(--navy)}
+.steps{margin:10px 0 4px;padding:0;list-style:none}
+.steps li{border-left:4px solid var(--in);background:#f7f9fc;border-radius:0 10px 10px 0;padding:8px 10px;margin:8px 0;animation:fade .35s ease}
+.steps li .ex{font-size:19px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.steps li .why{font-size:15px;color:var(--muted);margin-top:2px}
+.steps li.final{border-left-color:var(--out);background:var(--out-soft)}
+mark{background:var(--hl);padding:0 3px;border-radius:4px;color:inherit}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 2px;font-size:.95em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.fr>span{padding:0 3px}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.pop{animation:popc .35s both}
+@keyframes popc{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.result{background:var(--out-soft);border:1px solid #9fd8b8;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:18px}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tool{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px}
+.tool b{display:block;color:var(--navy);font-size:16px}
+.tool .ic{font-size:24px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;min-height:30px}
+.bodmas{list-style:none;padding:0;margin:8px 0}
+.bodmas li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #eef1f5;font-size:17px}
+.bodmas .L{width:38px;height:38px;flex-shrink:0;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick .btn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;padding:6px 10px}
+.pick .btn.sel{background:var(--in);border-color:var(--in);color:#fff}
+/* exercises */
+.q{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;margin:14px 0}
+.q .qh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.q .qn{font-weight:800;color:var(--navy)}
+.lvl{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef1f5;color:var(--muted)}
+.q .prompt{font-size:18px;margin:8px 0}
+.q .fld{margin:10px 0}
+.q .fld label{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+.q .fld.badf input{border-color:var(--bad);background:var(--bad-soft)}
+.q .fld.goodf input{border-color:var(--out);background:var(--out-soft);color:var(--out)}
+.fracin{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.fracin input{width:90px;text-align:center}
+.fracin hr{width:100px;border:0;border-top:3px solid var(--ink);margin:0}
+.fb{border-radius:10px;padding:10px 12px;margin-top:10px;font-size:16px;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.good{background:var(--out-soft);border:1px solid #9fd8b8}
+.fb.bad{background:var(--bad-soft);border:1px solid #f3b4b4}
+.fb.rev{background:#eef3ff;border:1px solid #bcd0f5}
+.fb .sol{margin-top:6px}
+.fb .sol div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:3px 0}
+.status{font-size:13px;font-weight:700}
+.status.c{color:var(--out)} .status.r{color:var(--in)}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice .btn.sel{background:var(--in);border-color:var(--in);color:#fff}
+.scorebox{text-align:center;padding:18px}
+.scorebox .n{font-size:46px;font-weight:800;color:var(--out)}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+nav.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+nav.bar .btn{flex:1;min-height:50px;font-size:17px}
+nav.bar .cnt{font-size:14px;color:var(--muted);min-width:46px;text-align:center}
+.small{font-size:14px;color:var(--muted)}
+.note{font-size:15px;background:#fffbea;border:1px solid #f1df9c;border-radius:10px;padding:8px 10px;margin:10px 0}
+
+.credit{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:12px 14px;margin:14px 0}
+.credit .av{width:46px;height:46px;flex-shrink:0;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.credit b{display:block;color:var(--navy)}
+.credit .small{margin-top:2px}
+
+.qfig{margin:8px 0}
+.dtable{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+.dtable th,.dtable td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.dtable th{background:#eef2f8;color:var(--navy)}
+.dtable td.hi{background:var(--out-soft);color:var(--out);font-weight:800}
+.dtable td.lo{background:#eef3ff;color:var(--in);font-weight:800}
+.dtable input{width:70px;min-height:40px;font-size:16px;text-align:center}
+select.num{width:auto}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg .btn.sel{background:var(--in);border-color:var(--in);color:#fff}
+.part{display:inline-block;padding:2px 6px;border-radius:8px;transition:background .3s,color .3s}
+.part.lit{background:var(--hl)}
+</style>
+<style>
+body.en .bm{display:none!important}
+header .toprow .lang{display:flex}
+header .lang button{font-size:14px;min-width:44px;padding:0 10px}
+.brand b{display:block}
+</style></head>
+<body class="en">
+<header>
+  <div class="toprow">
+    <div class="brand"><b>Chapter 2: Algebra</b><span class="bm">Bab 2: Algebra</span><span style="display:block">DIA 2023 Technical Mathematics</span><span class="bm">DIA 2023 Matematik Teknikal</span></div>
+    <div class="lang" role="group" aria-label="Lesson language">
+      <button id="bEN" class="on" aria-pressed="true">EN</button>
+      <button id="bBM" aria-pressed="false" aria-label="English and Bahasa Melayu">EN + BM</button>
+    </div>
+  </div>
+  <div class="prog"><i id="progbar"></i></div>
+  <div class="secname" id="secname"></div>
+</header>
+<main id="main">
+<!-- 0 INTRO -->
+<section class="sec" data-bm="Pengenalan" data-en="Introduction">
+  <h1><span class="bm">Algebra: Kotak Alat Profesional Anda</span><span class="en">Algebra: Your Professional Toolkit</span></h1>
+  <p class="bm">Algebra menggunakan huruf untuk mewakili nombor yang belum diketahui. Juruteknik menggunakannya setiap hari dalam formula seperti V = IR. Dalam bab ini anda akan membina lapan alat algebra, satu demi satu.</p>
+  <p class="en">Algebra uses letters to stand for numbers we do not know yet. Technicians use it every day in formulas such as V = IR. In this chapter you will build eight algebra tools, one at a time.</p>
+  <div class="toolgrid">
+    <div class="tool"><b><span class="bm">Menilai ungkapan</span><span class="en">Evaluating expressions</span></b></div>
+    <div class="tool"><b><span class="bm">Menggabung sebutan serupa</span><span class="en">Combining like terms</span></b></div>
+    <div class="tool"><b><span class="bm">Mengembangkan kurungan</span><span class="en">Expanding brackets</span></b></div>
+    <div class="tool"><b><span class="bm">Pemfaktoran faktor sepunya</span><span class="en">Common factor factorisation</span></b></div>
+    <div class="tool"><b><span class="bm">Pemfaktoran kuadratik</span><span class="en">Factorising quadratics</span></b></div>
+    <div class="tool"><b><span class="bm">Meringkaskan pecahan algebra</span><span class="en">Simplifying algebraic fractions</span></b></div>
+    <div class="tool"><b><span class="bm">Penggantian dalam formula</span><span class="en">Substituting into formulas</span></b></div>
+    <div class="tool"><b><span class="bm">Menyusun semula formula</span><span class="en">Rearranging formulas</span></b></div>
+  </div>
+  <div class="credit"><div class="av">RG</div><div><span class="en">This module is prepared by</span><span class="bm">Modul ini disediakan oleh</span><b>Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</b><span class="bm">Prof. Madya Ts. Dr. Ruzlaini Ghoni</span><div class="small"><span class="en">Department of Electrical and Automation Engineering Technology, University College TATI</span><span class="bm">Jabatan Teknologi Kejuruteraan Elektrik dan Automasi, Kolej Universiti TATI</span></div></div></div>
+  <div class="card">
+    <span class="tag"><span class="bm">Cara guna pelajaran ini</span><span class="en">How to use this lesson</span></span>
+    <p class="bm">Tekan <b>Seterusnya</b> di bawah untuk bergerak. Gerakkan peluncur dan tekan butang untuk melihat setiap proses bergerak. Di akhir pelajaran ada soalan latihan yang disemak serta-merta.</p>
+    <p class="en">Tap <b>Next</b> at the bottom to move on. Drag the sliders and tap the buttons to watch each process move. At the end there are practice questions that are checked instantly.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--in)"></i><span class="bm">Biru = nombor yang anda masukkan</span><span class="en">Blue = numbers you put in</span></span><span><i class="sw" style="background:var(--out)"></i><span class="bm">Hijau = jawapan</span><span class="en">Green = answer</span></span></div>
+  </div>
+</section>
+
+<!-- 1 ANATOMY -->
+<section class="sec" data-bm="Anatomi ungkapan" data-en="Parts of an expression">
+  <h2><span class="bm">Anatomi Ungkapan Algebra</span><span class="en">The Anatomy of an Algebraic Expression</span></h2>
+  <p class="bm">Ungkapan algebra seperti satu ayat yang dibina daripada beberapa bahagian. Sebelum membina, kita perlu kenal setiap bahagian.</p>
+  <p class="en">An algebraic expression is like a sentence built from a few parts. Before we build anything, we need to know each part.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Tekan nama bahagian untuk melihatnya</span><span class="en">Tap a part name to see it</span></span>
+    <div class="pick" id="anPick"></div>
+    <div class="formula" style="font-size:40px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace" id="anExpr"></div>
+    <div class="seg" id="anRoles"></div>
+    <div class="result" id="anDef"></div>
+  </div>
+  <div class="card real"><span class="tag"><span class="bm">Contoh harian</span><span class="en">Everyday example</span></span>
+    <p class="bm">Tambang e-hailing ialah RM5 tetap ditambah RM2 bagi setiap kilometer, iaitu 2x + 5. Huruf x ialah pemboleh ubah (jarak), 2 ialah pekali, dan 5 ialah pemalar kerana ia tidak berubah.</p>
+    <p class="en">An e-hailing fare is a fixed RM5 plus RM2 for every kilometre, which is 2x + 5. The letter x is the variable (the distance), 2 is the coefficient, and 5 is the constant because it never changes.</p>
+  </div>
+</section>
+
+<!-- 2 EVALUATE -->
+<section class="sec" data-bm="Menilai ungkapan" data-en="Evaluating expressions">
+  <h2><span class="bm">Alat 1: Menilai Ungkapan</span><span class="en">Tool 1: Evaluating an Expression</span></h2>
+  <p class="bm">Menilai bermaksud menggantikan huruf dengan nombor yang diberi, kemudian mengira mengikut BODMAS. Fikirkan ungkapan sebagai sebuah mesin: nombor masuk, jawapan keluar.</p>
+  <p class="en">To evaluate means to replace the letter with the given number, then calculate using BODMAS. Think of the expression as a machine: a number goes in and an answer comes out.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Mesin ungkapan</span><span class="en">The expression machine</span></span>
+    <div class="pick" id="evPick"></div>
+    <label class="sl" for="evX"><span class="bm">Nilai huruf</span><span class="en">Value of the letter</span>: <span class="vin" id="evXv">2</span></label>
+    <input type="range" id="evX" min="-5" max="10" value="2">
+    <div id="evSvg"></div>
+    <ul class="steps" id="evSteps"></ul>
+    <button class="btn pri" id="evNext"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="note"><span class="bm">Semak dengan kalkulator: untuk 3x + 4 apabila x = 2, tekan <span class="keys" data-k="3 × 2 + 4 ="></span> → 10. Untuk nilai negatif, gunakan kekunci <span class="key">(−)</span>.</span><span class="en">Check with a calculator: for 3x + 4 when x = 2, press <span class="keys" data-k="3 × 2 + 4 ="></span> → 10. For negative values, use the <span class="key">(−)</span> key.</span></div>
+</section>
+
+<!-- 3 LIKE TERMS -->
+<section class="sec" data-bm="Sebutan serupa" data-en="Like terms">
+  <h2><span class="bm">Alat 2: Menggabung Sebutan Serupa</span><span class="en">Tool 2: Combining Like Terms</span></h2>
+  <p class="bm">Kita hanya boleh menambah atau menolak sebutan yang mempunyai <b>pemboleh ubah dan kuasa yang sama</b>. Anggap setiap huruf sebagai jenis komponen yang berbeza: skru dengan skru, nat dengan nat.</p>
+  <p class="en">We can only add or subtract terms that have the <b>exact same variable and power</b>. Think of each letter as a different kind of component: screws with screws, nuts with nuts.</p>
+  <div class="card real"><span class="tag"><span class="bm">Contoh harian</span><span class="en">Everyday example</span></span>
+    <p class="bm">Dalam stor bengkel ada 3 kotak skru dan 5 kotak skru lagi. Jumlahnya 8 kotak skru (3x + 5x = 8x). Tetapi 4 kotak skru dan 3 kotak nat tidak boleh dijadikan "7 kotak skru-nat" (4a + 3b tidak boleh digabungkan).</p>
+    <p class="en">A workshop store has 3 boxes of screws and 5 more boxes of screws. That makes 8 boxes of screws (3x + 5x = 8x). But 4 boxes of screws and 3 boxes of nuts cannot become "7 boxes of screw-nuts" (4a + 3b cannot be combined).</p>
+  </div>
+  <div class="card">
+    <span class="tag"><span class="bm">Isih jubin mengikut jenis</span><span class="en">Sort the tiles by kind</span></span>
+    <div class="pick" id="ltPick"></div>
+    <div id="ltSvg"></div>
+    <div class="row"><button class="btn pri" id="ltGo"><span class="bm">Kumpulkan sebutan serupa</span><span class="en">Group the like terms</span></button></div>
+    <div class="result" id="ltRes"></div>
+    <p class="small"><span class="bm">Jubin berjalur merah ialah sebutan negatif. Satu jubin negatif membatalkan satu jubin positif yang sama jenis.</span><span class="en">Red striped tiles are negative terms. One negative tile cancels one positive tile of the same kind.</span></p>
+  </div>
+</section>
+
+<!-- 4 EXPAND -->
+<section class="sec" data-bm="Mengembangkan kurungan" data-en="Expanding brackets">
+  <h2><span class="bm">Alat 3: Mengembangkan Kurungan</span><span class="en">Tool 3: Multiplying and Expanding Brackets</span></h2>
+  <p class="bm">Untuk mendarab pemalar dengan sebutan, darab nombornya dan kekalkan huruf: 7 × 3x = 21x. Untuk membuka kurungan, sebutan di luar kurungan <b>mendarab setiap sebutan di dalamnya</b>. Ini dipanggil hukum taburan: a(b + c) = ab + ac.</p>
+  <p class="en">To multiply a constant by a term, multiply the numbers and keep the letter: 7 × 3x = 21x. To remove brackets, the term outside <b>multiplies every term inside</b>. This is the distributive law: a(b + c) = ab + ac.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Model luas: a(bx + c)</span><span class="en">Area model: a(bx + c)</span></span>
+    <p class="small"><span class="bm">Sebuah segi empat tepat dengan tinggi a dan lebar (bx + c) dibahagi kepada dua bahagian. Luas keseluruhan ialah jumlah kedua-dua bahagian.</span><span class="en">A rectangle with height a and width (bx + c) is split into two parts. The whole area is the two parts added together.</span></p>
+    <label class="sl" for="exA">a (<span class="bm">di luar kurungan</span><span class="en">outside the bracket</span>): <span class="vin" id="exAv">3</span></label>
+    <input type="range" id="exA" min="1" max="9" value="3">
+    <label class="sl" for="exB">b (<span class="bm">pekali x</span><span class="en">coefficient of x</span>): <span class="vin" id="exBv">1</span></label>
+    <input type="range" id="exB" min="1" max="6" value="1">
+    <label class="sl" for="exC">c (<span class="bm">pemalar</span><span class="en">constant</span>): <span class="vin" id="exCv">4</span></label>
+    <input type="range" id="exC" min="-9" max="9" value="4">
+    <div id="exSvg"></div>
+    <ul class="steps" id="exSteps"></ul>
+    <button class="btn pri" id="exNext"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="note"><span class="bm">Kesilapan paling biasa: hanya mendarab sebutan pertama. 3(x + 4) bukan 3x + 4. Ingat tanda: 5 × (−3) = −15.</span><span class="en">The most common mistake is multiplying only the first term. 3(x + 4) is not 3x + 4. Watch the sign: 5 × (−3) = −15.</span></div>
+</section>
+
+<!-- 5 COMMON FACTOR -->
+<section class="sec" data-bm="Faktor sepunya" data-en="Common factor">
+  <h2><span class="bm">Alat 4: Pemfaktoran Faktor Sepunya</span><span class="en">Tool 4: Common Factor Factorisation</span></h2>
+  <p class="bm">Pemfaktoran ialah songsangan bagi pengembangan. Kita "keluarkan" faktor sepunya terbesar (HCF) dan letakkannya di luar kurungan. Ia seperti membuka balik kotak yang sudah dibungkus.</p>
+  <p class="en">Factorisation is the reverse of expanding. We "pull out" the highest common factor (HCF) and put it outside the bracket. It is like unpacking a box that was already packed.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Pencari HCF</span><span class="en">HCF finder</span></span>
+    <div class="row"><input class="num" id="cfP" inputmode="numeric" value="6" aria-label="p"><b class="big">x +</b><input class="num" id="cfQ" inputmode="numeric" value="9" aria-label="q"></div>
+    <p class="small"><span class="bm">Masukkan nombor bulat 2 hingga 60.</span><span class="en">Enter whole numbers from 2 to 60.</span></p>
+    <div id="cfChips"></div>
+    <ul class="steps" id="cfSteps"></ul>
+    <button class="btn pri" id="cfNext"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<!-- 6 QUADRATIC -->
+<section class="sec" data-bm="Pemfaktoran kuadratik" data-en="Factorising quadratics">
+  <h2><span class="bm">Alat 5: Pemfaktoran Kuadratik Mudah</span><span class="en">Tool 5: Factorising Simple Quadratics</span></h2>
+  <p class="bm">Bagi kuadratik berbentuk x² + bx + c, cari <b>dua nombor yang darabnya c dan tambahnya b</b>. Kemudian tulis (x + nombor pertama)(x + nombor kedua).</p>
+  <p class="en">For a quadratic of the form x² + bx + c, find <b>two numbers that multiply to make c and add to make b</b>. Then write (x + first number)(x + second number).</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Pemburu pasangan nombor</span><span class="en">Number-pair hunter</span></span>
+    <div class="pick" id="qdPick"></div>
+    <table class="dtable" id="qdTable"></table>
+    <div id="qdSvg"></div>
+    <div class="result" id="qdRes"></div>
+  </div>
+  <div class="note"><span class="bm">Kalkulator tidak boleh memfaktorkan terus, tetapi ia membantu menguji darab dan tambah setiap pasangan dengan cepat.</span><span class="en">A calculator cannot factorise directly, but it helps you test the product and sum of each pair quickly.</span></div>
+</section>
+
+<!-- 7 ALGEBRAIC FRACTIONS -->
+<section class="sec" data-bm="Pecahan algebra" data-en="Algebraic fractions">
+  <h2><span class="bm">Alat 6: Meringkaskan Pecahan Algebra</span><span class="en">Tool 6: Simplifying Algebraic Fractions</span></h2>
+  <p class="bm">Ringkaskan bahagian nombor (pekali) sama seperti pecahan biasa. Huruf kekal di tempatnya.</p>
+  <p class="en">Simplify the number part (the coefficients) exactly like a normal fraction. The letter stays where it is.</p>
+  <div class="card">
+    <div class="pick" id="afPick"></div>
+    <ul class="steps" id="afSteps"></ul>
+    <button class="btn pri" id="afNext"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="note"><span class="bm">Kalkulator: masukkan <span class="keys" data-k="6 a b/c 9 ="></span> dan kalkulator memaparkan 2/3. Kemudian letakkan semula huruf: 2x/3.</span><span class="en">Calculator: key in <span class="keys" data-k="6 a b/c 9 ="></span> and it shows 2/3. Then put the letter back: 2x/3.</span></div>
+</section>
+
+<!-- 8 LAWS -->
+<section class="sec" data-bm="Hukum algebra" data-en="Laws of algebra">
+  <h2><span class="bm">Manual Pengguna: Hukum Asas Algebra</span><span class="en">The User Manual: Fundamental Laws of Algebra</span></h2>
+  <p class="bm">Hukum ini memastikan alat algebra kita sentiasa berfungsi dengan betul. Gerakkan peluncur dan lihat kedua-dua belah sentiasa sama.</p>
+  <p class="en">These laws make sure our algebra tools always work the same way. Move the sliders and see that both sides always match.</p>
+  <div class="card">
+    <label class="sl" for="lwA">a: <span class="vin" id="lwAv">3</span></label><input type="range" id="lwA" min="1" max="9" value="3">
+    <label class="sl" for="lwB">b: <span class="vin" id="lwBv">7</span></label><input type="range" id="lwB" min="1" max="9" value="7">
+    <label class="sl" for="lwC">c: <span class="vin" id="lwCv">4</span></label><input type="range" id="lwC" min="1" max="9" value="4">
+    <div id="lwOut"></div>
+  </div>
+</section>
+
+<!-- 9 FORMULAS -->
+<section class="sec" data-bm="Formula" data-en="Formulas">
+  <h2><span class="bm">Menggunakan Alat: Formula Dunia Sebenar</span><span class="en">Putting Your Tools to Work: Real-World Formulas</span></h2>
+  <p class="bm">Dalam elektronik dan kejuruteraan, formula ialah bahasa untuk menerangkan hubungan. Hukum Ohm, V = IR, menghubungkan voltan (V), arus (I) dan rintangan (R). Formula lain yang sering digunakan ialah y = mx + c.</p>
+  <p class="en">In electronics and engineering, formulas are the language we use to describe relationships. Ohm's law, V = IR, connects voltage (V), current (I) and resistance (R). Another widely used formula is y = mx + c.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Penggantian: litar V = IR</span><span class="en">Substitution: the V = IR circuit</span></span>
+    <label class="sl" for="ohI"><span class="bm">Arus</span><span class="en">Current</span> I: <span class="vin" id="ohIv">3</span> A</label><input type="range" id="ohI" min="0.5" max="5" step="0.5" value="3">
+    <label class="sl" for="ohR"><span class="bm">Rintangan</span><span class="en">Resistance</span> R: <span class="vin" id="ohRv">5</span> Ω</label><input type="range" id="ohR" min="1" max="20" value="5">
+    <div id="ohSvg"></div>
+    <div class="formula" id="ohTxt"></div>
+    <p class="small"><span class="bm">Titik kuning ialah elektron. Lebih besar arus, lebih laju ia bergerak.</span><span class="en">The yellow dots are electrons. The bigger the current, the faster they move.</span></p>
+  </div>
+  <div class="card">
+    <span class="tag"><span class="bm">Penyusunan semula: neraca</span><span class="en">Rearrangement: the balance</span></span>
+    <p class="small"><span class="bm">Formula ialah neraca. Apa sahaja yang anda buat pada satu belah mesti dibuat pada belah yang lain.</span><span class="en">A formula is a balance. Whatever you do to one side, you must do to the other side.</span></p>
+    <div class="seg" id="raPick"></div>
+    <div id="balSvg"></div>
+    <ul class="steps" id="raSteps"></ul>
+    <button class="btn pri" id="raNext"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<section class="sec" id="exSec" data-bm="Latihan" data-en="Practice">
+  <h2><span class="bm">Latihan Interaktif</span><span class="en">Interactive Practice</span></h2>
+  <p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Bagi soalan berpandu, isi setiap langkah supaya anda tahu di mana silapnya. Anda ada dua cubaan sebelum butang jawapan muncul.</p>
+  <p class="en">Type your answer and tap <b>Check</b>. For guided questions, fill in each step so you can see where a mistake happens. You get two tries before the answer button appears.</p>
+  <div class="result" id="liveScore"></div>
+  <div id="qs"></div>
+</section>
+<section class="sec" id="sumSec" data-bm="Rumusan" data-en="Summary">
+  <h2><span class="bm">Kotak Alat Algebra Anda Sudah Lengkap</span><span class="en">Your Algebra Toolkit Is Complete</span></h2>
+  <div class="card scorebox" id="finalScore"></div>
+  <div class="row" style="justify-content:center"><button class="btn pri" id="retryWrong"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the questions I missed</span></button></div>
+  <h3><span class="bm">Rumusan bab</span><span class="en">Chapter summary</span></h3>
+  <ul>
+<li class="en">An expression has terms, variables, coefficients and constants.</li><li class="bm">Ungkapan mempunyai sebutan, pemboleh ubah, pekali dan pemalar.</li>
+<li class="en">Evaluate by substituting the value, then follow BODMAS.</li><li class="bm">Nilaikan dengan menggantikan nilai, kemudian ikut BODMAS.</li>
+<li class="en">Only like terms (same letter, same power) can be combined.</li><li class="bm">Hanya sebutan serupa (huruf dan kuasa yang sama) boleh digabungkan.</li>
+<li class="en">The number outside a bracket multiplies every term inside.</li><li class="bm">Nombor di luar kurungan mendarab setiap sebutan di dalam.</li>
+<li class="en">Factorising pulls out the HCF; it is the reverse of expanding.</li><li class="bm">Pemfaktoran mengeluarkan HCF; ia songsangan pengembangan.</li>
+<li class="en">For x² + bx + c, find two numbers that multiply to c and add to b.</li><li class="bm">Bagi x² + bx + c, cari dua nombor yang darabnya c dan tambahnya b.</li>
+<li class="en">Simplify algebraic fractions by dividing the numbers by their HCF.</li><li class="bm">Ringkaskan pecahan algebra dengan membahagi nombor dengan HCF.</li>
+<li class="en">To rearrange a formula, do the same operation to both sides.</li><li class="bm">Untuk menyusun semula formula, buat operasi yang sama pada kedua-dua belah.</li>
+  </ul>
+  <p class="bm">Seterusnya, Bab 3: Pengukuran.</p><p class="en">Next up, Chapter 3: Measurement.</p>
+  <div class="credit"><div class="av">RG</div><div><span class="en">This module is prepared by</span><span class="bm">Modul ini disediakan oleh</span><b>Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</b><span class="bm">Prof. Madya Ts. Dr. Ruzlaini Ghoni</span><div class="small"><span class="en">Department of Electrical and Automation Engineering Technology, University College TATI</span><span class="bm">Jabatan Teknologi Kejuruteraan Elektrik dan Automasi, Kolej Universiti TATI</span></div></div></div>
+</section>
+</main>
+<nav class="bar"><div class="in">
+  <button class="btn" id="navBack"><span class="bm">‹ Kembali</span><span class="en">‹ Back</span></button>
+  <span class="cnt" id="navCnt"></span>
+  <button class="btn pri" id="navNext"><span class="bm">Seterusnya ›</span><span class="en">Next ›</span></button>
+</div></nav>
+<script>
+{
+"use strict";
+const $=id=>document.getElementById(id);
+const B=(bm,en)=>`<span class="en">${en}</span><span class="bm">${bm}</span>`;
+const Bi=(bm,en)=>`<span class="en">${en}</span><span class="bm i">${bm}</span>`;
+const BL=(bm,en)=>document.body.classList.contains('en')?en:en+' / '+bm;
+const FR=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const M=x=>`<mark>${x}</mark>`;
+const V=x=>`<span class="vout">${x}</span>`;
+const I=x=>`<span class="vin">${x}</span>`;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const r2=(x,d)=>{const f=Math.pow(10,d==null?2:d);return Math.round(x*f)/f};
+const fmt=x=>{if(!isFinite(x))return '?';const r=Math.round(x*1e6)/1e6;return String(r).replace('-','−')};
+const NS='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function newSvg(host,w,h){host.innerHTML='';const s=svgEl('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'});host.appendChild(s);return s}
+function txt(s,x,y,t,o){const e=svgEl('text',Object.assign({x,y,'font-size':13,fill:'#1f2937'},o||{}),s);e.textContent=t;return e}
+function parseNum(s){if(s==null)return NaN;s=String(s).trim().replace(/,/g,'.').replace(/[−–]/g,'-').replace(/%$/,'').replace(/°$/,'').replace(/\s+/g,'');if(s===''||!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+function parseList(s){return String(s).split(/[,;\s]+/).map(x=>parseNum(x)).filter(x=>!isNaN(x))}
+function intIn(el,lo,hi,def){let v=parseInt(String(el.value).replace(/[^\d-]/g,''),10);if(isNaN(v))v=def;return Math.max(lo,Math.min(hi,v))}
+function numIn(el,lo,hi,def){let v=parseNum(el.value);if(isNaN(v))v=def;return Math.max(lo,Math.min(hi,v))}
+const near=(v,t,tol)=>v!=null&&Math.abs(v-t)<=(tol==null?1e-6:tol);
+const fracEq=(n,d,N,D)=>d!==0&&n*D===N*d;
+const raf2=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
+function keys(){document.querySelectorAll('.keys[data-k]').forEach(k=>{k.innerHTML=k.dataset.k.split(' ').map(x=>`<span class="key">${x}</span>`).join('')})}
+const keyHtml=s=>`<span class="keys">${s.split(' ').map(x=>`<span class="key">${x}</span>`).join('')}</span>`;
+document.querySelectorAll('.bm').forEach(b=>{const n=b.nextElementSibling;if(n&&n.classList.contains('en')&&n.tagName===b.tagName)b.parentNode.insertBefore(n,b)});
+keys();
+const secs=[...document.querySelectorAll('.sec')];let cur=0;const onShow={};
+function setLang(en){
+ document.body.classList.toggle('en',en);
+ for(const [id,active] of [['bEN',en],['bBM',!en]]){
+  $(id).classList.toggle('on',active);$(id).setAttribute('aria-pressed',active);
+ }
+ updNav();
+}
+$('bBM').onclick=()=>setLang(false);$('bEN').onclick=()=>setLang(true);
+function updNav(){$('secname').textContent=(cur+1)+'. '+secs[cur].dataset.en+(document.body.classList.contains('en')?'':' / '+secs[cur].dataset.bm);$('navCnt').textContent=(cur+1)+' / '+secs.length;$('progbar').style.width=((cur+1)/secs.length*100)+'%';$('navBack').disabled=cur===0;$('navNext').disabled=cur===secs.length-1}
+function go(i){secs[cur].classList.remove('on');cur=Math.max(0,Math.min(secs.length-1,i));secs[cur].classList.add('on');window.scrollTo(0,0);updNav();if(onShow[cur])onShow[cur]()}
+$('navBack').onclick=()=>go(cur-1);$('navNext').onclick=()=>go(cur+1);
+function stepper(listEl,btnEl,getLines,onStep){let shown=0,lines=[];
+  function render(){listEl.innerHTML='';lines.slice(0,shown).forEach((L,i)=>{const li=document.createElement('li');if(i===lines.length-1)li.className='final';li.innerHTML=`<div class="ex">${L.ex}</div>`+(L.why?`<div class="why">${L.why}</div>`:'');listEl.appendChild(li)});btnEl.disabled=shown>=lines.length;if(onStep)onStep(shown)}
+  btnEl.onclick=()=>{if(shown<lines.length){shown++;render()}};
+  return{reset(){lines=getLines();shown=lines.length?1:0;render()},get shown(){return shown}}}
+function pickList(host,data,onPick){host.innerHTML='';data.forEach((d,i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' sel':'');b.innerHTML=d.lab;b.onclick=()=>{[...host.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');onPick(i)};host.appendChild(b)})}
+function onIn(ids,f){ids.forEach(i=>$(i).addEventListener('input',f))}
+
+/* ===== Chapter 2: Algebra ===== */
+const sgn=(n,first)=>n<0?(first?'−':' − '):(first?'':' + ');
+const term=(c,v,first)=>{const a=Math.abs(c);return sgn(c,first)+(a===1&&v?'':a)+(v||'')};
+
+/* 1 anatomy */
+const anData=[
+ {lab:'6x + 9',parts:[['6','term coef'],['x','term var'],[' + ',''],['9','term const']]},
+ {lab:'4y − 7',parts:[['4','term coef'],['y','term var'],[' − ',''],['7','term const']]},
+ {lab:'2x + 5',parts:[['2','term coef'],['x','term var'],[' + ',''],['5','term const']]},
+ {lab:'−5a + 8',parts:[['−5','term coef'],['a','term var'],[' + ',''],['8','term const']]}];
+const roles=[
+ {k:'term',lab:B('Sebutan','Term'),def:B('Sebutan ialah satu unit matematik yang dipisahkan oleh tanda + atau −. Ungkapan ini ada dua sebutan.','A term is a single unit separated by + or − signs. This expression has two terms.')},
+ {k:'var',lab:B('Pemboleh ubah','Variable'),def:B('Pemboleh ubah ialah huruf yang mewakili nilai yang belum diketahui atau boleh berubah.','A variable is the letter that stands for an unknown value or a value that can change.')},
+ {k:'coef',lab:B('Pekali','Coefficient'),def:B('Pekali ialah nombor yang mendarab pemboleh ubah. Tanda negatif termasuk dalam pekali.','The coefficient is the number that multiplies the variable. A negative sign belongs to the coefficient.')},
+ {k:'const',lab:B('Pemalar','Constant'),def:B('Pemalar ialah nombor yang berdiri sendiri. Nilainya tetap dan tidak berubah.','The constant is the number standing on its own. Its value is fixed and never changes.')}];
+let anSel=0,anRole=0;
+function drawAn(){const d=anData[anSel];$('anExpr').innerHTML=d.parts.map(p=>p[1]?`<span class="part" data-r="${p[1]}">${p[0]}</span>`:p[0]).join('');
+  const k=roles[anRole].k;document.querySelectorAll('#anExpr .part').forEach(s=>{const lit=s.dataset.r.split(' ').includes(k);s.classList.toggle('lit',lit)});
+  if(k==='term'){const ps=[...document.querySelectorAll('#anExpr .part')];ps.forEach(s=>s.classList.remove('lit'));setTimeout(()=>{ps[0].classList.add('lit');ps[1].classList.add('lit')},50);setTimeout(()=>{ps[0].classList.remove('lit');ps[1].classList.remove('lit');ps[2].classList.add('lit')},900);setTimeout(()=>ps.forEach(s=>s.classList.add('lit')),1700)}
+  $('anDef').innerHTML=roles[anRole].def}
+function initAn(){pickList($('anPick'),anData,i=>{anSel=i;drawAn()});const h=$('anRoles');h.innerHTML='';roles.forEach((r,i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' sel':'');b.innerHTML=r.lab;b.onclick=()=>{[...h.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');anRole=i;drawAn()};h.appendChild(b)});drawAn()}
+
+/* 2 evaluate */
+const evData=[{lab:'3x + 4',m:3,c:4,v:'x'},{lab:'5x + 7',m:5,c:7,v:'x'},{lab:'4y − 9',m:4,c:-9,v:'y'},{lab:'2x + 5',m:2,c:5,v:'x',fare:1}];
+let evSel=0;
+function drawEv(){const d=evData[evSel],x=+$('evX').value;$('evXv').textContent=x;const out=d.m*x+d.c;
+  const s=newSvg($('evSvg'),340,120);
+  svgEl('rect',{x:110,y:28,width:120,height:64,rx:12,fill:'#12263f'},s);txt(s,170,66,d.lab,{'text-anchor':'middle',fill:'#fff','font-size':18,'font-weight':700});
+  svgEl('path',{d:'M40,60 L105,60',stroke:'#8a97ab','stroke-width':3,'stroke-dasharray':'5 5'},s);svgEl('path',{d:'M235,60 L300,60',stroke:'#8a97ab','stroke-width':3,'stroke-dasharray':'5 5'},s);
+  const gi=svgEl('g',{},s);svgEl('circle',{cx:0,cy:60,r:20,fill:'#1d5fd1'},gi);txt(gi,0,66,String(x).replace('-','−'),{'text-anchor':'middle',fill:'#fff','font-size':16,'font-weight':700});
+  gi.style.transform='translate(26px,0)';gi.style.transition='transform .8s ease';
+  const go_=svgEl('g',{opacity:0},s);svgEl('circle',{cx:0,cy:60,r:22,fill:'#13874b'},go_);txt(go_,0,66,fmt(out),{'text-anchor':'middle',fill:'#fff','font-size':15,'font-weight':700});
+  go_.style.transform='translate(190px,0)';go_.style.transition='transform .8s ease .9s, opacity .3s .9s';
+  txt(s,26,108,BL('masuk','in'),{'text-anchor':'middle',fill:'#5b6575','font-size':12});txt(s,312,108,BL('keluar','out'),{'text-anchor':'middle',fill:'#5b6575','font-size':12});
+  raf2(()=>{gi.style.transform='translate(150px,0)';gi.style.opacity=0;gi.style.transition='transform .8s ease, opacity .2s .7s';go_.setAttribute('opacity',1);go_.style.transform='translate(312px,0)'});
+  evS.reset()}
+const evS=stepper($('evSteps'),$('evNext'),()=>{const d=evData[evSel],x=+$('evX').value,mx=d.m*x,out=mx+d.c;const xs=x<0?`(${fmt(x)})`:fmt(x);return[
+ {ex:`${d.lab}, ${d.v} = ${I(fmt(x))}`,why:d.fare?B(`Tambang untuk perjalanan ${fmt(x)} km.`,`The fare for a ${fmt(x)} km trip.`):B('Tulis ungkapan dan nilai yang diberi.','Write the expression and the given value.')},
+ {ex:`= ${d.m} × ${M(xs)} ${d.c<0?'−':'+'} ${Math.abs(d.c)}`,why:B(`Langkah 1: gantikan ${d.v} dengan ${fmt(x)}. ${d.m}${d.v} bermaksud ${d.m} × ${d.v}.`,`Step 1: replace ${d.v} with ${fmt(x)}. ${d.m}${d.v} means ${d.m} × ${d.v}.`)},
+ {ex:`= ${M(fmt(mx))} ${d.c<0?'−':'+'} ${Math.abs(d.c)}`,why:B('Langkah 2: darab dahulu (BODMAS).','Step 2: multiply first (BODMAS).')},
+ {ex:`= ${V(fmt(out))}${d.fare?' (RM'+fmt(out)+')':''}`,why:B(`Langkah 3: ${d.c<0?'tolak':'tambah'}.`,`Step 3: ${d.c<0?'subtract':'add'}.`)}]});
+
+/* 3 like terms */
+const ltData=[
+ {lab:'3x + 5x',t:[[3,'x'],[5,'x']]},{lab:'7y − 2y',t:[[7,'y'],[-2,'y']]},{lab:'4a + 3b',t:[[4,'a'],[3,'b']]},
+ {lab:'7a + 3a + 2a',t:[[7,'a'],[3,'a'],[2,'a']]},{lab:'3x + 2y + 4x − y',t:[[3,'x'],[2,'y'],[4,'x'],[-1,'y']]}];
+const tcol={x:'#1d5fd1',y:'#7c3aed',a:'#c2410c',b:'#0f766e'};
+let ltSel=0,ltTiles=[];
+function drawLt(){const d=ltData[ltSel];const nt=d.t.reduce((a,t)=>a+Math.abs(t[0]),0),nv=new Set(d.t.map(t=>t[1])).size;const s=newSvg($('ltSvg'),340,Math.max(Math.ceil((nt*31+d.t.length*14)/300)*34,nv*44)+16);
+  svgEl('defs',{},s).innerHTML='<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b91c1c" stroke-width="3"/></pattern>';
+  ltTiles=[];let x=6,y=10;
+  d.t.forEach(([c,v],ti)=>{for(let k=0;k<Math.abs(c);k++){if(x>300){x=6;y+=34}const g=svgEl('g',{},s);svgEl('rect',{x:0,y:0,width:28,height:26,rx:5,fill:c<0?'url(#hatch)':tcol[v],stroke:c<0?'#b91c1c':tcol[v],'stroke-width':2},g);txt(g,14,18,(c<0?'−':'')+v,{'text-anchor':'middle',fill:c<0?'#b91c1c':'#fff','font-size':14,'font-weight':800});g.style.transform=`translate(${x}px,${y}px)`;g.style.transition='transform .7s ease, opacity .5s';ltTiles.push({g,v,neg:c<0,x0:x,y0:y});x+=31}x+=14});
+  $('ltRes').innerHTML=`${d.lab}`;$('ltGo').disabled=false}
+function groupLt(){const d=ltData[ltSel];const vars=[...new Set(d.t.map(t=>t[1]))];let row=0;const res=[];
+  vars.forEach(v=>{const ts=ltTiles.filter(t=>t.v===v);const pos=ts.filter(t=>!t.neg),neg=ts.filter(t=>t.neg);let i=0;[...pos,...neg].forEach(t=>{t.g.style.transform=`translate(${40+i*31}px,${10+row*44}px)`;i++});
+    const s=$('ltSvg').querySelector('svg');txt(s,6,28+row*44,v,{fill:tcol[v],'font-size':16,'font-weight':800});
+    setTimeout(()=>{neg.forEach((t,k)=>{t.g.style.opacity=0.12;if(pos[k])pos[k].g.style.opacity=0.12})},900);
+    res.push([pos.length-neg.length,v]);row++});
+  const out=res.filter(r=>r[0]!==0).map((r,i)=>term(r[0],r[1],i===0)).join('')||'0';
+  const sameKind=vars.length===1;
+  setTimeout(()=>{$('ltRes').innerHTML=`${d.lab} = ${V(out)}<div class="small">${vars.length>1&&d.t.length===vars.length?B('Jenis berbeza tidak boleh digabungkan, jadi ungkapan kekal sama.','Different kinds cannot be combined, so the expression stays the same.'):B('Kira pekali sahaja, kemudian lekatkan semula huruf.','Work with the coefficients only, then reattach the letter.')+' '+res.map(r=>`${r[1]}: ${d.t.filter(t=>t[1]===r[1]).map((t,i)=>(i?(t[0]<0?' − ':' + '):'')+Math.abs(t[0])).join('')} = ${r[0]}`).join('; ')}</div>`},1100);
+  $('ltGo').disabled=true}
+
+/* 4 expanding */
+function drawEx(){const a=+$('exA').value,b=+$('exB').value,c=+$('exC').value;$('exAv').textContent=a;$('exBv').textContent=b;$('exCv').textContent=fmt(c);
+  const s=newSvg($('exSvg'),340,190);const H=Math.min(120,24+a*11),W1=140+b*8,W2=c===0?0:Math.max(50,Math.abs(c)*12),x0=40,y0=40;
+  svgEl('rect',{x:x0,y:y0,width:W1,height:H,fill:'#e6efff',stroke:'#1d5fd1','stroke-width':2},s);
+  if(c!==0)svgEl('rect',{x:x0+W1,y:y0,width:W2,height:H,fill:c<0?'#fdecec':'#e3f6ec',stroke:c<0?'#b91c1c':'#13874b','stroke-width':2},s);
+  txt(s,x0-10,y0+H/2+5,String(a),{'text-anchor':'end','font-size':18,'font-weight':800,fill:'#1d5fd1'});
+  txt(s,x0+W1/2,y0-10,term(b,'x',true),{'text-anchor':'middle','font-size':17,'font-weight':800,fill:'#1d5fd1'});
+  if(c!==0)txt(s,x0+W1+W2/2,y0-10,fmt(c),{'text-anchor':'middle','font-size':17,'font-weight':800,fill:'#1d5fd1'});
+  const l1=txt(s,x0+W1/2,y0+H/2+6,term(a*b,'x',true),{'text-anchor':'middle','font-size':20,'font-weight':800,fill:'#13874b',opacity:0});l1.style.transition='opacity .5s';
+  const l2=c!==0?txt(s,x0+W1+W2/2,y0+H/2+6,fmt(a*c),{'text-anchor':'middle','font-size':18,'font-weight':800,fill:c<0?'#b91c1c':'#13874b',opacity:0}):null;if(l2)l2.style.transition='opacity .5s';
+  svgEl('defs',{},s).innerHTML='<marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ea7a1e"/></marker>';
+  const ar=(x2)=>{const p=svgEl('path',{d:`M${x0-8},${y0+H+14} Q${(x0+x2)/2},${y0+H+50} ${x2},${y0+H+8}`,fill:'none',stroke:'#ea7a1e','stroke-width':2.5,'marker-end':'url(#ah2)'},s);const L=p.getTotalLength?p.getTotalLength():300;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset .8s';return p};
+  const a1=ar(x0+W1/2),a2=c!==0?ar(x0+W1+W2/2):null;exParts={l1,l2,a1,a2};exS.reset()}
+let exParts={};
+const exS=stepper($('exSteps'),$('exNext'),()=>{const a=+$('exA').value,b=+$('exB').value,c=+$('exC').value;const inner=term(b,'x',true)+(c?term(c,'',false):'');
+  if(c===0)return[{ex:`${a}(${inner})`,why:B('Hanya satu sebutan dalam kurungan.','Only one term inside the bracket.')},{ex:`= ${V(term(a*b,'x',true))}`,why:B(`Darab nombor: ${a} × ${b} = ${a*b}. Kekalkan x.`,`Multiply the numbers: ${a} × ${b} = ${a*b}. Keep the x.`)}];
+  return[
+  {ex:`${I(a)}(${inner})`,why:B(`${a} di luar kurungan mesti mendarab kedua-dua sebutan di dalam.`,`The ${a} outside must multiply both terms inside.`)},
+  {ex:`${a} × ${b===1?'x':b+'x'} = ${M(term(a*b,'x',true))}`,why:B(`Anak panah pertama: darab nombor ${a} × ${b} = ${a*b}, kekalkan x.`,`First arrow: multiply the numbers ${a} × ${b} = ${a*b}, keep the x.`)},
+  {ex:`${a} × ${c<0?'('+fmt(c)+')':c} = ${M(fmt(a*c))}`,why:c<0?B('Anak panah kedua: positif darab negatif memberi negatif.','Second arrow: positive times negative gives negative.'):B('Anak panah kedua: darab pemalar.','Second arrow: multiply the constant.')},
+  {ex:`${a}(${inner}) = ${V(term(a*b,'x',true)+term(a*c,'',false))}`,why:B(`Semak dengan kalkulator: ${a} × ${c} = ${a*c}.`,`Calculator check: ${a} × ${c} = ${a*c}.`)}]},
+ n=>{if(!exParts.a1)return;if(n>=2){exParts.a1.style.strokeDashoffset=0;exParts.l1.setAttribute('opacity',1)}if(n>=3&&exParts.a2){exParts.a2.style.strokeDashoffset=0;exParts.l2.setAttribute('opacity',1)}});
+
+/* 5 common factor */
+const factors=n=>{const f=[];for(let d=1;d<=n;d++)if(n%d===0)f.push(d);return f};
+function drawCf(){const p=intIn($('cfP'),2,60,6),q=intIn($('cfQ'),2,60,9),g=gcd(p,q);const fp=factors(p),fq=factors(q);
+  const chip=(d,other)=>{const common=other.includes(d);return `<span class="chip${common?' yes':''}" style="animation-delay:${fp.indexOf(d)*0.05}s;${d===g?'outline:3px solid #13874b;':''}">${d}</span>`};
+  $('cfChips').innerHTML=`<div class="small">${Bi('Faktor','Factors of')} ${p}:</div><div class="chips">${fp.map(d=>chip(d,fq)).join('')}</div><div class="small">${Bi('Faktor','Factors of')} ${q}:</div><div class="chips">${fq.map(d=>chip(d,fp)).join('')}</div><div class="small">${B('Hijau = faktor sepunya. Bulatan tebal = HCF.','Green = common factors. Thick outline = HCF.')}</div>`;
+  cfS.reset()}
+const cfS=stepper($('cfSteps'),$('cfNext'),()=>{const p=intIn($('cfP'),2,60,6),q=intIn($('cfQ'),2,60,9),g=gcd(p,q);
+  if(g===1)return[{ex:`${p}x + ${q}`,why:B('Cari HCF bagi pekali.','Find the HCF of the coefficients.')},{ex:`HCF(${p}, ${q}) = 1`,why:B('HCF ialah 1, jadi ungkapan ini tidak boleh difaktorkan dengan faktor sepunya.','The HCF is 1, so this expression cannot be factorised with a common factor.')}];
+  const in1=term(p/g,'x',true),in2=q/g;return[
+  {ex:`${I(p)}x + ${I(q)}`,why:B('Langkah 1: cari HCF bagi pekali.','Step 1: find the HCF of the coefficients.')},
+  {ex:`HCF(${p}, ${q}) = ${M(g)}`,why:B(`${p} ÷ ${g} = ${p/g} dan ${q} ÷ ${g} = ${q/g}, kedua-duanya nombor bulat.`,`${p} ÷ ${g} = ${p/g} and ${q} ÷ ${g} = ${q/g}, both whole numbers.`)},
+  {ex:`${g}( ? + ? )`,why:B('Langkah 2: letakkan HCF di luar kurungan.','Step 2: put the HCF outside the bracket.')},
+  {ex:`${p}x ÷ ${g} = ${in1},  ${q} ÷ ${g} = ${in2}`,why:B('Langkah 3: bahagi setiap sebutan asal dengan HCF.','Step 3: divide each original term by the HCF.')},
+  {ex:V(`${g}(${in1} + ${in2})`),why:B(`Semak dengan mengembangkan: ${g} × ${p/g}x = ${p}x dan ${g} × ${in2} = ${q}.`,`Check by expanding: ${g} × ${p/g}x = ${p}x and ${g} × ${in2} = ${q}.`)}]});
+
+/* 6 quadratics */
+const qdData=[{b:5,c:6},{b:7,c:10},{b:5,c:4},{b:8,c:12},{b:6,c:9},{b:9,c:20}].map(d=>Object.assign(d,{lab:`x² + ${d.b}x + ${d.c}`}));
+let qdSel=0;
+function drawQd(){const {b,c}=qdData[qdSel];const pairs=[];for(let p=1;p*p<=c;p++)if(c%p===0)pairs.push([p,c/p]);
+  const hit=pairs.find(([p,q])=>p+q===b);
+  $('qdTable').innerHTML=`<tr><th>${Bi('Pasangan','Pair')}</th><th>${Bi('Darab','Product')}</th><th>${Bi('Tambah','Sum')}</th><th></th></tr>`+pairs.map(([p,q],i)=>`<tr class="qrow" style="opacity:0;transition:opacity .4s ${i*0.5}s"><td>${p}, ${q}</td><td>${p*q}</td><td${p+q===b?' class="hi"':''}>${p+q}</td><td>${p+q===b?'✓ '+Bi('Ya','Yes'):'✗'}</td></tr>`).join('');
+  raf2(()=>document.querySelectorAll('#qdTable .qrow').forEach(r=>r.style.opacity=1));
+  const [P,Qq]=hit;const s=newSvg($('qdSvg'),340,40+90+Qq*16+44);const X=60,Y=40,S=90,u=16;
+  const pop=(e,d)=>{e.setAttribute('class','pop');e.style.transformOrigin=`${e.getAttribute('x')}px ${e.getAttribute('y')}px`;e.style.animationDelay=d+'s'};
+  const delay=pairs.length*0.5+0.3;
+  pop(svgEl('rect',{x:X,y:Y,width:S,height:S,fill:'#1d5fd1',stroke:'#fff'},s),delay);txt(s,X+S/2,Y+S/2+6,'x²',{'text-anchor':'middle',fill:'#fff','font-size':20,'font-weight':800});
+  for(let i=0;i<P;i++)pop(svgEl('rect',{x:X+S+i*u,y:Y,width:u,height:S,fill:'#7c3aed',stroke:'#fff'},s),delay+0.3+i*0.1);
+  for(let j=0;j<Qq;j++)pop(svgEl('rect',{x:X,y:Y+S+j*u,width:S,height:u,fill:'#7c3aed',stroke:'#fff'},s),delay+0.3+P*0.1+j*0.1);
+  for(let i=0;i<P;i++)for(let j=0;j<Qq;j++)pop(svgEl('rect',{x:X+S+i*u,y:Y+S+j*u,width:u,height:u,fill:'#ea7a1e',stroke:'#fff'},s),delay+0.6+(P+Qq)*0.1+(i*Qq+j)*0.03);
+  txt(s,X+(S+P*u)/2,Y-12,`x + ${P}`,{'text-anchor':'middle','font-size':16,'font-weight':800,fill:'#13874b'});txt(s,X-10,Y+(S+Qq*u)/2+5,`x + ${Qq}`,{'text-anchor':'end','font-size':16,'font-weight':800,fill:'#13874b'});
+  const lg=Y+S+Qq*u+28;svgEl('rect',{x:10,y:lg-11,width:12,height:12,fill:'#1d5fd1'},s);txt(s,26,lg,'x²');svgEl('rect',{x:60,y:lg-11,width:12,height:12,fill:'#7c3aed'},s);txt(s,76,lg,`${b} × x`);svgEl('rect',{x:140,y:lg-11,width:12,height:12,fill:'#ea7a1e'},s);txt(s,156,lg,`${c} × 1`);
+  $('qdRes').innerHTML=`${B(`Dua nombor yang darabnya ${c} dan tambahnya ${b} ialah ${P} dan ${Qq}.`,`The two numbers that multiply to ${c} and add to ${b} are ${P} and ${Qq}.`)}<br>${qdData[qdSel].lab} = ${V(`(x + ${P})(x + ${Qq})`)}<div class="small">${B(`Jubin-jubin membentuk segi empat tepat dengan sisi (x + ${P}) dan (x + ${Qq}).`,`The tiles form a rectangle with sides (x + ${P}) and (x + ${Qq}).`)}</div>`}
+
+/* 7 algebraic fractions */
+const afData=[[6,9,'x'],[15,20,'x'],[18,24,'a'],[12,30,'y'],[8,12,'p']].map(([n,d,v])=>({n,d,v,lab:`${n}${v}/${d}`}));
+let afSel=0;
+const afS=stepper($('afSteps'),$('afNext'),()=>{const {n,d,v}=afData[afSel],g=gcd(n,d);return[
+ {ex:`${FR(n+v,d)}`,why:B('Huruf kekal di atas. Kita hanya meringkaskan nombor.','The letter stays on top. We only simplify the numbers.')},
+ {ex:`HCF(${n}, ${d}) = ${M(g)}`,why:B('Cari faktor sepunya terbesar bagi nombor atas dan bawah.','Find the highest common factor of the top and bottom numbers.')},
+ {ex:`${FR(`${n} ÷ ${g}`,`${d} ÷ ${g}`)} = ${FR(n/g,d/g)}`,why:B('Bahagi atas dan bawah dengan HCF.','Divide top and bottom by the HCF.')},
+ {ex:`= ${V(FR((n/g===1?'':n/g)+v,d/g))}`,why:B('Letakkan semula huruf di atas.','Put the letter back on top.')}]});
+
+/* 8 laws */
+function drawLw(){const a=+$('lwA').value,b=+$('lwB').value,c=+$('lwC').value;$('lwAv').textContent=a;$('lwBv').textContent=b;$('lwCv').textContent=c;
+  const card=(t,l,r,lv,rv,note)=>`<div class="card" style="margin:10px 0"><span class="tag">${t}</span><div class="formula mono">${l} = ${I(fmt(lv))}<br>${r} = ${I(fmt(rv))}</div><div>${lv===rv?'<span class="vout">✓ '+Bi('Sama','Equal')+'</span>':'<span style="color:var(--bad);font-weight:700">✗ '+Bi('Tidak sama','Not equal')+'</span>'}${note?'<div class="small">'+note+'</div>':''}</div></div>`;
+  $('lwOut').innerHTML=card(B('Hukum kalis tukar tertib (tertib tidak penting)','Commutative law (order does not matter)'),`a + b = ${a} + ${b}`,`b + a = ${b} + ${a}`,a+b,b+a,B(`Ia juga benar untuk darab: ${a} × ${b} = ${b} × ${a} = ${a*b}.`,`It also works for multiplication: ${a} × ${b} = ${b} × ${a} = ${a*b}.`))
+   +card(B('Hukum kalis sekutuan (kumpulan tidak penting)','Associative law (grouping does not matter)'),`(a + b) + c = (${a} + ${b}) + ${c}`,`a + (b + c) = ${a} + (${b} + ${c})`,a+b+c,a+b+c,B(`Untuk darab: (${a} × ${b}) × ${c} = ${a} × (${b} × ${c}) = ${a*b*c}.`,`For multiplication: (${a} × ${b}) × ${c} = ${a} × (${b} × ${c}) = ${a*b*c}.`))
+   +card(B('Hukum kalis agihan (jambatan antara tambah dan darab)','Distributive law (the bridge between addition and multiplication)'),`a(b + c) = ${a}(${b} + ${c})`,`ab + ac = ${a*b} + ${a*c}`,a*(b+c),a*b+a*c,B('Ini ialah hukum yang kita gunakan untuk mengembangkan kurungan.','This is the law we use for expanding brackets.'))
+   +card(B('Amaran: tolak tidak kalis tukar tertib','Warning: subtraction is not commutative'),`a − b = ${a} − ${b}`,`b − a = ${b} − ${a}`,a-b,b-a,a===b?B('Sama hanya kerana a dan b sama. Cuba nilai lain.','Equal only because a and b are the same. Try other values.'):B('Tukar tertib dalam tolak mengubah jawapan. Hal yang sama berlaku untuk bahagi.','Swapping the order in subtraction changes the answer. The same happens with division.'))}
+
+/* 9 Ohm's law */
+function drawOh(){const Ia=+$('ohI').value,R=+$('ohR').value;$('ohIv').textContent=Ia;$('ohRv').textContent=R;const Vv=Ia*R;
+  const s=newSvg($('ohSvg'),340,190);const path='M60,40 L280,40 L280,160 L60,160 Z';svgEl('path',{d:path,fill:'none',stroke:'#12263f','stroke-width':4},s);
+  svgEl('rect',{x:40,y:80,width:40,height:40,fill:'#f4f6fa'},s);svgEl('line',{x1:44,y1:92,x2:76,y2:92,stroke:'#12263f','stroke-width':4},s);svgEl('line',{x1:52,y1:106,x2:68,y2:106,stroke:'#12263f','stroke-width':4},s);txt(s,30,96,'+',{'font-size':16,'font-weight':800});
+  txt(s,96,104,`V = ${fmt(Vv)} V`,{'font-size':15,'font-weight':800,fill:'#13874b'});
+  svgEl('rect',{x:262,y:70,width:36,height:60,fill:'#f4f6fa'},s);svgEl('path',{d:'M280,70 l10,6 l-20,8 l20,8 l-20,8 l20,8 l-20,8 l10,6',fill:'none',stroke:'#c2410c','stroke-width':3},s);txt(s,250,104,`R = ${R} Ω`,{'text-anchor':'end','font-size':15,'font-weight':800,fill:'#1d5fd1'});
+  txt(s,170,30,`I = ${Ia} A →`,{'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#1d5fd1'});
+  const dur=(8/Ia).toFixed(2);for(let k=0;k<8;k++){const c=svgEl('circle',{r:5,fill:'#f5b301',stroke:'#7a5a00','stroke-width':1},s);const am=svgEl('animateMotion',{dur:dur+'s',repeatCount:'indefinite',path,begin:(-k*dur/8).toFixed(2)+'s'},c)}
+  $('ohTxt').innerHTML=`V = I × R = ${I(fmt(Ia))} × ${I(fmt(R))} = ${V(fmt(Vv)+' V')}<div class="small">${B(`Kalkulator: ${Ia} × ${R} = ${fmt(Vv)}`,`Calculator: ${Ia} × ${R} = ${fmt(Vv)}`)}</div>`}
+
+/* 9 rearrangement */
+const raData=[{lab:B('Cari R','Find R'),t:'R',o:'I'},{lab:B('Cari I','Find I'),t:'I',o:'R'}];let raSel=0,balTags=[];
+function drawBal(){const {t,o}=raData[raSel];const s=newSvg($('balSvg'),340,170);
+  svgEl('polygon',{points:'170,150 150,170 190,170',fill:'#12263f'},s);svgEl('line',{x1:170,y1:150,x2:170,y2:70,stroke:'#12263f','stroke-width':4},s);svgEl('line',{x1:50,y1:70,x2:290,y2:70,stroke:'#12263f','stroke-width':5},s);
+  [[50,'V'],[290,'I × R']].forEach(([x,l])=>{svgEl('line',{x1:x,y1:70,x2:x,y2:95,stroke:'#5b6575','stroke-width':2},s);svgEl('rect',{x:x-46,y:95,width:92,height:40,rx:8,fill:'#e6efff',stroke:'#1d5fd1','stroke-width':2},s);txt(s,x,121,l,{'text-anchor':'middle','font-size':18,'font-weight':800,fill:'#1d5fd1'})});
+  balTags=[50,290].map(x=>{const g=txt(s,x,50,'÷ '+o,{'text-anchor':'middle','font-size':18,'font-weight':800,fill:'#ea7a1e',opacity:0});g.style.transition='opacity .5s';return g});raS.reset()}
+const raS=stepper($('raSteps'),$('raNext'),()=>{const {t,o}=raData[raSel];return[
+ {ex:'V = I × R',why:B(`Kita mahu ${t} bersendirian. Sekarang ${t} sedang didarab dengan ${o}.`,`We want ${t} on its own. Right now ${t} is being multiplied by ${o}.`)},
+ {ex:`${FR('V',o)} = ${FR('I × R',o)}`,why:B(`Bahagi kedua-dua belah dengan ${o} supaya neraca kekal seimbang.`,`Divide both sides by ${o} so the balance stays level.`)},
+ {ex:`${FR('V',o)} = ${t}`,why:B(`Di sebelah kanan, ${o} ÷ ${o} = 1, jadi tinggal ${t} sahaja.`,`On the right, ${o} ÷ ${o} = 1, so only ${t} is left.`)},
+ {ex:V(`${t} = ${FR('V',o)}`),why:B(`Contoh: jika V = 24 V dan ${o} = 6, maka ${t} = 24 ÷ 6 = 4.`,`Example: if V = 24 V and ${o} = 6, then ${t} = 24 ÷ 6 = 4.`)}]},n=>{balTags.forEach(g=>g.setAttribute('opacity',n>=2?1:0))});
+
+/* ===== exercises ===== */
+const Q=[
+ {lvl:1,prompt:B('Nilaikan <b>5x − 3</b> apabila x = 8.','Evaluate <b>5x − 3</b> when x = 8.'),fields:[{id:'a',lab:B('Jawapan','Answer')}],
+  check(v){const a=v.a;if(near(a,37))return{ok:1};
+   if(near(a,55))return{bad:'a',m:B('5x bermaksud 5 × x, bukan nombor 58. Gantikan: 5 × 8 − 3.','5x means 5 × x, not the number 58. Substitute: 5 × 8 − 3.')};
+   if(near(a,10))return{bad:'a',m:B('Anda menambah 5 + 8. 5x bermaksud 5 darab x.','You added 5 + 8. 5x means 5 times x.')};
+   if(near(a,43))return{bad:'a',m:B('Anda menambah 3. Ungkapan ini menolak 3.','You added 3. The expression subtracts 3.')};
+   if(near(a,25))return{bad:'a',m:B('Anda mengira 5 × (8 − 3). Darab dahulu, kemudian tolak.','You worked out 5 × (8 − 3). Multiply first, then subtract.')};
+   return{bad:'a',m:B('Petunjuk: 5 × 8 = 40, kemudian tolak 3.','Hint: 5 × 8 = 40, then subtract 3.')}},sol:['5x − 3, x = 8','= 5 × 8 − 3','= 40 − 3','= 37']},
+ {lvl:1,prompt:B('Ringkaskan <b>7a + 3a + 2a</b>.','Simplify <b>7a + 3a + 2a</b>.'),fields:[{id:'a',lab:B('Jawapan','Answer'),unit:'a'}],
+  check(v){const a=v.a;if(near(a,12))return{ok:1};if(near(a,42))return{bad:'a',m:B('Anda mendarab pekali. Sebutan serupa ditambah: 7 + 3 + 2.','You multiplied the coefficients. Like terms are added: 7 + 3 + 2.')};if(near(a,10))return{bad:'a',m:B('Anda tertinggal satu sebutan. Ada tiga sebutan: 7a, 3a dan 2a.','You left out a term. There are three terms: 7a, 3a and 2a.')};return{bad:'a',m:B('Tambah pekali sahaja: 7 + 3 + 2.','Add the coefficients only: 7 + 3 + 2.')}},sol:['7a + 3a + 2a','= (7 + 3 + 2)a','= 12a']},
+ {lvl:2,prompt:B('Ringkaskan <b>3x + 2y + 4x − y</b>.','Simplify <b>3x + 2y + 4x − y</b>.'),fields:[{id:'x',lab:B('Pekali x','Coefficient of x'),unit:'x'},{id:'y',lab:B('Pekali y','Coefficient of y'),unit:'y'}],
+  check(v){if(v.x==null||v.y==null)return{bad:v.x==null?'x':'y',m:B('Isi kedua-dua kotak.','Fill in both boxes.')};
+   if(!near(v.x,7)){if(near(v.x,9)||near(v.x,10))return{bad:'x',m:B('Jangan campurkan x dengan y. Sebutan x ialah 3x dan 4x sahaja.','Do not mix x with y. The x terms are only 3x and 4x.')};return{bad:'x',m:B('Kumpulkan sebutan x: 3x + 4x.','Collect the x terms: 3x + 4x.')}}
+   if(!near(v.y,1)){if(near(v.y,3))return{bad:'y',m:B('Sebutan −y bermaksud tolak satu y. 2y − y = 1y, bukan 3y.','The term −y means take away one y. 2y − y = 1y, not 3y.')};if(near(v.y,2))return{bad:'y',m:B('−y bermaksud −1y. 2y − 1y = 1y.','−y means −1y. 2y − 1y = 1y.')};return{bad:'y',m:B('Kumpulkan sebutan y: 2y − y.','Collect the y terms: 2y − y.')}}
+   return{ok:1}},sol:['3x + 4x = 7x','2y − y = y','= 7x + y']},
+ {lvl:1,prompt:B('Kembangkan <b>4(2x + 3)</b>.','Expand <b>4(2x + 3)</b>.'),fields:[{id:'x',lab:B('Sebutan x','The x term'),unit:'x'},{id:'c',lab:B('Pemalar','Constant'),pre:'+'}],
+  check(v){if(v.x==null||v.c==null)return{bad:v.x==null?'x':'c',m:B('Isi kedua-dua kotak.','Fill in both boxes.')};
+   if(!near(v.x,8)){if(near(v.x,6))return{bad:'x',m:B('Anda menambah 4 + 2. Darab: 4 × 2x = 8x.','You added 4 + 2. Multiply: 4 × 2x = 8x.')};return{bad:'x',m:B('Darab 4 × 2x.','Multiply 4 × 2x.')}}
+   if(!near(v.c,12)){if(near(v.c,3))return{bad:'c',m:B('Anda hanya mendarab sebutan pertama. Nombor 4 mesti mendarab 3 juga.','You only multiplied the first term. The 4 must multiply the 3 as well.')};if(near(v.c,7))return{bad:'c',m:B('Anda menambah 4 + 3. Darab: 4 × 3.','You added 4 + 3. Multiply: 4 × 3.')};return{bad:'c',m:B('Darab 4 × 3.','Multiply 4 × 3.')}}
+   return{ok:1}},sol:['4(2x + 3)','= 4 × 2x + 4 × 3','= 8x + 12']},
+ {lvl:2,prompt:B('Kembangkan <b>5(2x − 3)</b>. Masukkan tanda pada pemalar.','Expand <b>5(2x − 3)</b>. Include the sign of the constant.'),fields:[{id:'x',lab:B('Sebutan x','The x term'),unit:'x'},{id:'c',lab:B('Pemalar (dengan tanda)','Constant (with its sign)')}],
+  check(v){if(v.x==null||v.c==null)return{bad:v.x==null?'x':'c',m:B('Isi kedua-dua kotak.','Fill in both boxes.')};
+   if(!near(v.x,10))return{bad:'x',m:B('Darab 5 × 2x.','Multiply 5 × 2x.')};
+   if(!near(v.c,-15)){if(near(v.c,15))return{bad:'c',m:B('Tanda hilang. 5 × (−3) = −15, kerana positif darab negatif memberi negatif.','The sign is missing. 5 × (−3) = −15, because positive times negative is negative.')};if(near(v.c,-3))return{bad:'c',m:B('Anda tidak mendarab −3 dengan 5.','You did not multiply the −3 by 5.')};return{bad:'c',m:B('Darab 5 × (−3).','Multiply 5 × (−3).')}}
+   return{ok:1}},sol:['5(2x − 3)','= 5 × 2x + 5 × (−3)','= 10x − 15']},
+ {lvl:2,prompt:B('Faktorkan <b>10y + 15</b>.','Factorise <b>10y + 15</b>.'),fields:[{id:'h',lab:B('HCF di luar kurungan','HCF outside the bracket')},{id:'a',lab:B('Pekali y dalam kurungan','Coefficient of y inside the bracket'),unit:'y'},{id:'b',lab:B('Pemalar dalam kurungan','Constant inside the bracket'),pre:'+'}],
+  check(v){if(v.h==null)return{bad:'h',m:B('Mula dengan HCF.','Start with the HCF.')};
+   if(!near(v.h,5)){if(near(v.h,1))return{bad:'h',m:B('1 sentiasa faktor, tetapi kita mahu yang terbesar. Cuba 5.','1 is always a factor, but we want the highest one.')};if(near(v.h,10)||near(v.h,15))return{bad:'h',m:B(`${v.h} tidak membahagi kedua-dua 10 dan 15 dengan tepat.`,`${v.h} does not divide both 10 and 15 exactly.`)};return{bad:'h',m:B('Cari nombor terbesar yang membahagi 10 dan 15.','Find the biggest number that divides both 10 and 15.')}}
+   if(v.a==null||v.b==null)return{bad:v.a==null?'a':'b',m:B('Isi kotak dalam kurungan.','Fill in the boxes inside the bracket.')};
+   if(!near(v.a,2))return{bad:'a',m:B('10y ÷ 5 = 2y.','10y ÷ 5 = 2y.')};if(!near(v.b,3))return{bad:'b',m:B('15 ÷ 5 = 3.','15 ÷ 5 = 3.')};return{ok:1}},sol:['HCF(10, 15) = 5','10y ÷ 5 = 2y, 15 ÷ 5 = 3','= 5(2y + 3)']},
+ {lvl:3,prompt:B('Faktorkan <b>x² + 7x + 10</b> dalam bentuk (x + p)(x + q).','Factorise <b>x² + 7x + 10</b> in the form (x + p)(x + q).'),fields:[{id:'p',lab:'p'},{id:'q',lab:'q'}],
+  check(v){if(v.p==null||v.q==null)return{bad:v.p==null?'p':'q',m:B('Isi kedua-dua kotak.','Fill in both boxes.')};const p=v.p,q=v.q;
+   if((near(p,2)&&near(q,5))||(near(p,5)&&near(q,2)))return{ok:1};
+   if(near(p*q,10))return{bad:'p',m:B(`${p} × ${q} = 10 betul, tetapi ${p} + ${q} = ${fmt(p+q)}, bukan 7.`,`${p} × ${q} = 10 is right, but ${p} + ${q} = ${fmt(p+q)}, not 7.`)};
+   if(near(p+q,7))return{bad:'p',m:B(`${p} + ${q} = 7 betul, tetapi ${p} × ${q} = ${fmt(p*q)}, bukan 10.`,`${p} + ${q} = 7 is right, but ${p} × ${q} = ${fmt(p*q)}, not 10.`)};
+   return{bad:'p',m:B('Senaraikan pasangan yang darabnya 10: (1, 10) dan (2, 5). Yang mana tambahnya 7?','List the pairs that multiply to 10: (1, 10) and (2, 5). Which pair adds to 7?')}},sol:[B('Pasangan darab 10: (1, 10), (2, 5)','Pairs that multiply to 10: (1, 10), (2, 5)'),'2 + 5 = 7 ✓','= (x + 2)(x + 5)']},
+ {lvl:2,prompt:B(`Ringkaskan ${FR('18a','24')}.`,`Simplify ${FR('18a','24')}.`),frac:{top:'a'},
+  check(v){const n=v.n,d=v.d;if(n==null||d==null)return{bad:'n',m:B('Isi kedua-dua kotak.','Fill in both boxes.')};
+   if(fracEq(n,d,3,4)){if(near(n,3)&&near(d,4))return{ok:1};return{bad:'n',m:B(`Nilainya betul tetapi ${n} dan ${d} masih boleh dibahagi dengan ${gcd(n,d)}.`,`The value is right, but ${n} and ${d} can still be divided by ${gcd(n,d)}.`)}}
+   if(fracEq(n,d,4,3))return{bad:'n',m:B('Pecahan terbalik. 18 di atas, jadi nombor atas mesti 3.','The fraction is upside down. 18 is on top, so the top number must be 3.')};
+   return{bad:'n',m:B('HCF bagi 18 dan 24 ialah 6.','The HCF of 18 and 24 is 6.')}},sol:['HCF(18, 24) = 6','18 ÷ 6 = 3, 24 ÷ 6 = 4','= 3a/4']},
+ {lvl:1,prompt:B('Menggunakan V = IR, cari V apabila I = 4 A dan R = 9 Ω.','Using V = IR, find V when I = 4 A and R = 9 Ω.'),fields:[{id:'a',lab:'V =',unit:'V'}],
+  check(v){const a=v.a;if(near(a,36))return{ok:1};if(near(a,13))return{bad:'a',m:B('IR bermaksud I darab R, bukan I tambah R.','IR means I times R, not I plus R.')};if(near(a,2.25,0.01)||near(a,0.44,0.01))return{bad:'a',m:B('Anda membahagi. V = I × R.','You divided. V = I × R.')};return{bad:'a',m:B('Gantikan: V = 4 × 9.','Substitute: V = 4 × 9.')}},sol:['V = I × R','= 4 × 9','= 36 V']},
+ {lvl:2,prompt:B('Susun semula V = IR untuk mencari I. Pilih formula yang betul, kemudian kira I apabila V = 24 V dan R = 6 Ω.','Rearrange V = IR to find I. Choose the correct formula, then work out I when V = 24 V and R = 6 Ω.'),
+  choice:[`I = V × R`,`I = V ÷ R`,`I = R ÷ V`],fields:[{id:'f',lab:'I =',unit:'A'}],
+  check(v){if(v.choice==null)return{bad:'choice',m:B('Pilih formula yang betul dahulu.','Choose the correct formula first.')};if(v.choice===0)return{bad:'choice',m:B('Untuk membuang R yang mendarab I, kita bahagi dengan R, bukan darab.','To undo R multiplying I, we divide by R, not multiply.')};if(v.choice===2)return{bad:'choice',m:B('Terbalik. Bahagi kedua-dua belah V = IR dengan R: V ÷ R = I.','Upside down. Divide both sides of V = IR by R: V ÷ R = I.')};
+   if(v.f==null)return{bad:'f',m:B('Formula betul! Sekarang kira nilai I.','Correct formula! Now work out the value of I.')};if(near(v.f,4))return{ok:1};if(near(v.f,144))return{bad:'f',m:B('Anda mendarab 24 × 6. Gunakan formula yang anda pilih: V ÷ R.','You multiplied 24 × 6. Use the formula you chose: V ÷ R.')};if(near(v.f,0.25,0.001))return{bad:'f',m:B('Anda membahagi 6 ÷ 24. Formula ialah V ÷ R = 24 ÷ 6.','You divided 6 ÷ 24. The formula is V ÷ R = 24 ÷ 6.')};return{bad:'f',m:B('Kira 24 ÷ 6.','Work out 24 ÷ 6.')}},
+  sol:['V = I × R','V ÷ R = I',B('I = 24 ÷ 6 = 4 A','I = 24 ÷ 6 = 4 A')]},
+ {lvl:3,prompt:B(`Cabaran: selesaikan ${FR(3,4)} = ${FR('x',20)}.`,`Challenge: solve ${FR(3,4)} = ${FR('x',20)}.`),fields:[{id:'a',lab:'x ='}],
+  check(v){const a=v.a;if(near(a,15))return{ok:1};if(near(a,26.67,0.01))return{bad:'a',m:B('Silang salah. Darab silang: 4 × x = 3 × 20.','Wrong cross. Cross-multiply: 4 × x = 3 × 20.')};if(near(a,60))return{bad:'a',m:B('Itu nilai 4x. Bahagi dengan 4.','That is the value of 4x. Divide by 4.')};if(near(a,5))return{bad:'a',m:B('20 ÷ 4 = 5 ialah separuh jalan. Darab dengan 3 juga.','20 ÷ 4 = 5 is halfway there. Multiply by 3 too.')};return{bad:'a',m:B('Petunjuk: 4x = 60.','Hint: 4x = 60.')}},sol:['3/4 = x/20','4 × x = 3 × 20','4x = 60','x = 60 ÷ 4 = 15']}
+];
+function chInit(){initAn();pickList($('evPick'),evData,i=>{evSel=i;drawEv()});$('evX').addEventListener('input',drawEv);drawEv();
+  pickList($('ltPick'),ltData,i=>{ltSel=i;drawLt()});$('ltGo').onclick=groupLt;drawLt();
+  onIn(['exA','exB','exC'],drawEx);drawEx();
+  onIn(['cfP','cfQ'],drawCf);drawCf();
+  pickList($('qdPick'),qdData,i=>{qdSel=i;drawQd()});drawQd();
+  pickList($('afPick'),afData,i=>{afSel=i;afS.reset()});afS.reset();
+  onIn(['lwA','lwB','lwC'],drawLw);drawLw();
+  onIn(['ohI','ohR'],drawOh);drawOh();
+  const h=$('raPick');raData.forEach((d,i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' sel':'');b.innerHTML=d.lab;b.onclick=()=>{[...h.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');raSel=i;drawBal()};h.appendChild(b)});drawBal();
+  onShow[6]=drawQd;onShow[3]=drawLt}
+
+/* ===== exercise engine ===== */
+const st=Q.map(()=>({tries:0,status:'pending'}));
+const exIdx=secs.indexOf($('exSec')),sumIdx=secs.indexOf($('sumSec'));
+function renderQ(i){const q=Q[i];const box=document.createElement('div');box.className='q';box.id='q'+i;
+  const lv=['',Bi('Mudah','Easy'),Bi('Sederhana','Medium'),Bi('Mencabar','Challenging')][q.lvl];
+  let h=`<div class="qh"><span class="qn">${Bi('Soalan','Question')} ${i+1}</span><span class="lvl">${lv}</span></div><div class="prompt">${q.prompt}</div>`;
+  if(q.fig)h+=`<div class="qfig">${q.fig}</div>`;
+  if(q.guided)h+=`<div class="small">${B('Kotak langkah adalah pilihan tetapi membantu kami mengesan silap anda.','The step boxes are optional, but they help us spot where you went wrong.')}</div>`;
+  if(q.choice)h+=`<div class="fld" data-f="choice"><div class="choice">${q.choice.map((c,k)=>`<button class="btn" data-c="${k}">${c}</button>`).join('')}</div></div>`;
+  if(q.fields)q.fields.forEach(f=>{h+=`<div class="fld" data-f="${f.id}"><label for="q${i}${f.id}">${f.lab}</label><span class="row" style="gap:6px">${f.pre||''}<input class="num" id="q${i}${f.id}" inputmode="decimal" autocomplete="off">${f.unit?`<span>${f.unit}</span>`:''}</span></div>`});
+  if(q.frac)h+=`<div class="fld" data-f="n"><span class="row">${q.frac.pre||''}<span class="fracin"><span class="row" style="gap:4px"><input class="num" id="q${i}n" inputmode="decimal" aria-label="numerator" autocomplete="off">${q.frac.top||''}</span><hr><span class="row" style="gap:4px"><input class="num" id="q${i}d" inputmode="decimal" aria-label="denominator" autocomplete="off">${q.frac.bot||''}</span></span></span></div>`;
+  h+=`<div class="row" style="margin-top:8px"><button class="btn pri" data-act="check">${B('Semak','Check')}</button><button class="btn" data-act="show" style="display:none">${B('Tunjuk jawapan','Show answer')}</button><span class="status"></span></div><div class="fb"></div>`;
+  box.innerHTML=h;
+  if(q.choice)box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{box.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');box.dataset.choice=b.dataset.c});
+  box.querySelector('[data-act=check]').onclick=()=>doCheck(i);box.querySelector('[data-act=show]').onclick=()=>doShow(i);
+  box.querySelectorAll('input').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doCheck(i)}}));
+  return box}
+function readVals(i){const q=Q[i],box=$('q'+i),v={};
+  if(q.fields)q.fields.forEach(f=>{const s=$(`q${i}${f.id}`).value;const n=parseNum(s);v[f.id]=String(s).trim()===''?null:(isNaN(n)?NaN:n)});
+  if(q.frac){const sn=$(`q${i}n`).value,sd=$(`q${i}d`).value;const n=parseNum(sn),d=parseNum(sd);v.n=String(sn).trim()===''?null:(isNaN(n)?NaN:n);v.d=String(sd).trim()===''?null:(isNaN(d)?NaN:d)}
+  if(q.choice)v.choice=box.dataset.choice==null?null:+box.dataset.choice;return v}
+const solHtml=q=>`<div class="sol">${q.sol.map(s=>`<div>${s}</div>`).join('')}</div>`;
+function doCheck(i){const q=Q[i],S=st[i],box=$('q'+i);if(S.status!=='pending')return;const v=readVals(i);
+  box.querySelectorAll('.fld').forEach(f=>f.classList.remove('badf','goodf'));const fb=box.querySelector('.fb');
+  for(const k in v){if(typeof v[k]==='number'&&isNaN(v[k])){fb.className='fb show bad';fb.innerHTML=B('Sila taip nombor sahaja, contohnya 12, −3 atau 0.5.','Please type a number only, such as 12, −3 or 0.5.');box.querySelector(`.fld[data-f="${k}"]`)?.classList.add('badf');return}}
+  const mainEmpty=q.frac?(v.n==null&&v.d==null):q.choice?v.choice==null:q.fields.filter(f=>!f.opt).every(f=>v[f.id]==null);
+  if(mainEmpty){fb.className='fb show bad';fb.innerHTML=B('Anda belum memasukkan jawapan. Cuba dahulu, tidak mengapa jika salah.','You have not entered an answer yet. Have a go, it is fine to be wrong.');return}
+  const r=q.check(v);
+  if(r.ok){S.status='correct';box.querySelectorAll('.fld').forEach(f=>f.classList.add('goodf'));const praise=[B('Hebat!','Excellent!'),B('Betul sekali!','Spot on!'),B('Bagus, teruskan!','Great, keep going!'),B('Tepat!','Exactly right!')][i%4];
+    fb.className='fb show good';fb.innerHTML=`<b>${praise}</b> ${B('Ini jalan kerja penuh:','Here is the full working:')}${solHtml(q)}`;lock(i)}
+  else{S.tries++;box.querySelector(`.fld[data-f="${r.bad}"]`)?.classList.add('badf');fb.className='fb show bad';fb.innerHTML=`<b>${B('Belum tepat.','Not quite.')}</b> ${r.m}<div class="small" style="margin-top:4px">${B('Betulkan dan tekan Semak sekali lagi.','Fix it and tap Check again.')}</div>`;
+    if(S.tries>=2)box.querySelector('[data-act=show]').style.display=''}
+  updScore()}
+function doShow(i){const S=st[i],box=$('q'+i),fb=box.querySelector('.fb');S.status='revealed';fb.className='fb show rev';fb.innerHTML=`<b>${B('Jawapan dan jalan kerja:','Answer and working:')}</b>${solHtml(Q[i])}<div class="small">${B('Baca setiap baris, kemudian cuba soalan ini lagi melalui butang di halaman Rumusan.','Read each line, then try this question again from the Summary page.')}</div>`;lock(i);updScore()}
+function lock(i){const box=$('q'+i);box.querySelectorAll('input,[data-c]').forEach(e=>e.disabled=true);box.querySelector('[data-act=check]').disabled=true;box.querySelector('[data-act=show]').style.display='none';const s=box.querySelector('.status');const S=st[i];s.className='status '+(S.status==='correct'?'c':'r');s.innerHTML=S.status==='correct'?'✓ '+Bi('Betul','Correct'):'ⓘ '+Bi('Jawapan ditunjukkan','Answer shown')}
+function updScore(){const c=st.filter(s=>s.status==='correct').length,done=st.filter(s=>s.status!=='pending').length;$('liveScore').innerHTML=B(`Skor: <b>${c}</b> betul daripada ${Q.length} soalan. Sudah dijawab: ${done}.`,`Score: <b>${c}</b> correct out of ${Q.length}. Answered: ${done}.`)}
+function buildQs(only){const host=$('qs');if(!only){host.innerHTML='';Q.forEach((q,i)=>host.appendChild(renderQ(i)))}else{only.forEach(i=>{st[i]={tries:0,status:'pending'};$('q'+i).replaceWith(renderQ(i))})}updScore()}
+buildQs();
+if($('qcount'))$('qcount').textContent=Q.length;
+onShow[sumIdx]=()=>{const c=st.filter(s=>s.status==='correct').length,wrong=Q.length-c,n=Q.length;
+  const msg=c===n?B('Cemerlang! Semua betul.','Outstanding! All correct.'):c>=0.75*n?B('Sangat baik! Anda hampir menguasai semua alat.','Very good! You have nearly mastered every tool.'):c>=0.45*n?B('Baik. Ulang kaji bahagian yang salah dan cuba lagi.','Good. Review the parts you missed and try again.'):B('Permulaan yang baik. Kembali ke nota, gerakkan peluncur, dan cuba lagi. Anda boleh!','A good start. Go back through the notes, play with the sliders and try again. You can do it!');
+  $('finalScore').innerHTML=`<div class="n">${c} / ${n}</div><div>${msg}</div>`;$('retryWrong').style.display=wrong?'':'none'};
+$('retryWrong').onclick=()=>{const idx=st.map((s,i)=>s.status!=='correct'?i:-1).filter(i=>i>=0);buildQs(idx);go(exIdx);setTimeout(()=>{const el=$('q'+idx[0]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},100)};
+chInit();
+go(0);
+
+}
+</script>
+</body>
+</html>

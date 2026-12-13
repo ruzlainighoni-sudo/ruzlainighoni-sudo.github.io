@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMT 2013 | BJT small signal amplifier</title>
+<meta name="description" content="An interactive smartphone lesson on the BJT as a small signal amplifier, covering gain and decibels, the DC load line and Q-point, the AC equivalent re model, and common-emitter, common-collector and common-base configurations. Students move sliders to see waveforms, load lines and gains change, reveal worked solutions step by step, and finish with self-checking exercises. Bilingual Malay and English with a language toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../lab.css">
+<style>
+/* Hide neighbouring slide text. Keep the animated circuit at its native ratio. */
+img.sch[src="img/s29.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1050/466;object-fit:cover;object-position:center bottom}
+img.sch[src="img/s54.webp"]{clip-path:inset(3% 0 0 round 12px)}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BMT 2013 · Chapter 1</b>
+<button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
+<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero">
+<h1><span class="bm">BJT sebagai Penguat Isyarat Kecil</span><span class="en">BJT as a Small Signal Amplifier</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg viewBox="0 0 360 120" aria-hidden="true">
+<polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
+<rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">BJT</text>
+<polyline id="hout" fill="none" stroke="#b8f5d0" stroke-width="3" points=""/>
+</svg>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+
+</style>
+<main>
+
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Apakah penguat?</span><span class="en">1. What is an amplifier?</span></h2>
+<p class="bm">Salah satu kegunaan utama transistor ialah <b>menguatkan isyarat AU</b>, contohnya isyarat audio daripada mikrofon. Penguat yang baik membesarkan isyarat <b>tanpa mengubah bentuknya</b>.</p>
+<p class="en">One main use of a transistor is to <b>amplify AC signals</b>, for example an audio signal from a microphone. A good amplifier makes the signal bigger <b>without changing its shape</b>.</p>
+<div class="eg"><span class="bm">Contoh harian: sistem PA di dewan sekolah. Suara cikgu di mikrofon sangat lemah (beberapa milivolt). Penguat membesarkannya supaya pembesar suara boleh berbunyi kuat, dan suara cikgu masih kedengaran sama.</span><span class="en">Daily example: the PA system in the school hall. The teacher's voice at the microphone is very weak (a few millivolts). The amplifier makes it bigger so the speaker can play loudly, and the teacher's voice still sounds the same.</span></div>
+<h3><span class="bm">Isyarat kecil dan isyarat besar</span><span class="en">Small signal and large signal</span></h3>
+<p class="bm"><b>Isyarat kecil:</b> gelombang sinus masuk, gelombang sinus keluar. Keluaran ialah salinan masukan, cuma amplitudnya berubah. <b>Isyarat besar:</b> transistor dipaksa melebihi hadnya, lalu puncak gelombang terpotong (<i>clipping</i>) dan bunyi menjadi herot.</p>
+<p class="en"><b>Small signal:</b> a sine wave in gives a sine wave out. The output is a copy of the input with a different amplitude. <b>Large signal:</b> the transistor is pushed past its limits, so the peaks are cut off (clipping) and the sound becomes distorted.</p>
+<div class="zone">
+<div class="ctl"><label for="a_in"><span><span class="bm">Amplitud masukan</span><span class="en">Input amplitude</span></span><span class="iv" id="a_inv"></span></label><input type="range" id="a_in" min="0.1" max="2" step="0.05" value="0.5"></div>
+<div class="ctl"><label for="a_g"><span><span class="bm">Gandaan</span><span class="en">Gain</span></span><span class="iv" id="a_gv"></span></label><input type="range" id="a_g" min="1" max="20" step="0.5" value="8"></div>
+<canvas id="cv_amp" height="220" aria-label="Input and output waveforms"></canvas>
+<div id="a_msg" class="msg ok"></div>
+<p class="note"><span class="bm">Biru = masukan, hijau = keluaran. Garisan putus-putus ialah had bekalan ±6 V.</span><span class="en">Blue = input, green = output. Dashed lines are the ±6 V supply limits.</span></p>
+</div>
+<p class="bm">Inilah sebabnya kita tidak boleh memutar tombol kelantangan sehingga maksimum: bunyi akan pecah.</p>
+<p class="en">This is why you cannot turn the volume knob all the way up: the sound breaks up.</p>
+</section>
+
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Gandaan dan desibel</span><span class="en">2. Gain and decibels</span></h2>
+<p class="bm"><b>Gandaan voltan</b> memberitahu berapa kali keluaran lebih besar daripada masukan.</p>
+<p class="en"><b>Voltage gain</b> tells how many times bigger the output is than the input.</p>
+<div class="f">A<sub>v</sub> = V<sub>o</sub> / V<sub>i</sub></div>
+<p class="bm">Gandaan juga boleh ditulis dalam <b>desibel (dB)</b>, iaitu unit logaritma. Log ialah kuasa bagi nombor 10: log 100 = 2 kerana 10² = 100.</p>
+<p class="en">Gain can also be written in <b>decibels (dB)</b>, a logarithmic unit. A log is the power of 10: log 100 = 2 because 10² = 100.</p>
+<div class="f">A<sub>v(dB)</sub> = 20 log A<sub>v</sub></div>
+<table><tr><th>10ˣ</th><th><span class="bm">Nilai</span><span class="en">Value</span></th><th>log</th></tr>
+<tr><td>10²</td><td>100</td><td>2</td></tr><tr><td>10³</td><td>1000</td><td>3</td></tr><tr><td>10⁰</td><td>1</td><td>0</td></tr><tr><td>10⁻²</td><td>0.01</td><td>−2</td></tr><tr><td>10<sup>3.6</sup></td><td>3981</td><td>3.6</td></tr></table>
+<div class="zone">
+<h3 style="margin-top:0"><span class="bm">Cuba sendiri</span><span class="en">Try it yourself</span></h3>
+<div class="row">
+<div class="ctl"><label for="g_vi">V<sub>i</sub> (V)</label><input id="g_vi" inputmode="decimal" value="1.5"></div>
+<div class="ctl"><label for="g_vo">V<sub>o</sub> (V)</label><input id="g_vo" inputmode="decimal" value="5"></div>
+</div>
+<ol class="steps" id="g_steps"></ol>
+<button id="g_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+<div class="eg"><span class="bm">Mengapa dB? Telinga kita mendengar secara logaritma. Gandaan 10 kali = 20 dB, 100 kali = 40 dB, 1000 kali = 60 dB. Setiap ×10 hanya menambah 20 dB, jadi nombor besar menjadi mudah dibaca.</span><span class="en">Why dB? Our ears hear logarithmically. A gain of 10 = 20 dB, 100 = 40 dB, 1000 = 60 dB. Each ×10 only adds 20 dB, so big numbers become easy to read.</span></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Garis beban DC dan titik-Q</span><span class="en">3. DC load line and Q-point</span></h2>
+<p class="bm">Sebelum menguatkan AU, transistor mesti dipincang dengan DC pada <b>titik operasi</b> yang betul, dipanggil <b>titik-Q</b> (titik senyap). Arus tapak yang kecil I<sub>B</sub> mengawal arus pengumpul yang besar I<sub>C</sub> = β I<sub>B</sub>. Sebab itu BJT dikenali sebagai peranti <b>gandaan arus</b>.</p>
+<p class="en">Before amplifying AC, the transistor must be DC biased at the right <b>operating point</b>, called the <b>Q-point</b> (quiescent point). A small base current I<sub>B</sub> controls a large collector current I<sub>C</sub> = β I<sub>B</sub>. That is why the BJT is known as a <b>current gain</b> device.</p>
+<div id="q_fb"></div><p class="cap"><span class="bm">Litar daripada nota. Titik biru = arus tapak kecil, titik hijau = arus pengumpul besar (β kali lebih banyak).</span><span class="en">Circuit from the notes. Blue dots = small base current, green dots = large collector current (β times more).</span></p><div class="msg ok" style="font-weight:600"><span id="tIB"></span> · <span id="tIC"></span></div>
+<div class="zone">
+<div class="ctl"><label for="q_vcc"><span>V<sub>CC</sub></span><span class="iv" id="q_vccv"></span></label><input type="range" id="q_vcc" min="6" max="18" step="1" value="14"></div>
+<div class="ctl"><label for="q_rb"><span>R<sub>B</sub></span><span class="iv" id="q_rbv"></span></label><input type="range" id="q_rb" min="100" max="1000" step="10" value="350"></div>
+<div class="ctl"><label for="q_rc"><span>R<sub>C</sub></span><span class="iv" id="q_rcv"></span></label><input type="range" id="q_rc" min="0.5" max="3" step="0.1" value="1"></div>
+<div class="ctl"><label for="q_b"><span>β</span><span class="iv" id="q_bv"></span></label><input type="range" id="q_b" min="50" max="400" step="10" value="150"></div>
+<div class="ctl"><label for="q_sig"><span><span class="bm">Isyarat AU masukan</span><span class="en">AC input signal</span></span><span class="iv" id="q_sigv"></span></label><input type="range" id="q_sig" min="0" max="100" step="5" value="30"></div>
+<canvas id="cv_ll" height="300" aria-label="Load line graph with Q-point"></canvas>
+<div id="q_msg" class="msg ok"></div>
+<ol class="steps" id="q_steps"></ol>
+<div class="row"><button id="q_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button><button class="ghost" id="q_p1">β = 150</button><button class="ghost" id="q_p2">β = 350</button></div>
+<p class="note"><span class="bm">Mengikut nota, I<sub>B</sub> ≈ V<sub>CC</sub>/R<sub>B</sub> (V<sub>BE</sub> diabaikan kerana V<sub>CC</sub> jauh lebih besar).</span><span class="en">As in the notes, I<sub>B</sub> ≈ V<sub>CC</sub>/R<sub>B</sub> (V<sub>BE</sub> is ignored because V<sub>CC</sub> is much bigger).</span></p>
+</div>
+<p class="bm">Cuba butang β = 350. I<sub>B</sub> tidak berubah, tetapi I<sub>C</sub> naik ke 14 mA dan V<sub>CE</sub> jatuh ke 0 V. Transistor <b>tepu</b>, dan keluaran terpotong. Titik-Q yang baik berada kira-kira di tengah garis beban.</p>
+<p class="en">Try the β = 350 button. I<sub>B</sub> does not change, but I<sub>C</sub> rises to 14 mA and V<sub>CE</sub> drops to 0 V. The transistor <b>saturates</b> and the output is clipped. A good Q-point sits roughly in the middle of the load line.</p>
+</section>
+
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Litar setara AU dan model r<sub>e</sub></span><span class="en">4. AC equivalent circuit and the r<sub>e</sub> model</span></h2>
+<p class="bm">Untuk analisis AU, kita hanya mahu melihat bahagian yang dilalui isyarat. Ikut tiga langkah ini:</p>
+<p class="en">For AC analysis we only want the parts the signal travels through. Follow these three steps:</p>
+<div class="tabs" id="ac_tabs"><button aria-pressed="true" data-s="0"><span class="bm">Asal</span><span class="en">Original</span></button><button aria-pressed="false" data-s="1">1. V<sub>CC</sub> → 0</button><button aria-pressed="false" data-s="2"><span class="bm">2. C → litar pintas</span><span class="en">2. C → short</span></button><button aria-pressed="false" data-s="3"><span class="bm">3. Lukis semula</span><span class="en">3. Redraw</span></button></div>
+<div id="ac_svg"></div>
+<div class="msg w" id="ac_txt"></div>
+<h3><span class="bm">Rintangan pemancar AU, r<sub>e</sub></span><span class="en">AC emitter resistance, r<sub>e</sub></span></h3>
+<p class="bm">Dalam model r<sub>e</sub>, r<sub>b</sub> sangat kecil (diabaikan) dan r<sub>c</sub> sangat besar (dianggap litar buka). Parameter utama ialah r<sub>e</sub>, yang dikira daripada analisis DC:</p>
+<p class="en">In the r<sub>e</sub> model, r<sub>b</sub> is very small (ignored) and r<sub>c</sub> is very large (treated as open). The main parameter is r<sub>e</sub>, calculated from the DC analysis:</p>
+<img class="sch" src="img/s22.webp" alt="BJT small signal AC equivalent from the notes"><img class="sch" src="img/s29.webp" alt="re model from the notes"><p class="cap"><span class="bm">Model r<sub>e</sub> daripada nota: bahagian masukan βr<sub>e</sub> dan bahagian keluaran punca arus βI<sub>b</sub>.</span><span class="en">The r<sub>e</sub> model from the notes: input side βr<sub>e</sub> and output side current source βI<sub>b</sub>.</span></p>
+<div class="f">r<sub>e</sub> = 25 mV / I<sub>E</sub></div>
+<div class="zone">
+<div class="ctl"><label for="re_ie"><span>I<sub>E</sub></span><span class="iv" id="re_iev"></span></label><input type="range" id="re_ie" min="0.5" max="10" step="0.01" value="5.14"></div>
+<ol class="steps" id="re_steps"></ol>
+<button id="re_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+<h3><span class="bm">Galangan masukan dan keluaran</span><span class="en">Input and output impedance</span></h3>
+<p class="bm">Z<sub>i</sub> = V<sub>i</sub>/I<sub>i</sub> dan Z<sub>o</sub> = V<sub>o</sub>/I<sub>o</sub> bukan perintang sebenar. Ia nilai ohm yang mewakili cara litar "kelihatan" kepada punca dan beban. Penguat unggul ada Z<sub>i</sub> tak terhingga dan Z<sub>o</sub> sifar. Kuasa maksimum dipindahkan apabila R<sub>S</sub> = R<sub>L</sub> (padanan galangan).</p>
+<p class="en">Z<sub>i</sub> = V<sub>i</sub>/I<sub>i</sub> and Z<sub>o</sub> = V<sub>o</sub>/I<sub>o</sub> are not physical resistors. They are ohm values that show how the circuit "looks" to the source and the load. An ideal amplifier has infinite Z<sub>i</sub> and zero Z<sub>o</sub>. Maximum power is transferred when R<sub>S</sub> = R<sub>L</sub> (impedance matching).</p>
+<div class="eg"><span class="bm">Contoh: telefon (punca) disambung ke pembesar suara Bluetooth. Jika galangan masukan pembesar suara terlalu rendah, ia "menarik" terlalu banyak arus dan isyarat telefon jatuh.</span><span class="en">Example: a phone (source) connected to a speaker. If the speaker amplifier's input impedance is too low, it "pulls" too much current and the phone's signal drops.</span></div>
+<div class="zone" id="bd">
+<h3 style="margin-top:0"><span class="bm">Makmal DC + AU: lihat kedua-dua komponen bekerja</span><span class="en">DC + AC lab: watch both components working</span></h3>
+<p class="bm">Litar sebenar sentiasa membawa <b>DC</b> (pincang, menetapkan titik-Q) dan <b>AU</b> (isyarat) serentak. Kita menganalisisnya berasingan, kemudian menjumlahkannya (prinsip superposisi).</p>
+<p class="en">A real circuit always carries <b>DC</b> (the bias that sets the Q-point) and <b>AC</b> (the signal) at the same time. We analyse them separately, then add them (superposition).</p>
+<div class="tabs" id="bd_tabs"><button data-m="dc" aria-pressed="false"><span class="bm">DC sahaja</span><span class="en">DC only</span></button><button data-m="ac" aria-pressed="false"><span class="bm">AU sahaja</span><span class="en">AC only</span></button><button data-m="both" aria-pressed="true"><span class="bm">DC + AU (litar sebenar)</span><span class="en">DC + AC (real circuit)</span></button></div>
+<div class="fbox"><img class="sch" src="img/s34.webp" alt="CE voltage divider amplifier from the notes"><svg id="bd_ov" viewBox="0 0 900 694" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="msg w" id="bd_msg"></div>
+<div class="ctl"><label for="bd_vin"><span><span class="bm">Puncak V<sub>in</sub></span><span class="en">Peak V<sub>in</sub></span></span><span class="iv" id="bd_vinv"></span></label><input type="range" id="bd_vin" min="0" max="30" step="1" value="8"></div>
+<div class="ctl"><label for="bd_b"><span>β</span><span class="iv" id="bd_bv"></span></label><input type="range" id="bd_b" min="50" max="300" step="10" value="150"></div>
+<div class="ctl"><label for="bd_rl"><span>R<sub>L</sub></span><span class="iv" id="bd_rlv"></span></label><input type="range" id="bd_rl" min="1" max="100" step="1" value="10"></div>
+<canvas id="cv_bd" height="340" aria-label="Base, collector, output voltage and collector current traces"></canvas>
+<div class="out" id="bd_out"></div>
+<p class="note"><span class="bm">Nilai litar: V<sub>CC</sub> = 12 V, R<sub>1</sub> = 22 kΩ, R<sub>2</sub> = 2.7 kΩ, R<sub>C</sub> = 2.2 kΩ, R<sub>E</sub> = 220 Ω (dipintas oleh C<sub>E</sub>). Garisan putus-putus = paras DC. Titik biru = i<sub>B</sub>, titik hijau = i<sub>C</sub>, titik jingga = arus pembahagi voltan.</span><span class="en">Circuit values: V<sub>CC</sub> = 12 V, R<sub>1</sub> = 22 kΩ, R<sub>2</sub> = 2.7 kΩ, R<sub>C</sub> = 2.2 kΩ, R<sub>E</sub> = 220 Ω (bypassed by C<sub>E</sub>). Dashed lines = DC level. Blue dots = i<sub>B</sub>, green dots = i<sub>C</sub>, orange dots = voltage divider current.</span></p>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Makmal konfigurasi</span><span class="en">5. Configuration lab</span></h2>
+<p class="bm">Pilih satu konfigurasi, ubah nilai komponen, dan lihat Z<sub>i</sub>, Z<sub>o</sub>, A<sub>v</sub> dan A<sub>i</sub> berubah serta-merta. Kemudian buka jalan kerja langkah demi langkah.</p>
+<p class="en">Pick a configuration, change the component values, and watch Z<sub>i</sub>, Z<sub>o</sub>, A<sub>v</sub> and A<sub>i</sub> change instantly. Then open the step-by-step working.</p>
+<div class="tabs" id="cf_tabs"></div>
+<div class="zone">
+<p id="cf_desc"></p>
+<div id="cf_svg"></div>
+<div id="cf_ctl"></div>
+<div class="out" id="cf_out"></div>
+<canvas id="cv_ph" height="170" aria-label="Input and output phase"></canvas>
+<div class="msg w" id="cf_ph"></div>
+<ol class="steps" id="cf_steps"></ol>
+<button id="cf_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Ringkasan dan pencarian kerosakan</span><span class="en">6. Summary and troubleshooting</span></h2>
+<table class="stack">
+<thead><tr><th></th><th>CE (R<sub>E</sub> <span class="bm">dipintas</span><span class="en">bypassed</span>)</th><th>CE (R<sub>E</sub> <span class="bm">tidak dipintas</span><span class="en">unbypassed</span>)</th><th>CC</th><th>CB</th></tr></thead>
+<tbody>
+<tr><td>Z<sub>i</sub></td><td>R<sub>B</sub> ∥ βr<sub>e</sub></td><td>R<sub>B</sub> ∥ β(r<sub>e</sub>+R<sub>E</sub>)</td><td>R<sub>B</sub> ∥ β(r<sub>e</sub>+R<sub>E</sub>)</td><td>R<sub>E</sub> ∥ r<sub>e</sub></td></tr>
+<tr><td>Z<sub>o</sub></td><td>R<sub>C</sub></td><td>R<sub>C</sub></td><td>R<sub>E</sub> ∥ r<sub>e</sub> ≈ r<sub>e</sub></td><td>R<sub>C</sub></td></tr>
+<tr><td>A<sub>v</sub></td><td>−R<sub>C</sub>/r<sub>e</sub></td><td>≈ −R<sub>C</sub>/R<sub>E</sub></td><td>R<sub>E</sub>/(R<sub>E</sub>+r<sub>e</sub>) ≈ 1</td><td>R<sub>C</sub>/r<sub>e</sub></td></tr>
+<tr><td>A<sub>i</sub></td><td>≈ β</td><td>−A<sub>v</sub>Z<sub>i</sub>/R<sub>C</sub></td><td><span class="bm">tinggi</span><span class="en">high</span></td><td>≈ −1</td></tr>
+<tr><td><span class="bm">Fasa</span><span class="en">Phase</span></td><td>180°</td><td>180°</td><td><span class="bm">sefasa</span><span class="en">in phase</span></td><td><span class="bm">sefasa</span><span class="en">in phase</span></td></tr>
+<tr><td><span class="bm">Masuk / keluar</span><span class="en">In / out</span></td><td>B / C</td><td>B / C</td><td>B / E</td><td>E / C</td></tr>
+</tbody></table>
+<div class="eg"><span class="bm">Penggunaan sebenar: CE untuk peringkat pra-penguat mikrofon (gandaan voltan besar). CC (pengikut pemancar) sebagai penimbal sebelum pembesar suara kerana Z<sub>o</sub> rendah. CB dalam penerima radio frekuensi tinggi.</span><span class="en">Real use: CE for a microphone preamplifier stage (large voltage gain). CC (emitter follower) as a buffer before a speaker because Z<sub>o</sub> is low. CB in high frequency radio receivers.</span></div>
+<h3><span class="bm">Pencarian kerosakan</span><span class="en">Troubleshooting</span></h3>
+<ol>
+<li class="bm">Semak voltan pincang DC dahulu. Jika salah, semak bekalan kuasa, perintang dan transistor, serta kapasitor gandingan antara peringkat.</li>
+<li class="en">Check the DC bias voltages first. If wrong, check the power supply, resistors and transistor, and the coupling capacitor between stages.</li>
+<li class="bm">Kemudian semak voltan AU. Jika salah, semak transistor, kapasitor dan kesan pembebanan peringkat seterusnya.</li>
+<li class="en">Then check the AC voltages. If wrong, check the transistor, capacitors and the loading effect of the next stage.</li>
+</ol>
+</section>
+
+<!-- 7 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Latihan</span><span class="en">7. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BMT 2013 · Chapter 1 · BJT as a Small Signal Amplifier<br>Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</footer>
+</main>
+
+<script id="exlogic">
+var EX=[
+{bm:'Masukan penguat ialah 1.5 V dan keluarannya 5 V. Kira gandaan voltan A<sub>v</sub>.',en:'An amplifier input is 1.5 V and its output is 5 V. Calculate the voltage gain A<sub>v</sub>.',
+ parts:[{l:'A<sub>v</sub>',u:'',a:3.333,t:0.02,d:[[v=>near(v,0.3,0.01),'Anda membahagi V<sub>i</sub> dengan V<sub>o</sub>. Gandaan = keluaran ÷ masukan.','You divided V<sub>i</sub> by V<sub>o</sub>. Gain = output ÷ input.'],[v=>near(v,3.5,0.01),'Anda menolak voltan. Gandaan ialah nisbah, jadi bahagikan.','You subtracted the voltages. Gain is a ratio, so divide.']]}],
+ sol:['A<sub>v</sub> = V<sub>o</sub> / V<sub>i</sub> = 5 V / 1.5 V = <b>3.33</b> (tiada unit)','A<sub>v</sub> = V<sub>o</sub> / V<sub>i</sub> = 5 V / 1.5 V = <b>3.33</b> (no unit)'],
+ h:['Gandaan = V<sub>o</sub> ÷ V<sub>i</sub>.','Gain = V<sub>o</sub> ÷ V<sub>i</sub>.']},
+{bm:'Gandaan voltan sebuah penguat ialah 100. Nyatakan gandaan dalam dB.',en:'An amplifier has a voltage gain of 100. Express the gain in dB.',
+ parts:[{l:'A<sub>v(dB)</sub>',u:'dB',a:40,t:0.1,d:[[v=>near(v,20,0.1),'Anda guna 10 log. Untuk gandaan voltan, guna 20 log A<sub>v</sub>.','You used 10 log. For voltage gain, use 20 log A<sub>v</sub>.'],[v=>near(v,2,0.01),'log 100 = 2 betul, tetapi anda lupa darab dengan 20.','log 100 = 2 is right, but you forgot to multiply by 20.'],[v=>near(v,2000,1),'Anda darab 20 × 100. Ambil log dahulu: 20 × log 100.','You multiplied 20 × 100. Take the log first: 20 × log 100.']]}],
+ sol:['A<sub>v(dB)</sub> = 20 log 100 = 20 × 2 = <b>40 dB</b>','A<sub>v(dB)</sub> = 20 log 100 = 20 × 2 = <b>40 dB</b>'],
+ h:['Guna 20 log A<sub>v</sub>. log 100 = 2.','Use 20 log A<sub>v</sub>. log 100 = 2.']},
+{bm:'Litar pincang tetap: V<sub>CC</sub> = 12 V, R<sub>B</sub> = 400 kΩ, R<sub>C</sub> = 2 kΩ, β = 100. Guna I<sub>B</sub> ≈ V<sub>CC</sub>/R<sub>B</sub> seperti dalam nota.',en:'Fixed bias circuit: V<sub>CC</sub> = 12 V, R<sub>B</sub> = 400 kΩ, R<sub>C</sub> = 2 kΩ, β = 100. Use I<sub>B</sub> ≈ V<sub>CC</sub>/R<sub>B</sub> as in the notes.',
+ parts:[{l:'I<sub>B</sub>',u:'µA',a:30,t:0.3,alt:[[28.25,0.3,'Betul juga: anda tolak V<sub>BE</sub> = 0.7 V. Itu lebih tepat.','Also correct: you subtracted V<sub>BE</sub> = 0.7 V. That is more accurate.']],d:[[v=>near(v,0.00003,1e-6),'Nilai betul tetapi dalam ampere. Tukar ke µA: darab 1 000 000.','Right value but in amperes. Convert to µA: multiply by 1 000 000.'],[v=>near(v,0.03,0.001),'Ini dalam mA. Soalan minta µA: darab 1000.','This is in mA. The question asks for µA: multiply by 1000.'],[v=>near(v,33.3,0.5),'Anda membahagi R<sub>B</sub> dengan V<sub>CC</sub>. I = V ÷ R.','You divided R<sub>B</sub> by V<sub>CC</sub>. I = V ÷ R.']]},
+ {l:'I<sub>C</sub>',u:'mA',a:3,t:0.03,alt:[[2.825,0.03,'Betul juga, menggunakan I<sub>B</sub> yang menolak V<sub>BE</sub>.','Also correct, using I<sub>B</sub> with V<sub>BE</sub> subtracted.']],d:[[v=>near(v,0.003,1e-4),'Nilai dalam ampere. Tukar ke mA: darab 1000.','Value is in amperes. Convert to mA: multiply by 1000.'],[v=>near(v,3000,5),'Ini dalam µA. Tukar ke mA: bahagi 1000.','This is in µA. Convert to mA: divide by 1000.'],[v=>near(v,0.3,0.01),'Anda bahagi I<sub>B</sub> dengan β. I<sub>C</sub> = β × I<sub>B</sub>.','You divided I<sub>B</sub> by β. I<sub>C</sub> = β × I<sub>B</sub>.']]},
+ {l:'V<sub>CE</sub>',u:'V',a:6,t:0.05,alt:[[6.35,0.05,'Betul juga, menggunakan nilai yang menolak V<sub>BE</sub>.','Also correct, using values with V<sub>BE</sub> subtracted.']],d:[[v=>near(v,12,0.01),'Anda lupa menolak voltan merentasi R<sub>C</sub>.','You forgot to subtract the voltage across R<sub>C</sub>.'],[v=>v<-100,'Semak unit: 3 mA × 2 kΩ = 6 V, bukan 6000 V.','Check units: 3 mA × 2 kΩ = 6 V, not 6000 V.']]}],
+ sol:['I<sub>B</sub> = 12 V / 400 kΩ = <b>30 µA</b><br>I<sub>C</sub> = β I<sub>B</sub> = 100 × 30 µA = <b>3 mA</b><br>V<sub>RC</sub> = 3 mA × 2 kΩ = 6 V<br>V<sub>CE</sub> = 12 − 6 = <b>6 V</b> (titik-Q di tengah, baik)','I<sub>B</sub> = 12 V / 400 kΩ = <b>30 µA</b><br>I<sub>C</sub> = β I<sub>B</sub> = 100 × 30 µA = <b>3 mA</b><br>V<sub>RC</sub> = 3 mA × 2 kΩ = 6 V<br>V<sub>CE</sub> = 12 − 6 = <b>6 V</b> (Q-point in the middle, good)'],
+ h:['I<sub>B</sub> = V<sub>CC</sub>/R<sub>B</sub>, I<sub>C</sub> = βI<sub>B</sub>, V<sub>CE</sub> = V<sub>CC</sub> − I<sub>C</sub>R<sub>C</sub>. Jaga unit µA, mA dan kΩ.','I<sub>B</sub> = V<sub>CC</sub>/R<sub>B</sub>, I<sub>C</sub> = βI<sub>B</sub>, V<sub>CE</sub> = V<sub>CC</sub> − I<sub>C</sub>R<sub>C</sub>. Watch the µA, mA and kΩ units.']},
+{bm:'Arus pemancar DC ialah I<sub>E</sub> = 2.5 mA. Kira r<sub>e</sub>.',en:'The DC emitter current is I<sub>E</sub> = 2.5 mA. Calculate r<sub>e</sub>.',
+ parts:[{l:'r<sub>e</sub>',u:'Ω',a:10,t:0.1,d:[[v=>near(v,10000,10),'Anda bahagi 25 dengan 0.0025, iaitu mV dengan A. Guna unit sepadan: 25 mV ÷ 2.5 mA.','You divided 25 by 0.0025, mixing mV with A. Use matching units: 25 mV ÷ 2.5 mA.'],[v=>near(v,0.01,0.001),'Anda guna 0.025 V ÷ 2.5 A. Arus ialah 2.5 mA = 0.0025 A.','You used 0.025 V ÷ 2.5 A. The current is 2.5 mA = 0.0025 A.'],[v=>near(v,0.1,0.005),'Anda bahagi I<sub>E</sub> dengan 25 mV. Terbalikkan: r<sub>e</sub> = 25 mV ÷ I<sub>E</sub>.','You divided I<sub>E</sub> by 25 mV. Flip it: r<sub>e</sub> = 25 mV ÷ I<sub>E</sub>.'],[v=>near(v,62.5,0.5),'Anda mendarab. r<sub>e</sub> = 25 mV ÷ I<sub>E</sub>.','You multiplied. r<sub>e</sub> = 25 mV ÷ I<sub>E</sub>.']]}],
+ sol:['r<sub>e</sub> = 25 mV / 2.5 mA = <b>10 Ω</b> (mV ÷ mA memberi Ω)','r<sub>e</sub> = 25 mV / 2.5 mA = <b>10 Ω</b> (mV ÷ mA gives Ω)'],
+ h:['r<sub>e</sub> = 25 mV ÷ I<sub>E</sub>. mV ÷ mA = Ω.','r<sub>e</sub> = 25 mV ÷ I<sub>E</sub>. mV ÷ mA = Ω.']},
+{bm:'Penguat CE pincang tetap: β = 100, r<sub>e</sub> = 10 Ω, R<sub>B</sub> = 400 kΩ, R<sub>C</sub> = 2 kΩ, r<sub>o</sub> = ∞. Kira Z<sub>i</sub> dan A<sub>v</sub>.',en:'CE fixed bias amplifier: β = 100, r<sub>e</sub> = 10 Ω, R<sub>B</sub> = 400 kΩ, R<sub>C</sub> = 2 kΩ, r<sub>o</sub> = ∞. Calculate Z<sub>i</sub> and A<sub>v</sub>.',
+ parts:[{l:'Z<sub>i</sub>',u:'Ω',a:997.5,t:2,alt:[[1000,0.5,'Diterima: Z<sub>i</sub> ≈ βr<sub>e</sub> kerana R<sub>B</sub> ≥ 10βr<sub>e</sub>. Nilai tepat ialah 997.5 Ω.','Accepted: Z<sub>i</sub> ≈ βr<sub>e</sub> because R<sub>B</sub> ≥ 10βr<sub>e</sub>. The exact value is 997.5 Ω.']],d:[[v=>near(v,400000,1000),'Anda hanya guna R<sub>B</sub>. Z<sub>i</sub> = R<sub>B</sub> ∥ βr<sub>e</sub>.','You only used R<sub>B</sub>. Z<sub>i</sub> = R<sub>B</sub> ∥ βr<sub>e</sub>.'],[v=>near(v,401000,1000),'Anda tambah secara siri. Simbol ∥ bermaksud selari: (a×b)/(a+b).','You added in series. The ∥ symbol means parallel: (a×b)/(a+b).'],[v=>near(v,10,0.1),'Itu r<sub>e</sub> sahaja. Darab dengan β dahulu.','That is only r<sub>e</sub>. Multiply by β first.']]},
+ {l:'A<sub>v</sub>',u:'',a:-200,t:2,d:[[v=>near(v,200,2),'Nilai betul tetapi tanda hilang. CE menyongsangkan isyarat 180°, jadi A<sub>v</sub> negatif.','Right size but the sign is missing. CE inverts the signal by 180°, so A<sub>v</sub> is negative.'],[v=>near(Math.abs(v),0.005,0.0005),'Anda terbalikkan nisbah. A<sub>v</sub> = −R<sub>C</sub>/r<sub>e</sub>.','You flipped the ratio. A<sub>v</sub> = −R<sub>C</sub>/r<sub>e</sub>.'],[v=>near(Math.abs(v),0.2,0.01),'Tukar 2 kΩ kepada 2000 Ω sebelum membahagi.','Convert 2 kΩ to 2000 Ω before dividing.']]}],
+ sol:['βr<sub>e</sub> = 100 × 10 = 1000 Ω<br>Z<sub>i</sub> = 400 kΩ ∥ 1 kΩ = (400 000 × 1000)/(401 000) = <b>997.5 Ω</b><br>A<sub>v</sub> = −R<sub>C</sub>/r<sub>e</sub> = −2000/10 = <b>−200</b> (tanda negatif = songsang 180°)','βr<sub>e</sub> = 100 × 10 = 1000 Ω<br>Z<sub>i</sub> = 400 kΩ ∥ 1 kΩ = (400 000 × 1000)/(401 000) = <b>997.5 Ω</b><br>A<sub>v</sub> = −R<sub>C</sub>/r<sub>e</sub> = −2000/10 = <b>−200</b> (negative sign = 180° inversion)'],
+ h:['Z<sub>i</sub> = R<sub>B</sub> ∥ βr<sub>e</sub>; A<sub>v</sub> = −R<sub>C</sub>/r<sub>e</sub>.','Z<sub>i</sub> = R<sub>B</sub> ∥ βr<sub>e</sub>; A<sub>v</sub> = −R<sub>C</sub>/r<sub>e</sub>.']},
+{bm:'Penguat CE pincang pembahagi voltan: V<sub>CC</sub> = 12 V, R<sub>1</sub> = 22 kΩ, R<sub>2</sub> = 2.7 kΩ, R<sub>E</sub> = 220 Ω, V<sub>BE</sub> = 0.7 V. Kira V<sub>B</sub>, I<sub>E</sub> dan r<sub>e</sub>.',en:'CE voltage divider bias amplifier: V<sub>CC</sub> = 12 V, R<sub>1</sub> = 22 kΩ, R<sub>2</sub> = 2.7 kΩ, R<sub>E</sub> = 220 Ω, V<sub>BE</sub> = 0.7 V. Calculate V<sub>B</sub>, I<sub>E</sub> and r<sub>e</sub>.',
+ parts:[{l:'V<sub>B</sub>',u:'V',a:1.312,t:0.012,d:[[v=>near(v,10.69,0.05),'Anda guna R<sub>1</sub> di atas pecahan. V<sub>B</sub> ialah voltan merentasi R<sub>2</sub>: R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>).','You put R<sub>1</sub> on top. V<sub>B</sub> is the voltage across R<sub>2</sub>: R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>).'],[v=>near(v,1.473,0.01),'Anda guna R<sub>2</sub>/R<sub>1</sub>. Penyebut mesti R<sub>1</sub> + R<sub>2</sub>.','You used R<sub>2</sub>/R<sub>1</sub>. The denominator must be R<sub>1</sub> + R<sub>2</sub>.']]},
+ {l:'I<sub>E</sub>',u:'mA',a:2.78,t:0.04,d:[[v=>near(v,5.96,0.06),'Anda guna V<sub>B</sub>. Guna V<sub>E</sub> = V<sub>B</sub> − 0.7 V dahulu.','You used V<sub>B</sub>. Use V<sub>E</sub> = V<sub>B</sub> − 0.7 V first.'],[v=>near(v,0.00278,0.0001),'Nilai dalam ampere. Tukar ke mA.','Value is in amperes. Convert to mA.']]},
+ {l:'r<sub>e</sub>',u:'Ω',a:9.0,t:0.2,d:[[v=>near(v,4.19,0.1),'Ini dari I<sub>E</sub> yang salah (guna V<sub>B</sub>). Betulkan I<sub>E</sub> dahulu.','This comes from the wrong I<sub>E</sub> (using V<sub>B</sub>). Fix I<sub>E</sub> first.'],[v=>near(v,9000,100),'Unit bercampur. 25 mV ÷ 2.78 mA.','Mixed units. 25 mV ÷ 2.78 mA.']]}],
+ sol:['V<sub>B</sub> = 2.7/(22 + 2.7) × 12 = <b>1.31 V</b><br>V<sub>E</sub> = 1.31 − 0.7 = 0.61 V<br>I<sub>E</sub> = 0.61 V / 220 Ω = <b>2.78 mA</b><br>r<sub>e</sub> = 25 mV / 2.78 mA = <b>9.0 Ω</b>','V<sub>B</sub> = 2.7/(22 + 2.7) × 12 = <b>1.31 V</b><br>V<sub>E</sub> = 1.31 − 0.7 = 0.61 V<br>I<sub>E</sub> = 0.61 V / 220 Ω = <b>2.78 mA</b><br>r<sub>e</sub> = 25 mV / 2.78 mA = <b>9.0 Ω</b>'],
+ h:['V<sub>B</sub> = R<sub>2</sub>V<sub>CC</sub>/(R<sub>1</sub>+R<sub>2</sub>), V<sub>E</sub> = V<sub>B</sub> − 0.7, I<sub>E</sub> = V<sub>E</sub>/R<sub>E</sub>.','V<sub>B</sub> = R<sub>2</sub>V<sub>CC</sub>/(R<sub>1</sub>+R<sub>2</sub>), V<sub>E</sub> = V<sub>B</sub> − 0.7, I<sub>E</sub> = V<sub>E</sub>/R<sub>E</sub>.']},
+{bm:'Penguat CE dengan R<sub>E</sub> tidak dipintas: R<sub>C</sub> = 4.7 kΩ, R<sub>E</sub> = 470 Ω, dan R<sub>E</sub> ≫ r<sub>e</sub>. Anggarkan A<sub>v</sub>.',en:'CE amplifier with unbypassed R<sub>E</sub>: R<sub>C</sub> = 4.7 kΩ, R<sub>E</sub> = 470 Ω, and R<sub>E</sub> ≫ r<sub>e</sub>. Estimate A<sub>v</sub>.',
+ parts:[{l:'A<sub>v</sub>',u:'',a:-10,t:0.15,d:[[v=>near(v,10,0.15),'Tanda hilang. CE tetap menyongsangkan isyarat: A<sub>v</sub> ≈ −R<sub>C</sub>/R<sub>E</sub>.','Sign missing. CE still inverts the signal: A<sub>v</sub> ≈ −R<sub>C</sub>/R<sub>E</sub>.'],[v=>near(Math.abs(v),0.1,0.01),'Nisbah terbalik. R<sub>C</sub> di atas.','Ratio flipped. R<sub>C</sub> goes on top.'],[v=>near(Math.abs(v),0.01,0.001),'Tukar 4.7 kΩ kepada 4700 Ω.','Convert 4.7 kΩ to 4700 Ω.']]}],
+ sol:['A<sub>v</sub> ≈ −R<sub>C</sub>/R<sub>E</sub> = −4700/470 = <b>−10</b>. Gandaan lebih kecil tetapi lebih stabil kerana tidak bergantung pada β atau r<sub>e</sub>.','A<sub>v</sub> ≈ −R<sub>C</sub>/R<sub>E</sub> = −4700/470 = <b>−10</b>. Gain is smaller but more stable because it does not depend on β or r<sub>e</sub>.'],
+ h:['Apabila R<sub>E</sub> tidak dipintas, A<sub>v</sub> ≈ −R<sub>C</sub>/R<sub>E</sub>.','With R<sub>E</sub> unbypassed, A<sub>v</sub> ≈ −R<sub>C</sub>/R<sub>E</sub>.']},
+{bm:'Pengikut pemancar (CC): R<sub>E</sub> = 1 kΩ, r<sub>e</sub> = 10 Ω. Kira A<sub>v</sub> dan Z<sub>o</sub>.',en:'Emitter follower (CC): R<sub>E</sub> = 1 kΩ, r<sub>e</sub> = 10 Ω. Calculate A<sub>v</sub> and Z<sub>o</sub>.',
+ parts:[{l:'A<sub>v</sub>',u:'',a:0.990,t:0.004,d:[[v=>near(v,1.01,0.004),'Pecahan terbalik. A<sub>v</sub> = R<sub>E</sub>/(R<sub>E</sub> + r<sub>e</sub>), sentiasa kurang daripada 1.','Fraction flipped. A<sub>v</sub> = R<sub>E</sub>/(R<sub>E</sub> + r<sub>e</sub>), always less than 1.'],[v=>near(v,100,1),'Itu R<sub>E</sub>/r<sub>e</sub>. Penyebut ialah R<sub>E</sub> + r<sub>e</sub>.','That is R<sub>E</sub>/r<sub>e</sub>. The denominator is R<sub>E</sub> + r<sub>e</sub>.'],[v=>near(v,-0.99,0.005),'CC adalah sefasa, jadi A<sub>v</sub> positif.','CC is in phase, so A<sub>v</sub> is positive.'],[v=>near(v,1,0.0001),'Hampir! 1 ialah anggaran. Kira nilai tepat dengan 3 tempat perpuluhan.','Close! 1 is the approximation. Calculate the exact value to 3 decimal places.']]},
+ {l:'Z<sub>o</sub>',u:'Ω',a:9.90,t:0.11,d:[[v=>near(v,1000,1),'Itu R<sub>E</sub> sahaja. Z<sub>o</sub> = R<sub>E</sub> ∥ r<sub>e</sub>.','That is only R<sub>E</sub>. Z<sub>o</sub> = R<sub>E</sub> ∥ r<sub>e</sub>.'],[v=>near(v,1010,1),'Anda tambah secara siri. Guna selari.','You added in series. Use parallel.'],[v=>near(v,100000,100),'Itu βR<sub>E</sub>. Z<sub>o</sub> pengikut pemancar sangat rendah: R<sub>E</sub> ∥ r<sub>e</sub>.','That is βR<sub>E</sub>. The emitter follower Z<sub>o</sub> is very low: R<sub>E</sub> ∥ r<sub>e</sub>.']]}],
+ sol:['A<sub>v</sub> = 1000/(1000 + 10) = <b>0.990</b> ≈ 1, sefasa<br>Z<sub>o</sub> = 1000 ∥ 10 = 10 000/1010 = <b>9.90 Ω</b> ≈ r<sub>e</sub>','A<sub>v</sub> = 1000/(1000 + 10) = <b>0.990</b> ≈ 1, in phase<br>Z<sub>o</sub> = 1000 ∥ 10 = 10 000/1010 = <b>9.90 Ω</b> ≈ r<sub>e</sub>'],
+ h:['A<sub>v</sub> = R<sub>E</sub>/(R<sub>E</sub>+r<sub>e</sub>); Z<sub>o</sub> = R<sub>E</sub> ∥ r<sub>e</sub>.','A<sub>v</sub> = R<sub>E</sub>/(R<sub>E</sub>+r<sub>e</sub>); Z<sub>o</sub> = R<sub>E</sub> ∥ r<sub>e</sub>.']},
+{bm:'Penguat tapak sepunya (CB): R<sub>C</sub> = 3.3 kΩ, r<sub>e</sub> = 15 Ω, α ≈ 1. Kira A<sub>v</sub>.',en:'Common base (CB) amplifier: R<sub>C</sub> = 3.3 kΩ, r<sub>e</sub> = 15 Ω, α ≈ 1. Calculate A<sub>v</sub>.',
+ parts:[{l:'A<sub>v</sub>',u:'',a:220,t:1,d:[[v=>near(v,-220,1),'CB adalah sefasa, jadi tiada tanda negatif.','CB is in phase, so there is no negative sign.'],[v=>near(Math.abs(v),0.22,0.01),'Tukar 3.3 kΩ kepada 3300 Ω.','Convert 3.3 kΩ to 3300 Ω.'],[v=>near(Math.abs(v),0.0045,0.0003),'Nisbah terbalik. A<sub>v</sub> = R<sub>C</sub>/r<sub>e</sub>.','Ratio flipped. A<sub>v</sub> = R<sub>C</sub>/r<sub>e</sub>.']]}],
+ sol:['A<sub>v</sub> = αR<sub>C</sub>/r<sub>e</sub> ≈ 3300/15 = <b>220</b>, sefasa','A<sub>v</sub> = αR<sub>C</sub>/r<sub>e</sub> ≈ 3300/15 = <b>220</b>, in phase'],
+ h:['A<sub>v</sub> = R<sub>C</sub>/r<sub>e</sub>, positif.','A<sub>v</sub> = R<sub>C</sub>/r<sub>e</sub>, positive.']},
+{mc:1,bm:'Konfigurasi manakah menghasilkan keluaran yang berbeza fasa 180° daripada masukan?',en:'Which configuration gives an output that is 180° out of phase with the input?',
+ o:[['Tapak sepunya (CB)','Common base (CB)'],['Pemancar sepunya (CE)','Common emitter (CE)'],['Pengumpul sepunya (CC)','Common collector (CC)']],c:1,
+ w:['CB dan CC kedua-duanya sefasa. Hanya CE menyongsangkan isyarat, sebab itu A<sub>v</sub> CE bertanda negatif.','CB and CC are both in phase. Only CE inverts the signal, which is why CE A<sub>v</sub> has a negative sign.']},
+{mc:1,bm:'Anda perlu penimbal dengan A<sub>v</sub> ≈ 1, Z<sub>i</sub> tinggi dan Z<sub>o</sub> rendah untuk memacu pembesar suara. Pilih konfigurasi.',en:'You need a buffer with A<sub>v</sub> ≈ 1, high Z<sub>i</sub> and low Z<sub>o</sub> to drive a speaker. Choose the configuration.',
+ o:[['Pengumpul sepunya (pengikut pemancar)','Common collector (emitter follower)'],['Tapak sepunya','Common base'],['Pemancar sepunya pincang tetap','Common emitter fixed bias']],c:0,
+ w:['Pengikut pemancar mempunyai A<sub>v</sub> ≈ 1, Z<sub>i</sub> tinggi dan Z<sub>o</sub> ≈ r<sub>e</sub> yang sangat rendah. CB ada Z<sub>i</sub> rendah, dan CE ada A<sub>v</sub> besar.','The emitter follower has A<sub>v</sub> ≈ 1, high Z<sub>i</sub> and a very low Z<sub>o</sub> ≈ r<sub>e</sub>. CB has low Z<sub>i</sub>, and CE has a large A<sub>v</sub>.']},
+{mc:1,bm:'Dalam litar pincang tetap (V<sub>CC</sub> = 14 V, R<sub>B</sub> = 350 kΩ, R<sub>C</sub> = 1 kΩ), transistor ditukar daripada β = 150 kepada β = 350. Apa yang berlaku?',en:'In a fixed bias circuit (V<sub>CC</sub> = 14 V, R<sub>B</sub> = 350 kΩ, R<sub>C</sub> = 1 kΩ), the transistor is changed from β = 150 to β = 350. What happens?',
+ o:[['I<sub>B</sub> naik dan titik-Q bergerak ke potong','I<sub>B</sub> rises and the Q-point moves to cutoff'],['I<sub>C</sub> naik ke 14 mA, V<sub>CE</sub> = 0 V dan transistor tepu','I<sub>C</sub> rises to 14 mA, V<sub>CE</sub> = 0 V and the transistor saturates'],['Tiada perubahan kerana I<sub>B</sub> tetap','Nothing changes because I<sub>B</sub> stays the same']],c:1,
+ w:['I<sub>B</sub> = 14 V/350 kΩ = 40 µA tidak berubah. I<sub>C</sub> = 350 × 40 µA = 14 mA, V<sub>CE</sub> = 14 − 14 = 0 V. Titik-Q di tepu, jadi keluaran terpotong.','I<sub>B</sub> = 14 V/350 kΩ = 40 µA does not change. I<sub>C</sub> = 350 × 40 µA = 14 mA, V<sub>CE</sub> = 14 − 14 = 0 V. The Q-point is at saturation, so the output clips.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+/* returns {k:'ok'|'alt'|'empty'|'nan'|'diag'|'no', i:index of message} */
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */
+(function(){let p1='',p2='';for(let i=0;i<=120;i++){const x=i,y=60-10*Math.sin(i/120*4*Math.PI);p1+=`${x},${y} `;p2+=`${230+i*1.08},${60-34*Math.sin(i/120*4*Math.PI)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+/* 1 amplifier scope */
+let ph=0;
+function drawAmp(){const c=$('cv_amp');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const A=+$('a_in').value,G=+$('a_g').value,L=6;
+ $('a_inv').textContent=A.toFixed(2)+' V';$('a_gv').textContent='× '+G;
+ const sc=(h/2-14)/8;x.strokeStyle=css('--line');x.setLineDash([5,5]);x.beginPath();x.moveTo(0,h/2-L*sc);x.lineTo(w,h/2-L*sc);x.moveTo(0,h/2+L*sc);x.lineTo(w,h/2+L*sc);x.stroke();x.setLineDash([]);
+ x.strokeStyle=css('--line');x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();
+ const wave=(amp,col,clip)=>{x.strokeStyle=col;x.lineWidth=3;x.beginPath();for(let i=0;i<=w;i++){let v=amp*Math.sin(i/w*4*Math.PI+ph);if(clip)v=Math.max(-L,Math.min(L,v));i?x.lineTo(i,h/2-v*sc):x.moveTo(i,h/2-v*sc)}x.stroke()};
+ wave(A,css('--in'),false);wave(A*G,css('--out'),true);
+ const clip=A*G>L,m=$('a_msg');m.className='msg '+(clip?'no':'ok');
+ m.textContent=clip?T(`Keluaran mahu mencapai ${fmt(A*G)} V tetapi bekalan hanya 6 V. Puncak terpotong: ini operasi isyarat besar (herot).`,`The output wants to reach ${fmt(A*G)} V but the supply is only 6 V. The peaks are clipped: this is large signal operation (distorted).`):T(`Keluaran puncak = ${fmt(A)} × ${G} = ${fmt(A*G)} V. Bentuk sinus sama: operasi isyarat kecil (linear).`,`Peak output = ${fmt(A)} × ${G} = ${fmt(A*G)} V. Same sine shape: small signal (linear) operation.`)}
+['a_in','a_g'].forEach(i=>$(i).oninput=drawAmp);
+
+/* 2 gain */
+const gS=stepper($('g_steps'),$('g_next'),()=>{const vi=parseFloat($('g_vi').value.replace(',','.')),vo=parseFloat($('g_vo').value.replace(',','.'));
+ if(!(vi>0&&vo>0))return[[T('Masukkan nombor positif untuk V<sub>i</sub> dan V<sub>o</sub>.','Enter positive numbers for V<sub>i</sub> and V<sub>o</sub>.'),'']];const A=vo/vi,l=Math.log10(A);
+ return[[`A<sub>v</sub> = V<sub>o</sub> / V<sub>i</sub>`,T('Tulis formula dahulu.','Write the formula first.')],
+ [`A<sub>v</sub> = <span class="iv">${vo} V</span> / <span class="iv">${vi} V</span> = <span class="rv">${fmt(A,3)}</span>`,T('Volt dibahagi volt, jadi gandaan tiada unit.','Volts divided by volts, so gain has no unit.')],
+ [`log ${fmt(A,3)} = ${fmt(l,3)}`,T('Guna butang log pada kalkulator.','Use the log button on the calculator.')],
+ [`A<sub>v(dB)</sub> = 20 × ${fmt(l,3)} = <span class="rv">${fmt(20*l,2)} dB</span>`,T('Darab dengan 20 untuk gandaan voltan.','Multiply by 20 for voltage gain.')]]});
+['g_vi','g_vo'].forEach(i=>$(i).oninput=gS.reset);
+
+/* 3 load line */
+function qv(){const vcc=+$('q_vcc').value,rb=+$('q_rb').value*1e3,rc=+$('q_rc').value*1e3,b=+$('q_b').value;const ib=vcc/rb,icA=b*ib,isat=vcc/rc,ic=Math.min(icA,isat),vce=vcc-ic*rc;return{vcc,rb,rc,b,ib,icA,isat,ic,vce}}
+let llph=0;
+function drawLL(){const c=$('cv_ll');if(!c.offsetParent)return;const q=qv();const {x,w,h}=sizeCv(c);
+ $('q_vccv').textContent=q.vcc+' V';$('q_rbv').textContent=fR(q.rb);$('q_rcv').textContent=fR(q.rc);$('q_bv').textContent=q.b;$('q_sigv').textContent=$('q_sig').value+' %';
+ const L=44,B=h-34,R=w-12,Tp=12,xm=20,ym=40;const X=v=>L+(R-L)*v/xm,Y=i=>B-(B-Tp)*i/ym;
+ x.font='12px Inter';x.fillStyle=ink();x.strokeStyle=css('--line');x.lineWidth=1;
+ for(let v=0;v<=xm;v+=4){x.beginPath();x.moveTo(X(v),Tp);x.lineTo(X(v),B);x.stroke();x.fillText(v,X(v)-4,B+14)}
+ for(let i=0;i<=ym;i+=10){x.beginPath();x.moveTo(L,Y(i));x.lineTo(R,Y(i));x.stroke();x.fillText(i,L-22,Y(i)+4)}
+ x.fillText('V_CE (V)',R-60,B+28);x.save();x.translate(12,Tp+70);x.rotate(-Math.PI/2);x.fillText('I_C (mA)',0,0);x.restore();
+ x.strokeStyle=css('--in');x.lineWidth=3;x.beginPath();x.moveTo(X(0),Y(q.isat*1e3));x.lineTo(X(q.vcc),Y(0));x.stroke();
+ const qx=X(q.vce),qy=Y(q.ic*1e3);
+ const s=+$('q_sig').value/100;const sw=s*q.ib;const ibNow=q.ib+sw*Math.sin(llph);let icn=Math.min(Math.max(q.b*ibNow,0),q.isat);const vcn=q.vcc-icn*q.rc;
+ x.fillStyle=css('--warn');x.beginPath();x.arc(X(vcn),Y(icn*1e3),6,0,7);x.fill();
+ x.fillStyle=css('--out');x.beginPath();x.arc(qx,qy,8,0,7);x.fill();x.fillStyle=ink();x.font='bold 14px Inter';x.fillText('Q',qx+10,qy-8);
+ const sat=q.icA>=q.isat*0.97||q.vce<0.1*q.vcc,cut=q.vce>0.9*q.vcc,clipS=q.b*(q.ib+sw)>q.isat,clipC=q.b*(q.ib-sw)<0;
+ const m=$('q_msg');let t,k='ok';
+ if(sat){k='no';t=T('Titik-Q di kawasan TEPU (V<sub>CE</sub> hampir 0). Keluaran akan terpotong. Tidak sesuai untuk penguatan linear.','Q-point is in SATURATION (V<sub>CE</sub> near 0). The output will clip. Not suitable for linear amplification.')}
+ else if(cut){k='no';t=T('Titik-Q terlalu dekat dengan POTONG (I<sub>C</sub> sangat kecil). Separuh bawah isyarat akan hilang.','Q-point is too close to CUTOFF (I<sub>C</sub> very small). The lower half of the signal will be lost.')}
+ else if(clipS||clipC){k='w';t=T('Titik-Q baik, tetapi isyarat masukan terlalu besar. Titik kuning terlanggar hujung garis beban: keluaran terpotong.','Q-point is fine, but the input signal is too big. The yellow dot hits the end of the load line: the output clips.')}
+ else t=T('Titik-Q baik untuk penguatan linear. Titik kuning bergerak di sepanjang garis beban tanpa menyentuh hujungnya.','Good Q-point for linear amplification. The yellow dot moves along the load line without touching its ends.');
+ m.className='msg '+k;m.innerHTML=t;
+ $('tIB').innerHTML='I<sub>B</sub> = '+fmt(q.ib*1e6,1)+' µA';$('tIC').innerHTML='I<sub>C</sub> = '+fmt(q.ic*1e3)+' mA'}
+const qS=stepper($('q_steps'),$('q_next'),()=>{const q=qv();const sat=q.icA>q.isat;
+ return[[`I<sub>B</sub> = V<sub>CC</sub>/R<sub>B</sub> = <span class="iv">${q.vcc} V</span>/<span class="iv">${fR(q.rb)}</span> = <span class="rv">${fmt(q.ib*1e6,1)} µA</span>`,T('Hukum Ohm pada perintang tapak. V ÷ kΩ memberi mA; kali 1000 untuk µA.','Ohm\'s law on the base resistor. V ÷ kΩ gives mA; times 1000 for µA.')],
+ [`I<sub>C</sub> = β × I<sub>B</sub> = <span class="iv">${q.b}</span> × ${fmt(q.ib*1e6,1)} µA = <span class="rv">${fmt(q.icA*1e3)} mA</span>`,T('Arus kecil di tapak dikuatkan β kali.','The small base current is multiplied β times.')],
+ [`I<sub>C(sat)</sub> = V<sub>CC</sub>/R<sub>C</sub> = ${q.vcc}/${fR(q.rc)} = ${fmt(q.isat*1e3)} mA`,T('Ini arus maksimum yang mungkin, iaitu hujung atas garis beban.','This is the maximum possible current, the top end of the load line.')],
+ sat?[`${fmt(q.icA*1e3)} mA > ${fmt(q.isat*1e3)} mA → I<sub>C</sub> = ${fmt(q.isat*1e3)} mA, V<sub>CE</sub> ≈ 0 V`,T('I<sub>C</sub> tidak boleh melebihi had. Transistor tepu.','I<sub>C</sub> cannot exceed the limit. The transistor saturates.')]:
+ [`V<sub>RC</sub> = I<sub>C</sub>R<sub>C</sub> = ${fmt(q.ic*1e3)} mA × ${fR(q.rc)} = ${fmt(q.ic*q.rc)} V`,T('mA × kΩ terus memberi volt.','mA × kΩ gives volts directly.')],
+ [`V<sub>CE</sub> = V<sub>CC</sub> − V<sub>RC</sub> = ${q.vcc} − ${fmt(q.ic*q.rc)} = <span class="rv">${fmt(q.vce)} V</span>`,T('Baki voltan bekalan jatuh merentasi transistor.','The rest of the supply voltage drops across the transistor.')]]});
+['q_vcc','q_rb','q_rc','q_b'].forEach(i=>$(i).oninput=()=>{qS.reset();drawLL();dots()});$('q_sig').oninput=drawLL;
+const preset=b=>{$('q_vcc').value=14;$('q_rb').value=350;$('q_rc').value=1;$('q_b').value=b;qS.reset();drawLL();dots()};$('q_p1').onclick=()=>preset(150);$('q_p2').onclick=()=>preset(350);
+function dots(){if(!$('ov3'))$('q_fb').innerHTML=flowBox('ov3','s17',795,450,'Fixed bias circuit from the notes');const q=qv();setFlow('ov3',9,[{d:'M607 140V30H287V270H372',c:FB,n:2,t:6},{d:'M607 140V30H445V158L395 212V300L445 350V388',c:FG,n:clampN(q.ic*1e3,2,14),t:3}])}
+
+/* 4 AC steps */
+function acSvg(s){const im=['s25','s20','s20','s21'][s];return `<img class="sch" src="img/${im}.webp" alt="AC equivalent step from the notes">`}
+const acT=[['Litar CE pincang tetap asal dengan bekalan DC dan kapasitor gandingan.','The original CE fixed bias circuit with DC supply and coupling capacitors.'],['Langkah 1: Bekalan DC ialah voltan tetap, jadi bagi isyarat AU ia sama seperti bumi. R<sub>B</sub> dan R<sub>C</sub> kini bersambung ke bumi.','Step 1: A DC supply is a constant voltage, so to the AC signal it looks like ground. R<sub>B</sub> and R<sub>C</sub> now connect to ground.'],['Langkah 2: Pada frekuensi isyarat, kapasitor mempunyai reaktans sangat kecil, jadi diganti dengan wayar (litar pintas).','Step 2: At signal frequency the capacitors have very small reactance, so they are replaced by wires (short circuits).'],['Langkah 3: Lukis semula. R<sub>B</sub> kini selari dengan masukan, R<sub>C</sub> selari dengan keluaran, dan transistor diganti dengan βr<sub>e</sub> serta punca arus βI<sub>b</sub>.','Step 3: Redraw. R<sub>B</sub> is now in parallel with the input, R<sub>C</sub> in parallel with the output, and the transistor is replaced by βr<sub>e</sub> and a βI<sub>b</sub> current source.']];
+let acS=0;function drawAC(){$('ac_svg').innerHTML=acSvg(acS);$('ac_txt').innerHTML=T(...acT[acS]);document.querySelectorAll('#ac_tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===acS))}
+document.querySelectorAll('#ac_tabs button').forEach(b=>b.onclick=()=>{acS=+b.dataset.s;drawAC()});
+const reS=stepper($('re_steps'),$('re_next'),()=>{const ie=+$('re_ie').value;$('re_iev').textContent=ie.toFixed(2)+' mA';
+ return[[`r<sub>e</sub> = 25 mV / I<sub>E</sub>`,T('Formula daripada nota.','Formula from the notes.')],[`r<sub>e</sub> = 25 mV / <span class="iv">${ie.toFixed(2)} mA</span>`,T('Kekalkan mV dan mA, maka jawapan terus dalam ohm.','Keep mV and mA, so the answer comes out directly in ohms.')],[`r<sub>e</sub> = <span class="rv">${fmt(25/ie)} Ω</span>`,T('Lebih besar I<sub>E</sub>, lebih kecil r<sub>e</sub>.','The bigger I<sub>E</sub>, the smaller r<sub>e</sub>.')]]});
+$('re_ie').oninput=reS.reset;
+
+/* 5 config lab */
+const CF={
+ fix:{n:['CE pincang tetap','CE fixed bias'],d:['Masukan di tapak, keluaran di pengumpul. Gandaan voltan dan arus tinggi, keluaran songsang 180°.','Input at the base, output at the collector. High voltage and current gain, output inverted 180°.'],
+  f:[['vcc','V<sub>CC</sub>','V',12,6,18,1],['rb','R<sub>B</sub>','kΩ',350,100,1000,10],['rc','R<sub>C</sub>','kΩ',1,0.5,5,0.1],['b','β','',150,50,300,10]],
+  calc(p){const ib=p.vcc/(p.rb*1e3),ie=p.b*ib,re=0.025/ie,bre=p.b*re,zi=par(p.rb*1e3,bre),zo=p.rc*1e3,av=-zo/re,ai=-av*zi/zo;const vce=p.vcc-ie*zo;
+   return{ie,re,zi,zo,av,ai,warn:vce<0.5?['I<sub>C</sub>R<sub>C</sub> melebihi V<sub>CC</sub>: transistor tepu. Kurangkan R<sub>C</sub> atau tambah R<sub>B</sub>.','I<sub>C</sub>R<sub>C</sub> exceeds V<sub>CC</sub>: the transistor saturates. Reduce R<sub>C</sub> or increase R<sub>B</sub>.']:null,
+   st:[[`I<sub>B</sub> = ${p.vcc}/${p.rb} kΩ = ${fmt(ib*1e6,1)} µA, I<sub>E</sub> ≈ βI<sub>B</sub> = ${fmt(ie*1e3)} mA`,['Analisis DC dahulu.','DC analysis first.']],[`r<sub>e</sub> = 25 mV/${fmt(ie*1e3)} mA = ${fmt(re)} Ω`,['r<sub>e</sub> diperlukan untuk semua formula AU.','r<sub>e</sub> is needed for every AC formula.']],[`βr<sub>e</sub> = ${p.b} × ${fmt(re)} = ${fmt(bre)} Ω`,['Rintangan yang dilihat ke dalam tapak.','The resistance seen looking into the base.']],[`Z<sub>i</sub> = R<sub>B</sub> ∥ βr<sub>e</sub> = ${fR(p.rb*1e3)} ∥ ${fmt(bre)} Ω = ${fR(zi)}`,['Selari: (a×b)/(a+b).','Parallel: (a×b)/(a+b).']],[`Z<sub>o</sub> = R<sub>C</sub> = ${fR(zo)}`,['Dengan r<sub>o</sub> ≥ 10R<sub>C</sub>.','With r<sub>o</sub> ≥ 10R<sub>C</sub>.']],[`A<sub>v</sub> = −R<sub>C</sub>/r<sub>e</sub> = −${fmt(zo)}/${fmt(re)} = ${fmt(av,1)}`,['Tanda negatif bermaksud songsang 180°.','The negative sign means 180° inversion.']],[`A<sub>i</sub> = −A<sub>v</sub>Z<sub>i</sub>/R<sub>C</sub> = ${fmt(ai,1)} ≈ β`,['Gandaan arus hampir sama dengan β.','Current gain is close to β.']]]}}},
+ vd:{n:['CE pembahagi voltan','CE voltage divider'],d:['R<sub>1</sub> dan R<sub>2</sub> membentuk pembahagi voltan. R<sub>E</sub> dipintas oleh C<sub>E</sub>, jadi tiada dalam litar AU. Titik-Q lebih stabil terhadap perubahan β.','R<sub>1</sub> and R<sub>2</sub> form a voltage divider. R<sub>E</sub> is bypassed by C<sub>E</sub>, so it is not in the AC circuit. The Q-point is more stable against β changes.'],
+  f:[['vcc','V<sub>CC</sub>','V',12,6,18,1],['r1','R<sub>1</sub>','kΩ',22,5,100,1],['r2','R<sub>2</sub>','kΩ',2.7,1,20,0.1],['rc','R<sub>C</sub>','kΩ',2.2,0.5,5,0.1],['re','R<sub>E</sub>','Ω',220,100,1000,10],['b','β','',150,50,300,10]],
+  calc(p){const vb=p.vcc*p.r2/(p.r1+p.r2),ve=vb-0.7;if(ve<=0)return{bad:['V<sub>B</sub> kurang daripada 0.7 V: transistor OFF. Naikkan R<sub>2</sub>.','V<sub>B</sub> is below 0.7 V: transistor OFF. Increase R<sub>2</sub>.']};const ie=ve/p.re,re=0.025/ie,bre=p.b*re,r12=par(p.r1,p.r2)*1e3,zi=par(r12,bre),zo=p.rc*1e3,av=-zo/re,ai=-av*zi/zo,vce=p.vcc-ie*(zo+p.re);
+   return{ie,re,zi,zo,av,ai,warn:vce<0.5?['V<sub>CE</sub> terlalu kecil: transistor tepu.','V<sub>CE</sub> too small: the transistor saturates.']:null,
+   st:[[`V<sub>B</sub> = R<sub>2</sub>V<sub>CC</sub>/(R<sub>1</sub>+R<sub>2</sub>) = ${p.r2}×${p.vcc}/(${p.r1}+${p.r2}) = ${fmt(vb)} V`,['Pembahagi voltan.','Voltage divider.']],[`V<sub>E</sub> = ${fmt(vb)} − 0.7 = ${fmt(ve)} V; I<sub>E</sub> = ${fmt(ve)}/${p.re} Ω = ${fmt(ie*1e3)} mA`,['Simpang tapak-pemancar mengambil 0.7 V.','The base-emitter junction takes 0.7 V.']],[`r<sub>e</sub> = 25 mV/${fmt(ie*1e3)} mA = ${fmt(re)} Ω; βr<sub>e</sub> = ${fmt(bre)} Ω`,['Parameter AU.','AC parameter.']],[`Z<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub> ∥ βr<sub>e</sub> = ${fR(r12)} ∥ ${fmt(bre)} Ω = ${fR(zi)}`,['R<sub>1</sub> dan R<sub>2</sub> kedua-duanya ke bumi AU.','R<sub>1</sub> and R<sub>2</sub> both go to AC ground.']],[`Z<sub>o</sub> = R<sub>C</sub> = ${fR(zo)}`,['Dengan r<sub>o</sub> ≥ 10R<sub>C</sub>.','With r<sub>o</sub> ≥ 10R<sub>C</sub>.']],[`A<sub>v</sub> = −R<sub>C</sub>/r<sub>e</sub> = −${fmt(zo)}/${fmt(re)} = ${fmt(av,1)}`,['Sama seperti pincang tetap kerana R<sub>E</sub> dipintas.','Same as fixed bias because R<sub>E</sub> is bypassed.']],[`A<sub>i</sub> = −A<sub>v</sub>Z<sub>i</sub>/R<sub>C</sub> = ${fmt(ai,1)}`,['Gandaan arus daripada gandaan voltan.','Current gain from voltage gain.']]]}}},
+ ub:{n:['CE R<sub>E</sub> tidak dipintas','CE unbypassed R<sub>E</sub>'],d:['R<sub>E</sub> kekal dalam litar AU. Gandaan menjadi lebih kecil tetapi stabil, ≈ −R<sub>C</sub>/R<sub>E</sub>, dan Z<sub>i</sub> meningkat.','R<sub>E</sub> stays in the AC circuit. Gain becomes smaller but stable, ≈ −R<sub>C</sub>/R<sub>E</sub>, and Z<sub>i</sub> increases.'],
+  f:[['vcc','V<sub>CC</sub>','V',20,6,24,1],['rb','R<sub>B</sub>','kΩ',470,100,1000,10],['rc','R<sub>C</sub>','kΩ',2.2,0.5,5,0.1],['re','R<sub>E</sub>','Ω',560,100,2000,10],['b','β','',120,50,300,10]],
+  calc(p){const ib=(p.vcc-0.7)/(p.rb*1e3+(p.b+1)*p.re),ie=(p.b+1)*ib,re=0.025/ie,zb=p.b*re+(p.b+1)*p.re,zi=par(p.rb*1e3,zb),zo=p.rc*1e3,av=-p.b*zo/zb,ai=-av*zi/zo,vce=p.vcc-ie*(zo+p.re);
+   return{ie,re,zi,zo,av,ai,warn:vce<0.5?['V<sub>CE</sub> terlalu kecil: transistor tepu.','V<sub>CE</sub> too small: the transistor saturates.']:null,
+   st:[[`I<sub>B</sub> = (V<sub>CC</sub>−0.7)/(R<sub>B</sub>+(β+1)R<sub>E</sub>) = ${fmt(ib*1e6,1)} µA; I<sub>E</sub> = ${fmt(ie*1e3)} mA`,['Analisis DC dengan R<sub>E</sub> dalam gelung tapak.','DC analysis with R<sub>E</sub> in the base loop.']],[`r<sub>e</sub> = 25 mV/${fmt(ie*1e3)} mA = ${fmt(re)} Ω`,['Parameter AU.','AC parameter.']],[`Z<sub>b</sub> = βr<sub>e</sub> + (β+1)R<sub>E</sub> = ${fR(zb)}`,['R<sub>E</sub> kelihatan (β+1) kali lebih besar dari tapak.','R<sub>E</sub> looks (β+1) times bigger from the base.']],[`Z<sub>i</sub> = R<sub>B</sub> ∥ Z<sub>b</sub> = ${fR(zi)}`,['Selari.','Parallel.']],[`Z<sub>o</sub> = R<sub>C</sub> = ${fR(zo)}`,['Sama seperti sebelum ini.','Same as before.']],[`A<sub>v</sub> = −βR<sub>C</sub>/Z<sub>b</sub> = ${fmt(av,2)} ≈ −R<sub>C</sub>/R<sub>E</sub> = ${fmt(-zo/p.re,2)}`,['Anggaran sah kerana R<sub>E</sub> ≫ r<sub>e</sub>.','The approximation holds because R<sub>E</sub> ≫ r<sub>e</sub>.']],[`A<sub>i</sub> = −A<sub>v</sub>Z<sub>i</sub>/R<sub>C</sub> = ${fmt(ai,1)}`,['Gandaan arus daripada gandaan voltan.','Current gain from voltage gain.']]]}}},
+ cc:{n:['CC (pengikut pemancar)','CC (emitter follower)'],d:['Masukan di tapak, keluaran di pemancar. A<sub>v</sub> ≈ 1, sefasa, Z<sub>i</sub> tinggi dan Z<sub>o</sub> sangat rendah. Digunakan sebagai penimbal.','Input at the base, output at the emitter. A<sub>v</sub> ≈ 1, in phase, high Z<sub>i</sub> and very low Z<sub>o</sub>. Used as a buffer.'],
+  f:[['vcc','V<sub>CC</sub>','V',12,6,24,1],['rb','R<sub>B</sub>','kΩ',220,50,1000,10],['re','R<sub>E</sub>','kΩ',3.3,0.5,10,0.1],['b','β','',100,50,300,10]],
+  calc(p){const RE=p.re*1e3,ib=(p.vcc-0.7)/(p.rb*1e3+(p.b+1)*RE),ie=(p.b+1)*ib,re=0.025/ie,zb=p.b*re+(p.b+1)*RE,zi=par(p.rb*1e3,zb),zo=par(RE,re),av=RE/(RE+re),ai=-av*zi/RE;
+   return{ie,re,zi,zo,av,ai,
+   st:[[`I<sub>B</sub> = (V<sub>CC</sub>−0.7)/(R<sub>B</sub>+(β+1)R<sub>E</sub>) = ${fmt(ib*1e6,1)} µA; I<sub>E</sub> = ${fmt(ie*1e3)} mA`,['Analisis DC.','DC analysis.']],[`r<sub>e</sub> = 25 mV/${fmt(ie*1e3)} mA = ${fmt(re)} Ω`,['Parameter AU.','AC parameter.']],[`Z<sub>b</sub> = βr<sub>e</sub> + (β+1)R<sub>E</sub> ≈ β(r<sub>e</sub>+R<sub>E</sub>) = ${fR(zb)}`,['Sangat besar, sebab itu Z<sub>i</sub> tinggi.','Very large, which is why Z<sub>i</sub> is high.']],[`Z<sub>i</sub> = R<sub>B</sub> ∥ Z<sub>b</sub> = ${fR(zi)}`,['Selari.','Parallel.']],[`Z<sub>o</sub> = R<sub>E</sub> ∥ r<sub>e</sub> = ${fmt(zo)} Ω ≈ r<sub>e</sub>`,['Sangat rendah, sesuai untuk memacu beban.','Very low, good for driving a load.']],[`A<sub>v</sub> = R<sub>E</sub>/(R<sub>E</sub>+r<sub>e</sub>) = ${fmt(av,4)} ≈ 1`,['Keluaran "mengikut" masukan.','The output "follows" the input.']],[`A<sub>i</sub> = −A<sub>v</sub>Z<sub>i</sub>/R<sub>E</sub> = ${fmt(ai,1)}`,['Mengikut tanda dalam nota (arah I<sub>o</sub>).','Following the sign in the notes (I<sub>o</sub> direction).']]]}}},
+ cb:{n:['CB (tapak sepunya)','CB (common base)'],d:['Masukan di pemancar, keluaran di pengumpul. Z<sub>i</sub> sangat rendah, Z<sub>o</sub> tinggi, A<sub>v</sub> tinggi dan sefasa, A<sub>i</sub> ≈ −1.','Input at the emitter, output at the collector. Very low Z<sub>i</sub>, high Z<sub>o</sub>, high A<sub>v</sub> in phase, A<sub>i</sub> ≈ −1.'],
+  f:[['vee','V<sub>EE</sub>','V',2,1,10,0.5],['re','R<sub>E</sub>','kΩ',1,0.2,5,0.1],['rc','R<sub>C</sub>','kΩ',5,0.5,10,0.1]],
+  calc(p){const ie=(p.vee-0.7)/(p.re*1e3);if(ie<=0)return{bad:['V<sub>EE</sub> mesti melebihi 0.7 V.','V<sub>EE</sub> must exceed 0.7 V.']};const re=0.025/ie,zi=par(p.re*1e3,re),zo=p.rc*1e3,av=zo/re,ai=-1;
+   return{ie,re,zi,zo,av,ai,
+   st:[[`I<sub>E</sub> = (V<sub>EE</sub>−0.7)/R<sub>E</sub> = (${p.vee}−0.7)/${p.re} kΩ = ${fmt(ie*1e3)} mA`,['Analisis DC gelung pemancar.','DC analysis of the emitter loop.']],[`r<sub>e</sub> = 25 mV/${fmt(ie*1e3)} mA = ${fmt(re)} Ω`,['Parameter AU.','AC parameter.']],[`Z<sub>i</sub> = R<sub>E</sub> ∥ r<sub>e</sub> = ${fmt(zi)} Ω`,['Sangat rendah, hampir sama dengan r<sub>e</sub>.','Very low, almost equal to r<sub>e</sub>.']],[`Z<sub>o</sub> = R<sub>C</sub> = ${fR(zo)}`,['Galangan keluaran tinggi.','High output impedance.']],[`A<sub>v</sub> = αR<sub>C</sub>/r<sub>e</sub> ≈ ${fmt(zo)}/${fmt(re)} = ${fmt(av,1)}`,['Positif: sefasa.','Positive: in phase.']],[`A<sub>i</sub> = −α ≈ −1`,['Arus masukan hampir sama dengan arus keluaran.','Input current is almost equal to output current.']]]}}}
+};
+let cfk='fix';const cfv={};
+for(const k in CF){cfv[k]={};CF[k].f.forEach(f=>cfv[k][f[0]]=f[3])}
+const FB='#1240e0',FG='#0b7a3b',FO='#b25e00';
+const clampN=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)));
+function flowBox(id,img,W,H,alt){return `<div class="fbox"><img class="sch" src="img/${img}.webp" alt="${alt}"><svg id="${id}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"></svg></div>`}
+function setFlow(id,r,ps){const el=$(id);if(!el)return;let h='';ps.forEach((p,i)=>{h+=`<path id="${id}p${i}" d="${p.d}" fill="none"/>`;if(!reduce)for(let k=0;k<p.n;k++)h+=`<circle r="${r}" fill="${p.c}" stroke="#fff" stroke-width="2"><animateMotion dur="${p.t}s" repeatCount="indefinite" begin="-${(p.t*k/p.n).toFixed(2)}s"><mpath href="#${id}p${i}"/></animateMotion></circle>`});el.innerHTML=h}
+const CFI={fix:['s25',900,601,'s29'],vd:['s34',900,694,'s36'],ub:['s40',1100,398,'s42'],cc:['s47',1020,619,'s48'],cb:['s54',1065,460,'s55']};
+function cfSvg(k){const m=CFI[k];return flowBox('ovcf',m[0],m[1],m[2],'Circuit from the notes')+`<p class="cap">${T('Litar daripada nota. Titik biru = arus tapak, titik hijau = arus pengumpul/pemancar (arus konvensional).','Circuit from the notes. Blue dots = base current, green dots = collector/emitter current (conventional current).')}</p><img class="sch" src="img/${m[3]}.webp" alt="AC equivalent circuit from the notes"><p class="cap">${T('Litar setara AU','AC equivalent circuit')}</p>`}
+function cfFlow(){const r=cfRes;if(!r||r.bad){setFlow('ovcf',9,[]);return}const nC=clampN(r.ie*1e3*2,3,14);
+ const P={fix:[{d:'M422 160H340V418H462',c:FB,n:2,t:6},{d:'M422 160H503V560',c:FG,n:nC,t:3}],
+ vd:[{d:'M372 122H263V610H482',c:FO,n:2,t:7},{d:'M263 367H440',c:FB,n:2,t:4},{d:'M372 122H482V282L445 330V395L482 410V610',c:FG,n:nC,t:3}],
+ ub:[{d:'M162 85H117V248H165',c:FB,n:2,t:6},{d:'M162 85H205V375',c:FG,n:nC,t:3}],
+ cc:[{d:'M337 128H250V325H370',c:FB,n:2,t:6},{d:'M337 128H425V265L375 300V350L425 380V615',c:FG,n:nC,t:3}],
+ cb:[{d:'M583 98H475V430',c:FO,n:2,t:7},{d:'M583 98V193L560 230V300L583 340V430',c:FG,n:nC,t:3}]}[cfk];
+ setFlow('ovcf',cfk==='ub'?6:9,P)}
+let cfStep;
+function cfRender(rebuild){const c=CF[cfk];$('cf_tabs').innerHTML=Object.keys(CF).map(k=>`<button aria-pressed="${k===cfk}" data-k="${k}">${T(...CF[k].n)}</button>`).join('');
+ document.querySelectorAll('#cf_tabs button').forEach(b=>b.onclick=()=>{cfk=b.dataset.k;cfRender(true)});
+ $('cf_desc').innerHTML=T(...c.d);$('cf_svg').innerHTML=cfSvg(cfk);
+ if(rebuild){$('cf_ctl').innerHTML=c.f.map(f=>`<div class="ctl"><label for="cf_${f[0]}"><span>${f[1]}</span><span class="iv" id="cf_${f[0]}v"></span></label><input type="range" id="cf_${f[0]}" min="${f[4]}" max="${f[5]}" step="${f[6]}" value="${cfv[cfk][f[0]]}"></div>`).join('');
+  c.f.forEach(f=>$('cf_'+f[0]).oninput=e=>{cfv[cfk][f[0]]=+e.target.value;cfUpd();cfStep.reset()})}
+ cfUpd();if(rebuild)cfStep.reset()}
+let cfRes={};
+function cfUpd(){const c=CF[cfk],p=cfv[cfk];c.f.forEach(f=>{const el=$('cf_'+f[0]+'v');if(el)el.textContent=p[f[0]]+(f[2]?' '+f[2]:'')});
+ cfRes=c.calc(p);const r=cfRes;cfFlow();
+ if(r.bad){$('cf_out').innerHTML=`<div style="grid-column:1/-1" class="msg no">${T(...r.bad)}</div>`;$('cf_ph').innerHTML='';drawPh();return}
+ $('cf_out').innerHTML=[['Z<sub>i</sub>',fR(r.zi)],['Z<sub>o</sub>',r.zo<1e3?fmt(r.zo)+' Ω':fR(r.zo)],['A<sub>v</sub>',fmt(r.av,cfk==='cc'?3:1)],['A<sub>i</sub>',fmt(r.ai,1)],['I<sub>E</sub>',fmt(r.ie*1e3)+' mA'],['r<sub>e</sub>',fmt(r.re)+' Ω']].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('')+(r.warn?`<div style="grid-column:1/-1" class="msg no">${T(...r.warn)}</div>`:'');
+ $('cf_ph').innerHTML=r.av<0?T('Keluaran <b>songsang 180°</b>: apabila masukan naik, keluaran turun.','Output is <b>inverted 180°</b>: when the input rises, the output falls.'):T('Keluaran <b>sefasa</b>: masukan dan keluaran naik dan turun bersama.','Output is <b>in phase</b>: input and output rise and fall together.');drawPh()}
+cfStep=stepper($('cf_steps'),$('cf_next'),()=>(cfRes.bad||!cfRes.st)?[]:cfRes.st.map(s=>[s[0],T(...s[1])]));
+let pp=0;
+function drawPh(){const c=$('cv_ph');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const r=cfRes;if(r.bad)return;
+ const mid=h/2,a=12,ao=Math.min(h/2-10,a*Math.max(1,Math.log10(Math.abs(r.av))*22+ (Math.abs(r.av)<1.5?0:0)));const amp2=Math.abs(r.av)<1.5?a*Math.abs(r.av):ao;
+ x.strokeStyle=css('--line');x.beginPath();x.moveTo(0,mid);x.lineTo(w,mid);x.stroke();
+ const wave=(A,s,col,dash)=>{x.strokeStyle=col;x.lineWidth=3;x.setLineDash(dash?[6,4]:[]);x.beginPath();for(let i=0;i<=w;i++){const v=s*A*Math.sin(i/w*4*Math.PI-pp);i?x.lineTo(i,mid-v):x.moveTo(i,mid-v)}x.stroke();x.setLineDash([])};
+ wave(amp2,Math.sign(r.av),css('--out'),false);wave(a,1,css('--in'),true);
+ x.fillStyle=ink();x.font='12px Inter';x.fillText(T('masukan (putus-putus) ','input (dashed) ')+'· '+T('keluaran','output')+' ×'+fmt(Math.abs(r.av),Math.abs(r.av)<2?3:0)+(Math.abs(r.av)>=1.5?T(' (skala log)',' (log scale)'):''),8,14)}
+
+/* DC + AC lab (BJT) */
+let bdM='both',bdT=0,bdP={c:[],b:[],d:[]};const BD={vcc:12,r1:22,r2:2.7,rc:2.2,re:0.22};
+function bdV(){const vin=+$('bd_vin').value/1000,b=+$('bd_b').value,rl=+$('bd_rl').value;const vb=BD.vcc*BD.r2/(BD.r1+BD.r2),ve=vb-0.7,ic=ve/BD.re,re=25/ic,rcl=par(BD.rc,rl),av=rcl*1000/re,vc=BD.vcc-ic*BD.rc,idiv=BD.vcc/(BD.r1+BD.r2);
+ return{vin,b,rl,vb,ve,ic,re,rcl,av,vc,idiv,ica:vin*1000/re,vca:av*vin,dc:bdM!=='ac',ac:bdM!=='dc'}}
+function bdOv(){const OPEN='#b42318',SH='#0b7a3b';let h='<path id="bdpc" d="M372 122H482V282L445 330V395L482 410V610" fill="none"/><path id="bdpb" d="M263 367H440" fill="none"/><path id="bdpd" d="M372 122H263V610H482" fill="none"/>';
+ const cap=(x,y,vert)=>bdM==='dc'?`<g stroke="${OPEN}" stroke-width="7"><path d="M${x-16} ${y-16}l32 32M${x+16} ${y-16}l-32 32"/></g>`:`<rect x="${vert?x-6:x-22}" y="${vert?y-22:y-6}" width="${vert?12:44}" height="${vert?44:12}" rx="4" fill="${SH}" opacity=".85"/>`;
+ h+=cap(183,367,0)+cap(567,280,0)+cap(567,530,1);
+ if(bdM==='ac')h+=`<rect x="300" y="30" width="150" height="40" rx="8" fill="#fff" stroke="${SH}" stroke-width="3"/><text x="375" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="${SH}">V_CC = 0</text>`;
+ h+=`<g id="bd_tags"></g><g id="bd_dots"></g>`;$('bd_ov').innerHTML=h;bdP={c:Array.from({length:10},(_,i)=>i/10),b:[0,.5],d:[0,.33,.66]}}
+function bdTags(vb,vc,vo){const B='#1240e0',G='#0b7a3b',O='#b25e00';const tag=(x,y,t,c)=>`<rect x="${x}" y="${y-34}" width="${t.length*15.6+20}" height="44" rx="10" fill="#fff" stroke="${c}" stroke-width="4"/><text x="${x+10}" y="${y-3}" font-size="28" font-weight="700" fill="${c}">${t}</text>`;
+ const g=$('bd_tags');if(g)g.innerHTML=tag(20,525,'v_B '+vb.toFixed(3)+' V',B)+tag(600,205,'v_C '+vc.toFixed(2)+' V',G)+tag(590,350,'v_out '+vo.toFixed(2)+' V',O)}
+function bdStep(dt){const v=bdV(),w=2*Math.PI*0.5;bdT+=dt;const s=Math.sin(w*bdT);
+ const vbn=(v.dc?v.vb:0)+(v.ac?v.vin*s:0),icn=(v.dc?v.ic:0)+(v.ac?v.ica*s:0),ibn=icn/v.b*1000,vcn=(v.dc?v.vc:0)-(v.ac?v.vca*s:0),vo=v.ac?-v.vca*s:0,idn=v.dc?v.idiv*1000:0;
+ const mv=(arr,id,sp)=>{const p=$(id);if(!p)return[];const L=p.getTotalLength();return arr.map(q=>((q+sp*dt)%1+1)%1)};
+ bdP.c=mv(bdP.c,'bdpc',icn*0.07);bdP.b=mv(bdP.b,'bdpb',ibn*0.012);bdP.d=mv(bdP.d,'bdpd',idn*0.0006);
+ const dots=(arr,id,col,r)=>{const p=$(id);if(!p)return'';const L=p.getTotalLength();return arr.map(q=>{const pt=p.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="2"/>`}).join('')};
+ const g=$('bd_dots');if(g)g.innerHTML=reduce?'':(v.dc?dots(bdP.d,'bdpd','#b25e00',8):'')+dots(bdP.b,'bdpb','#1240e0',9)+dots(bdP.c,'bdpc','#0b7a3b',10);
+ bdTags(vbn,vcn,vo);bdDraw(v)}
+function bdDraw(v){const c=$('cv_bd');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const lanes=[
+ ['v_B (V)',css('--in'),v.vb,v.vin,1],['v_C (V)',css('--out'),v.vc,v.vca,-1],['v_out (V)',css('--warn'),0,v.vca,-1],['i_C (mA)',css('--out'),v.ic,v.ica,1]];
+ const lh=h/4,L=74;
+ lanes.forEach((ln,i)=>{const [nm,col,dcv,acv,sg]=ln;const top=i*lh;const isOut=i===2;const dcOn=v.dc&&!isOut,acOn=v.ac;
+  const lo=dcOn&&i!==0?0:(dcOn?dcv-Math.max(acv,0.005)*1.3:-Math.max(acv,0.005)*1.3),hi=dcOn&&i!==0?Math.max(dcv+acv,0.5)*1.15:(dcOn?dcv+Math.max(acv,0.005)*1.3:Math.max(acv,0.005)*1.3);
+  const yy=val=>top+lh-6-(val-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,top+lh);x.lineTo(w,top+lh);x.stroke();
+  if(lo<=0&&hi>=0){x.beginPath();x.moveTo(L,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(dcOn){x.setLineDash([5,4]);x.strokeStyle=col;x.globalAlpha=.6;x.beginPath();x.moveTo(L,yy(dcv));x.lineTo(w,yy(dcv));x.stroke();x.globalAlpha=1;x.setLineDash([])}
+  x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=w-L;k++){const t=bdT-(w-L-k)/(w-L)*4;const val=(dcOn?dcv:0)+(acOn?sg*acv*Math.sin(2*Math.PI*0.5*t):0);k?x.lineTo(L+k,yy(val)):x.moveTo(L+k,yy(val))}x.stroke();
+  x.fillStyle=ink();x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.font='12px Inter,sans-serif';
+  x.fillText(dcOn?'DC '+fmt(dcv,3):'DC 0',4,top+32);x.fillText(acOn?'AC ±'+fmt(acv,3):'AC 0',4,top+48)});
+ x.fillStyle=css('--mute');x.font='11px Inter,sans-serif';x.fillText(T('v_B: skala dizum pada paras DC','v_B: scale zoomed on the DC level'),L+4,12)}
+function bdUpd(){const v=bdV();$('bd_vinv').textContent=Math.round(v.vin*1000)+' mV';$('bd_bv').textContent=v.b;$('bd_rlv').textContent=v.rl+' kΩ';
+ document.querySelectorAll('#bd_tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===bdM));
+ const clip=v.vc-v.vca<v.ve+0.3||v.vc+v.vca>BD.vcc,big=v.vin>0.01;
+ $('bd_out').innerHTML=[['V<sub>B</sub>',fmt(v.vb,3)+' V'],['I<sub>E</sub> = (V<sub>B</sub>−0.7)/R<sub>E</sub>',fmt(v.ic,3)+' mA'],['V<sub>CQ</sub> = V<sub>CC</sub> − I<sub>C</sub>R<sub>C</sub>',fmt(v.vc)+' V'],['r<sub>e</sub> = 25 mV/I<sub>E</sub>',fmt(v.re)+' Ω'],['A<sub>v</sub> = −(R<sub>C</sub>∥R<sub>L</sub>)/r<sub>e</sub>','−'+fmt(v.av,1)],['v<sub>out</sub>','±'+fmt(v.vca,2)+' V']].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('');
+ const M={dc:['<b>DC sahaja:</b> kapasitor = litar buka (pangkah merah). Pembahagi voltan menetapkan V<sub>B</sub>, dan arus I<sub>B</sub> serta I<sub>C</sub> mengalir pada laju tetap. v<sub>C</sub> duduk pada V<sub>CQ</sub>, dan v<sub>out</sub> = 0 kerana C<sub>2</sub> menyekat DC.','<b>DC only:</b> capacitors = open circuit (red crosses). The voltage divider sets V<sub>B</sub>, and I<sub>B</sub> and I<sub>C</sub> flow at a steady rate. v<sub>C</sub> sits at V<sub>CQ</sub>, and v<sub>out</sub> = 0 because C<sub>2</sub> blocks DC.'],
+  ac:['<b>AU sahaja:</b> kapasitor = litar pintas (bar hijau) dan V<sub>CC</sub> = bumi AU. Hanya isyarat yang tinggal: titik bergerak ke depan dan ke belakang. i<sub>c</sub> = v<sub>in</sub>/r<sub>e</sub>, dan v<sub>c</sub> = −i<sub>c</sub>(R<sub>C</sub>∥R<sub>L</sub>), iaitu songsang 180°.','<b>AC only:</b> capacitors = short circuit (green bars) and V<sub>CC</sub> = AC ground. Only the signal remains: the dots move forward and back. i<sub>c</sub> = v<sub>in</sub>/r<sub>e</sub>, and v<sub>c</sub> = −i<sub>c</sub>(R<sub>C</sub>∥R<sub>L</sub>), which is inverted 180°.'],
+  both:['<b>DC + AU:</b> litar sebenar. Arus DC sentiasa mengalir, dan isyarat AU menjadikan i<sub>C</sub> lebih laju dan lebih perlahan. Perubahan beberapa milivolt di tapak menjadi ayunan beberapa volt di pengumpul. C<sub>2</sub> menyekat DC, jadi v<sub>out</sub> hanya bahagian AU yang berpusat pada 0 V.','<b>DC + AC:</b> the real circuit. DC current always flows, and the AC signal makes i<sub>C</sub> speed up and slow down. A change of a few millivolts at the base becomes a swing of a few volts at the collector. C<sub>2</sub> blocks DC, so v<sub>out</sub> is only the AC part, centred on 0 V.']}[bdM];
+ let warn='';if(bdM!=='dc'&&big)warn+=T('<br>Nota: V<sub>in</sub> melebihi kira-kira 10 mV. Model isyarat kecil mula kurang tepat dan gelombang sebenar akan herot.','<br>Note: V<sub>in</sub> is above about 10 mV. The small signal model starts to lose accuracy and the real waveform would distort.');
+ if(bdM==='both'&&clip)warn+=T('<br>Amaran: ayunan v<sub>C</sub> melebihi had (tepu atau potong). Keluaran sebenar akan terpotong.','<br>Warning: the v<sub>C</sub> swing exceeds the limits (saturation or cutoff). The real output would clip.');
+ $('bd_msg').className='msg '+(warn&&bdM==='both'&&clip?'no':'w');$('bd_msg').innerHTML=T(...M)+warn;
+ if(!$('bdpc'))bdOv();bdStep(0)}
+['bd_vin','bd_b','bd_rl'].forEach(i=>$(i).oninput=bdUpd);
+document.querySelectorAll('#bd_tabs button').forEach(b=>b.onclick=()=>{bdM=b.dataset.m;bdOv();bdUpd()});
+
+/* animation loop */
+let last=0;function loop(t){if(t-last>40){last=t;ph+=0.08;llph+=0.08;pp+=0.06;if(secs[0].classList.contains('on'))drawAmp();if(secs[2].classList.contains('on'))drawLL();if(secs[3].classList.contains('on'))bdStep(0.04);if(secs[4].classList.contains('on'))drawPh()}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+
+function redrawAll(){bdUpd();drawAmp();gS.render();drawLL();qS.render();drawAC();reS.render();cfRender(false);cfStep.render()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 3 hingga 5, kemudian cuba lagi.','Keep going. Reread sections 3 to 5, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+show(0);setLang(true);dots();cfRender(true);
+}
+</script>
+<script src="../lab.js" data-chapter="1"></script></body>
+</html>

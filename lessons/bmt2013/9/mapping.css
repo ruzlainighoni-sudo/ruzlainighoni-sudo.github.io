@@ -1,0 +1,26 @@
+#mapping{scroll-margin-top:20px}
+#mapping h3{font-size:23px;margin-top:32px}
+#mapping a{color:var(--in);font-weight:600}
+#mapping details{border:1px solid var(--line);padding:15px;border-radius:12px;margin:18px 0}
+#mapping summary{color:var(--in);font-weight:bold;cursor:pointer}
+#mapping pre{background:#0a2038;color:#d1f5ff;font:15px/1.6 monospace;padding:15px;border-radius:10px;overflow:auto}
+.mapLab{border:1px solid var(--line);background:var(--zone);padding:16px;border-radius:16px;margin:18px 0}
+.mapLab label,.mapBtns,.mapFlow{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:16px;font-weight:bold}
+.mapLab label{margin:12px 0 4px}
+.mapLab label b{color:var(--in)}
+.mapLab svg{width:100%;max-width:500px;display:block;margin:15px auto}
+.mapBtns{flex-wrap:wrap;margin:9px 0}
+.mapBtns button{flex:1;background:var(--bg);color:var(--in);border:1px solid var(--line);padding:6px;font-size:15px}
+.mapBtns button[aria-pressed=true]{background:var(--co);color:white}
+.mapFlow div{padding:10px 4px;flex:1;text-align:center;background:var(--bg);border-radius:8px;font-size:14px}
+.mapFlow b{display:block;color:var(--in);font-size:18px}
+.mapBits{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;text-align:center;font:14px/1.6 monospace}
+.mapBits b{font-size:20px;display:block;background:var(--zone);border-radius:5px}
+.mapBits .setBit{background:var(--co);color:white}
+.mapEq{font:16px/1.75 monospace;overflow-wrap:anywhere;margin:14px 0;background:var(--zone);padding:12px;border-radius:10px}
+.mapLab input[type=number]{width:95px;background:var(--bg);color:var(--ink);border:1px solid var(--in);border-radius:6px;padding:8px}
+#mapErr{color:var(--bad)}
+#mapping .nightScope{font-variant-numeric:tabular-nums}
+#mapPause,#quizMap{margin-top:12px}
+#mapJump{color:#1240e0;background:white;border:0;margin:4px 8px 10px 0}
+@media(max-width:500px){.mapBits{gap:2px;font-size:12px}.mapLab{padding:10px}.mapBtns{gap:4px}.mapBtns button{font-size:14px}.mapFlow b{font-size:16px}.mapEq{font-size:14px}}

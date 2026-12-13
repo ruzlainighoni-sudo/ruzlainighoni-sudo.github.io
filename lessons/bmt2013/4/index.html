@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMT 2013 | Power amplifiers</title>
+<meta name="description" content="An interactive smartphone lesson on power amplifiers: class A, class B and AB push-pull, and tuned class C, built on the lecturer's own schematics with animated current flow, live waveforms, crossover distortion, efficiency meters, an oscilloscope troubleshooting guide and self-checking exercises. Bilingual Malay and English with a language toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../lab.css"></head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BMT 2013 · Chapter 4</b>
+<button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
+<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero">
+<h1><span class="bm">Penguat Kuasa</span><span class="en">Power Amplifiers</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg viewBox="0 0 360 120" aria-hidden="true">
+<polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
+<rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">P</text>
+<polyline id="hout" fill="none" stroke="#b8f5d0" stroke-width="3" points=""/>
+</svg>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Penguat kuasa dan kelas operasi</span><span class="en">1. Power amplifiers and classes of operation</span></h2>
+<p class="bm">Penguat kuasa menghasilkan kuasa yang besar, biasanya di peringkat akhir pemancar komunikasi, sistem audio dan pemacu motor. Kelas penguat ditentukan oleh <b>berapa peratus kitaran masukan</b> transistor beroperasi dalam kawasan linear (sudut konduksi).</p>
+<p class="en">Power amplifiers produce large amounts of power, usually in the final stage of communication transmitters, audio systems and motor drivers. The class of an amplifier is set by <b>what percentage of the input cycle</b> the transistor operates in the linear region (the conduction angle).</p>
+<div class="zone">
+<div class="tabs" id="k_tabs"></div>
+<canvas id="cv_k" height="220" aria-label="Input and output for each class"></canvas>
+<div class="out" id="k_out"></div>
+<div class="msg w" id="k_msg"></div>
+</div>
+<div class="eg"><span class="bm">Contoh harian: penguat dalam pembesar suara Bluetooth biasanya kelas AB atau kelas D untuk menjimatkan bateri. Pemancar radio FM menggunakan kelas C kerana kecekapannya sangat tinggi.</span><span class="en">Daily example: the amplifier in a Bluetooth speaker is usually class AB or class D to save battery. An FM radio transmitter uses class C because its efficiency is very high.</span></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Penguat kuasa kelas A</span><span class="en">2. Class A power amplifier</span></h2>
+<p class="bm">Penguat kelas A beroperasi sepenuhnya dalam kawasan linear. Titik-Q berada di <b>tengah garis beban AU</b> supaya ayunan sama ke arah tepu dan potong. Kerana transistor sentiasa mengalirkan arus, ia paling tidak cekap dan menghasilkan haba yang banyak (perlu penyerap haba).</p>
+<p class="en">A class A amplifier operates entirely in the linear region. The Q-point sits at the <b>middle of the AC load line</b> so it can swing equally towards saturation and cutoff. Because the transistor always conducts, it is the least efficient and produces a lot of heat (heat sinks are needed).</p>
+<div class="row"><div class="f">P<sub>L</sub> = V<sub>L</sub>²/R<sub>L</sub></div><div class="f">A<sub>p</sub> = P<sub>L</sub>/P<sub>in</sub></div><div class="f">P<sub>out(max)</sub> = 0.5V<sub>CEQ</sub>I<sub>CQ</sub></div><div class="f">η = P<sub>out</sub>/P<sub>DC</sub></div></div>
+<div class="zone" id="ca">
+<h3 style="margin-top:0"><span class="bm">Makmal kelas A</span><span class="en">Class A lab</span></h3>
+<div class="fbox"><img class="sch" src="img/s27.webp" alt="Class A amplifier from the notes"><svg id="ca_ov" viewBox="0 0 1100 739" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="probes" id="ca_pr"></div>
+<div class="ctl"><label for="ca_q"><span><span class="bm">Titik-Q (V<sub>CEQ</sub>)</span><span class="en">Q-point (V<sub>CEQ</sub>)</span></span><span class="iv" id="ca_qv"></span></label><input type="range" id="ca_q" min="1" max="11" step="0.5" value="6"></div>
+<div class="ctl"><label for="ca_a"><span><span class="bm">Ayunan keluaran puncak</span><span class="en">Peak output swing</span></span><span class="iv" id="ca_av"></span></label><input type="range" id="ca_a" min="0" max="8" step="0.2" value="4"></div>
+<canvas id="cv_ll" height="230" aria-label="AC load line with moving operating point"></canvas>
+<canvas id="cv_ca" height="250" aria-label="Collector current and voltage waveforms"></canvas>
+<div id="ca_bars"></div>
+<div class="msg w" id="ca_msg"></div>
+<div class="row"><button class="ghost" id="ca_best"><span class="bm">Titik-Q tengah, ayunan penuh</span><span class="en">Centred Q-point, full swing</span></button></div>
+<p class="note"><span class="bm">Model ringkas: V<sub>CC</sub> = 12 V, garis beban AU dari I<sub>c(sat)</sub> = 12 mA hingga V<sub>CE</sub> = 12 V (rintangan 1 kΩ). Titik hijau = arus pengumpul, oren = arus pembahagi voltan.</span><span class="en">Simplified model: V<sub>CC</sub> = 12 V, AC load line from I<sub>c(sat)</sub> = 12 mA to V<sub>CE</sub> = 12 V (1 kΩ). Green dots = collector current, orange = voltage divider current.</span></p>
+</div>
+<p class="bm">Perhatikan: apabila isyarat bertambah, kuasa yang hilang dalam transistor <b>berkurang</b>. Kuasa senyap (tanpa isyarat) ialah kuasa maksimum yang mesti ditanggung transistor kelas A.</p>
+<p class="en">Notice: as the signal grows, the power dissipated in the transistor <b>goes down</b>. The quiescent power (no signal) is the maximum power a class A transistor must handle.</p>
+<img class="sch" src="img/s5.webp" alt="Class A Q-point at the centre of the AC load line, from the notes" loading="lazy">
+</section>
+
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Penguat tolak-tarik kelas B dan AB</span><span class="en">3. Class B and class AB push-pull amplifiers</span></h2>
+<p class="bm">Transistor kelas B dipincang pada potong, jadi ia hanya mengalir untuk <b>separuh kitaran (180°)</b>. Untuk menguatkan kitaran penuh, dua transistor disambung secara <b>tolak-tarik</b>: npn (Q<sub>1</sub>) mengendalikan separuh positif, pnp (Q<sub>2</sub>) separuh negatif.</p>
+<p class="en">A class B transistor is biased at cutoff, so it conducts for only <b>half the cycle (180°)</b>. To amplify the full cycle, two transistors are connected in <b>push-pull</b>: the npn (Q<sub>1</sub>) handles the positive half, the pnp (Q<sub>2</sub>) the negative half.</p>
+<div class="zone" id="pp">
+<h3 style="margin-top:0"><span class="bm">Makmal tolak-tarik</span><span class="en">Push-pull lab</span></h3>
+<div class="tabs" id="pp_tabs"><button data-m="B" aria-pressed="false"><span class="bm">Kelas B (tanpa pincang)</span><span class="en">Class B (no bias)</span></button><button data-m="AB" aria-pressed="true"><span class="bm">Kelas AB (diod pincang)</span><span class="en">Class AB (diode bias)</span></button></div>
+<div class="fbox"><img class="sch" src="img/s14.webp" alt="Complementary push-pull amplifier with diode bias, from the notes"><svg id="pp_ov" viewBox="0 0 1100 739" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="probes" id="pp_pr"></div>
+<div class="ctl"><label for="pp_a"><span><span class="bm">Puncak V<sub>s</sub></span><span class="en">Peak V<sub>s</sub></span></span><span class="iv" id="pp_av"></span></label><input type="range" id="pp_a" min="0.2" max="12" step="0.1" value="3"></div>
+<div class="ctl"><label for="pp_rl"><span>R<sub>L</sub></span><span class="iv" id="pp_rlv"></span></label><input type="range" id="pp_rl" min="4" max="32" step="1" value="8"></div>
+<canvas id="cv_pp" height="330" aria-label="Input, Q1 current, Q2 current and output"></canvas>
+<div id="pp_bars"></div>
+<div class="msg w" id="pp_msg"></div>
+<p class="note"><span class="bm">V<sub>CC</sub> = ±12 V. Titik hijau = arus Q<sub>1</sub> (separuh positif), biru = arus Q<sub>2</sub> (separuh negatif), oren = arus pincang melalui R<sub>1</sub>, D<sub>1</sub>, D<sub>2</sub>, R<sub>2</sub>.</span><span class="en">V<sub>CC</sub> = ±12 V. Green dots = Q<sub>1</sub> current (positive half), blue = Q<sub>2</sub> current (negative half), orange = bias current through R<sub>1</sub>, D<sub>1</sub>, D<sub>2</sub>, R<sub>2</sub>.</span></p>
+</div>
+<img class="sch" src="img/s13.webp" alt="Crossover distortion, from the notes" loading="lazy">
+<p class="cap"><span class="bm">Herotan silang: isyarat mesti melepasi V<sub>BE</sub> ≈ 0.7 V sebelum transistor mengalir.</span><span class="en">Crossover distortion: the signal must overcome V<sub>BE</sub> ≈ 0.7 V before a transistor conducts.</span></p>
+<h3><span class="bm">Bekalan tunggal dan kecekapan</span><span class="en">Single supply and efficiency</span></h3>
+<img class="sch" src="img/s16.webp" alt="Single supply push-pull amplifier, from the notes" loading="lazy">
+<p class="bm">Dengan bekalan tunggal, kapasitor C<sub>3</sub> hanya membenarkan AU sampai ke beban, dan V<sub>out(peak)</sub> ≈ V<sub>CC</sub>/2.</p><p class="en">With a single supply, capacitor C<sub>3</sub> lets only AC reach the load, and V<sub>out(peak)</sub> ≈ V<sub>CC</sub>/2.</p>
+<div class="row"><div class="f">I<sub>c(sat)</sub> = (V<sub>CC</sub>/2)/R<sub>L</sub></div><div class="f">P<sub>out</sub> = 0.25V<sub>CC</sub>I<sub>c(sat)</sub></div><div class="f">P<sub>DC</sub> = V<sub>CC</sub>I<sub>c(sat)</sub>/π</div><div class="f">η<sub>max</sub> = π/4 ≈ 79%</div></div>
+<div class="zone">
+<div class="ctl"><label for="ss_v"><span>V<sub>CC</sub></span><span class="iv" id="ss_vv"></span></label><input type="range" id="ss_v" min="6" max="48" step="1" value="20"></div>
+<div class="ctl"><label for="ss_r"><span>R<sub>L</sub></span><span class="iv" id="ss_rv"></span></label><input type="range" id="ss_r" min="2" max="32" step="1" value="8"></div>
+<ol class="steps" id="ss_steps"></ol>
+<button id="ss_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+<h3><span class="bm">Darlington dan MOSFET tolak-tarik</span><span class="en">Darlington and MOSFET push-pull</span></h3>
+<img class="sch" src="img/s18.webp" alt="Darlington class AB amplifier, from the notes" loading="lazy">
+<p class="cap"><span class="bm">Darlington kelas AB: padanan galangan Darlington dengan kecekapan tolak-tarik, sesuai untuk beban galangan rendah seperti pembesar suara 4 Ω.</span><span class="en">Darlington class AB: the impedance matching of the Darlington with push-pull efficiency, good for low impedance loads such as 4 Ω speakers.</span></p>
+<div class="row"><img class="sch" src="img/s20.webp" alt="E-MOSFET class B push-pull, from the notes" loading="lazy" style="flex:1 1 160px"><img class="sch" src="img/s21.webp" alt="E-MOSFET class AB push-pull, from the notes" loading="lazy" style="flex:1 1 160px"></div>
+<p class="cap"><span class="bm">MOSFET: pincang dan pemacuan lebih mudah, stabil dan pensuisan pantas, tetapi sensitif kepada nyahcas elektrostatik (ESD). Kelas B tetap mengalami herotan silang kerana voltan ambang.</span><span class="en">MOSFET: simpler biasing and drive, stable and fast switching, but sensitive to electrostatic discharge (ESD). Class B still has crossover distortion because of the threshold voltage.</span></p>
+</section>
+
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Penguat kelas C</span><span class="en">4. Class C amplifier</span></h2>
+<p class="bm">Kelas C dipincang <b>di bawah potong</b>, jadi ia mengalir kurang daripada 180°. Transistor hanya hidup apabila isyarat melebihi voltan pincang + V<sub>BE</sub>. Arus pengumpul menjadi denyut pendek, tetapi litar tangki LC menghasilkan semula gelombang sinus penuh pada frekuensi salunan. Ia paling cekap dan digunakan dalam pemancar RF.</p>
+<p class="en">Class C is biased <b>below cutoff</b>, so it conducts for less than 180°. The transistor turns on only when the signal exceeds the bias plus V<sub>BE</sub>. The collector current becomes short pulses, but the LC tank circuit rebuilds a full sine wave at the resonant frequency. It is the most efficient class and is used in RF transmitters.</p>
+<div class="zone" id="cl">
+<h3 style="margin-top:0"><span class="bm">Makmal kelas C tertala</span><span class="en">Tuned class C lab</span></h3>
+<div class="fbox"><img class="sch" src="img/s26.webp" alt="Tuned class C amplifier with clamper bias, from the notes"><svg id="cl_ov" viewBox="0 0 1100 739" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="ctl"><label for="cl_th"><span><span class="bm">Sudut konduksi</span><span class="en">Conduction angle</span></span><span class="iv" id="cl_thv"></span></label><input type="range" id="cl_th" min="20" max="180" step="5" value="60"></div>
+<canvas id="cv_cl" height="300" aria-label="Base voltage, collector current pulses and tank output"></canvas>
+<div id="cl_bars"></div>
+<div class="msg w" id="cl_msg"></div>
+<p class="note"><span class="bm">Titik hijau = denyut arus pengumpul (hanya semasa konduksi). Titik ungu = arus beredar dalam tangki LC, berayun bolak-balik antara L dan C<sub>2</sub>.</span><span class="en">Green dots = collector current pulses (only during conduction). Purple dots = current circulating in the LC tank, swinging back and forth between L and C<sub>2</sub>.</span></p>
+</div>
+<div class="row"><div class="f">P<sub>D(avg)</sub> = (t<sub>on</sub>/T)V<sub>CE(sat)</sub>I<sub>C(sat)</sub></div><div class="f">P<sub>out</sub> = 0.5V<sub>CC</sub>²/R<sub>C</sub></div></div>
+<div class="zone">
+<div class="ctl"><label for="cc_v"><span>V<sub>CC</sub></span><span class="iv" id="cc_vv"></span></label><input type="range" id="cc_v" min="5" max="48" step="1" value="24"></div>
+<div class="ctl"><label for="cc_r"><span>R<sub>C</sub> <span class="bm">(rintangan setara tangki)</span><span class="en">(tank equivalent resistance)</span></span><span class="iv" id="cc_rv"></span></label><input type="range" id="cc_r" min="20" max="500" step="10" value="100"></div>
+<div class="ctl"><label for="cc_d"><span>t<sub>on</sub>/T</span><span class="iv" id="cc_dv"></span></label><input type="range" id="cc_d" min="0.02" max="0.5" step="0.01" value="0.1"></div>
+<ol class="steps" id="cc_steps"></ol>
+<button id="cc_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+<p class="note"><span class="bm">Andaian: V<sub>CE(sat)</sub> = 0.2 V, I<sub>C(sat)</sub> = 100 mA.</span><span class="en">Assumed: V<sub>CE(sat)</sub> = 0.2 V, I<sub>C(sat)</sub> = 100 mA.</span></p>
+</div>
+<img class="sch" src="img/s23.webp" alt="Class C basic circuit, waveforms and load line, from the notes" loading="lazy">
+<img class="sch" src="img/s25.webp" alt="Tuned class C operation, from the notes" loading="lazy">
+</section>
+
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Pencarian kerosakan dengan osiloskop</span><span class="en">5. Troubleshooting with the oscilloscope</span></h2>
+<p class="bm">Pilih satu bacaan osiloskop. Cuba teka puncanya dahulu, kemudian tekan <b>Tunjuk punca</b>.</p>
+<p class="en">Pick an oscilloscope reading. Try to guess the cause first, then tap <b>Show cause</b>.</p>
+<div class="zone">
+<div class="tabs" id="tr_tabs"></div>
+<img class="sch" id="tr_img" src="img/s27.webp" alt="Oscilloscope reading from the notes">
+<button id="tr_show"><span class="bm">Tunjuk punca</span><span class="en">Show cause</span></button>
+<div class="msg w" id="tr_txt" hidden></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Ringkasan</span><span class="en">6. Summary</span></h2>
+<table class="stack">
+<thead><tr><th></th><th>A</th><th>B</th><th>AB</th><th>C</th></tr></thead>
+<tbody>
+<tr><td><span class="bm">Konduksi</span><span class="en">Conduction</span></td><td>360°</td><td>180°</td><td>&gt;180°</td><td>&lt;180°</td></tr>
+<tr><td><span class="bm">Titik-Q</span><span class="en">Q-point</span></td><td><span class="bm">Tengah garis beban</span><span class="en">Middle of load line</span></td><td><span class="bm">Potong</span><span class="en">Cutoff</span></td><td><span class="bm">Sedikit di atas potong</span><span class="en">Just above cutoff</span></td><td><span class="bm">Di bawah potong</span><span class="en">Below cutoff</span></td></tr>
+<tr><td><span class="bm">Kecekapan maks</span><span class="en">Max efficiency</span></td><td>25%</td><td>79%</td><td><span class="bm">sedikit &lt; 79%</span><span class="en">slightly &lt; 79%</span></td><td>≈ 100%</td></tr>
+<tr><td><span class="bm">Herotan</span><span class="en">Distortion</span></td><td><span class="bm">Paling rendah</span><span class="en">Lowest</span></td><td><span class="bm">Herotan silang</span><span class="en">Crossover</span></td><td><span class="bm">Rendah</span><span class="en">Low</span></td><td><span class="bm">Tinggi (perlu tangki)</span><span class="en">High (needs a tank)</span></td></tr>
+<tr><td><span class="bm">Kegunaan</span><span class="en">Use</span></td><td><span class="bm">Audio kualiti tinggi</span><span class="en">High-fidelity audio</span></td><td><span class="bm">Tolak-tarik</span><span class="en">Push-pull</span></td><td><span class="bm">Penguat audio</span><span class="en">Audio amplifiers</span></td><td><span class="bm">Pemancar RF</span><span class="en">RF transmitters</span></td></tr>
+</tbody></table>
+</section>
+
+<!-- 7 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Latihan</span><span class="en">7. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BMT 2013 · Chapter 4 · Power Amplifiers<br>Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</footer>
+</main>
+
+<script id="exlogic">
+var EX=[
+{bm:'Voltan rms merentasi pembesar suara 8 Ω ialah 4 V. Kira kuasa beban P<sub>L</sub>.',en:'The rms voltage across an 8 Ω speaker is 4 V. Calculate the load power P<sub>L</sub>.',
+ parts:[{l:'P<sub>L</sub>',u:'W',a:2,t:0.01,d:[[v=>near(v,0.5,0.01),'Anda guna V/R. Kuasa = V²/R.','You used V/R. Power = V²/R.'],[v=>near(v,128,0.5),'Anda darab V² dengan R. Bahagikan: V²/R.','You multiplied V² by R. Divide: V²/R.'],[v=>near(v,32,0.1),'Anda guna V × R. P = V²/R.','You used V × R. P = V²/R.']]}],
+ sol:['P<sub>L</sub> = V<sub>L</sub>²/R<sub>L</sub> = 4²/8 = 16/8 = <b>2 W</b>','P<sub>L</sub> = V<sub>L</sub>²/R<sub>L</sub> = 4²/8 = 16/8 = <b>2 W</b>'],h:['P<sub>L</sub> = V<sub>L</sub>²/R<sub>L</sub>.','P<sub>L</sub> = V<sub>L</sub>²/R<sub>L</sub>.']},
+{bm:'Penguat menghantar P<sub>L</sub> = 2 W apabila kuasa masukan P<sub>in</sub> = 10 mW. Kira gandaan kuasa A<sub>p</sub>.',en:'An amplifier delivers P<sub>L</sub> = 2 W when the input power P<sub>in</sub> = 10 mW. Calculate the power gain A<sub>p</sub>.',
+ parts:[{l:'A<sub>p</sub>',u:'',a:200,t:0.5,d:[[v=>near(v,0.2,0.001),'Unit bercampur: tukar 10 mW kepada 0.01 W dahulu.','Mixed units: convert 10 mW to 0.01 W first.'],[v=>near(v,0.005,0.0005),'Terbalik. A<sub>p</sub> = P<sub>L</sub>/P<sub>in</sub>.','Flipped. A<sub>p</sub> = P<sub>L</sub>/P<sub>in</sub>.']]}],
+ sol:['A<sub>p</sub> = 2 W / 0.01 W = <b>200</b>','A<sub>p</sub> = 2 W / 0.01 W = <b>200</b>'],h:['A<sub>p</sub> = P<sub>L</sub>/P<sub>in</sub>, unit yang sama.','A<sub>p</sub> = P<sub>L</sub>/P<sub>in</sub>, in the same units.']},
+{bm:'Penguat kelas A: V<sub>CC</sub> = 12 V, V<sub>CEQ</sub> = 6 V, I<sub>CQ</sub> = 50 mA. Kira P<sub>out(max)</sub> dan kecekapan maksimum (P<sub>DC</sub> = V<sub>CC</sub>I<sub>CQ</sub>).',en:'Class A amplifier: V<sub>CC</sub> = 12 V, V<sub>CEQ</sub> = 6 V, I<sub>CQ</sub> = 50 mA. Calculate P<sub>out(max)</sub> and the maximum efficiency (P<sub>DC</sub> = V<sub>CC</sub>I<sub>CQ</sub>).',
+ parts:[{l:'P<sub>out(max)</sub>',u:'W',a:0.15,t:0.002,d:[[v=>near(v,0.3,0.002),'Anda lupa faktor 0.5.','You forgot the 0.5 factor.'],[v=>near(v,150,1),'Nilai dalam mW. Soalan minta W.','Value is in mW. The question asks for W.'],[v=>near(v,300,1),'Anda guna 6 × 50 tanpa 0.5 dan dalam mW.','You used 6 × 50 without the 0.5, in mW.']]},
+ {l:'η',u:'%',a:25,t:0.3,d:[[v=>near(v,0.25,0.003),'Itu pecahan. Darab 100 untuk peratus.','That is a fraction. Multiply by 100 for a percentage.'],[v=>near(v,50,0.5),'P<sub>DC</sub> mesti guna V<sub>CC</sub> = 12 V, bukan V<sub>CEQ</sub>.','P<sub>DC</sub> must use V<sub>CC</sub> = 12 V, not V<sub>CEQ</sub>.']]}],
+ sol:['P<sub>out(max)</sub> = 0.5 × 6 × 0.05 = <b>0.15 W</b><br>P<sub>DC</sub> = 12 × 0.05 = 0.6 W<br>η = 0.15/0.6 = <b>25%</b> (maksimum kelas A)','P<sub>out(max)</sub> = 0.5 × 6 × 0.05 = <b>0.15 W</b><br>P<sub>DC</sub> = 12 × 0.05 = 0.6 W<br>η = 0.15/0.6 = <b>25%</b> (class A maximum)'],h:['P<sub>out(max)</sub> = 0.5V<sub>CEQ</sub>I<sub>CQ</sub>; η = P<sub>out</sub>/P<sub>DC</sub>.','P<sub>out(max)</sub> = 0.5V<sub>CEQ</sub>I<sub>CQ</sub>; η = P<sub>out</sub>/P<sub>DC</sub>.']},
+{bm:'Penguat tolak-tarik bekalan tunggal: V<sub>CC</sub> = 20 V, R<sub>L</sub> = 8 Ω. Kira I<sub>c(sat)</sub> dan P<sub>out</sub> = 0.25V<sub>CC</sub>I<sub>c(sat)</sub>.',en:'Single supply push-pull amplifier: V<sub>CC</sub> = 20 V, R<sub>L</sub> = 8 Ω. Calculate I<sub>c(sat)</sub> and P<sub>out</sub> = 0.25V<sub>CC</sub>I<sub>c(sat)</sub>.',
+ parts:[{l:'I<sub>c(sat)</sub>',u:'A',a:1.25,t:0.01,d:[[v=>near(v,2.5,0.01),'Untuk bekalan tunggal, V<sub>out(peak)</sub> ≈ V<sub>CC</sub>/2. Guna 10 V, bukan 20 V.','For a single supply, V<sub>out(peak)</sub> ≈ V<sub>CC</sub>/2. Use 10 V, not 20 V.'],[v=>near(v,1250,5),'Nilai dalam mA. Soalan minta A.','Value is in mA. The question asks for A.']]},
+ {l:'P<sub>out</sub>',u:'W',a:6.25,t:0.05,d:[[v=>near(v,12.5,0.05),'Semak I<sub>c(sat)</sub> dahulu: 1.25 A.','Check I<sub>c(sat)</sub> first: 1.25 A.'],[v=>near(v,25,0.1),'Anda lupa faktor 0.25.','You forgot the 0.25 factor.']]}],
+ sol:['I<sub>c(sat)</sub> = (20/2)/8 = <b>1.25 A</b><br>P<sub>out</sub> = 0.25 × 20 × 1.25 = <b>6.25 W</b>','I<sub>c(sat)</sub> = (20/2)/8 = <b>1.25 A</b><br>P<sub>out</sub> = 0.25 × 20 × 1.25 = <b>6.25 W</b>'],h:['I<sub>c(sat)</sub> = (V<sub>CC</sub>/2)/R<sub>L</sub>.','I<sub>c(sat)</sub> = (V<sub>CC</sub>/2)/R<sub>L</sub>.']},
+{bm:'Penguat kelas C tertala: V<sub>CC</sub> = 24 V, R<sub>C</sub> = 100 Ω. Kira P<sub>out</sub> = 0.5V<sub>CC</sub>²/R<sub>C</sub>.',en:'Tuned class C amplifier: V<sub>CC</sub> = 24 V, R<sub>C</sub> = 100 Ω. Calculate P<sub>out</sub> = 0.5V<sub>CC</sub>²/R<sub>C</sub>.',
+ parts:[{l:'P<sub>out</sub>',u:'W',a:2.88,t:0.02,d:[[v=>near(v,5.76,0.02),'Anda lupa faktor 0.5.','You forgot the 0.5 factor.'],[v=>near(v,0.12,0.005),'Anda tidak mengkuasaduakan V<sub>CC</sub>.','You did not square V<sub>CC</sub>.']]}],
+ sol:['P<sub>out</sub> = 0.5 × 24²/100 = 0.5 × 576/100 = <b>2.88 W</b>','P<sub>out</sub> = 0.5 × 24²/100 = 0.5 × 576/100 = <b>2.88 W</b>'],h:['Kuasa duakan V<sub>CC</sub> dahulu.','Square V<sub>CC</sub> first.']},
+{bm:'Penguat kelas C hidup selama 1 µs dalam setiap tempoh 10 µs. V<sub>CE(sat)</sub> = 0.2 V, I<sub>C(sat)</sub> = 100 mA. Kira P<sub>D(avg)</sub>.',en:'A class C amplifier is on for 1 µs in every 10 µs period. V<sub>CE(sat)</sub> = 0.2 V, I<sub>C(sat)</sub> = 100 mA. Calculate P<sub>D(avg)</sub>.',
+ parts:[{l:'P<sub>D(avg)</sub>',u:'mW',a:2,t:0.02,d:[[v=>near(v,20,0.1),'Anda lupa nisbah t<sub>on</sub>/T = 0.1.','You forgot the ratio t<sub>on</sub>/T = 0.1.'],[v=>near(v,0.002,0.0001),'Nilai dalam W. Soalan minta mW.','Value is in W. The question asks for mW.'],[v=>near(v,200,1),'Ia 0.1 × 0.2 V × 0.1 A, bukan 100 mA × 0.2 × 10.','It is 0.1 × 0.2 V × 0.1 A, not 100 mA × 0.2 × 10.']]}],
+ sol:['P<sub>D(avg)</sub> = (1/10) × 0.2 V × 0.1 A = 0.002 W = <b>2 mW</b>','P<sub>D(avg)</sub> = (1/10) × 0.2 V × 0.1 A = 0.002 W = <b>2 mW</b>'],h:['P<sub>D(avg)</sub> = (t<sub>on</sub>/T)V<sub>CE(sat)</sub>I<sub>C(sat)</sub>.','P<sub>D(avg)</sub> = (t<sub>on</sub>/T)V<sub>CE(sat)</sub>I<sub>C(sat)</sub>.']},
+{mc:1,bm:'Apakah punca herotan silang dalam penguat tolak-tarik kelas B?',en:'What causes crossover distortion in a class B push-pull amplifier?',
+ o:[['Kapasitor gandingan terlalu kecil','The coupling capacitor is too small'],['Isyarat mesti melepasi V<sub>BE</sub> ≈ 0.7 V sebelum transistor mengalir','The signal must overcome V<sub>BE</sub> ≈ 0.7 V before a transistor conducts'],['Bekalan kuasa terlalu tinggi','The supply voltage is too high']],c:1,
+ w:['Dalam kelas B kedua-dua transistor dipincang pada potong, jadi sekitar 0 V tiada yang mengalir. Kelas AB menyelesaikannya dengan pincang diod.','In class B both transistors are biased at cutoff, so near 0 V neither conducts. Class AB fixes this with diode bias.']},
+{mc:1,bm:'Kelas manakah paling cekap?',en:'Which class is the most efficient?',
+ o:[['Kelas A','Class A'],['Kelas AB','Class AB'],['Kelas C','Class C']],c:2,
+ w:['Kelas C hidup paling singkat, jadi hampir tiada kuasa hilang dalam transistor (≈ 100%). Kelas A maksimum 25%, kelas B/AB sekitar 79%.','Class C is on for the shortest time, so almost no power is lost in the transistor (≈ 100%). Class A is at most 25%, class B/AB about 79%.']},
+{mc:1,bm:'Osiloskop pada keluaran penguat kelas A menunjukkan garis DC rata pada V<sub>CC</sub>. Apakah keadaan transistor?',en:'The oscilloscope at the output of a class A amplifier shows a flat DC line at V<sub>CC</sub>. What state is the transistor in?',
+ o:[['Tepu','Saturation'],['Potong','Cutoff'],['Aktif normal','Normal active']],c:1,
+ w:['Jika V<sub>C</sub> = V<sub>CC</sub>, tiada voltan merentasi R<sub>C</sub>, jadi I<sub>C</sub> = 0: transistor potong.','If V<sub>C</sub> = V<sub>CC</sub>, there is no voltage across R<sub>C</sub>, so I<sub>C</sub> = 0: the transistor is cut off.']},
+{mc:1,bm:'Keluaran penguat tolak-tarik kelas AB hanya menunjukkan separuh positif. Apakah punca yang paling mungkin?',en:'A class AB push-pull output shows only the positive halves. What is the most likely cause?',
+ o:[['D<sub>1</sub> terbuka atau simpang B-E Q<sub>2</sub> terbuka','D<sub>1</sub> open or Q<sub>2</sub> base-emitter open'],['D<sub>2</sub> terbuka atau simpang B-E Q<sub>1</sub> terbuka','D<sub>2</sub> open or Q<sub>1</sub> base-emitter open'],['R<sub>L</sub> terpintas','R<sub>L</sub> shorted']],c:0,
+ w:['Separuh negatif dihasilkan oleh Q<sub>2</sub> (pnp). Jika ia hilang, Q<sub>2</sub> tidak berfungsi, biasanya kerana D<sub>1</sub> terbuka atau simpang B-E Q<sub>2</sub> terbuka.','The negative half comes from Q<sub>2</sub> (pnp). If it is missing, Q<sub>2</sub> is not working, usually because D<sub>1</sub> is open or the Q<sub>2</sub> base-emitter junction is open.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */
+(function(){let p1='',p2='';for(let i=0;i<=120;i++){const x=i,y=60-10*Math.sin(i/120*4*Math.PI);p1+=`${x},${y} `;p2+=`${230+i*1.08},${60-34*Math.sin(i/120*4*Math.PI)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#b25e00',FP='#7a3bb8',FR='#b42318';
+const fu=(x,u)=>{const a=Math.abs(x);if(u==='W'){if(a<1)return fmt(x*1e3,1)+' mW';return fmt(x,2)+' W'}if(u==='A'){if(a<1)return fmt(x*1e3,1)+' mA';return fmt(x,3)+' A'}return fmt(x,2)+' '+u};
+function dbBars(el,rows,max){el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><i style="width:${Math.max(1,Math.min(100,r[1]/max*100))}%;background:${r[3]||'var(--out)'}"></i><b>${r[2]}</b></div>`).join('')}
+/* dot engine on an SVG overlay */
+function Dots(id,defs,extra){const D={pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.init=()=>{$(id).innerHTML=defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+(extra?extra():'')+`<g id="${id}_d"></g>`};
+ D.step=dt=>{if(!$(id+'p0'))D.init();let h='';defs.forEach((p,i)=>{const el=$(id+'p'+i);D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});$(id+'_d').innerHTML=h};
+ return D}
+function probeHtml(el,rows){el.innerHTML=rows.map((r,i)=>`<div><i style="background:${r[2]}">${i+1}</i>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function lanes(cv,t0,rows){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=90;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit,shade]=r;const top=i*lh,yy=v=>top+lh-6-(v-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(shade){x.fillStyle='rgba(180,35,24,.12)';for(let k=0;k<=w-Lm;k++){const t=t0-(w-Lm-k)/(w-Lm)*4;if(shade(t))x.fillRect(Lm+k,top+2,1,lh-4)}}
+  x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=w-Lm;k++){const t=t0-(w-Lm-k)/(w-Lm)*4;const v=Math.max(lo,Math.min(hi,f(t)));k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  x.fillStyle=ink();x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+
+/* 1 classes overview */
+const KL={A:{th:360,eff:'25%',col:FG,d:['Mengalir sepanjang kitaran. Keluaran ialah salinan penuh masukan.','Conducts for the whole cycle. The output is a full copy of the input.']},
+ B:{th:180,eff:'79%',col:FB,d:['Mengalir separuh kitaran sahaja. Satu transistor memberi separuh gelombang; tolak-tarik diperlukan untuk kitaran penuh.','Conducts for half the cycle only. One transistor gives half a wave; push-pull is needed for the full cycle.']},
+ AB:{th:200,eff:'< 79%',col:FP,d:['Mengalir sedikit lebih daripada separuh kitaran, jadi herotan silang hilang dalam tolak-tarik.','Conducts for slightly more than half the cycle, so crossover distortion disappears in push-pull.']},
+ C:{th:90,eff:'≈ 100%',col:FR,d:['Mengalir kurang daripada separuh kitaran: hanya denyut pendek. Tangki LC diperlukan untuk memulihkan gelombang sinus.','Conducts for less than half the cycle: only short pulses. An LC tank is needed to rebuild the sine wave.']}};
+let kK='A',kT=0;function kRender(){$('k_tabs').innerHTML=Object.keys(KL).map(k=>`<button aria-pressed="${k===kK}" data-k="${k}">${T('Kelas','Class')} ${k}</button>`).join('');document.querySelectorAll('#k_tabs button').forEach(b=>b.onclick=()=>{kK=b.dataset.k;kRender()});
+ const k=KL[kK];$('k_out').innerHTML=`<div>${T('Sudut konduksi','Conduction angle')}<b>${k.th}°</b></div><div>${T('Kecekapan maksimum','Maximum efficiency')}<b>${k.eff}</b></div>`;$('k_msg').innerHTML=T(...k.d);kDraw()}
+function kDraw(){const th=KL[kK].th*Math.PI/180,cut=Math.cos(th/2);lanes('cv_k',kT,[[T('masukan','input'),css('--in'),t=>Math.sin(Math.PI*t),-1.2,1.2,'v_in'],[T('arus keluaran','output current'),KL[kK].col,t=>{const s=Math.sin(Math.PI*t);return th>=2*Math.PI?(s+1)/2:Math.max(0,(s-cut)/(1-cut))},-0.1,1.15,'i_C',t=>{const s=Math.sin(Math.PI*t);return th<2*Math.PI&&s<cut}]])}
+
+/* 2 class A lab */
+const CA={vcc:12,isat:12};
+function caV(){const vq=+$('ca_q').value,a=+$('ca_a').value,iq=(CA.vcc-vq)/1,maxs=Math.min(vq,CA.vcc-vq),vp=Math.min(a,CA.vcc),ip=vp,pdc=CA.vcc*iq,clipS=a>vq,clipC=a>CA.vcc-vq;const vpe=Math.min(a,maxs);const pout=0.5*vpe*vpe/1;return{vq,a,iq,maxs,vp,clipS,clipC,pdc,pout,eff:pdc?pout/pdc:0,pq:vq*iq,pd:vq*iq-pout}}
+const caD=Dots('ca_ov',[{d:'M520 140V275L470 320V390L520 425V655',c:FG,n:10},{d:'M520 140H302V655',c:FO,n:3,r:9}],()=>`<g><circle cx="520" cy="275" r="22" fill="${FG}" stroke="#fff" stroke-width="4"/><text x="520" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">1</text></g>`);
+let caT=0;
+function caStep(dt){const v=caV();caT+=dt;const s=Math.sin(Math.PI*caT);let vce=v.vq-v.a*s;vce=Math.max(0.2,Math.min(CA.vcc,vce));const ic=(CA.vcc-vce);caD.sp=[ic*0.03,0.08];caD.step(dt);
+ probeHtml($('ca_pr'),[['v<sub>C</sub> = v<sub>CE</sub>',fmt(vce,2)+' V',FG],['i<sub>C</sub>',fmt(ic,2)+' mA',FG]]);
+ const c=$('cv_ll');if(c.offsetParent){const {x,w,h}=sizeCv(c);const L=44,R=w-14,Tp=12,B=h-30,X=V=>L+(R-L)*V/13,Y=I=>B-(B-Tp)*I/13;
+  x.font='12px Inter,sans-serif';x.fillStyle=ink();x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  for(let V=0;V<=12;V+=3)x.fillText(V,X(V)-4,B+14);x.fillText('V_CE (V)',R-54,B+26);for(let I=0;I<=12;I+=6)x.fillText(I,L-20,Y(I)+4);x.fillText('I_C (mA)',L+4,Tp+8);
+  x.strokeStyle=css('--in');x.lineWidth=3;x.beginPath();x.moveTo(X(0),Y(12));x.lineTo(X(12),Y(0));x.stroke();
+  x.strokeStyle=FG;x.globalAlpha=.35;x.lineWidth=10;x.beginPath();x.moveTo(X(Math.max(0,v.vq-v.a)),Y(CA.vcc-Math.max(0,v.vq-v.a)));x.lineTo(X(Math.min(12,v.vq+v.a)),Y(CA.vcc-Math.min(12,v.vq+v.a)));x.stroke();x.globalAlpha=1;
+  x.fillStyle=css('--warn');x.beginPath();x.arc(X(vce),Y(ic),7,0,7);x.fill();x.fillStyle=FG;x.beginPath();x.arc(X(v.vq),Y(v.iq),8,0,7);x.fill();x.fillStyle=ink();x.font='bold 13px Inter,sans-serif';x.fillText('Q',X(v.vq)+10,Y(v.iq)-8)}
+ lanes('cv_ca',caT,[[T('masukan','input'),css('--in'),t=>Math.sin(Math.PI*t),-1.2,1.2,'v_in'],['i_C',FG,t=>CA.vcc-Math.max(0,Math.min(CA.vcc,v.vq-v.a*Math.sin(Math.PI*t))),0,13,'mA'],['v_CE',FO,t=>Math.max(0,Math.min(CA.vcc,v.vq-v.a*Math.sin(Math.PI*t))),0,13,'V']])}
+function caUpd(){const v=caV();$('ca_qv').textContent=v.vq+' V';$('ca_av').textContent=v.a+' V';
+ dbBars($('ca_bars'),[['P<sub>DC</sub> = V<sub>CC</sub>I<sub>CQ</sub>',v.pdc,fmt(v.pdc,1)+' mW',FO],['P<sub>out</sub>',v.pout,fmt(v.pout,1)+' mW',FG],[T('P<sub>D</sub> transistor','P<sub>D</sub> transistor'),Math.max(0,v.pd),fmt(Math.max(0,v.pd),1)+' mW',FR],[T('Kecekapan η','Efficiency η'),v.eff*100*1.44,fmt(v.eff*100,1)+' %',FB]],144);
+ const cl=v.clipS||v.clipC;$('ca_msg').className='msg '+(cl?'no':'w');
+ $('ca_msg').innerHTML=cl?T(`Keluaran terpotong di ${v.clipS?'tepu (V<sub>CE</sub> → 0)':''}${v.clipS&&v.clipC?' dan ':''}${v.clipC?'potong (I<sub>C</sub> → 0)':''}. Ayunan simetri maksimum untuk titik-Q ini hanya ±${fmt(v.maxs)} V. Letakkan titik-Q di tengah (6 V) untuk ayunan terbesar.`,`The output clips at ${v.clipS?'saturation (V<sub>CE</sub> → 0)':''}${v.clipS&&v.clipC?' and ':''}${v.clipC?'cutoff (I<sub>C</sub> → 0)':''}. The maximum symmetrical swing for this Q-point is only ±${fmt(v.maxs)} V. Put the Q-point in the middle (6 V) for the largest swing.`)
+ :T(`η = P<sub>out</sub>/P<sub>DC</sub> = ${fmt(v.pout,1)}/${fmt(v.pdc,1)} = ${fmt(v.eff*100,1)}%. Kecekapan maksimum kelas A ialah 25%, iaitu apabila titik-Q di tengah dan ayunan penuh. Transistor membazirkan ${fmt(Math.max(0,v.pd),1)} mW sebagai haba.`,`η = P<sub>out</sub>/P<sub>DC</sub> = ${fmt(v.pout,1)}/${fmt(v.pdc,1)} = ${fmt(v.eff*100,1)}%. The maximum class A efficiency is 25%, reached with the Q-point centred and full swing. The transistor wastes ${fmt(Math.max(0,v.pd),1)} mW as heat.`);caStep(0)}
+['ca_q','ca_a'].forEach(i=>$(i).oninput=caUpd);$('ca_best').onclick=()=>{$('ca_q').value=6;$('ca_a').value=6;caUpd()};
+
+/* 3 push-pull lab */
+let ppM='AB',ppT=0;const PP={vcc:12};
+function ppOut(vin){let v=ppM==='B'?Math.sign(vin)*Math.max(0,Math.abs(vin)-0.7):vin*0.98;return Math.max(-(PP.vcc-1),Math.min(PP.vcc-1,v))}
+const ppD=Dots('pp_ov',[{d:'M630 145V368H830V655',c:FG,n:9},{d:'M830 655V368H630V660',c:FB,n:9},{d:'M630 140H465V605H630',c:FO,n:4,r:9}]);
+function ppV(){const a=+$('pp_a').value,rl=+$('pp_rl').value,vpo=Math.abs(ppOut(a)),pout=vpo*vpo/(2*rl),pdc=2*PP.vcc*vpo/(Math.PI*rl),clip=a>PP.vcc-1;return{a,rl,vpo,pout,pdc,eff:pdc?pout/pdc:0,clip}}
+function ppStep(dt){const v=ppV();ppT+=dt;const s=Math.sin(Math.PI*ppT),vin=v.a*s,vo=ppOut(vin),i1=Math.max(vo,0)/v.rl,i2=Math.max(-vo,0)/v.rl;
+ ppD.sp=[i1*0.35,i2*0.35,0.07];ppD.on=[i1>0.001,i2>0.001,ppM==='AB'];ppD.step(dt);
+ probeHtml($('pp_pr'),[['v<sub>s</sub>',fmt(vin,2)+' V',FB],['v<sub>out</sub>',fmt(vo,2)+' V',FO],[T('Q<sub>1</sub> (npn)','Q<sub>1</sub> (npn)'),i1>0.001?T('MENGALIR ','CONDUCTING ')+fmt(i1*1000,0)+' mA':'OFF',FG],[T('Q<sub>2</sub> (pnp)','Q<sub>2</sub> (pnp)'),i2>0.001?T('MENGALIR ','CONDUCTING ')+fmt(i2*1000,0)+' mA':'OFF',FB]]);
+ const m=Math.max(v.a,1)*1.15,im=Math.max(v.vpo/v.rl,0.05)*1.2,dead=t=>ppM==='B'&&Math.abs(v.a*Math.sin(Math.PI*t))<0.7;
+ lanes('cv_pp',ppT,[['v_s',css('--in'),t=>v.a*Math.sin(Math.PI*t),-m,m,'V'],['i_C1 (Q1)',FG,t=>Math.max(ppOut(v.a*Math.sin(Math.PI*t)),0)/v.rl,-0.05*im,im,'A',dead],['i_C2 (Q2)',FB,t=>Math.max(-ppOut(v.a*Math.sin(Math.PI*t)),0)/v.rl,-0.05*im,im,'A',dead],['v_out',FO,t=>ppOut(v.a*Math.sin(Math.PI*t)),-m,m,'V',dead]])}
+function ppUpd(){const v=ppV();$('pp_av').textContent=v.a+' V';$('pp_rlv').textContent=v.rl+' Ω';document.querySelectorAll('#pp_tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===ppM));
+ dbBars($('pp_bars'),[['P<sub>DC</sub>',v.pdc,fu(v.pdc,'W'),FO],['P<sub>out</sub>',v.pout,fu(v.pout,'W'),FG],[T('Kecekapan η','Efficiency η'),v.eff*100*Math.max(v.pdc,0.001)/100,fmt(v.eff*100,1)+' %',FB]],Math.max(v.pdc,0.001));
+ let t=ppM==='B'?T(`<b>Kelas B:</b> kedua-dua transistor dipincang pada potong. Isyarat mesti melepasi ±0.7 V sebelum Q<sub>1</sub> atau Q<sub>2</sub> hidup, jadi keluaran rata sekitar 0 V (kawasan merah): <b>herotan silang</b>. ${v.a<2?'Untuk isyarat kecil, herotan ini sangat ketara.':'Untuk isyarat besar, herotan kelihatan lebih kecil tetapi tetap ada.'}`,`<b>Class B:</b> both transistors are biased at cutoff. The signal must pass ±0.7 V before Q<sub>1</sub> or Q<sub>2</sub> turns on, so the output stays flat around 0 V (red zones): <b>crossover distortion</b>. ${v.a<2?'For small signals this distortion is very obvious.':'For large signals it looks smaller but is still there.'}`)
+ :T('<b>Kelas AB:</b> D<sub>1</sub> dan D<sub>2</sub> memberi setiap transistor pincang kira-kira 0.7 V, jadi kedua-duanya hampir hidup pada 0 V. Q<sub>1</sub> mengambil alih tepat ketika Q<sub>2</sub> berhenti: tiada herotan silang. Arus pincang kecil (oren) mengalir sentiasa.','<b>Class AB:</b> D<sub>1</sub> and D<sub>2</sub> give each transistor about 0.7 V of bias, so both are just on at 0 V. Q<sub>1</sub> takes over exactly as Q<sub>2</sub> stops: no crossover distortion. A small bias current (orange) always flows.');
+ t+=T(` η = ${fmt(v.eff*100,1)}% (maksimum π/4 = 78.5% pada ayunan penuh).`,` η = ${fmt(v.eff*100,1)}% (maximum π/4 = 78.5% at full swing).`);if(v.clip)t+=T('<br>Amaran: isyarat melebihi bekalan, keluaran terpotong.','<br>Warning: the signal exceeds the supply, the output clips.');
+ $('pp_msg').className='msg '+(v.clip?'no':'w');$('pp_msg').innerHTML=t;ppStep(0)}
+['pp_a','pp_rl'].forEach(i=>$(i).oninput=ppUpd);document.querySelectorAll('#pp_tabs button').forEach(b=>b.onclick=()=>{ppM=b.dataset.m;ppUpd()});
+const ssS=stepper($('ss_steps'),$('ss_next'),()=>{const V=+$('ss_v').value,R=+$('ss_r').value,ic=V/2/R,po=0.25*V*ic,pd=V*ic/Math.PI;$('ss_vv').textContent=V+' V';$('ss_rv').textContent=R+' Ω';
+ return[[`V<sub>out(peak)</sub> ≈ V<sub>CC</sub>/2 = ${fmt(V/2)} V`,T('Bekalan tunggal: keluaran berayun di sekitar V<sub>CC</sub>/2.','Single supply: the output swings around V<sub>CC</sub>/2.')],
+ [`I<sub>c(sat)</sub> = ${fmt(V/2)}/${R} = ${fu(ic,'A')}`,T('Arus puncak ke beban.','Peak current into the load.')],
+ [`P<sub>out</sub> = 0.25 × ${V} × ${fmt(ic,3)} = <span class="rv">${fu(po,'W')}</span>`,T('Kuasa keluaran maksimum.','Maximum output power.')],
+ [`P<sub>DC</sub> = ${V} × ${fmt(ic,3)}/π = ${fu(pd,'W')}`,T('Kuasa purata daripada bekalan.','Average power from the supply.')],
+ [`η = ${fu(po,'W')}/${fu(pd,'W')} = <span class="rv">${fmt(po/pd*100,1)}%</span>`,T('Sentiasa π/4 pada ayunan penuh.','Always π/4 at full swing.')]]});
+['ss_v','ss_r'].forEach(i=>$(i).oninput=ssS.reset);
+
+/* 4 class C lab */
+let clT=0;const clD=Dots('cl_ov',[{d:'M679 100V169H762V364H679V680',c:FG,n:8},{d:'M601 169H762V364H601Z',c:FP,n:8,r:10}]);
+function clEff(th){const t=th*Math.PI/180;return (t-Math.sin(t))/(4*(Math.sin(t/2)-(t/2)*Math.cos(t/2)))}
+function clStep(dt){const th=+$('cl_th').value,cut=Math.cos(th*Math.PI/360);clT+=dt;const s=Math.sin(Math.PI*clT),on=s>cut,ip=on?(s-cut)/(1-cut):0;
+ clD.sp=[ip*0.9,0.35*Math.cos(Math.PI*clT)];clD.on=[on,true];clD.step(dt);
+ lanes('cv_cl',clT,[[T('v_B (pincang + isyarat)','v_B (bias + signal)'),css('--in'),t=>Math.sin(Math.PI*t),-1.2,1.2,T('ambang','threshold'),t=>Math.sin(Math.PI*t)>cut],['i_C',FG,t=>{const q=Math.sin(Math.PI*t);return q>cut?(q-cut)/(1-cut):0},-0.05,1.1,T('denyut','pulses')],['v_out (tank)',FP,t=>-Math.sin(Math.PI*t),-1.2,1.2,'V']]);
+ const c=$('cv_cl');if(c.offsetParent){const x=c.getContext('2d'),w=c.clientWidth,lh=100,y=lh-6-(cut+1.2)/2.4*(lh-14);x.setLineDash([5,4]);x.strokeStyle=FR;x.beginPath();x.moveTo(90,y);x.lineTo(w,y);x.stroke();x.setLineDash([])}}
+function clUpd(){const th=+$('cl_th').value,e=clEff(th);$('cl_thv').textContent=th+'°';
+ dbBars($('cl_bars'),[[T('Kecekapan teori η','Theoretical efficiency η'),e*100,fmt(e*100,1)+' %',FB],['t<sub>on</sub>/T',th/360*100,fmt(th/360,3),FG]],100);
+ $('cl_msg').innerHTML=T(`Transistor hidup hanya apabila v<sub>B</sub> melepasi garisan merah (${th}° daripada 360°). Arus pengumpul ialah denyut pendek, tetapi tangki LC terus berayun dan memberi gelombang sinus penuh. Semakin kecil sudut konduksi, semakin tinggi kecekapan (${fmt(e*100,0)}%), menghampiri 100%.`,`The transistor turns on only when v<sub>B</sub> passes the red line (${th}° out of 360°). The collector current is short pulses, but the LC tank keeps oscillating and gives a full sine wave. The smaller the conduction angle, the higher the efficiency (${fmt(e*100,0)}%), approaching 100%.`);clStep(0)}
+$('cl_th').oninput=clUpd;
+const ccS=stepper($('cc_steps'),$('cc_next'),()=>{const V=+$('cc_v').value,R=+$('cc_r').value,d=+$('cc_d').value,pd=d*0.2*0.1,po=0.5*V*V/R;$('cc_vv').textContent=V+' V';$('cc_rv').textContent=R+' Ω';$('cc_dv').textContent=d;
+ return[[`P<sub>D(avg)</sub> = (t<sub>on</sub>/T)V<sub>CE(sat)</sub>I<sub>C(sat)</sub> = ${d} × 0.2 V × 0.1 A = <span class="rv">${fu(pd,'W')}</span>`,T('Transistor hampir tidak membazir kuasa kerana ia hidup sekejap sahaja dan V<sub>CE(sat)</sub> kecil.','The transistor wastes almost no power because it is on briefly and V<sub>CE(sat)</sub> is small.')],
+ [`P<sub>out</sub> = 0.5V<sub>CC</sub>²/R<sub>C</sub> = 0.5 × ${V}² / ${R} = <span class="rv">${fu(po,'W')}</span>`,T('Kuasa keluaran tertala maksimum.','Maximum tuned output power.')],
+ [`η ≈ P<sub>out</sub>/(P<sub>out</sub> + P<sub>D(avg)</sub>) = ${fmt(po/(po+pd)*100,2)}%`,T('Sebab itu kelas C dikatakan hampir 100% cekap.','That is why class C is said to be nearly 100% efficient.')]]});
+['cc_v','cc_r','cc_d'].forEach(i=>$(i).oninput=ccS.reset);
+
+/* 5 troubleshooting */
+const TR=[['s27',['Kelas A: normal','Class A: normal'],['Keluaran sinus penuh tanpa potongan: penguat berfungsi dengan betul.','A full sine wave with no clipping: the amplifier works correctly.']],
+ ['s28',['Kelas A: rata pada V<sub>CC</sub>','Class A: flat at V<sub>CC</sub>'],['Voltan DC sama dengan V<sub>CC</sub> bermaksud tiada arus pengumpul: transistor dalam keadaan <b>potong</b> (contohnya R<sub>1</sub> terbuka atau simpang tapak-pemancar terbuka).','A DC level equal to V<sub>CC</sub> means no collector current: the transistor is in <b>cutoff</b> (for example R<sub>1</sub> open or the base-emitter junction open).']],
+ ['s29',['Kelas A: rata pada V<sub>E</sub>','Class A: flat at V<sub>E</sub>'],['Keluaran DC ≈ V<sub>E</sub> bermaksud pengumpul-pemancar <b>terpintas</b>, atau R<sub>2</sub> terbuka sehingga transistor tepu sepenuhnya.','A DC output ≈ V<sub>E</sub> means the collector-emitter is <b>shorted</b>, or R<sub>2</sub> has opened so the transistor is fully saturated.']],
+ ['s30',['Kelas A: terpotong di atas','Class A: clipped at the top'],['Bahagian atas terpotong pada V<sub>CC</sub>: titik-Q telah beralih ke arah <b>potong</b>. Puncanya perintang luar toleransi atau R<sub>1</sub> terbuka.','The top is clipped at V<sub>CC</sub>: the Q-point has shifted towards <b>cutoff</b>. The cause is an out-of-tolerance resistor or R<sub>1</sub> open.']],
+ ['s31',['Kelas A: terpotong di bawah','Class A: clipped at the bottom'],['Bahagian bawah terpotong hampir 0 V: transistor beroperasi hampir <b>tepu</b>. Puncanya perintang luar toleransi atau R<sub>2</sub> terbuka.','The bottom is clipped near 0 V: the transistor operates close to <b>saturation</b>. The cause is an out-of-tolerance resistor or R<sub>2</sub> open.']],
+ ['s33',['AB: separuh positif sahaja','AB: positive halves only'],['Hanya separuh positif muncul: <b>Q<sub>2</sub> tidak berfungsi</b>. Puncanya D<sub>1</sub> terbuka atau simpang tapak-pemancar Q<sub>2</sub> terbuka.','Only the positive halves appear: <b>Q<sub>2</sub> is not working</b>. The cause is D<sub>1</sub> open or the Q<sub>2</sub> base-emitter junction open.']],
+ ['s34',['AB: separuh negatif sahaja','AB: negative halves only'],['Hanya separuh negatif muncul: kerosakan pada litar <b>Q<sub>1</sub></b>. Puncanya D<sub>2</sub> terbuka atau simpang tapak-pemancar Q<sub>1</sub> terbuka.','Only the negative halves appear: a fault in the <b>Q<sub>1</sub></b> circuit. The cause is D<sub>2</sub> open or the Q<sub>1</sub> base-emitter junction open.']]];
+let trI=0;function trRender(){$('tr_tabs').innerHTML=TR.map((c,i)=>`<button aria-pressed="${i===trI}" data-i="${i}">${T(...c[1])}</button>`).join('');document.querySelectorAll('#tr_tabs button').forEach(b=>b.onclick=()=>{trI=+b.dataset.i;$('tr_txt').hidden=true;trRender()});$('tr_img').src='img/'+TR[trI][0]+'.webp';$('tr_txt').innerHTML=T(...TR[trI][2])}
+$('tr_show').onclick=()=>{$('tr_txt').hidden=false};
+
+/* animation loop */
+let last=0;function loop(t){if(t-last>40){last=t;kT+=0.04;caT;if(secs[0].classList.contains('on'))kDraw();if(secs[1].classList.contains('on'))caStep(0.04);if(secs[2].classList.contains('on'))ppStep(0.04);if(secs[3].classList.contains('on'))clStep(0.04)}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){kRender();caUpd();ppUpd();ssS.render();clUpd();ccS.render();trRender()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 2 hingga 5, kemudian cuba lagi.','Keep going. Reread sections 2 to 5, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+show(0);setLang(true);
+}
+</script>
+<script src="../lab.js" data-chapter="4"></script></body>
+</html>

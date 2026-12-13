@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BET 2143 Chapter 4: Equilibrium of Rigid Bodies</title>
+<meta name="claude:search" content="Interactive phone lesson for Static and Dynamic, Chapter 4: equilibrium of rigid bodies. Students balance a seesaw, count support unknowns, change the crate on a wall crane and move loads on a beam to see the reactions update, then solve scaffold-plank tipping, bridge-bearing and wheelbarrow missions, an exam-style drill and a 30-mark mock test. Bilingual Malay and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1726);--ink:light-dark(#13233a,#e8eef6);--soft:light-dark(#eef3f9,#16233a);--line:light-dark(#cdd8e6,#2b3c58);--blue:light-dark(#1f5fa8,#7ab3ff);--green:light-dark(#11804a,#4fd18b);--red:light-dark(#d23b26,#ff7461);--navy:light-dark(#13233a,#0a1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:.2em 0 .4em}
+h1{font-size:clamp(32px,8vw,48px)}h2{font-size:clamp(26px,6.5vw,36px)}h3{font-size:20px}
+body.en .ms,body:not(.en) .en{display:none}
+.in{color:var(--blue);font-weight:600}.out{color:var(--green);font-weight:600}.f{color:var(--red);font-weight:600}
+button{font:600 16px Inter,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);padding:8px 16px;cursor:pointer}
+button.pri{background:var(--blue);color:var(--bg)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{font:16px Inter,sans-serif;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--blue);border:0;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px}
+header b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;color:#fff;min-width:52px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.bar{height:5px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.pg{display:none;max-width:760px;margin:0 auto;padding:18px 16px}.pg.on{display:block}
+.card{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.eg{border-left:5px solid var(--blue)}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.formula{font:600 18px "Space Grotesk",sans-serif;background:var(--bg);border:2px dashed var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+svg{width:100%;height:auto;display:block}
+.steps li{margin:6px 0}.steps li.h{display:none}.steps li small{display:block;opacity:.8}
+nav.bot{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:2px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 14px;z-index:5}
+nav.bot button{flex:1;min-height:52px}nav.bot span{font-weight:600;min-width:52px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.wide{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.ok{color:var(--green)}.no{color:var(--red)}
+
+.pil button{display:block;width:100%;text-align:left;border-color:var(--line);color:var(--ink)}.pil button[aria-expanded=true]{border-color:var(--blue);background:var(--soft)}.pil p{margin:6px 2px 0;display:none}.pil button[aria-expanded=true] p{display:block;font-weight:400}
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.tree div{border-radius:10px;padding:10px 6px;color:#fff;font-weight:600;font-size:15px;overflow-wrap:anywhere}.tree .top{grid-column:1/3;background:var(--navy)}.st{background:#1f5fa8}.dy{background:#c0392b}.tl{display:flex;justify-content:space-between;gap:8px;border-top:3px solid var(--line);padding-top:8px;font-size:14px}.sorter .row{border-bottom:1px solid var(--line);padding:10px 0}.sorter .chips button{flex:1 1 auto;padding:8px 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tabs button{flex:1 1 30%}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--bg)}.mp{display:none}.mp.on{display:block}#ctr{transition:transform 1.4s ease-in-out}#ctr.snap{transition:transform .5s ease-in}.sling{transition:stroke .2s}.lamp{display:inline-block;padding:4px 10px;border-radius:8px;font-weight:700}.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--green)}.meter i.hot{background:var(--red)}.dec{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.dec button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.q{background:var(--soft);border-radius:14px;padding:14px 16px;margin:16px 0;border-left:6px solid var(--line)}.q.right{border-left-color:var(--green)}.q.shown{border-left-color:#d9a400}.q .num{font:700 14px "Space Grotesk",system-ui,sans-serif;opacity:.75}.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ans input{flex:1 1 110px}.fb{margin-top:10px}.fb:empty{display:none}.fb .box{border-radius:10px;padding:10px 12px;background:var(--bg);border:2px solid var(--line)}.gs label{display:block;font-weight:600;margin-top:8px}.opt{display:grid;gap:8px}.opt button{text-align:left;border-color:var(--line);color:var(--ink)}.opt button[aria-pressed=true]{border-color:var(--blue);background:var(--bg)}.score{position:sticky;bottom:84px;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.score b{font:700 22px "Space Grotesk",system-ui,sans-serif;flex:1}.score button{border-color:#fff;color:#fff;background:transparent}
+.tbar{position:sticky;top:52px;z-index:4;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin:10px 0}.tbar b{font:700 20px "Space Grotesk",system-ui,sans-serif;flex:1}.tbar button{border-color:#fff;color:#fff;background:transparent}textarea{width:100%;font:16px Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);min-height:80px}.sec{font:700 18px "Space Grotesk",system-ui,sans-serif;margin:22px 0 4px;border-bottom:3px solid var(--red);padding-bottom:4px}.big{font:700 clamp(40px,12vw,64px)/1 "Space Grotesk",system-ui,sans-serif}.rev button{margin:4px 6px 4px 0}
+.ft{width:100%}.ft input,.ft select{width:100%;min-height:40px;padding:4px 6px}.ft td{padding:4px}
+</style>
+<style>
+#p0>svg,#cart,#hk,#sc,#crSvg,#lfSvg,#lrSvg,#bgSvg,#trkSvg,#cpSvg,#ssSvg,#bmSvg,#vtSvg,#elSvg,#dpSvg,#pjSvg,#pbSvg,#puSvg,#wkSvg,#m1Svg,#m2Svg,#m3Svg{border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 6%,var(--bg)),var(--soft));box-shadow:inset 0 0 0 1px var(--line)}
+.pg{scroll-margin-top:88px}svg text{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.pg.on .meIn{animation:meIn .65s ease both}.pg.on .meLater{animation:meIn .6s .6s ease both}.pg.on .meRise{animation:meRise 1.6s cubic-bezier(.45,0,.55,1) both}.pg.on .meTurn{transform-origin:90px 130px;animation:meTurn 1.25s ease both}.pg.on .meStream{animation:meStream 4s linear infinite}}
+@keyframes meIn{from{opacity:0}to{opacity:1}}@keyframes meRise{from{transform:translateY(24px)}to{transform:translateY(0)}}@keyframes meTurn{from{transform:rotate(-16deg)}to{transform:rotate(0)}}@keyframes meStream{to{stroke-dashoffset:80}}
+</style><style>
+.scene{margin:0 0 12px}.scene img,.field>div img{display:block;width:100%;border-radius:14px;max-height:380px;object-fit:cover}.scene img{height:clamp(195px,50vw,352px)}
+.scene figcaption{padding:11px 0 0;line-height:1.45;font-size:1rem}
+.mode{display:flex;gap:3px;padding:4px;margin:0 0 12px;background:var(--soft);border-radius:13px}
+.mode button{flex:1;background:transparent;border:none;color:var(--ink);font-size:.94rem;padding:7px 4px}.mode button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.sources,.field{margin:8px 0 14px}.sources{font-size:.82rem;color:var(--ink);overflow-wrap:anywhere}.sources a{color:var(--blue)}.sources summary{color:var(--blue);padding:4px 0;cursor:pointer}
+.field{border:1px solid var(--line);border-radius:12px;overflow:hidden}.field>summary{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:.96rem;line-height:1.25;padding:7px;background:var(--soft)}
+.field>summary img{width:72px;height:48px;object-fit:cover;border-radius:7px;flex:none}.field>summary:after{content:'+';margin-left:auto;color:var(--blue);padding:0 8px;font-size:1.35rem}.field[open]>summary:after{content:'−'}.field>div img{border-radius:0;object-fit:contain;background:var(--soft)}.field p,.field .sources{margin:10px 14px}
+#pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+#pl button{display:grid;justify-items:center;gap:4px;padding:10px 0;font-size:clamp(.88rem,3.6vw,1rem);border:1px solid var(--line);border-radius:14px}
+#pl button[aria-pressed=true]{background:#153762;color:#fff;border-color:#497ac1}
+#pl img{display:block;width:65%;max-width:90px;aspect-ratio:1;object-fit:cover;border-radius:50%;background:black}
+#pl small{font-weight:400;font-size:.82rem}
+</style></head>
+<body class="en">
+<header>
+  <button id="menuB" style="border-color:#fff;color:#fff;background:transparent;padding:6px 12px">Menu</button><b>BET 2143 · <span class="ms">Bab 4</span><span class="en">Chapter 4</span></b>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><button id="bEN" aria-pressed="true">EN</button><button id="bBM" aria-pressed="false">BM</button></div>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<div id="menu" hidden style="position:fixed;inset:56px 0 auto 0;z-index:6;background:var(--bg);border-bottom:3px solid var(--navy);max-height:75vh;overflow:auto;padding:10px 14px"><div id="menuL" style="display:grid;gap:6px"></div></div>
+<!-- P0 intro -->
+<section class="pg on" id="p0"><div class="mode"><button type="button" aria-pressed="true"><span class="ms">Foto sebenar</span><span class="en">Photograph</span></button><button type="button" aria-pressed="false"><span class="ms">Rajah mekanik</span><span class="en">Mechanics diagram</span></button></div><figure class="scene"><img src="photos/barrow.webp" alt="Kereta sorong bermuatan / Loaded wheelbarrow"><figcaption><span class="ms">Mengapakah beban lebih mudah diangkat apabila diletakkan dekat dengan roda?</span><span class="en">Why is the load easier to lift when it is closer to the wheel?</span></figcaption><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Kereta sorong bermuatan</span><span class="en">Loaded wheelbarrow</span> · <a href="https://commons.wikimedia.org/wiki/File:2008-07-15_Construction_wheelbarrow_at_Duke.jpg" target="_blank" rel="noopener">Ildar Sagdejev (Specious)</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div></details></figure>
+  <svg viewBox="0 0 360 230" role="img" aria-label="Rasuk di atas penyokong pin dan penggelek dengan beban dan tindak balas">
+    <rect width="360" height="230" fill="var(--soft)"/><g transform="translate(30 110)"><rect width="300" height="18" rx="1" fill="url(#mechrome)" stroke="#243849" stroke-width=".8"/><path d="M0 2h300M0 16h300" stroke="#172d44" opacity=".56"/><path d="M0 3h300" stroke="#fff" opacity=".53"/><path d="M5 9h292" stroke="#102637" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 17" opacity=".65"/></g><path d="M60 122L43 151H77Z" fill="url(#meblue)" stroke="#162e45"/><use href="#mehub" transform="translate(270 140) scale(0.9166666666666666) rotate(0)"/><use href="#mehub" transform="translate(60 129) scale(0.5) rotate(0)"/><g transform="translate(38 151)"><rect width="44" height="6" rx="1" fill="url(#mechrome)" stroke="#243849" stroke-width=".8"/><path d="M0 2h44M0 4h44" stroke="#172d44" opacity=".56"/><path d="M0 3h44" stroke="#fff" opacity=".53"/><path d="M5 3h36" stroke="#102637" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 17" opacity=".65"/></g><g transform="translate(248 151)"><rect width="44" height="6" rx="1" fill="url(#mechrome)" stroke="#243849" stroke-width=".8"/><path d="M0 2h44M0 4h44" stroke="#172d44" opacity=".56"/><path d="M0 3h44" stroke="#fff" opacity=".53"/><path d="M5 3h36" stroke="#102637" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 17" opacity=".65"/></g><g class="meIn">    <g fill="var(--red)" stroke="var(--red)"><line x1="130" y1="40" x2="130" y2="100" stroke-width="6"/><path d="M120 96 130 112 140 96Z"/><line x1="210" y1="60" x2="210" y2="100" stroke-width="6"/><path d="M200 96 210 112 220 96Z"/><line x1="310" y1="60" x2="310" y2="100" stroke-width="6"/><path d="M300 96 310 112 320 96Z"/></g></g><g class="meLater">    <g fill="var(--green)" stroke="var(--green)"><line x1="60" y1="215" x2="60" y2="166" stroke-width="6"/><path d="M50 170 60 154 70 170Z"/><line x1="270" y1="215" x2="270" y2="166" stroke-width="6"/><path d="M260 170 270 154 280 170Z"/></g>    <text x="42" y="210" fill="var(--green)" font-family="Space Grotesk" font-size="18">A</text><text x="280" y="210" fill="var(--green)" font-family="Space Grotesk" font-size="18">B</text>    <text x="110" y="34" fill="var(--red)" font-family="Space Grotesk" font-size="16">P</text></g>
+  </svg>
+  <h1><span class="ms">Keseimbangan Jasad Tegar</span><span class="en">Equilibrium of Rigid Bodies</span></h1>
+  <p><span class="ms">Jasad tegar berada dalam keseimbangan apabila ia tidak bergerak lurus <b>dan</b> tidak berputar. Dalam kejuruteraan, “sifar” ialah matlamat: daya bersih sifar dan momen bersih sifar bermakna struktur selamat.</span><span class="en">A rigid body is in equilibrium when it neither translates <b>nor</b> rotates. In engineering, “zero” is the goal: zero net force and zero net moment mean the structure is safe.</span></p>
+  <div class="card">
+    <h3><span class="ms">Dalam pelajaran ini anda akan</span><span class="en">In this lesson you will</span></h3>
+    <ul>
+      <li><span class="ms">Guna tiga persamaan emas: ΣFx = 0, ΣFy = 0, ΣM = 0</span><span class="en">Use the three golden equations: ΣFx = 0, ΣFy = 0, ΣM = 0</span></li>
+      <li><span class="ms">Terjemah penyokong penggelek dan pin kepada tindak balas</span><span class="en">Translate roller and pin supports into reactions</span></li>
+      <li><span class="ms">Kenal pasti struktur boleh tentu statik dan tak tentu statik</span><span class="en">Tell statically determinate from statically indeterminate structures</span></li>
+      <li><span class="ms">Selesaikan kren dan rasuk dengan algoritma asingkan, nyatakan, laksanakan</span><span class="en">Solve the crane and the beam with the isolate, declare, execute algorithm</span></li>
+      <li><span class="ms">Selesaikan 3 misi kerja sebenar, latih tubi dan ujian simulasi 30 markah</span><span class="en">Solve 3 real work missions, an exam drill and a 30-mark mock test</span></li>
+    </ul>
+  </div>
+  <div class="card"><b><span class="ms">Peraturan tanda:</span><span class="en">Sign rules:</span></b> <span class="ms">kanan dan atas positif; momen lawan jam (↺) positif.</span><span class="en">right and up positive; anticlockwise moments (↺) positive.</span></div>
+</section>
+
+<!-- P1 law of zero -->
+<section class="pg" id="p1">
+  <h2><span class="ms">Hukum sifar</span><span class="en">The law of zero</span></h2>
+  <p><span class="ms">Dalam dua dimensi, keseimbangan memerlukan tepat tiga syarat. Jika struktur stabil, ketiga-tiganya benar.</span><span class="en">In two dimensions, equilibrium needs exactly three conditions. If a structure is stable, all three are true.</span></p>
+  <div class="grid2">
+    <div class="card"><div class="formula" style="text-align:center">ΣFx = 0</div><p><small class="ms">Tiada gerakan mendatar</small><small class="en">No horizontal motion</small></p></div>
+    <div class="card"><div class="formula" style="text-align:center">ΣFy = 0</div><p><small class="ms">Tiada gerakan menegak</small><small class="en">No vertical motion</small></p></div>
+    <div class="card"><div class="formula" style="text-align:center">ΣM<sub>A</sub> = 0</div><p><small class="ms">Tiada putaran</small><small class="en">No rotation</small></p></div>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Cuba: imbangkan jongkang-jongket</span><span class="en">Try it: balance the seesaw</span></h3>
+    <p><span class="ms">Pangsi sentiasa menolak ke atas, jadi ΣFy = 0 dipenuhi. Tetapi papan masih berputar jika ΣM ≠ 0. Gerakkan budak kedua sehingga papan rata.</span><span class="en">The pivot always pushes up, so ΣFy = 0 is satisfied. But the plank still rotates if ΣM ≠ 0. Move the second child until the plank is level.</span></p>
+    <svg id="ssSvg" viewBox="0 0 340 200" role="img" aria-label="Jongkang-jongket dengan dua beban"></svg>
+    <div class="ctl"><label for="ssM"><span><span class="ms">Jisim budak kanan</span><span class="en">Right child mass</span></span><span class="in" id="ssMV"></span></label><input type="range" id="ssM" min="20" max="100" step="1" value="45"></div>
+    <div class="ctl"><label for="ssX"><span><span class="ms">Jarak dari pangsi</span><span class="en">Distance from pivot</span></span><span class="in" id="ssXV"></span></label><input type="range" id="ssX" min="0" max="2" step="0.05" value="1.2"></div>
+    <div class="formula" id="ssF"></div>
+    <p id="ssN"></p>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Mencari tindak balas pada kekuda berbeban</span><span class="en">Finding reactions on a loaded truss</span></h3>
+    <p><span class="ms">Asingkan seluruh kekuda. Tunjukkan tindak balas pin Aₓ dan Aᵧ, tindak balas penggelek menegak Bᵧ, berat W di pusat graviti dan tiga beban condong P, Q dan S. Daya dalaman anggota saling mengimbangi secara berpasangan.</span><span class="en">Isolate the entire truss. Show the pin reactions Aₓ and Aᵧ, the vertical roller reaction Bᵧ, the weight W at the centre of gravity and the three inclined loads P, Q and S. Internal member forces cancel in pairs.</span></p>
+    <p><span class="ms">Ambil momen terhadap A untuk menghapuskan kedua-dua tindak balas pin. Bagi rentang mengufuk L, BᵧL + ΣM<sub>A,beban</sub> = 0. Ambil kira berat dan momen komponen beban mengufuk yang bertindak di atas A. Kemudian gunakan ΣFₓ = 0 dan ΣFᵧ = 0 untuk mendapatkan tindak balas pin.</span><span class="en">Take moments about A to eliminate both pin reactions. For a horizontal span L, BᵧL + ΣM<sub>A,loads</sub> = 0. Include the weight and the moments of horizontal load components acting above A. Then use ΣFₓ = 0 and ΣFᵧ = 0 to obtain the pin reactions.</span></p>
+    <p><span class="ms">Sebagai pilihan, gunakan ΣM<sub>A</sub> = 0, ΣM<sub>B</sub> = 0 dan ΣFₓ = 0. Dua persamaan momen ini memastikan daya paduan menegak sifar apabila A dan B berada pada garis mengufuk yang sama.</span><span class="en">Alternatively, use ΣM<sub>A</sub> = 0, ΣM<sub>B</sub> = 0 and ΣFₓ = 0. The two moment equations rule out a vertical resultant when A and B lie on the same horizontal line.</span></p>
+  </div>
+</section>
+
+<!-- P2 supports -->
+<section class="pg" id="p2">
+  <h2><span class="ms">Menterjemah penyokong</span><span class="en">Translating supports</span></h2>
+  <p><span class="ms">Untuk melukis gambar rajah jasad bebas, buang penyokong dan gantikan dengan daya tindak balas yang tepat.</span><span class="en">To draw a free-body diagram, remove each support and replace it with the exact reaction forces it exerts.</span></p>
+  <div class="grid2 wide">
+    <div class="card">
+      <h3><span class="ms">Penggelek</span><span class="en">Roller</span></h3>
+      <svg viewBox="0 0 200 110" role="img" aria-label="Penyokong penggelek dengan satu tindak balas menegak"><circle cx="100" cy="40" r="18" fill="none" stroke="var(--ink)" stroke-width="4"/><line x1="60" y1="60" x2="140" y2="60" stroke="var(--ink)" stroke-width="4"/><line x1="100" y1="105" x2="100" y2="72" stroke="var(--green)" stroke-width="5"/><path d="M92 76 100 62 108 76Z" fill="var(--green)"/></svg>
+      <p><span class="ms">Menghalang gerakan menegak. Membenarkan bergolek mendatar dan berputar. <b>1 anu</b> (daya menegak).</span><span class="en">Prevents vertical movement. Allows horizontal rolling and rotation. <b>1 unknown</b> (a vertical force).</span></p>
+    </div>
+    <div class="card">
+      <h3><span class="ms">Pin</span><span class="en">Pin</span></h3>
+      <svg viewBox="0 0 200 110" role="img" aria-label="Penyokong pin dengan dua tindak balas"><polygon points="100,20 80,58 120,58" fill="none" stroke="var(--ink)" stroke-width="4"/><circle cx="100" cy="28" r="6" fill="var(--ink)"/><line x1="60" y1="60" x2="140" y2="60" stroke="var(--ink)" stroke-width="4"/><line x1="100" y1="105" x2="100" y2="72" stroke="var(--green)" stroke-width="5"/><path d="M92 76 100 62 108 76Z" fill="var(--green)"/><line x1="40" y1="90" x2="78" y2="90" stroke="var(--green)" stroke-width="5"/><path d="M74 82 88 90 74 98Z" fill="var(--green)"/></svg>
+      <p><span class="ms">Menghalang semua gerakan lurus. Hanya membenarkan putaran. <b>2 anu</b> (daya mendatar dan menegak).</span><span class="en">Prevents all linear movement. Allows rotation only. <b>2 unknowns</b> (horizontal and vertical forces).</span></p>
+    </div>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Sempadan kebolehselesaian</span><span class="en">The boundary of solvability</span></h3>
+    <p><span class="ms"><b>Boleh tentu statik:</b> 3 anu, 3 persamaan, boleh diselesaikan dengan statik asas. <b>Tak tentu statik:</b> 4 anu atau lebih, persamaan tidak mencukupi, perlukan analisis bahan lanjutan.</span><span class="en"><b>Statically determinate:</b> 3 unknowns, 3 equations, solvable with basic statics. <b>Statically indeterminate:</b> 4 or more unknowns, not enough equations, needs advanced material analysis.</span></p>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Cuba: kira anu setiap struktur</span><span class="en">Try it: count the unknowns in each structure</span></h3>
+    <div id="sv"></div>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Bolehkah penyokong menghalang gerakan?</span><span class="en">Can the supports prevent motion?</span></h3>
+    <p><span class="ms">Bayangkan kekuda ditolak ke sisi. Dua penggelek di atas permukaan rata hanya menghasilkan tindak balas menegak, jadi kekuda boleh menggelongsor. Tiga tindak balas juga gagal mengekang jasad tegar dalam satah jika semua garis tindakannya selari atau melalui satu titik yang sama.</span><span class="en">Imagine pushing the truss sideways. Two rollers on level ground supply only vertical reactions, so the truss can slide. Even three reactions fail to restrain a planar rigid body if all their lines are parallel or all pass through one point.</span></p>
+    <p><span class="ms">Dua pin yang berasingan memberikan empat komponen tindak balas. Kekuda boleh stabil, tetapi tiga persamaan keseimbangan sahaja tidak dapat menentukan pembahagian beban antara pin. Maklumat tambahan diperoleh daripada ubah bentuk dan syarat keserasian.</span><span class="en">Two separated pins provide four reaction components. The truss can be stable, but the three equilibrium equations alone cannot determine how the pins share the load. Deformation and compatibility supply the extra information.</span></p>
+  </div>
+</section>
+
+<!-- P3 crane -->
+<section class="pg" id="p3">
+  <h2><span class="ms">Aplikasi 1: kren tetap</span><span class="en">Application 1: the fixed crane</span></h2>
+  <p><span class="ms">Kren 1000 kg (pusat graviti G, 2 m dari A) mengangkat peti 2400 kg pada 6 m dari A. Kren dipasang pada dinding dengan pin di A dan penggoyang (rocker) di B, 1.5 m di bawah A. Penggoyang bertindak seperti penggelek, jadi tindak balas B adalah mendatar.</span><span class="en">A 1000 kg crane (centre of gravity G, 2 m from A) lifts a 2400 kg crate 6 m from A. It is held on a wall by a pin at A and a rocker at B, 1.5 m below A. The rocker acts like a roller, so the reaction at B is horizontal.</span></p>
+  <div class="card">
+    <h3><span class="ms">Cuba: ubah jisim peti</span><span class="en">Try it: change the crate mass</span></h3>
+    <svg id="crSvg" viewBox="0 0 340 250" role="img" aria-label="Gambar rajah jasad bebas kren"></svg>
+    <div class="ctl"><label for="crM"><span><span class="ms">Jisim peti</span><span class="en">Crate mass</span></span><span class="in" id="crMV"></span></label><input type="range" id="crM" min="0" max="4000" step="100" value="2400"></div>
+    <div class="formula" id="crF"></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Penyelesaian slaid, langkah demi langkah</span><span class="en">The slide solution, step by step</span></h3>
+    <ol class="steps">
+      <li><b><span class="ms">Asingkan: lukis FBD</span><span class="en">Isolate: draw the FBD</span></b><small class="ms">Buang dinding. Pin A → Ax dan Ay. Penggoyang B → B mendatar. Berat kren 9.81 kN, berat peti 23.5 kN. Tiga anu: boleh diselesaikan.</small><small class="en">Remove the wall. Pin A → Ax and Ay. Rocker B → horizontal B. Crane weight 9.81 kN, crate weight 23.5 kN. Three unknowns: solvable.</small></li>
+      <li class="h">ΣM<sub>A</sub> = 0: B(1.5) − (9.81)(2) − (23.5)(6) = 0 → <span class="out">B = 107.1 kN</span><small class="ms">Ambil momen di A untuk menghapuskan Ax dan Ay serentak.</small><small class="en">Take moments about A to eliminate Ax and Ay at once.</small></li>
+      <li class="h">ΣFx = 0: Ax + 107.1 = 0 → <span class="out">Ax = −107.1 kN</span><small class="ms">Negatif bermaksud Ax sebenarnya menghala ke kiri.</small><small class="en">Negative means Ax actually points left.</small></li>
+      <li class="h">ΣFy = 0: Ay − 9.81 − 23.5 = 0 → <span class="out">Ay = 33.3 kN</span></li>
+      <li class="h">A = √(107.1² + 33.3²) = <span class="out">112.2 kN</span> <span class="ms">pada</span><span class="en">at</span> tan⁻¹(33.3/107.1) = <span class="out">17.3°</span></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<!-- P4 beam -->
+<section class="pg" id="p4">
+  <h2><span class="ms">Aplikasi 2: rasuk dengan tiga beban</span><span class="en">Application 2: a beam with three loads</span></h2>
+  <p><span class="ms">Rasuk disokong oleh penggelek di A dan pin di B (9 m dari A). Beban P pada 3 m, dan dua beban 6 kN pada 11 m dan 13 m. Berat rasuk diabaikan.</span><span class="en">The beam is supported by a roller at A and a pin at B (9 m from A). Load P is at 3 m, and two 6 kN loads are at 11 m and 13 m. The beam's weight is neglected.</span></p>
+  <div class="card">
+    <h3><span class="ms">Cuba: ubah P dan kedudukannya</span><span class="en">Try it: change P and its position</span></h3>
+    <svg id="bmSvg" viewBox="0 0 340 210" role="img" aria-label="Rasuk dengan beban dan tindak balas"></svg>
+    <div class="ctl"><label for="bmP"><span>P</span><span class="in" id="bmPV"></span></label><input type="range" id="bmP" min="0" max="30" step="1" value="15"></div>
+    <div class="ctl"><label for="bmA"><span><span class="ms">Kedudukan P dari A</span><span class="en">Position of P from A</span></span><span class="in" id="bmAV"></span></label><input type="range" id="bmA" min="0" max="13" step="0.5" value="3"></div>
+    <div class="formula" id="bmF"></div>
+    <p id="bmN"></p>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Penyelesaian slaid (P = 15 kN)</span><span class="en">The slide solution (P = 15 kN)</span></h3>
+    <ol class="steps">
+      <li><b>ΣFx = 0: Bx = 0</b><small class="ms">Tiada daya mendatar luaran, jadi pin tidak memberi tindak balas mendatar.</small><small class="en">There are no horizontal external forces, so the pin gives no horizontal reaction.</small></li>
+      <li class="h">ΣM<sub>A</sub> = 0: −(15)(3) + By(9) − (6)(11) − (6)(13) = 0 → <span class="out">By = 21.0 kN</span></li>
+      <li class="h">ΣM<sub>B</sub> = 0: −A(9) + (15)(6) − (6)(2) − (6)(4) = 0 → <span class="out">A = 6.00 kN</span><small class="ms">Taktik: ambil momen di B untuk mencari A terus, tanpa algebra berbelit.</small><small class="en">Tactic: take moments about B to find A directly, with no tangled algebra.</small></li>
+      <li class="h"><span class="ms">Semakan jurutera:</span><span class="en">Engineer's check:</span> ΣFy = 6 − 15 + 21 − 6 − 6 = <span class="out">0 ✓</span><small class="ms">Gunakan persamaan yang tidak dipakai sebagai semakan.</small><small class="en">Use the unused equation as a check.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card" style="border-left:5px solid var(--red)">
+    <h3><span class="ms">Kesilapan yang sering menghilangkan markah</span><span class="en">Mistakes that often lose marks</span></h3>
+    <ul>
+      <li><span class="ms">Penggelek diberi dua tindak balas. Penggelek hanya ada satu.</span><span class="en">Giving a roller two reactions. A roller has only one.</span></li>
+      <li><span class="ms">Mengambil jarak dari hujung rasuk, bukan dari titik momen.</span><span class="en">Measuring distances from the beam's end instead of from the moment point.</span></li>
+      <li><span class="ms">Tukar jisim (kg) kepada berat (N) terlupa: W = mg.</span><span class="en">Forgetting to convert mass (kg) into weight (N): W = mg.</span></li>
+      <li><span class="ms">Tidak menyemak dengan persamaan ketiga.</span><span class="en">Not checking with the third equation.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- P5 missions -->
+<section class="pg" id="p5">
+  <h2><span class="ms">Misi kerja sebenar</span><span class="en">Real work missions</span></h2>
+  <p><span class="ms">Selesaikan setiap misi, buat keputusan, kemudian lihat akibatnya.</span><span class="en">Solve each mission, make a decision, then see what it leads to.</span></p>
+  <div class="tabs" data-g="m">
+    <button aria-pressed="true" data-t="0"><span class="ms">Papan perancah</span><span class="en">Scaffold plank</span></button>
+    <button aria-pressed="false" data-t="1"><span class="ms">Lori di jambatan</span><span class="en">Lorry on bridge</span></button>
+    <button aria-pressed="false" data-t="2"><span class="ms">Kereta sorong</span><span class="en">Wheelbarrow</span></button>
+  </div>
+  <div class="mp on" data-g="m">
+    <div class="card">
+      <h3><span class="ms">Misi 1: Sejauh mana pekerja boleh berjalan?</span><span class="en">Mission 1: How far can the worker walk?</span></h3>
+      <p><span class="ms">Papan perancah 6 m diletakkan di atas dua penyokong, A (0 m) dan B (4 m), dengan juntaian 2 m melepasi B. Jika pekerja berjalan terlalu jauh di juntaian, tindak balas di A menjadi sifar dan papan terjungkit.</span><span class="en">A 6 m scaffold plank rests on two supports, A (0 m) and B (4 m), with a 2 m overhang beyond B. If the worker walks too far onto the overhang, the reaction at A drops to zero and the plank tips.</span></p>
+    </div>
+    <div class="q" id="m1Q"></div>
+    <div class="card">
+      <h3><span class="ms">Teroka: gerakkan pekerja di sepanjang papan</span><span class="en">Explore: move the worker along the plank</span></h3>
+      <details class="field"><summary><img src="photos/scaffold.webp" loading="lazy" alt=""><span><span class="ms">Perancah di tapak pembinaan</span><span class="en">Scaffolding on a building</span></span></summary><div><img src="photos/scaffold.webp" alt="Perancah di tapak pembinaan / Scaffolding on a building" loading="lazy"><p><span class="ms">Perhatikan kedudukan penyokong. Bagaimanakah tindak balas berubah apabila pekerja bergerak?</span><span class="en">Locate the supports. How do their reactions change as the worker moves?</span></p></div><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Perancah di tapak pembinaan</span><span class="en">Scaffolding on a building</span> · <a href="https://commons.wikimedia.org/wiki/File:Condominium_in_maintenance.jpg" target="_blank" rel="noopener">Namazu-tron</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></details></details><svg id="m1Svg" viewBox="0 0 340 190" role="img" aria-label="Papan perancah dengan pekerja"></svg>
+      <div class="ctl"><label for="m1X"><span><span class="ms">Kedudukan pekerja dari A</span><span class="en">Worker position from A</span></span><span class="in" id="m1XV"></span></label><input type="range" id="m1X" min="0" max="6" step="0.05" value="2"></div>
+      <div class="formula" id="m1F"></div>
+      <p id="m1N"></p>
+    </div>
+  </div>
+  <div class="mp" data-g="m">
+    <div class="card">
+      <h3><span class="ms">Misi 2: Galas jambatan dan lori</span><span class="en">Mission 2: Bridge bearings and a lorry</span></h3>
+      <p><span class="ms">Jambatan 20 m disokong ringkas di A dan B. Lori dua gandar (jarak gandar 4 m) melintasinya. Galas A mempunyai kadaran tertentu. Tindak balas di A paling besar apabila lori berada dekat A.</span><span class="en">A 20 m bridge is simply supported at A and B. A two-axle lorry (4 m wheelbase) crosses it. Bearing A has a set rating. The reaction at A is largest when the lorry is near A.</span></p>
+    </div>
+    <div class="q" id="m2Q"></div>
+    <div class="card">
+      <h3><span class="ms">Teroka: pandu lori merentasi jambatan</span><span class="en">Explore: drive the lorry across the bridge</span></h3>
+      <svg id="m2Svg" viewBox="0 0 340 170" role="img" aria-label="Lori di atas jambatan"></svg>
+      <div class="ctl"><label for="m2X"><span><span class="ms">Gandar belakang dari A</span><span class="en">Rear axle from A</span></span><span class="in" id="m2XV"></span></label><input type="range" id="m2X" min="0" max="16" step="0.25" value="6"></div>
+      <div class="formula" id="m2F"></div>
+      <div class="meter"><i id="m2M"></i></div>
+    </div>
+    <div class="card">
+      <h3 id="m2Cap"></h3>
+      <div class="dec" id="m2D"><button data-v="1"><span class="ms">Galas selamat untuk semua kedudukan</span><span class="en">Bearing is safe for every position</span></button><button data-v="0"><span class="ms">Galas terlebih beban di sesetengah kedudukan</span><span class="en">Bearing is overloaded at some positions</span></button></div>
+      <div class="ans"><button class="pri" id="m2Go"><span class="ms">Semak keputusan</span><span class="en">Check decision</span></button><button id="m2New"><span class="ms">Lori lain</span><span class="en">Another lorry</span></button></div>
+      <div class="fb" id="m2R"></div>
+    </div>
+  </div>
+  <div class="mp" data-g="m">
+    <div class="card">
+      <h3><span class="ms">Misi 3: Kereta sorong di tapak bina</span><span class="en">Mission 3: A wheelbarrow on site</span></h3>
+      <p><span class="ms">Roda ialah penyokong (titik pangsi). Pemegang berada 1.4 m dari roda. Makin dekat muatan dengan roda, makin kecil daya angkat. Had selamat untuk mengangkat ialah 250 N.</span><span class="en">The wheel is the support (pivot). The handles are 1.4 m from the wheel. The closer the load is to the wheel, the smaller the lifting force. The safe lifting limit is 250 N.</span></p>
+      <details class="field"><summary><img src="photos/barrow.webp" loading="lazy" alt=""><span><span class="ms">Kereta sorong bermuatan</span><span class="en">Loaded wheelbarrow</span></span></summary><div><img src="photos/barrow.webp" alt="Kereta sorong bermuatan / Loaded wheelbarrow" loading="lazy"><p><span class="ms">Mengapakah beban lebih mudah diangkat apabila diletakkan dekat dengan roda?</span><span class="en">Why is the load easier to lift when it is closer to the wheel?</span></p></div><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Kereta sorong bermuatan</span><span class="en">Loaded wheelbarrow</span> · <a href="https://commons.wikimedia.org/wiki/File:2008-07-15_Construction_wheelbarrow_at_Duke.jpg" target="_blank" rel="noopener">Ildar Sagdejev (Specious)</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div></details></details><svg id="m3Svg" viewBox="0 0 340 170" role="img" aria-label="Kereta sorong dengan muatan pasir"></svg>
+    </div>
+    <div class="q" id="m3Q"></div>
+    <div class="card">
+      <h3><span class="ms">Keputusan: di mana patut pasir dimuatkan?</span><span class="en">Decision: where should the sand be loaded?</span></h3>
+      <div class="dec" id="m3D"></div>
+      <div class="ans"><button class="pri" id="m3Go"><span class="ms">Angkat kereta sorong</span><span class="en">Lift the wheelbarrow</span></button><button id="m3New"><span class="ms">Muatan lain</span><span class="en">Another load</span></button></div>
+      <div class="fb" id="m3R"></div>
+    </div>
+  </div>
+</section>
+
+<!-- P6 concept practice -->
+<section class="pg" id="p6">
+  <h2><span class="ms">Latihan konsep</span><span class="en">Concept practice</span></h2>
+  <p><span class="ms">Soalan ini menggunakan contoh dalam slaid. Kanan, atas dan lawan jam positif. Jawapan dalam lingkungan 1% (sudut dalam 0.5°) diterima. Ikut unit yang tertera; pada langkah akhir, pilih unit.</span><span class="en">These questions use the slide examples. Right, up and anticlockwise are positive. Answers within 1% (angles within 0.5°) are accepted. Use the unit shown; on the last step, choose the unit.</span></p>
+  <div id="cp"></div>
+  <div class="score"><b id="cpSc">0 / 0</b><span><span class="ms">markah percubaan pertama</span><span class="en">first-attempt marks</span></span></div>
+</section>
+
+<!-- PD drill -->
+<section class="pg" id="pd">
+  <h2><span class="ms">Latih tubi gaya peperiksaan</span><span class="en">Exam-style drill</span></h2>
+  <p><span class="ms">Setiap kali anda tekan <b>Soalan baharu</b>, nombornya berubah. Markah diberi langkah demi langkah seperti skema pemarkahan ujian dan peperiksaan akhir.</span><span class="en">Each time you tap <b>New question</b>, the numbers change. Marks are given step by step like the marking scheme in the test and final exam.</span></p>
+  <div class="card" style="border-left:5px solid var(--green)">
+    <h3><span class="ms">Cara mendapat markah penuh</span><span class="en">How to get full marks</span></h3>
+    <ol>
+      <li><span class="ms">Tulis formula dahulu (W = mg, F = ma, ΣF = 0). Formula sahaja sudah membawa markah kaedah.</span><span class="en">Write the formula first (W = mg, F = ma, ΣF = 0). The formula alone earns a method mark.</span></li>
+      <li><span class="ms">Tukar unit ke SI sebelum menggantikan nilai: t ke kg, kN ke N, g ke kg.</span><span class="en">Convert to SI before substituting: t to kg, kN to N, g to kg.</span></li>
+      <li><span class="ms">Tunjukkan penggantian dengan unit, contohnya (12 kg)(9.81 m/s²).</span><span class="en">Show the substitution with units, for example (12 kg)(9.81 m/s²).</span></li>
+      <li><span class="ms">Simpan 3 hingga 4 angka bererti sehingga jawapan akhir.</span><span class="en">Keep 3 to 4 significant figures until the final answer.</span></li>
+      <li><span class="ms">Jawapan akhir mesti ada unit. Tanpa unit, markah jawapan hilang.</span><span class="en">The final answer must have a unit. Without it, the answer mark is lost.</span></li>
+    </ol>
+  </div>
+  <p><b><span class="ms">Pilih topik:</span><span class="en">Choose a topic:</span></b></p>
+  <div class="chips" id="dTop"></div>
+  <div class="q" id="dQ" style="margin-top:14px"></div>
+  <div class="ans"><button class="pri" id="dNew"><span class="ms">Soalan baharu</span><span class="en">New question</span></button></div>
+  <div class="score" style="margin-top:14px"><b id="dSc">0 / 0</b><span><span class="ms">markah percubaan pertama</span><span class="en">first-attempt marks</span></span></div>
+</section>
+
+<!-- PT mock test -->
+<style>.tbar{position:sticky;top:52px;z-index:4;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin:10px 0}.tbar b{font:700 20px "Space Grotesk",system-ui,sans-serif;flex:1}.tbar button{border-color:#fff;color:#fff;background:transparent}textarea{width:100%;font:16px Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);min-height:80px}.sec{font:700 18px "Space Grotesk",system-ui,sans-serif;margin:22px 0 4px;border-bottom:3px solid var(--red);padding-bottom:4px}.big{font:700 clamp(40px,12vw,64px)/1 "Space Grotesk",system-ui,sans-serif}.rev button{margin:4px 6px 4px 0}</style>
+<section class="pg" id="pt">
+  <h2><span class="ms">Ujian simulasi 30 markah</span><span class="en">30-mark mock test</span></h2>
+  <p><span class="ms">Format seperti ujian sebenar: <b>Bahagian A</b> konsep (6 markah), <b>Bahagian B</b> takrif (4 markah), <b>Bahagian C</b> pengiraan (20 markah). Masa dicadangkan: 30 minit. Lulus: 15 markah (50%). Jawapan hanya disemak selepas anda hantar.</span><span class="en">Same format as a real test: <b>Section A</b> concepts (6 marks), <b>Section B</b> definitions (4 marks), <b>Section C</b> calculations (20 marks). Suggested time: 30 minutes. Pass: 15 marks (50%). Answers are only checked after you submit.</span></p>
+  <button class="pri" id="tStart"><span class="ms">Mula ujian baharu</span><span class="en">Start a new test</span></button>
+  <div id="tWrap" hidden>
+    <div class="tbar"><b id="tClock">00:00</b><button id="tSub"><span class="ms">Hantar</span><span class="en">Submit</span></button></div>
+    <div id="tBody"></div>
+    <p><button class="pri" id="tSub2"><span class="ms">Hantar jawapan</span><span class="en">Submit answers</span></button></p>
+  </div>
+  <div id="tRes"></div>
+</section>
+
+<nav class="bot">
+  <button id="back"><span class="ms">Kembali</span><span class="en">Back</span></button>
+  <span id="pn">1/12</span>
+  <button id="next" class="pri"><span class="ms">Seterusnya</span><span class="en">Next</span></button>
+</nav>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="mechrome" x2="0" y2="1"><stop offset="0.000" stop-color="#35465a"/><stop offset="0.167" stop-color="#a9bcc9"/><stop offset="0.333" stop-color="#f8fcff"/><stop offset="0.500" stop-color="#95adbf"/><stop offset="0.667" stop-color="#526982"/><stop offset="0.833" stop-color="#263e56"/><stop offset="1.000" stop-color="#8396a3"/></linearGradient><linearGradient id="merod" x2="1" y2="0"><stop offset="0.000" stop-color="#35465a"/><stop offset="0.167" stop-color="#a9bcc9"/><stop offset="0.333" stop-color="#f8fcff"/><stop offset="0.500" stop-color="#95adbf"/><stop offset="0.667" stop-color="#526982"/><stop offset="0.833" stop-color="#263e56"/><stop offset="1.000" stop-color="#8396a3"/></linearGradient><linearGradient id="meblue" x2="0" y2="1"><stop offset="0.000" stop-color="#94d6f9"/><stop offset="0.250" stop-color="#348ac4"/><stop offset="0.500" stop-color="#1162a2"/><stop offset="0.750" stop-color="#0d4681"/><stop offset="1.000" stop-color="#10345a"/></linearGradient><linearGradient id="merust" x2="0" y2="1"><stop offset="0.000" stop-color="#ffb282"/><stop offset="0.250" stop-color="#e65729"/><stop offset="0.500" stop-color="#b63513"/><stop offset="0.750" stop-color="#852713"/><stop offset="1.000" stop-color="#491b14"/></linearGradient><linearGradient id="megold" x2="0" y2="1"><stop offset="0.000" stop-color="#ffe7a0"/><stop offset="0.250" stop-color="#ffc443"/><stop offset="0.500" stop-color="#f49913"/><stop offset="0.750" stop-color="#d86d0a"/><stop offset="1.000" stop-color="#96450a"/></linearGradient><linearGradient id="megreen" x2="0" y2="1"><stop offset="0.000" stop-color="#80e3c7"/><stop offset="0.333" stop-color="#11947d"/><stop offset="0.667" stop-color="#106251"/><stop offset="1.000" stop-color="#103e40"/></linearGradient><linearGradient id="meglass" x2="0" y2="1"><stop offset="0.000" stop-color="#0d273b"/><stop offset="0.333" stop-color="#2b5670"/><stop offset="0.667" stop-color="#6399b3"/><stop offset="1.000" stop-color="#b4e0f2"/></linearGradient><linearGradient id="medark" x2="0" y2="1"><stop offset="0.000" stop-color="#627385"/><stop offset="0.333" stop-color="#273447"/><stop offset="0.667" stop-color="#101b29"/><stop offset="1.000" stop-color="#38485a"/></linearGradient><linearGradient id="meroad" x2="0" y2="1"><stop offset="0.000" stop-color="#a5b2be"/><stop offset="0.333" stop-color="#626f7e"/><stop offset="0.667" stop-color="#505961"/><stop offset="1.000" stop-color="#8b99a5"/></linearGradient><linearGradient id="mewater" x2="0" y2="1"><stop offset="0.000" stop-color="#b3def0"/><stop offset="0.333" stop-color="#80cada"/><stop offset="0.667" stop-color="#4a9fb5"/><stop offset="1.000" stop-color="#8dcadd"/></linearGradient><linearGradient id="mesky" x2="0" y2="1"><stop offset="0.000" stop-color="#b4dafa"/><stop offset="0.500" stop-color="#e8f6ff"/><stop offset="1.000" stop-color="#ffffff"/></linearGradient><linearGradient id="megrass" x2="0" y2="1"><stop offset="0.000" stop-color="#83a468"/><stop offset="0.500" stop-color="#577e54"/><stop offset="1.000" stop-color="#365941"/></linearGradient><radialGradient id="meball" cx=".3" cy=".25" r=".76"><stop stop-color="#fff4cc"/><stop offset=".22" stop-color="#ffab46"/><stop offset=".62" stop-color="#ec4f18"/><stop offset="1" stop-color="#7c210e"/></radialGradient><pattern id="mestripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="12" height="12" fill="#ffbf21"/><rect width="6" height="12" fill="#23303a"/></pattern><g id="metyre"><circle r="10" fill="url(#medark)" stroke="#121b28" stroke-width=".8"/><circle r="9" fill="none" stroke="#75899a" stroke-dasharray="1 2" stroke-width=".6"/><circle r="6.6" fill="url(#mechrome)" stroke="#111c28"/><circle r="4.5" fill="#172537"/><path transform="rotate(0)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(60)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(120)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(180)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(240)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(300)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><circle r="2.2" fill="#23364d" stroke="#cbdae3"/></g><g id="mehub"><circle r="12" fill="url(#medark)" stroke="#1e3346" stroke-width="1.3"/><circle r="9" fill="url(#mechrome)" stroke="#a0bbce"/><circle r="7" fill="#36485b"/><path transform="rotate(0)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(72)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(144)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(216)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(288)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><circle r="3.4" fill="url(#megold)" stroke="#442909"/></g><g id="mehoist"><path d="M0-18V-8" stroke="#283442" stroke-width="5"/><path d="M-11-23H11V-12L5-5H-5L-11-12Z" fill="url(#megold)" stroke="#473923"/><path d="M-10-20H10V-14H-10Z" fill="url(#mestripe)"/><path d="M0-6C0-2-6-3-5 2S5 8 6-1" fill="none" stroke="#172a42" stroke-width="4.4" stroke-linecap="round"/><path d="M0-6C0-2-6-3-5 2S5 8 6-1" fill="none" stroke="url(#mechrome)" stroke-width="2.5"/></g><g id="melorry"><rect x="-14" y="-40" width="72" height="35" rx="2" fill="url(#meblue)" stroke="#214464"/><path d="M-11.0 -37v28" stroke="#183d64" stroke-width="2"/><path d="M-10.0 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M-4.7 -37v28" stroke="#183d64" stroke-width="2"/><path d="M-3.7 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M1.5999999999999996 -37v28" stroke="#183d64" stroke-width="2"/><path d="M2.5999999999999996 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M7.899999999999999 -37v28" stroke="#183d64" stroke-width="2"/><path d="M8.899999999999999 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M14.2 -37v28" stroke="#183d64" stroke-width="2"/><path d="M15.2 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M20.5 -37v28" stroke="#183d64" stroke-width="2"/><path d="M21.5 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M26.799999999999997 -37v28" stroke="#183d64" stroke-width="2"/><path d="M27.799999999999997 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M33.1 -37v28" stroke="#183d64" stroke-width="2"/><path d="M34.1 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M39.4 -37v28" stroke="#183d64" stroke-width="2"/><path d="M40.4 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M45.699999999999996 -37v28" stroke="#183d64" stroke-width="2"/><path d="M46.699999999999996 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M52.0 -37v28" stroke="#183d64" stroke-width="2"/><path d="M53.0 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M-14-40H58M-14-6H58" stroke="#bfced8" stroke-width="2"/><path d="M59-6V-30Q60-34 63-34H76Q83-32 85-14V-5Z" fill="url(#megold)" stroke="#674314"/><path d="M64-30H77L82-18H64Z" fill="url(#meglass)" stroke="#1d2b36"/><path d="M76-30L79-18M62-14H83M61-32V-9" stroke="#534631"/><path d="M-15-5H86V0H-15Z" fill="url(#medark)"/><path d="M-16-7h4v4h-4" fill="#ed433d"/><path d="M81-10h4v4h-4" fill="#ffffc9"/><rect x="16" y="-3" width="35" height="7" rx="2" fill="url(#mechrome)"/><path d="M-9-5H56" stroke="#fae6ab" stroke-dasharray="7 4" stroke-width="1.6"/></g><g id="meworker"><path d="M-5-18L-6-3H-11V0H-2L0-14 4-1H12V-4H8L6-19Z" fill="#243b53"/><path d="M-8-27L-5-32H5L8-25 6-14H-6Z" fill="url(#megold)" stroke="#824420"/><path d="M-4-31L-2-17M4-31L2-17M-6-21H6" stroke="#f8ffdc" stroke-width="2"/><path d="M-7-28L-10-15M7-28L10-15" stroke="#145481" stroke-width="4" stroke-linecap="round"/><ellipse cy="-36" rx="5" ry="6" fill="#ac6842"/><path d="M-6-38Q-5-49 5-42L6-38H9V-36H-6Z" fill="#ffc233" stroke="#a96c0d"/></g><g id="medrone"><path d="M-20 -7L0 -2 20 -7M-10-4L-14 4M10-4L14 4" fill="none" stroke="#213146" stroke-width="2.4"/><rect x="-12" y="-8" width="24" height="9" rx="4" fill="url(#mechrome)" stroke="#183047"/><rect x="-4" y="-6" width="8" height="5" rx="2" fill="#102536"/><circle cy="-4" r="1.4" fill="#69dfff"/><g transform="translate(-20 -10)"><rect x="-3" width="6" height="6" fill="url(#merod)"/><ellipse rx="15" ry="1.8" fill="#3a566d" opacity=".5"/><path d="M-12 0H12" stroke="#11283f"/><circle r="1.6" fill="#f66b29"/></g><g transform="translate(20 -10)"><rect x="-3" width="6" height="6" fill="url(#merod)"/><ellipse rx="15" ry="1.8" fill="#3a566d" opacity=".5"/><path d="M-12 0H12" stroke="#11283f"/><circle r="1.6" fill="#f66b29"/></g></g></defs></svg>
+<script>
+function prop(name,x,y,w,h){
+ return `<image href="objects/${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+}
+function timber(x,y,w,h){
+ return `<g transform="translate(${x} ${y+h}) rotate(-90)">${prop('plank',0,0,h,w)}<rect width="${h}" height="${w}" fill="none" stroke="#754020" stroke-width=".9"/></g>`;
+}
+
+const views=document.querySelectorAll('#p0 .mode button');
+function swapScene(index){
+ document.querySelector('#p0 .scene').hidden=index!==0;
+ document.querySelector('#p0 > svg').toggleAttribute('hidden',index===0);
+ views.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+views.forEach((b,i)=>b.addEventListener('click',()=>swapScene(i)));
+swapScene(0);
+
+const ME=(()=>{
+const use=(name,x,y,s=1,a=0)=>'<use href="#me'+name+'" transform="translate('+x+' '+y+') scale('+s+') rotate('+a+')"/>'
+const wheel=(x,y,r,travel=0,p=false)=>use(p?'hub':'tyre',x,y,r/(p?12:10),travel/r*180/Math.PI)
+const truck=(x,y,span,travel=0)=>{
+ const z=span/70;
+ return `<g transform="translate(${x} ${y}) scale(${z})">
+ <ellipse cx="34" cy="9" rx="58" ry="2.1" fill="#0e2135" opacity=".18"/>
+ ${prop('freight',-28,-48,120.6,58)}
+ ${wheel(0,0,8.95,travel/z)}${wheel(70,0,8.95,travel/z)}</g>`
+}
+function beam(x,y,w,h=12,c="chrome"){return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="1" fill="url(#me${c})" stroke="#243849" stroke-width=".8"/><path d="M0 2h${w}M0 ${h-2}h${w}" stroke="#172d44" opacity=".56"/><path d="M0 3h${w}" stroke="#fff" opacity=".53"/><path d="M5 ${h/2}h${w-8}" stroke="#102637" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 17" opacity=".65"/></g>`}
+function box(x,y,w,h,c="blue"){return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="2" stroke="#21364d" stroke-width="1" fill="url(#me${c})"/><path d="M3 3H${w-3}V${h-3}H3Z" stroke="#fff" opacity=".32" fill="none"/><path d="M6 2v${h-4}M${w-6} 2v${h-4}" stroke="#11273b" opacity=".65" stroke-width="3"/><path d="M7 2v${h-4}M${w-5} 2v${h-4}" stroke="#e4f4ff" opacity=".7"/><path d="M9 5h${w-18}M9 ${h-5}h${w-18}" stroke="#0c2540" opacity=".5" stroke-width="4" stroke-dasharray="2 4"/><path d="M0 ${h-1}h${w}" stroke="#152b41" stroke-width="2"/></g>`}
+function spring(x,y,len,angle=0){let pitch=(len-12)/11,d='M0 0H6';for(let i=0;i<=220;i++){let t=i/20,a=t*2*Math.PI;d+='L'+(6+pitch*t+3*(1-Math.cos(a))).toFixed(2)+' '+(11*Math.sin(a)).toFixed(2)}d+='H'+len;return `<g transform="translate(${x} ${y}) rotate(${angle})" fill="none"><path d="${d}" stroke="#213244" stroke-width="3.4"/><path d="${d}" stroke="#aec6d6" stroke-width="1.35" transform="translate(0 -.55)"/></g>`}
+function shaft(y,h){return `<rect x="120" y="${y}" width="100" height="${h}" fill="url(#medark)"/><path d="M125 ${y}v${h}M215 ${y}v${h}" stroke="url(#mechrome)" stroke-width="5"/><path d="M130 ${y}v${h}M210 ${y}v${h}" stroke="#91a3b4" stroke-dasharray="2 14" stroke-width="4"/>`}
+function rim(x,y,r,a,n){return `<g transform="translate(${x} ${y})"><circle r="${r}" stroke="#273445" stroke-width="13" fill="none"/><circle r="${r}" stroke="url(#me${n===4?'rust':'chrome'})" stroke-width="10" fill="none"/><g transform="rotate(${a*180/Math.PI})">${Array.from({length:n},(_,i)=>`<g transform="rotate(${360*i/n})"><rect y="-4" width="${r}" height="8" rx="3" fill="url(#me${n===4?'rust':'chrome'})"/><circle cx="${r}" r="3.3" fill="#182b39" stroke="#abc2cc"/></g>`).join('')}<circle r="14" fill="url(#mechrome)" stroke="#17283f"/><path d="M-8 0L-4 -7H4L8 0 4 7H-4Z" fill="url(#medark)"/><circle r="4" fill="url(#mechrome)"/></g></g>`}
+function wrench(x,y,len,r){return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#medark)" stroke="#1a2c39"/><circle r="${r*.85}" fill="url(#mechrome)"/><circle r="${r*.73}" fill="#314352"/>${Array.from({length:8},(_,i)=>`<circle transform="rotate(${i*45})" cx="${r*.61}" r="3" fill="#0c1d2b" stroke="#8497a6"/>`).join('')}<path d="M10-11L30-6H${len}a6 6 0 0 1 0 12H30L10 11Z" fill="url(#mechrome)" stroke="#243544"/><rect x="${len*.55}" y="-8" width="${len*.45+5}" height="16" rx="5" fill="url(#meblue)" stroke="#1f3446"/><path d="M${len*.55+6} 0H${len}" stroke="#163350" stroke-dasharray="2 4" stroke-width="11"/><circle r="17" fill="url(#mechrome)" stroke="#23364a"/><path d="M-13 0L-7-11H7L13 0 7 11H-7Z" fill="url(#megold)" stroke="#664723"/><circle r="7" fill="url(#medark)" stroke="#ffeb8c"/></g>`}
+return {use,wheel,truck,beam,box,spring,shaft,rim,wrench}
+})();
+
+
+{
+const L=(m,e)=>`<span class="ms">${m}</span><span class="en">${e}</span>`;
+const Ls=(m,e)=>`<tspan class="ms">${m}</tspan><tspan class="en">${e}</tspan>`;
+const $=id=>document.getElementById(id);
+const fx=(v,d=2)=>Number(v).toFixed(d);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const isEN=()=>document.body.classList.contains('en');
+
+/* language */
+function setLang(en){document.body.classList.toggle('en',en);$('bBM').setAttribute('aria-pressed',!en);$('bEN').setAttribute('aria-pressed',en);document.documentElement.lang=en?'en':'ms';document.dispatchEvent(new Event('langchange'));}
+$('bBM').onclick=()=>setLang(false);$('bEN').onclick=()=>setLang(true);
+
+
+/* paging */
+const pages=[...document.querySelectorAll('.pg')];let cur=0;
+function go(i){cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,k)=>p.classList.toggle('on',k===cur));$('pn').textContent=(cur+1)+'/'+pages.length;$('prog').style.width=(100*cur/(pages.length-1))+'%';$('back').disabled=cur===0;$('next').style.visibility=cur===pages.length-1?'hidden':'visible';scrollTo(0,0);location.hash='p'+cur;}
+$('back').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+
+/* step reveal */
+document.querySelectorAll('.ns').forEach(b=>{b.onclick=()=>{const ol=b.previousElementSibling;const n=ol.querySelector('li.h');if(n)n.classList.remove('h');if(!ol.querySelector('li.h'))b.disabled=true;}});
+
+/* numbers and units */
+function parse(s){s=(s||'').trim().replace(',','.').replace('−','-');if(s==='')return null;const v=Number(s);return isNaN(v)?NaN:v;}
+const near=(v,a,tol)=>Math.abs(v-a)<=(tol!=null?tol:Math.max(0.01*Math.abs(a),0.02));
+const UD={N:[['N',1],['kN',1000],['kg',NaN]],kg:[['kg',1],['t',1000],['N',NaN]],ms2:[['m/s²',1],['m/s',NaN],['N',NaN]],deg:[['°',1],['rad',180/Math.PI],['N',NaN]],m:[['m',1],['mm',0.001],['N',NaN]],ms:[['m/s',1],['km/h',1/3.6],['m/s²',NaN]],s:[['s',1],['min',60],['m',NaN]],Nm:[['N·m',1],['kN·m',1000],['N',NaN]],J:[['J',1],['kJ',1000],['N',NaN]],W:[['W',1],['kW',1000],['J',NaN]]};
+const UMIS={N:L('Unit salah: daya diukur dalam newton (N).','Wrong unit: force is measured in newtons (N).'),kg:L('Unit salah: jisim diukur dalam kg.','Wrong unit: mass is measured in kg.'),ms2:L('Unit salah: pecutan diukur dalam m/s².','Wrong unit: acceleration is measured in m/s².'),deg:L('Unit salah: sudut diberi dalam darjah (°).','Wrong unit: angles are given in degrees (°).'),m:L('Unit salah: jarak diukur dalam meter (m).','Wrong unit: distance is measured in metres (m).'),ms:L('Unit salah: halaju diukur dalam m/s.','Wrong unit: velocity is measured in m/s.'),s:L('Unit salah: masa diukur dalam saat (s).','Wrong unit: time is measured in seconds (s).'),Nm:L('Unit salah: momen diukur dalam N·m.','Wrong unit: moment is measured in N·m.'),J:L('Unit salah: kerja dan tenaga diukur dalam joule (J).','Wrong unit: work and energy are measured in joules (J).'),W:L('Unit salah: kuasa diukur dalam watt (W).','Wrong unit: power is measured in watts (W).')};
+const MK=n=>L(n+' markah',n+(n>1?' marks':' mark'));
+
+/* step-marked question widget */
+function stepDiag(v,base,s){
+ for(const m of (s.mis||[])){if(near(v,m[0],s.tol)||near(base,m[0],s.tol))return m[1];}
+ if(Math.abs(s.ans)>0.01&&near(-base,s.ans,s.tol))return L('Magnitud betul tetapi tanda salah. Semak arah positif yang anda pilih.','The magnitude is right but the sign is wrong. Check which direction you took as positive.');
+ if(near(base*1000,s.ans,s.tol)||near(base/1000,s.ans,s.tol))return L('Berbeza faktor 1000. Semak penukaran unit (t ke kg, kN ke N, mm ke m).','Off by a factor of 1000. Check the unit conversion (t to kg, kN to N, mm to m).');
+ if(Math.abs(base-s.ans)<=0.05*Math.abs(s.ans))return L('Hampir. Mungkin anda membundarkan terlalu awal.','Close. You may have rounded too early.');
+ return L('Semak formula dan nilai yang digantikan.','Check the formula and the values you substituted.');}
+let SQn=0;
+function SQ(host,spec,mode,onScore){
+ host.__spec=spec;const id='w'+(++SQn),last=spec.steps.length-1;
+ host.innerHTML=`<p>${spec.q}</p>${spec.fig||''}<div class="gs">${spec.steps.map((s,j)=>{const isU=j===last&&spec.unit;const mk=s.marks+(isU?spec.unit.marks:0);
+  return `<label for="${id}_${j}">${s.lab} <small>[${MK(mk)}]</small></label><div class="ans"><input id="${id}_${j}" inputmode="decimal" autocomplete="off" placeholder="?">${isU?`<select id="${id}_u" aria-label="unit">${UD[spec.unit.dim].map(u=>`<option>${u[0]}</option>`).join('')}</select>`:`<span>${s.u||''}</span>`}</div>`;}).join('')}</div>
+  ${mode==='practice'?`<div class="ans" style="margin-top:10px"><button class="pri" id="${id}_c">${L('Semak','Check')}</button><button id="${id}_s" hidden>${L('Tunjuk jawapan','Show answer')}</button></div>`:''}<div class="fb" id="${id}_f"></div>`;
+ let tries=0,scored=false;
+ const sol=()=>`<p><b>${L('Jalan kerja:','Working:')}</b></p><ol>${spec.sol.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ function grade(){let got=0,total=0,empty=false,lines=[];
+  spec.steps.forEach((s,j)=>{const el=$(id+'_'+j),v=parse(el.value),isU=j===last&&spec.unit;let f=1,uok=true,stT=s.marks,stG=0;
+   if(isU){f=UD[spec.unit.dim][$(id+'_u').selectedIndex][1];uok=!isNaN(f);stT+=spec.unit.marks;}
+   total+=stT;
+   if(v===null||isNaN(v)){empty=true;el.style.borderColor='var(--red)';lines.push(`<li class="no">✗ ${s.lab}: ${L('tiada jawapan','no answer')} <b>0/${stT}</b></li>`);return;}
+   const base=uok?v*f:v,ok=near(base,s.ans,s.tol);let msg='';
+   if(ok){stG+=s.marks;if(isU){if(uok)stG+=spec.unit.marks;else msg=UMIS[spec.unit.dim]+' '+L('(markah unit hilang)','(unit mark lost)');}}
+   else msg=stepDiag(v,base,s);
+   got+=stG;el.style.borderColor=ok?'var(--green)':'var(--red)';
+   lines.push(`<li class="${stG===stT?'ok':'no'}">${stG===stT?'✓':'✗'} ${s.lab}${msg?': '+msg:''} <b>${stG}/${stT}</b></li>`);});
+  return{got,total,empty,html:`<ul>${lines.join('')}</ul><p><b>${L('Markah','Marks')}: ${got} / ${total}</b></p>`};}
+ function lock(){host.querySelectorAll('input,select').forEach(e=>e.disabled=true);}
+ if(mode==='practice'){
+  $(id+'_c').onclick=()=>{const r=grade();const fb=$(id+'_f');
+   if(r.empty&&r.got===0){fb.innerHTML=`<div class="box">${L('Isi jawapan untuk setiap langkah dahulu.','Fill in an answer for every step first.')}</div>`;return;}
+   if(!scored){scored=true;onScore&&onScore(r.got,r.total);}
+   tries++;
+   if(r.got===r.total){fb.innerHTML=`<div class="box"><b class="ok">${L('Markah penuh!','Full marks!')}</b>${r.html}${sol()}</div>`;$(id+'_s').hidden=true;host.closest('.q')&&host.closest('.q').classList.add('right');spec.onRight&&spec.onRight();}
+   else{fb.innerHTML=`<div class="box"><b class="no">${L('Belum penuh.','Not full marks yet.')}</b>${r.html}${spec.hint?`<p><b>${L('Petunjuk:','Hint:')}</b> ${spec.hint}</p>`:''}</div>`;if(tries>=2)$(id+'_s').hidden=false;}};
+  $(id+'_s').onclick=()=>{$(id+'_f').innerHTML=`<div class="box">${sol()}</div>`;host.closest('.q')&&host.closest('.q').classList.add('shown');spec.onRight&&spec.onRight();};
+ }
+ return{grade,lock,show:()=>{$(id+'_f').innerHTML=`<div class="box">${grade().html}${sol()}</div>`;}};}
+
+/* multiple-choice practice widget: item = {q, o:[[html, correct?, why]]} */
+function MCW(host,item,onScore){let scored=false;
+ host.innerHTML=`<p>${item.q}</p>${item.fig||''}<div class="opt">${item.o.map((o,j)=>`<button data-j="${j}">${o[0]}</button>`).join('')}</div><div class="fb"></div>`;
+ host.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const o=item.o[+b.dataset.j];host.querySelectorAll('[data-j]').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  if(!scored){scored=true;onScore&&onScore(o[1]?1:0,1);}
+  host.querySelector('.fb').innerHTML=`<div class="box"><b class="${o[1]?'ok':'no'}">${o[1]?L('Tepat!','Correct!'):L('Belum tepat.','Not quite.')}</b> ${o[2]}</div>`;
+  if(o[1])host.closest('.q')&&host.closest('.q').classList.add('right');});}
+
+/* animation loop: chapters push {p:pageIndex, f:(dt)=>{}} */
+const TICK=[];let lastTs=0;
+function tickLoop(ts){const dt=Math.min(0.05,(ts-lastTs)/1000||0);lastTs=ts;for(const t of TICK){if(t.p===cur&&(!t.on||t.on()))t.f(dt);}requestAnimationFrame(tickLoop);}
+requestAnimationFrame(tickLoop);
+document.querySelectorAll('.tabs').forEach(tb=>{tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tb.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));const grp=tb.dataset.g;document.querySelectorAll(`.mp[data-g="${grp}"]`).forEach((p,k)=>p.classList.toggle('on',k===+b.dataset.t));tb.dataset.cur=b.dataset.t;});});
+
+/* drawing helpers */
+const arrow=(x1,y1,x2,y2,col,w=4,lab='',lx=0,ly=0)=>{const a=Math.atan2(y2-y1,x2-x1),h=10;const len=Math.hypot(x2-x1,y2-y1);if(len<2)return '';
+ return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x2-Math.cos(a)*h*0.8).toFixed(1)}" y2="${(y2-Math.sin(a)*h*0.8).toFixed(1)}" stroke="${col}" stroke-width="${w}"/><path d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${(x2-h*Math.cos(a-0.45)).toFixed(1)} ${(y2-h*Math.sin(a-0.45)).toFixed(1)} L${(x2-h*Math.cos(a+0.45)).toFixed(1)} ${(y2-h*Math.sin(a+0.45)).toFixed(1)}Z" fill="${col}"/>${lab?`<text x="${(x2+lx).toFixed(1)}" y="${(y2+ly).toFixed(1)}" fill="${col}" font-size="14" font-weight="600">${lab}</text>`:''}`;};
+
+const arcArrow=(cx,cy,r,ccw,col,w=4)=>{const P=a=>[cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a))];const a0=ccw?-30:210,a1=ccw?210:-30,s=P(a0),e=P(a1);
+ const u=ccw?[-Math.sin(rad(a1)),-Math.cos(rad(a1))]:[Math.sin(rad(a1)),Math.cos(rad(a1))],n=[-u[1],u[0]],t=[e[0]+u[0]*9,e[1]+u[1]*9];
+ return `<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 1 ${ccw?0:1} ${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}"/><path d="M${t[0].toFixed(1)} ${t[1].toFixed(1)} L${(e[0]+n[0]*7).toFixed(1)} ${(e[1]+n[1]*7).toFixed(1)} L${(e[0]-n[0]*7).toFixed(1)} ${(e[1]-n[1]*7).toFixed(1)}Z" fill="${col}"/>`;};
+
+const g=9.81;
+const TITLES=['Pengenalan|Introduction','Hukum sifar|The law of zero','Penyokong dan kebolehselesaian|Supports and solvability','Kren tetap|The fixed crane','Rasuk tiga beban|Beam with three loads','Misi kerja sebenar|Real work missions','Latihan konsep|Concept practice','Latih tubi peperiksaan|Exam drill','Ujian simulasi 30 markah|30-mark mock test'];
+const kN=v=>fx(v/1000,2)+' kN';
+
+/* P1 seesaw */
+function seesaw(){const mL=40,xL=1.5,mR=+$('ssM').value,xR=+$('ssX').value,WL=mL*g,WR=mR*g,M=WL*xL-WR*xR,bal=Math.abs(M)<6,ang=bal?0:-Math.max(-12,Math.min(12,M*0.04)),C=[170,120],s=70;
+ $('ssMV').textContent=mR+' kg';$('ssXV').textContent=fx(xR,2)+' m';
+ $('ssSvg').innerHTML=`<polygon points="${C[0]},${C[1]+4} ${C[0]-20},${C[1]+50} ${C[0]+20},${C[1]+50}" fill="var(--ink)"/><line x1="40" y1="${C[1]+52}" x2="300" y2="${C[1]+52}" stroke="var(--ink)" stroke-width="3"/>
+ <g transform="rotate(${ang} ${C[0]} ${C[1]})">${timber(20,114,300,10)}
+ ${prop('parcel',C[0]-xL*s-16,80,32,34)}<text style="paint-order:stroke;stroke:#202535;stroke-width:3;stroke-linejoin:round" x="${C[0]-xL*s}" y="${C[1]-18}" text-anchor="middle" fill="#fff" font-size="11">${mL}</text>
+ ${prop('parcel',C[0]+xR*s-16,80,32,34)}<text style="paint-order:stroke;stroke:#202535;stroke-width:3;stroke-linejoin:round" x="${C[0]+xR*s}" y="${C[1]-18}" text-anchor="middle" fill="#fff" font-size="11">${mR}</text></g>${ME.wheel(170,120,6,0,true)}
+ ${arrow(C[0],C[1]+80,C[0],C[1]+8,'var(--green)',3,'R',6,30)}`;
+ $('ssF').innerHTML=`ΣM<sub>pangsi</sub> = (${mL}×9.81)(1.5) − (<span class="in">${mR}</span>×9.81)(<span class="in">${fx(xR,2)}</span>) = <span class="out">${fx(M,1)} N·m</span><br>R = W<sub>L</sub> + W<sub>R</sub> = <span class="out">${fx(WL+WR,0)} N</span> (ΣFy = 0 ✓)`;
+ $('ssN').innerHTML=bal?`<b class="ok">${L('Seimbang! ΣM ≈ 0, papan rata.','Balanced! ΣM ≈ 0, the plank is level.')}</b>`:L(`ΣM ≠ 0, jadi papan berputar ${M>0?'lawan jam (kiri turun)':'ikut jam (kanan turun)'}. Untuk seimbang, budak ${mR} kg perlu berada ${fx(WL*xL/WR,2)} m dari pangsi.`,`ΣM ≠ 0, so the plank rotates ${M>0?'anticlockwise (left side down)':'clockwise (right side down)'}. To balance, the ${mR} kg child must sit ${fx(WL*xL/WR,2)} m from the pivot.`);}
+$('ssM').oninput=seesaw;$('ssX').oninput=seesaw;seesaw();
+
+/* P2 solvability */
+const SV=[[[['pin',0],['roll',1]],3,''],[[['pin',0],['pin',1]],4,''],[[['pin',0],['roll',0.5],['roll',1]],4,''],[[['roll',0],['pin',1]],3,L('(beban condong)','(inclined load)')]];
+const supSvg=(sups,incl)=>{let h=`<rect x="30" y="40" width="260" height="10" fill="var(--ink)"/>`;sups.forEach(([t,f])=>{const x=40+f*240;h+=t==='pin'?`<polygon points="${x},50 ${x-10},68 ${x+10},68" fill="var(--blue)"/>`:`<circle cx="${x}" cy="58" r="8" fill="var(--blue)"/>`;h+=`<line x1="${x-14}" y1="70" x2="${x+14}" y2="70" stroke="var(--ink)" stroke-width="2"/>`;});
+ h+=incl?arrow(190,4,160,38,'var(--red)',3):arrow(160,4,160,38,'var(--red)',3);return `<svg viewBox="0 0 320 80" role="img" aria-label="rasuk">${h}</svg>`;};
+$('sv').innerHTML=SV.map((s,i)=>`<div class="row" style="border-bottom:1px solid var(--line);padding:8px 0"><b>${i+1}.</b> ${s[0].map(x=>x[0]==='pin'?L('pin','pin'):L('penggelek','roller')).join(' + ')} ${s[2]}${supSvg(s[0],!!s[2])}<div class="chips"><button data-i="${i}" data-v="3">${L('Boleh tentu (3 anu)','Determinate (3 unknowns)')}</button><button data-i="${i}" data-v="4">${L('Tak tentu (4+ anu)','Indeterminate (4+ unknowns)')}</button></div><p class="fbq" style="margin:6px 0"></p></div>`).join('');
+$('sv').querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=SV[+b.dataset.i],n=s[0].reduce((a,x)=>a+(x[0]==='pin'?2:1),0),ok=(+b.dataset.v===3)===(n===3);const row=b.closest('.row');row.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));
+ row.querySelector('.fbq').innerHTML=`<b class="${ok?'ok':'no'}">${ok?L('Tepat! ','Correct! '):L('Belum tepat. ','Not quite. ')}</b>`+L(`Anu: ${s[0].map(x=>x[0]==='pin'?'pin = 2':'penggelek = 1').join(', ')}, jumlah ${n}. ${n===3?'Tiga persamaan cukup.':'Lebih daripada tiga anu, persamaan statik tidak cukup.'}`,`Unknowns: ${s[0].map(x=>x[0]==='pin'?'pin = 2':'roller = 1').join(', ')}, total ${n}. ${n===3?'Three equations are enough.':'More than three unknowns, the statics equations are not enough.'}`);});
+
+/* P3 crane */
+function crane(){const m=+$('crM').value,Wc=1000*g,Wl=m*g,B=(Wc*2+Wl*6)/1.5,Ax=-B,Ay=Wc+Wl,R=Math.hypot(Ax,Ay),th=deg(Math.atan2(Ay,Math.abs(Ax)));
+ $('crMV').textContent=m+' kg';
+ const s=34,A=[105,95],Bp=[105,150],G=[105+2*s,95-2*s*0.42],T=[105+6*s,95-6*s*0.42+10],k=60/150000;
+ $('crSvg').innerHTML=`<line x1="${A[0]}" y1="${A[1]}" x2="${T[0]}" y2="${T[1]}" stroke="var(--ink)" stroke-width="4"/><line x1="${Bp[0]}" y1="${Bp[1]}" x2="${T[0]}" y2="${T[1]}" stroke="var(--ink)" stroke-width="3"/><line x1="${A[0]}" y1="${A[1]}" x2="${Bp[0]}" y2="${Bp[1]}" stroke="var(--ink)" stroke-width="3"/>
+ <circle cx="${A[0]}" cy="${A[1]}" r="5" fill="var(--ink)"/><circle cx="${Bp[0]}" cy="${Bp[1]}" r="5" fill="var(--ink)"/><text x="${A[0]+8}" y="${A[1]+16}" fill="var(--ink)">A</text><text x="${Bp[0]+8}" y="${Bp[1]+16}" fill="var(--ink)">B</text>
+ ${arrow(A[0],A[1],A[0],A[1]-(10+Ay*k*3),'var(--green)',4,'Ay',6,6)}${arrow(A[0],A[1],A[0]-(10+B*k),A[1],'var(--green)',4,'Ax',-26,-6)}${arrow(Bp[0]-(10+B*k),Bp[1],Bp[0],Bp[1],'var(--green)',4,'B',-44,-6)}
+ ${arrow(G[0],G[1],G[0],G[1]+34,'var(--red)',4,'9.81 kN',6,0)}${m>0?arrow(T[0],T[1],T[0],T[1]+20+Wl*k*3,'var(--red)',4,kN(Wl),-60,12):''}
+ <text x="20" y="235" fill="var(--blue)" font-size="12">AB = 1.5 m · AG = 2 m · ${Ls('peti','crate')} 6 m</text>`;
+ $('crF').innerHTML=`ΣM<sub>A</sub> = 0: B(1.5) − (9.81)(2) − (<span class="in">${fx(Wl/1000,2)}</span>)(6) = 0 → B = <span class="out">${kN(B)}</span><br>ΣFx = 0: Ax = <span class="out">${kN(Ax)}</span><br>ΣFy = 0: Ay = <span class="out">${kN(Ay)}</span><br>A = <span class="out">${kN(R)}</span> ${L('pada','at')} <span class="out">${fx(th,1)}°</span>`;}
+$('crM').oninput=crane;crane();
+
+/* P4 beam */
+function beam(){const P=+$('bmP').value,a=+$('bmA').value,By=(P*a+6*11+6*13)/9,A=P+12-By,s=21,x0=30,y=95,X=v=>x0+v*s;
+ $('bmPV').textContent=P+' kN';$('bmAV').textContent=fx(a,1)+' m';
+ let h=`${ME.beam(X(0),y,13*s)}<circle cx="${X(0)}" cy="${y+20}" r="7" fill="var(--blue)"/><polygon points="${X(9)},${y+12} ${X(9)-9},${y+30} ${X(9)+9},${y+30}" fill="var(--blue)"/>`;
+ if(P>0)h+=arrow(X(a),y-20-P*1.5,X(a),y-2,'var(--red)',4,`P=${P}`,-14,-26-P*1.5);
+ h+=arrow(X(11),y-38,X(11),y-2,'var(--red)',4,'6',-4,-40)+arrow(X(13),y-38,X(13),y-2,'var(--red)',4,'6',-4,-40);
+ h+=A>=0?arrow(X(0),y+70,X(0),y+30,'var(--green)',4,`A=${fx(A,2)}`,4,32):arrow(X(0),y+30,X(0),y+70,'var(--red)',4,`A=${fx(A,2)}`,4,6);
+ h+=arrow(X(9),y+80,X(9),y+34,'var(--green)',4,`By=${fx(By,2)}`,6,40);
+ h+=`<text x="${X(0)-6}" y="${y-6}" fill="var(--ink)">A</text><text x="${X(9)+10}" y="${y-6}" fill="var(--ink)">B</text>`;
+ [0,3,9,11,13].forEach(v=>h+=`<text x="${X(v)-6}" y="200" fill="var(--blue)" font-size="11">${v}</text>`);
+ $('bmSvg').innerHTML=h;
+ $('bmF').innerHTML=`ΣM<sub>A</sub> = 0: −(<span class="in">${P}</span>)(<span class="in">${fx(a,1)}</span>) + By(9) − (6)(11) − (6)(13) = 0 → By = <span class="out">${fx(By,2)} kN</span><br>ΣFy = 0: A = ${P} + 6 + 6 − ${fx(By,2)} = <span class="out">${fx(A,2)} kN</span>`;
+ $('bmN').innerHTML=A<-0.001?`<b class="no">${L('A negatif! Penggelek tidak boleh menarik rasuk ke bawah, jadi rasuk akan terangkat di A. Struktur ini perlu pin atau penambat di A.','A is negative! A roller cannot pull the beam down, so the beam would lift off at A. This structure needs a pin or tie-down at A.')}</b>`:(P===15&&a===3?`<b class="ok">${L('Sama seperti slaid: By = 21.0 kN, A = 6.00 kN.','Same as the slide: By = 21.0 kN, A = 6.00 kN.')}</b>`:'');}
+$('bmP').oninput=beam;$('bmA').oninput=beam;beam();
+
+/* ===== templates (5 marks each) ===== */
+const tolN=a=>Math.max(0.01*Math.abs(a),0.02);
+const TPL=[
+{p:4,n:L('Rasuk satu beban','Beam with one load'),f(){const Lb=pick([4,5,6,8,10]),a=pick([1,1.5,2,2.5,3]),P=pick([10,12,15,20,24]),B=P*a/Lb,A=P-B;
+ return{q:L(`Rasuk ${Lb} m disokong oleh pin di A dan penggelek di B. Beban ${P} kN bertindak ${a} m dari A. Cari tindak balas di B dan A.`,`A ${Lb} m beam is supported by a pin at A and a roller at B. A ${P} kN load acts ${a} m from A. Find the reactions at B and A.`),
+ steps:[{lab:'B',u:'kN',ans:B,marks:2,mis:[[P*(Lb-a)/Lb,L('Itu tindak balas A. Ambil momen di A untuk mencari B: B·L = P·a.','That is the reaction at A. Take moments about A to find B: B·L = P·a.')],[P/2,L('Beban tidak di tengah, jadi tindak balas tidak sama.','The load is not at the middle, so the reactions are not equal.')]]},{lab:'A<sub>y</sub>',ans:A*1000,marks:2,mis:[[B*1000,L('Itu B. A = P − B.','That is B. A = P − B.')]]}],unit:{dim:'N',marks:1},
+ hint:L('ΣM<sub>A</sub> = 0: B·L − P·a = 0. Kemudian ΣFy = 0.','ΣM<sub>A</sub> = 0: B·L − P·a = 0. Then ΣFy = 0.'),
+ sol:[`ΣM<sub>A</sub> = 0: B(${Lb}) − ${P}(${a}) = 0 → B = ${fx(B,2)} kN`,`ΣFy = 0: A<sub>y</sub> = ${P} − ${fx(B,2)} = <span class="out">${fx(A,2)} kN</span>`]};}},
+{p:4,n:L('Rasuk dua beban','Beam with two loads'),f(){const Lb=pick([6,8,10,12]),a1=pick([1,2,3]),a2=a1+pick([2,3,4]),P1=pick([8,10,15,20]),P2=pick([5,6,12,18]),B=(P1*a1+P2*a2)/Lb,A=P1+P2-B;
+ return{q:L(`Rasuk ${Lb} m: pin di A, penggelek di B. Beban ${P1} kN pada ${a1} m dan ${P2} kN pada ${a2} m dari A. Cari B dan A<sub>y</sub>.`,`A ${Lb} m beam: pin at A, roller at B. Loads of ${P1} kN at ${a1} m and ${P2} kN at ${a2} m from A. Find B and A<sub>y</sub>.`),
+ steps:[{lab:'B',u:'kN',ans:B,marks:2,mis:[[(P1*(Lb-a1)+P2*(Lb-a2))/Lb,L('Itu A. Ambil momen di A untuk B.','That is A. Take moments about A for B.')],[(P1+P2)/2,L('Beban tidak simetri.','The loads are not symmetric.')]]},{lab:'A<sub>y</sub>',ans:A*1000,marks:2,mis:[[B*1000,L('Itu B.','That is B.')]]}],unit:{dim:'N',marks:1},
+ hint:L('ΣM<sub>A</sub> = 0: B·L = P₁a₁ + P₂a₂.','ΣM<sub>A</sub> = 0: B·L = P₁a₁ + P₂a₂.'),
+ sol:[`B(${Lb}) = ${P1}(${a1}) + ${P2}(${a2}) → B = ${fx(B,2)} kN`,`A<sub>y</sub> = ${P1} + ${P2} − ${fx(B,2)} = <span class="out">${fx(A,2)} kN</span>`]};}},
+{p:4,n:L('Rasuk berjuntai','Overhanging beam'),f(){const Lb=pick([6,8,9]),P=pick([10,12,15,20]),a=pick([2,3]),Q=pick([4,5,6]),c=Lb+pick([1.5,2,3]),By=(P*a+Q*c)/Lb,A=P+Q-By;
+ return{q:L(`Rasuk disokong oleh penggelek di A dan pin di B (${Lb} m dari A). Beban ${P} kN pada ${a} m dan ${Q} kN pada hujung juntaian, ${c} m dari A. Cari By dan A.`,`A beam is supported by a roller at A and a pin at B (${Lb} m from A). A ${P} kN load acts at ${a} m and ${Q} kN at the overhang end, ${c} m from A. Find By and A.`),
+ steps:[{lab:'B<sub>y</sub>',u:'kN',ans:By,marks:2,mis:[[(P*a-Q*c)/Lb,L('Beban di juntaian juga memutar ikut jam di sekitar A. Tambah momennya.','The overhang load also turns clockwise about A. Add its moment.')]]},{lab:'A',ans:A*1000,marks:2,mis:[[(P+Q)*1000,L('Itu jumlah beban. A = ΣP − By.','That is the total load. A = ΣP − By.')]]}],unit:{dim:'N',marks:1},
+ hint:L('ΣM<sub>A</sub> = 0, jarak diukur dari A. Kemudian ΣFy = 0.','ΣM<sub>A</sub> = 0, distances measured from A. Then ΣFy = 0.'),
+ sol:[`ΣM<sub>A</sub> = 0: −${P}(${a}) + By(${Lb}) − ${Q}(${c}) = 0 → By = ${fx(By,2)} kN`,`ΣFy = 0: A = ${P} + ${Q} − ${fx(By,2)} = <span class="out">${fx(A,2)} kN</span>`]};}},
+{p:3,n:L('Kren dinding','Wall crane'),f(){const mc=pick([500,800,1000,1200]),xg=pick([1.5,2,2.5]),ml=pick([1500,2000,2400,3000]),xl=pick([4,5,6]),h=pick([1.2,1.5,2]),Wc=mc*g/1000,Wl=ml*g/1000,B=(Wc*xg+Wl*xl)/h,Ay=Wc+Wl;
+ return{q:L(`Kren dinding berjisim ${mc} kg (pusat graviti ${xg} m dari A) mengangkat beban ${ml} kg pada ${xl} m dari A. Pin di A, penggoyang di B, ${h} m di bawah A (tindak balas B mendatar ke kanan). Cari B, Ax dan Ay.`,`A wall crane of mass ${mc} kg (centre of gravity ${xg} m from A) lifts a ${ml} kg load ${xl} m from A. Pin at A, rocker at B, ${h} m below A (reaction B horizontal, to the right). Find B, Ax and Ay.`),
+ steps:[{lab:'B',u:'kN',ans:B,marks:2,mis:[[(mc*xg+ml*xl)/h,L('Tukar jisim kepada berat (× 9.81) dalam kN.','Convert mass to weight (× 9.81) in kN.')],[(Wc*xg+Wl*xl)*h,L('B = ΣM / h, bukan ΣM × h.','B = ΣM / h, not ΣM × h.')]]},{lab:'A<sub>x</sub>',u:'kN',ans:-B,marks:1},{lab:'A<sub>y</sub>',ans:Ay*1000,marks:1,mis:[[(mc+ml)*1000,L('Guna berat, bukan jisim.','Use weight, not mass.')]]}],unit:{dim:'N',marks:1},
+ hint:L('ΣM<sub>A</sub> = 0 menghapuskan Ax dan Ay: B·h = W<sub>c</sub>x<sub>G</sub> + W<sub>L</sub>x<sub>L</sub>.','ΣM<sub>A</sub> = 0 removes Ax and Ay: B·h = W<sub>c</sub>x<sub>G</sub> + W<sub>L</sub>x<sub>L</sub>.'),
+ sol:[`W<sub>c</sub> = ${fx(Wc,2)} kN, W<sub>L</sub> = ${fx(Wl,2)} kN`,`B(${h}) = ${fx(Wc,2)}(${xg}) + ${fx(Wl,2)}(${xl}) → B = ${fx(B,2)} kN`,`Ax = −B = ${fx(-B,2)} kN`,`Ay = ${fx(Wc,2)} + ${fx(Wl,2)} = <span class="out">${fx(Ay,2)} kN</span>`]};}},
+{p:3,n:L('Paduan tindak balas pin','Resultant pin reaction'),f(){const Ax=pick([40,60,85,107.1,120]),Ay=pick([20,33.3,45,70]),R=Math.hypot(Ax,Ay),t=deg(Math.atan(Ay/Ax));
+ return{q:L(`Komponen tindak balas pin A ialah Ax = ${Ax} kN (ke kiri) dan Ay = ${Ay} kN (ke atas). Cari magnitud tindak balas A dan sudutnya dari ufuk.`,`The components of the pin reaction at A are Ax = ${Ax} kN (left) and Ay = ${Ay} kN (up). Find the magnitude of reaction A and its angle from the horizontal.`),
+ steps:[{lab:'A',u:'kN',ans:R,marks:2,mis:[[Ax+Ay,L('Guna Pythagoras: A = √(Ax² + Ay²).','Use Pythagoras: A = √(Ax² + Ay²).')]]},{lab:'θ',ans:t,marks:2,tol:0.5,mis:[[90-t,L('tan θ = Ay / Ax dari ufuk.','tan θ = Ay / Ax from the horizontal.')]]}],unit:{dim:'deg',marks:1},
+ hint:L('A = √(Ax² + Ay²), θ = tan⁻¹(Ay / Ax).','A = √(Ax² + Ay²), θ = tan⁻¹(Ay / Ax).'),
+ sol:[`A = √(${Ax}² + ${Ay}²) = <span class="out">${fx(R,1)} kN</span>`,`θ = tan⁻¹(${Ay} / ${Ax}) = <span class="out">${fx(t,1)}°</span>`]};}},
+{p:4,n:L('Beban condong pada rasuk','Inclined load on a beam'),f(){const Lb=pick([4,5,6,8]),a=pick([1.5,2,2.5,3]),P=pick([10,12,16,20]),th=pick([30,45,60]),Px=P*Math.cos(rad(th)),Py=P*Math.sin(rad(th)),B=Py*a/Lb,Ay=Py-B,Ax=Px;
+ return{q:L(`Rasuk ${Lb} m: pin di A, penggelek di B. Beban ${P} kN pada ${a} m dari A menghala ke bawah dan ke kiri, ${th}° dari ufuk. Cari Ax, B dan Ay.`,`A ${Lb} m beam: pin at A, roller at B. A ${P} kN load ${a} m from A points down and to the left at ${th}° to the horizontal. Find Ax, B and Ay.`),
+ steps:[{lab:'A<sub>x</sub>',u:'kN',ans:Ax,marks:1,mis:[[-Ax,L('Beban menolak ke kiri, jadi pin menolak ke kanan: Ax positif.','The load pushes left, so the pin pushes right: Ax is positive.')],[Py,L('Komponen mendatar = P kos θ.','The horizontal component = P cos θ.')]]},{lab:'B',u:'kN',ans:B,marks:2,mis:[[P*a/Lb,L('Hanya komponen menegak P sin θ memberi momen di A.','Only the vertical component P sin θ gives a moment about A.')]]},{lab:'A<sub>y</sub>',ans:Ay*1000,marks:1}],unit:{dim:'N',marks:1},
+ hint:L('Leraikan P: Px = P kos θ, Py = P sin θ. Penggelek hanya menolak menegak, jadi pin memikul semua daya mendatar.','Resolve P: Px = P cos θ, Py = P sin θ. The roller only pushes vertically, so the pin takes all the horizontal force.'),
+ sol:[`Px = ${P} cos ${th}° = ${fx(Px,2)} kN, Py = ${P} sin ${th}° = ${fx(Py,2)} kN`,`ΣFx = 0: Ax = ${fx(Ax,2)} kN`,`ΣM<sub>A</sub> = 0: B(${Lb}) = ${fx(Py,2)}(${a}) → B = ${fx(B,2)} kN`,`ΣFy = 0: Ay = ${fx(Py,2)} − ${fx(B,2)} = <span class="out">${fx(Ay,2)} kN</span>`]};}},
+{p:1,n:L('Kereta sorong','Wheelbarrow'),f(){const m=pick([60,75,90,110]),a=pick([0.3,0.4,0.5,0.6]),Lh=pick([1.2,1.4,1.5]),W=m*g,F=W*a/Lh,N=W-F;
+ return{q:L(`Kereta sorong dan pasir berjisim ${m} kg dengan pusat graviti ${a} m dari gandar roda. Pemegang berada ${Lh} m dari gandar. Cari daya angkat menegak F di pemegang dan tindak balas roda N.`,`A wheelbarrow and sand have a mass of ${m} kg with the centre of gravity ${a} m from the wheel axle. The handles are ${Lh} m from the axle. Find the vertical lifting force F at the handles and the wheel reaction N.`),
+ steps:[{lab:'F',u:'N',ans:F,marks:2,mis:[[W*Lh/a,L('Terbalik. ΣM<sub>roda</sub> = 0: F·L = W·a.','Upside down. ΣM<sub>wheel</sub> = 0: F·L = W·a.')],[m*a/Lh,L('Guna berat (N), bukan jisim.','Use the weight (N), not the mass.')]]},{lab:'N',ans:N,marks:2,mis:[[W,L('Pemegang memikul sebahagian berat. N = W − F.','The handles carry part of the weight. N = W − F.')],[W+F,L('F ke atas, jadi N = W − F.','F acts upward, so N = W − F.')]]}],unit:{dim:'N',marks:1},
+ hint:L('Ambil momen di roda: F·L − W·a = 0. Kemudian ΣFy = 0.','Take moments about the wheel: F·L − W·a = 0. Then ΣFy = 0.'),
+ sol:[`W = ${m}(9.81) = ${fx(W,1)} N`,`F = ${fx(W,1)}(${a}) / ${Lh} = ${fx(F,1)} N`,`N = ${fx(W,1)} − ${fx(F,1)} = <span class="out">${fx(N,1)} N</span>`]};}}
+];
+
+/* ===== missions ===== */
+let M1={};
+function m1Calc(x){const Wp=M1.mp*g,Ww=M1.mw*g,B=(3*Wp+x*Ww)/4,A=Wp+Ww-B;return{A,B,Wp,Ww};}
+function m1Draw(){const x=+$('m1X').value,{A,B}=m1Calc(x),tip=A<0,s=45,x0=30,y=110,X=v=>x0+v*s;$('m1XV').textContent=fx(x,2)+' m';
+ const ang=tip?10:0;
+ $('m1Svg').innerHTML=`<rect x="${X(0)-12}" y="${y+10}" width="24" height="50" fill="#8a96a3"/><rect x="${X(4)-12}" y="${y+10}" width="24" height="50" fill="#8a96a3"/><line x1="0" y1="${y+60}" x2="340" y2="${y+60}" stroke="var(--ink)" stroke-width="3"/>
+ <g transform="rotate(${ang} ${X(4)} ${y+10})">${timber(X(0),y,6*s,10)}${ME.use("worker",X(x),y)}</g>
+ <text x="${X(0)-4}" y="${y+78}" fill="var(--ink)">A</text><text x="${X(4)-4}" y="${y+78}" fill="var(--ink)">B</text>
+ ${!tip?arrow(X(0),y+46,X(0),y+14,'var(--green)',3,'A',8,10):''}`;
+ $('m1F').innerHTML=`B = (3W<sub>p</sub> + xW<sub>w</sub>) / 4 = <span class="out">${fx(B,0)} N</span><br>A = W<sub>p</sub> + W<sub>w</sub> − B = <span class="out">${fx(A,0)} N</span>`;
+ $('m1N').innerHTML=tip?`<b class="no">${L('Papan terjungkit! A tidak boleh negatif kerana papan hanya diletakkan di atas penyokong.','The plank tips! A cannot be negative because the plank only rests on the support.')}</b>`:A<60?`<b style="color:#b38600">${L('Hampir terjungkit. A hampir sifar.','About to tip. A is almost zero.')}</b>`:L('Selamat: A masih positif.','Safe: A is still positive.');}
+function newM1(){const mp=pick([20,25,30]),mw=pick([70,80,90]),x0=pick([1.5,2,2.5,3]);M1={mp,mw};const Wp=mp*g,Ww=mw*g,B=(3*Wp+x0*Ww)/4,A=Wp+Ww-B,xmax=4+Wp/Ww;
+ SQ($('m1Q'),{q:L(`Papan ${mp} kg (pusat graviti di tengah, 3 m dari A). Pekerja ${mw} kg berdiri ${x0} m dari A. Cari (a) tindak balas di B dan A. (b) Sejauh mana dari A pekerja boleh berdiri sebelum papan terjungkit (A = 0)?`,`A ${mp} kg plank (centre of gravity at the middle, 3 m from A). A ${mw} kg worker stands ${x0} m from A. Find (a) the reactions at B and A. (b) How far from A can the worker stand before the plank tips (A = 0)?`),
+  steps:[{lab:'B',u:'N',ans:B,marks:1},{lab:'A',u:'N',ans:A,marks:1,mis:[[B,L('Itu B. A = W<sub>p</sub> + W<sub>w</sub> − B.','That is B. A = W<sub>p</sub> + W<sub>w</sub> − B.')]]},{lab:L('(b) x maksimum','(b) Maximum x'),ans:xmax,marks:2,mis:[[6,L('Hujung papan bukan had selamat. Tetapkan A = 0 dan ambil momen di B.','The plank end is not the safe limit. Set A = 0 and take moments about B.')],[4-Wp/Ww,L('Pekerja di sebelah kanan B: W<sub>w</sub>(x − 4) = W<sub>p</sub>(1).','The worker is to the right of B: W<sub>w</sub>(x − 4) = W<sub>p</sub>(1).')]]}],unit:{dim:'m',marks:1},
+  hint:L('Apabila hampir terjungkit, A = 0. Ambil momen di B: W<sub>w</sub>(x − 4) = W<sub>p</sub>(4 − 3).','At the point of tipping, A = 0. Take moments about B: W<sub>w</sub>(x − 4) = W<sub>p</sub>(4 − 3).'),
+  sol:[`W<sub>p</sub> = ${fx(Wp,1)} N, W<sub>w</sub> = ${fx(Ww,1)} N`,`ΣM<sub>A</sub> = 0: B(4) = ${fx(Wp,1)}(3) + ${fx(Ww,1)}(${x0}) → B = ${fx(B,1)} N`,`A = ${fx(Wp+Ww,1)} − ${fx(B,1)} = ${fx(A,1)} N`,`A = 0: ${fx(Ww,1)}(x − 4) = ${fx(Wp,1)}(1) → <span class="out">x = ${fx(xmax,2)} m</span>`]},'practice');
+ $('m1X').value=x0;m1Draw();}
+$('m1X').oninput=m1Draw;
+let M2={};
+function m2Calc(x){const B=(M2.F2*x+M2.F1*(x+4))/20;return{B,A:M2.F1+M2.F2-B};}
+function m2Draw(){const x=+$('m2X').value,{A,B}=m2Calc(x),s=14,x0=30,y=110,X=v=>x0+v*s,hot=A>M2.R;$('m2XV').textContent=fx(x,2)+' m';
+ $('m2Svg').innerHTML=`<path d="M0 137Q45 130 90 137T180 137T270 137T360 137V145H0Z" fill="#81bfdd"/><path d="M0 102H30V143H0M340 102H310V143H340" fill="url(#meroad)"/><path d="M30 110V56Q170 -24 310 56V110M30 56Q170 -24 310 56" stroke="#4e7286" stroke-width="5" fill="none"/>${Array.from({length:9},(_,j)=>`<path d="M${58+28*j} ${56-160*(j+1)/10*(1-(j+1)/10)}V110" stroke="#6f8898" stroke-width="2"/>`).join('')}${ME.beam(X(0),y,20*s)}<polygon points="${X(0)},${y+12} ${X(0)-9},${y+30} ${X(0)+9},${y+30}" fill="var(--blue)"/><circle cx="${X(20)}" cy="${y+20}" r="8" fill="var(--blue)"/>
+ ${ME.truck(X(x),y-8,56,x*s)}
+ <text x="${X(0)-4}" y="${y+48}" fill="${hot?'var(--red)':'var(--green)'}" font-weight="600">A ${fx(A,0)} kN</text><text x="${X(20)-50}" y="${y+48}" fill="var(--green)" font-weight="600">B ${fx(B,0)} kN</text>`;
+ $('m2F').innerHTML=`B = [${M2.F2}(<span class="in">${fx(x,2)}</span>) + ${M2.F1}(${fx(x+4,2)})] / 20 = <span class="out">${fx(B,1)} kN</span><br>A = ${M2.F1+M2.F2} − B = <span class="out">${fx(A,1)} kN</span> (${L('kadaran','rating')} ${M2.R} kN)`;
+ $('m2M').style.width=Math.min(100,A/M2.R*100)+'%';$('m2M').classList.toggle('hot',hot);}
+function newM2(){const [F1,F2]=pick([[50,130],[60,140],[40,120],[45,125]]),R=pick([170,180,190,200]),x0=pick([4,6,8,10]);M2={F1,F2,R,pick:null};const B=(F2*x0+F1*(x0+4))/20,A=F1+F2-B;
+ $('m2Cap').innerHTML=L(`Keputusan: galas A berkadar ${R} kN. Adakah ia selamat untuk semua kedudukan lori?`,`Decision: bearing A is rated ${R} kN. Is it safe for every lorry position?`);$('m2R').innerHTML='';
+ $('m2D').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{M2.pick=+b.dataset.v;$('m2D').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));};});
+ SQ($('m2Q'),{q:L(`Gandar hadapan lori ${F1} kN, gandar belakang ${F2} kN, jarak gandar 4 m. Gandar belakang berada ${x0} m dari A (gandar hadapan di ${x0+4} m). Cari tindak balas B dan A.`,`The lorry's front axle is ${F1} kN, rear axle ${F2} kN, wheelbase 4 m. The rear axle is ${x0} m from A (front axle at ${x0+4} m). Find reactions B and A.`),
+  steps:[{lab:'B',u:'kN',ans:B,marks:2,mis:[[(F1+F2)/2,L('Lori tidak di tengah jambatan.','The lorry is not at mid-span.')]]},{lab:'A',ans:A*1000,marks:2,mis:[[B*1000,L('Itu B.','That is B.')]]}],unit:{dim:'N',marks:1},
+  hint:L('ΣM<sub>A</sub> = 0: B(20) = F₂x + F₁(x + 4).','ΣM<sub>A</sub> = 0: B(20) = F₂x + F₁(x + 4).'),sol:[`B(20) = ${F2}(${x0}) + ${F1}(${x0+4}) → B = ${fx(B,2)} kN`,`A = ${F1+F2} − ${fx(B,2)} = <span class="out">${fx(A,2)} kN</span>`]},'practice');
+ $('m2X').value=x0;m2Draw();}
+$('m2X').oninput=m2Draw;$('m2New').onclick=newM2;
+$('m2Go').onclick=()=>{if(M2.pick===null){$('m2R').innerHTML=`<div class="box">${L('Pilih keputusan dahulu.','Choose a decision first.')}</div>`;return;}const Amax=m2Calc(0).A,safe=Amax<=M2.R,ok=(M2.pick===1)===safe;
+ $('m2X').value=0;m2Draw();
+ $('m2R').innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?L('Keputusan tepat.','Correct decision.'):L('Keputusan salah.','Wrong decision.')}</b> ${L(`A paling besar apabila gandar belakang tepat di atas A (x = 0): A<sub>max</sub> = ${M2.F2} + ${M2.F1}(16/20) = ${fx(Amax,1)} kN. ${safe?'Ini dalam kadaran, jadi galas selamat.':'Ini melebihi kadaran, jadi galas perlu dinaik taraf atau lori dihadkan.'}`,`A is largest when the rear axle is right above A (x = 0): A<sub>max</sub> = ${M2.F2} + ${M2.F1}(16/20) = ${fx(Amax,1)} kN. ${safe?'This is within the rating, so the bearing is safe.':'This exceeds the rating, so the bearing must be upgraded or the lorry restricted.'}`)}</div>`;};
+let M3={};
+function m3Draw(a){const W=M3.m*g,F=W*a/1.4,s=150,W0=[60,120],X=v=>W0[0]+v*s,hot=F>250;
+ $('m3Svg').innerHTML=`<line x1="0" y1="${W0[1]+22}" x2="340" y2="${W0[1]+22}" stroke="var(--ink)" stroke-width="3"/>${ME.wheel(60,120,22)}<path d="M60 120L95 93H180L202 142H216" fill="none" stroke="#526575" stroke-width="5"/>
+ <polygon points="${X(0.05)},${W0[1]-50} ${X(0.95)},${W0[1]-50} ${X(0.8)},${W0[1]-10} ${X(0.15)},${W0[1]-10}" fill="url(#mechrome)" stroke="#2f495d" stroke-width="2"/><line x1="${X(0.8)}" y1="${W0[1]-30}" x2="${X(1.4)}" y2="${W0[1]-60}" stroke="var(--ink)" stroke-width="5"/>
+ <g transform="translate(${X(a)} 70)"><path d="M-33 0Q-19 -6 -12 -13Q-4 -20 6 -16L31 0Z" fill="#ae7839"/><path d="M-33 0L-12 -13L3 -16L-8 0Z" fill="#e6b968"/>${Array.from({length:26},(_,i)=>`<circle cx="${(i*13%36)-18}" cy="${-2-i*7%7.9}" r=".95" fill="#805529"/>`).join('')}</g>
+ ${arrow(X(a),W0[1]-40,X(a),W0[1]+6,'var(--red)',4,'W',6,0)}${arrow(X(1.4),W0[1]-10,X(1.4),W0[1]-58,hot?'var(--red)':'var(--green)',4,'F '+fx(F,0)+' N',-90,-6)}
+ <text x="${X(a)-10}" y="${W0[1]+40}" fill="var(--blue)" font-size="12">a = ${a} m</text>`;}
+function newM3(){const m=pick([70,85,100,120]),a0=pick([0.4,0.5]);M3={m,pick:null};const W=m*g,F=W*a0/1.4;$('m3R').innerHTML='';
+ const opts=[0.25,0.45,0.65];$('m3D').innerHTML=opts.map(v=>`<button data-v="${v}" aria-pressed="false">a = ${v} m</button>`).join('');
+ $('m3D').querySelectorAll('button').forEach(b=>b.onclick=()=>{M3.pick=+b.dataset.v;$('m3D').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));m3Draw(M3.pick);});
+ SQ($('m3Q'),{q:L(`Kereta sorong dan pasir berjisim ${m} kg, pusat graviti ${a0} m dari roda. Pemegang 1.4 m dari roda. Cari daya angkat F dan tindak balas roda N.`,`The wheelbarrow and sand have a mass of ${m} kg, centre of gravity ${a0} m from the wheel. Handles 1.4 m from the wheel. Find the lifting force F and the wheel reaction N.`),
+  steps:[{lab:'F',u:'N',ans:F,marks:2,mis:[[W*1.4/a0,L('Terbalik. F·1.4 = W·a.','Upside down. F·1.4 = W·a.')]]},{lab:'N',ans:W-F,marks:2,mis:[[W,L('N = W − F.','N = W − F.')]]}],unit:{dim:'N',marks:1},
+  hint:L('Ambil momen di roda.','Take moments about the wheel.'),sol:[`W = ${fx(W,1)} N`,`F = ${fx(W,1)}(${a0}) / 1.4 = ${fx(F,1)} N`,`N = ${fx(W,1)} − ${fx(F,1)} = <span class="out">${fx(W-F,1)} N</span>`]},'practice');m3Draw(a0);}
+$('m3New').onclick=newM3;
+$('m3Go').onclick=()=>{if(!M3.pick){$('m3R').innerHTML=`<div class="box">${L('Pilih kedudukan dahulu.','Choose a position first.')}</div>`;return;}const W=M3.m*g,F=W*M3.pick/1.4,ok=F<=250;m3Draw(M3.pick);
+ $('m3R').innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?L('Selamat diangkat.','Safe to lift.'):L('Terlalu berat!','Too heavy!')}</b> F = ${fx(W,0)}(${M3.pick}) / 1.4 = ${fx(F,0)} N. ${L('Muatan yang lebih dekat dengan roda memindahkan berat ke roda, jadi tangan memikul kurang. Inilah sebab kereta sorong direka dengan bekas di atas roda.','A load closer to the wheel shifts weight onto the wheel, so your hands carry less. That is why a wheelbarrow\'s tray sits over the wheel.')}</div>`;};
+newM1();newM2();newM3();
+
+/* ===== concept practice ===== */
+const Wl0=2400*g/1000,B0=(9.81*2+Wl0*6)/1.5,Ay0=9.81+Wl0;
+const CP=[
+{mc:1,q:L('Jasad tegar dalam 2D berada dalam keseimbangan apabila:','A rigid body in 2D is in equilibrium when:'),o:[['ΣFx = 0, ΣFy = 0 '+L('dan','and')+' ΣM = 0',1,L('Betul. Tiada translasi dan tiada putaran.','Right. No translation and no rotation.')],['ΣFx = 0 '+L('dan','and')+' ΣFy = 0 '+L('sahaja','only'),0,L('Tanpa ΣM = 0, jasad masih boleh berputar, seperti jongkang-jongket.','Without ΣM = 0, the body can still rotate, like a seesaw.')],['ΣM = 0 '+L('sahaja','only'),0,L('Jasad masih boleh bergerak lurus.','The body can still translate.')],['ΣF = ma',0,L('Itu untuk jasad yang memecut.','That is for an accelerating body.')]]},
+{mc:1,q:L('Berapa anu yang dihasilkan oleh penyokong penggelek?','How many unknowns does a roller support produce?'),o:[['1',1,L('Betul. Hanya satu daya serenjang dengan permukaan.','Right. Only one force perpendicular to the surface.')],['2',0,L('Itu pin.','That is a pin.')],['3',0,L('Penggelek membenarkan bergolek dan putaran.','A roller allows rolling and rotation.')],['0',0,L('Penggelek tetap menghalang gerakan menegak.','A roller still prevents vertical movement.')]]},
+{mc:1,q:L('Rasuk disokong oleh dua pin. Struktur ini:','A beam is supported by two pins. This structure is:'),o:[[L('tak tentu statik (4 anu)','statically indeterminate (4 unknowns)'),1,L('Betul. 2 + 2 = 4 anu, tetapi hanya 3 persamaan.','Right. 2 + 2 = 4 unknowns, but only 3 equations.')],[L('boleh tentu statik','statically determinate'),0,L('Kira anu: setiap pin ada 2.','Count the unknowns: each pin has 2.')],[L('tidak stabil','unstable'),0,L('Ia stabil, cuma terlalu banyak anu.','It is stable, just with too many unknowns.')],[L('mempunyai 2 anu','has 2 unknowns'),0,L('Setiap pin memberi 2 anu.','Each pin gives 2 unknowns.')]]},
+{mc:1,q:L('Dalam contoh kren, mengapa momen diambil di A dahulu?','In the crane example, why are moments taken about A first?'),o:[[L('Untuk menghapuskan Ax dan Ay dan mencari B terus','To eliminate Ax and Ay and find B directly'),1,L('Betul. Ax dan Ay melalui A, jadi momennya sifar.','Right. Ax and Ay pass through A, so their moments are zero.')],[L('Kerana A paling dekat dengan beban','Because A is closest to the load'),0,L('Jarak bukan sebabnya.','Distance is not the reason.')],[L('Kerana B tiada momen','Because B has no moment'),0,L('B ada momen di sekitar A: B(1.5).','B has a moment about A: B(1.5).')],[L('Kerana wajib','Because it is compulsory'),0,L('Mana-mana titik boleh, tetapi A paling mudah.','Any point works, but A is the easiest.')]]},
+{q:L('Contoh slaid: kren 1000 kg (G 2 m dari A), peti 2400 kg pada 6 m, AB = 1.5 m. Cari B, Ax dan Ay.','Slide example: a 1000 kg crane (G 2 m from A), a 2400 kg crate at 6 m, AB = 1.5 m. Find B, Ax and Ay.'),steps:[{lab:'B',u:'kN',ans:B0,marks:2,mis:[[(1000*2+2400*6)/1.5/1000,L('Tukar jisim kepada berat dahulu.','Convert mass to weight first.')]]},{lab:'A<sub>x</sub>',u:'kN',ans:-B0,marks:1},{lab:'A<sub>y</sub>',ans:Ay0*1000,marks:1,mis:[[3400,L('Guna berat, bukan jisim.','Use weight, not mass.')]]}],unit:{dim:'N',marks:1},sol:['ΣM<sub>A</sub> = 0: B(1.5) − (9.81)(2) − (23.5)(6) = 0 → B = 107.1 kN','ΣFx = 0: Ax = −107.1 kN','ΣFy = 0: Ay = 9.81 + 23.5 = <span class="out">33.3 kN</span>']},
+{q:L('Daripada jawapan kren, cari magnitud tindak balas A dan sudutnya dari ufuk.','From the crane results, find the magnitude of reaction A and its angle from the horizontal.'),steps:[{lab:'A',u:'kN',ans:Math.hypot(B0,Ay0),marks:2,mis:[[B0+Ay0,L('Guna Pythagoras.','Use Pythagoras.')]]},{lab:'θ',ans:deg(Math.atan(Ay0/B0)),marks:2,tol:0.5}],unit:{dim:'deg',marks:1},sol:['A = √(107.1² + 33.3²) = <span class="out">112.2 kN</span>','θ = tan⁻¹(33.3 / 107.1) = <span class="out">17.3°</span>']},
+{q:L('Contoh slaid: rasuk dengan penggelek A, pin B (9 m), P = 15 kN pada 3 m, 6 kN pada 11 m dan 13 m. Cari By dan A.','Slide example: a beam with roller A, pin B (9 m), P = 15 kN at 3 m, 6 kN at 11 m and 13 m. Find By and A.'),steps:[{lab:'B<sub>y</sub>',u:'kN',ans:21,marks:2,mis:[[(45-66-78)/-9*-1,L('Beban di sebelah kanan B juga memutar ikut jam di sekitar A.','The loads to the right of B also turn clockwise about A.')]]},{lab:'A',ans:6000,marks:2,mis:[[27000,L('A = 15 + 6 + 6 − 21.','A = 15 + 6 + 6 − 21.')]]}],unit:{dim:'N',marks:1},sol:['ΣM<sub>A</sub> = 0: −(15)(3) + By(9) − (6)(11) − (6)(13) = 0 → By = 21.0 kN','ΣM<sub>B</sub> = 0: −A(9) + (15)(6) − (6)(2) − (6)(4) = 0 → <span class="out">A = 6.00 kN</span>','ΣFy: 6 − 15 + 21 − 6 − 6 = 0 ✓']},
+{mc:1,q:L('Dalam contoh rasuk, mengapa Bx = 0?','In the beam example, why is Bx = 0?'),o:[[L('Tiada daya mendatar luaran pada rasuk','There are no horizontal external forces on the beam'),1,L('Betul. ΣFx = 0 memberi Bx = 0.','Right. ΣFx = 0 gives Bx = 0.')],[L('Pin tidak boleh menolak mendatar','A pin cannot push horizontally'),0,L('Pin boleh, tetapi di sini tiada keperluan.','A pin can, but here there is no need.')],[L('Kerana A ialah penggelek','Because A is a roller'),0,L('Penggelek A tiada komponen mendatar, tetapi Bx = 0 kerana ΣFx = 0.','Roller A has no horizontal component, but Bx = 0 because ΣFx = 0.')],[L('Kerana rasuk ringan','Because the beam is light'),0,L('Berat rasuk menegak, bukan mendatar.','The beam\'s weight is vertical, not horizontal.')]]},
+{q:L('Rasuk yang sama tetapi P = 30 kN pada 3 m. Cari By dan A. (Semak: adakah A masih positif?)','The same beam but P = 30 kN at 3 m. Find By and A. (Check: is A still positive?)'),steps:[{lab:'B<sub>y</sub>',u:'kN',ans:(90+144)/9,marks:2},{lab:'A',ans:(42-(90+144)/9)*1000,marks:2}],unit:{dim:'N',marks:1},sol:['By(9) = 30(3) + 6(11) + 6(13) → By = 26.0 kN','A = 30 + 12 − 26 = <span class="out">16.0 kN</span> (positif, selamat / positive, safe)']}
+];
+$('cp').innerHTML=CP.map((c,i)=>`<div class="q"><div class="num">${L('Soalan','Question')} ${i+1}</div><div id="cpq${i}"></div></div>`).join('');
+CP.forEach((c,i)=>{if(c.mc)MCW($('cpq'+i),c,(a,b)=>cpScore(a,b));else SQ($('cpq'+i),c,'practice',(a,b)=>cpScore(a,b));});
+
+/* ===== mock test banks ===== */
+const MCB=[
+[1,L('Jasad tegar dalam keseimbangan memenuhi:','A rigid body in equilibrium satisfies:'),['ΣFx = 0, ΣFy = 0, ΣM = 0','ΣF = ma','ΣFx = 0 '+L('sahaja','only'),'ΣM = Fd'],L('Tiada translasi dan tiada putaran.','No translation and no rotation.')],
+[1,L('Bilangan persamaan keseimbangan bebas dalam 2D ialah:','The number of independent equilibrium equations in 2D is:'),['3','2','4','6'],L('ΣFx, ΣFy dan ΣM.','ΣFx, ΣFy and ΣM.')],
+[2,L('Penyokong penggelek memberi:','A roller support gives:'),[L('satu tindak balas serenjang dengan permukaan','one reaction perpendicular to the surface'),L('dua tindak balas','two reactions'),L('satu momen','a moment'),L('tiada tindak balas','no reaction')],L('Penggelek hanya menghalang gerakan menegak.','A roller only prevents vertical movement.')],
+[2,L('Penyokong pin memberi:','A pin support gives:'),[L('dua komponen tindak balas, mendatar dan menegak','two reaction components, horizontal and vertical'),L('satu tindak balas menegak','one vertical reaction'),L('tiga tindak balas','three reactions'),L('momen sahaja','a moment only')],L('Pin menghalang semua gerakan lurus.','A pin prevents all linear movement.')],
+[2,L('Struktur dengan 4 anu tindak balas dan 3 persamaan ialah:','A structure with 4 unknown reactions and 3 equations is:'),[L('tak tentu statik','statically indeterminate'),L('boleh tentu statik','statically determinate'),L('dalam keseimbangan dinamik','in dynamic equilibrium'),L('tidak wujud','impossible')],L('Anu melebihi persamaan.','The unknowns exceed the equations.')],
+[2,L('Gabungan penyokong yang memberi struktur boleh tentu statik ialah:','The support combination that gives a statically determinate structure is:'),[L('satu pin dan satu penggelek','one pin and one roller'),L('dua pin','two pins'),L('dua pin dan satu penggelek','two pins and a roller'),L('tiga pin','three pins')],L('2 + 1 = 3 anu.','2 + 1 = 3 unknowns.')],
+[3,L('Langkah pertama algoritma penyelesaian ialah:','The first step of the solving algorithm is:'),[L('lukis gambar rajah jasad bebas','draw the free-body diagram'),L('kira momen','calculate moments'),L('teka jawapan','guess the answer'),L('tukar unit','convert units')],L('Asingkan dahulu: FBD.','Isolate first: the FBD.')],
+[3,L('Momen diambil di titik yang dilalui banyak anu kerana:','Moments are taken about a point where many unknowns pass because:'),[L('anu itu terhapus daripada persamaan','those unknowns drop out of the equation'),L('persamaan menjadi lebih panjang','the equation gets longer'),L('ia wajib','it is compulsory'),L('jaraknya terbesar','the distance is largest')],L('Daya melalui titik itu tiada momen.','Forces through that point have no moment.')],
+[3,L('Tindak balas negatif dalam jawapan bermaksud:','A negative reaction in the answer means:'),[L('arah sebenar berlawanan dengan arah yang diandaikan','the actual direction is opposite to the assumed one'),L('jawapan salah','the answer is wrong'),L('tiada tindak balas','there is no reaction'),L('struktur gagal','the structure fails')],L('Hanya arah andaian yang perlu diterbalikkan.','Only the assumed direction needs reversing.')],
+[4,L('Semakan jurutera selepas mencari tindak balas ialah:','The engineer\'s check after finding reactions is:'),[L('guna persamaan yang belum dipakai dan pastikan ia sifar','use the unused equation and make sure it is zero'),L('ulang pengiraan yang sama','repeat the same calculation'),L('tanya rakan','ask a friend'),L('tiada semakan','no check')],L('Contohnya ΣFy = 6 − 15 + 21 − 6 − 6 = 0.','For example ΣFy = 6 − 15 + 21 − 6 − 6 = 0.')],
+[4,L('Jika rasuk tiada beban mendatar, tindak balas mendatar pin ialah:','If a beam has no horizontal loads, the pin\'s horizontal reaction is:'),[L('sifar','zero'),L('sama dengan beban','equal to the load'),L('separuh beban','half the load'),L('tidak diketahui','unknown')],L('ΣFx = 0.','ΣFx = 0.')],
+[4,L('Penggelek tidak boleh menghasilkan tindak balas:','A roller cannot produce a reaction that:'),[L('menarik jasad ke arah permukaan (negatif)','pulls the body towards the surface (negative)'),L('menolak ke atas','pushes up'),L('serenjang dengan permukaan','is perpendicular to the surface'),L('sama dengan beban','equals the load')],L('Jika A dikira negatif, jasad akan terangkat.','If A comes out negative, the body lifts off.')],
+[1,L('Gambar rajah jasad bebas menggantikan penyokong dengan:','A free-body diagram replaces supports with:'),[L('daya tindak balas','reaction forces'),L('beban tambahan','extra loads'),L('momen sahaja','moments only'),L('tiada apa-apa','nothing')],L('Itulah langkah abstraksi.','That is the abstraction step.')],
+[3,L('Penggoyang (rocker) pada kren bertindak seperti:','The rocker on the crane acts like a:'),[L('penggelek','roller'),L('pin','pin'),L('sokongan tetap','fixed support'),L('kabel','cable')],L('Ia memberi satu tindak balas serenjang dengan permukaan.','It gives one reaction perpendicular to the surface.')],
+[1,L('Pada jongkang-jongket, ΣFy = 0 tetapi ΣM ≠ 0. Papan akan:','On a seesaw, ΣFy = 0 but ΣM ≠ 0. The plank will:'),[L('berputar','rotate'),L('kekal rata','stay level'),L('bergerak ke atas','move upward'),L('bergerak ke kanan','move to the right')],L('Momen bersih menyebabkan putaran.','A net moment causes rotation.')]];
+const DEF=[
+[1,L('Bilakah jasad tegar berada dalam keseimbangan?','When is a rigid body in equilibrium?'),[['daya','force','σf','fx'],['momen','moment','σm']],L('Apabila jumlah daya dan jumlah momen yang bertindak ke atasnya ialah sifar: ΣFx = 0, ΣFy = 0, ΣM = 0.','When the sum of forces and the sum of moments acting on it are zero: ΣFx = 0, ΣFy = 0, ΣM = 0.')],
+[2,L('Apakah struktur boleh tentu statik?','What is a statically determinate structure?'),[['tiga','3','sama','equal'],['persamaan','equation']],L('Struktur yang bilangan anu tindak balasnya sama dengan bilangan persamaan keseimbangan (3 dalam 2D).','A structure whose number of unknown reactions equals the number of equilibrium equations (3 in 2D).')],
+[2,L('Apakah struktur tak tentu statik?','What is a statically indeterminate structure?'),[['lebih','more','melebihi','exceed'],['persamaan','equation']],L('Struktur yang mempunyai lebih banyak anu daripada persamaan keseimbangan yang ada.','A structure with more unknowns than available equilibrium equations.')],
+[2,L('Huraikan tindak balas penyokong penggelek.','Describe the reaction of a roller support.'),[['satu','one','1'],['menegak','vertical','serenjang','perpendicular']],L('Penggelek memberi satu tindak balas serenjang dengan permukaan (menegak), dan membenarkan gerakan mendatar dan putaran.','A roller gives one reaction perpendicular to the surface (vertical), and allows horizontal movement and rotation.')],
+[2,L('Huraikan tindak balas penyokong pin.','Describe the reaction of a pin support.'),[['dua','two','2'],['mendatar','horizontal','menegak','vertical']],L('Pin memberi dua komponen tindak balas, mendatar dan menegak, dan hanya membenarkan putaran.','A pin gives two reaction components, horizontal and vertical, and allows rotation only.')],
+[3,L('Nyatakan tiga langkah algoritma penyelesaian keseimbangan.','State the three steps of the equilibrium solving algorithm.'),[['asing','isolate','fbd','jasad bebas','free-body','free body'],['persamaan','equation','nyata','declare','selesai','solve','execute','laksana']],L('Asingkan (lukis FBD), nyatakan persamaan keseimbangan, dan laksanakan (selesaikan anu).','Isolate (draw the FBD), declare the equilibrium equations, and execute (solve for the unknowns).')]];
+
+/* ===== concept practice score ===== */
+let cpG=0,cpT=0;const cpScore=(g,t)=>{cpG+=g;cpT+=t;if($('cpSc'))$('cpSc').textContent=cpG+' / '+cpT;};
+
+/* ===== drill ===== */
+let dT=-1,dG=0,dTot=0;
+$('dTop').innerHTML=`<button aria-pressed="true" data-k="-1">${L('Rawak','Random')}</button>`+TPL.map((t,k)=>`<button aria-pressed="false" data-k="${k}">${t.n}</button>`).join('');
+$('dTop').querySelectorAll('button').forEach(b=>b.onclick=()=>{dT=+b.dataset.k;$('dTop').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));newD();});
+function newD(){const t=dT<0?pick(TPL):TPL[dT];SQ($('dQ'),t.f(),'practice',(a,b)=>{dG+=a;dTot+=b;$('dSc').textContent=dG+' / '+dTot;});}
+$('dNew').onclick=newD;newD();
+
+/* ===== mock test ===== */
+let TS=null,tTimer=null,tStartMs=0;
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+const tName=p=>{const t=TITLES[p].split('|');return L(t[0],t[1]);};
+$('tStart').onclick=()=>{
+ const mc=shuf(MCB).slice(0,6).map(it=>({it,ord:shuf([0,1,2,3]),sel:null})),df=shuf(DEF).slice(0,2),cs=shuf(TPL).slice(0,4).map(t=>({t,spec:t.f()}));
+ TS={mc,df,cs,wid:[],done:false};$('tRes').innerHTML='';$('tWrap').hidden=false;$('tStart').hidden=true;$('tWrap').querySelector('.tbar').hidden=false;$('tSub2').hidden=false;
+ let h=`<div class="sec">${L('Bahagian A: Konsep (6 markah)','Section A: Concepts (6 marks)')}</div>`;
+ h+=mc.map((m,i)=>`<div class="q" id="ta${i}"><div class="num">A${i+1} [1]</div><p>${m.it[1]}</p><div class="opt">${m.ord.map(o=>`<button data-a="${i}" data-o="${o}">${m.it[2][o]}</button>`).join('')}</div><div class="fb" id="taf${i}"></div></div>`).join('');
+ h+=`<div class="sec">${L('Bahagian B: Takrif (4 markah)','Section B: Definitions (4 marks)')}</div>`;
+ h+=df.map((d,i)=>`<div class="q" id="tb${i}"><div class="num">B${i+1} [2]</div><p>${d[1]}</p><textarea id="tbt${i}" aria-label="jawapan / answer"></textarea><div class="fb" id="tbf${i}"></div></div>`).join('');
+ h+=`<div class="sec">${L('Bahagian C: Pengiraan (20 markah)','Section C: Calculations (20 marks)')}</div>`;
+ h+=cs.map((c,i)=>`<div class="q"><div class="num">C${i+1} [5]</div><div id="tc${i}"></div></div>`).join('');
+ $('tBody').innerHTML=h;
+ $('tBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(TS.done)return;TS.mc[+b.dataset.a].sel=+b.dataset.o;b.parentNode.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));});
+ TS.wid=cs.map((c,i)=>SQ($('tc'+i),c.spec,'test'));
+ tStartMs=Date.now();clearInterval(tTimer);tTimer=setInterval(()=>{const s=Math.floor((Date.now()-tStartMs)/1000);$('tClock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+(s>1800?' ⚠':'');},1000);
+ $('tWrap').scrollIntoView();};
+function submitTest(){if(!TS||TS.done)return;TS.done=true;clearInterval(tTimer);
+ let A=0,B=0,C=0;const weak={};
+ TS.mc.forEach((m,i)=>{const ok=m.sel===0;if(ok)A++;else weak[m.it[0]]=1;
+  $('ta'+i).classList.add(ok?'right':'shown');$('taf'+i).innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?'1/1':'0/1'}</b> ${m.sel===null?L('Tiada jawapan. ','No answer. '):''}${ok?'':L('Jawapan: ','Answer: ')+m.it[2][0]+'. '}${m.it[3]}</div>`;});
+ TS.df.forEach((d,i)=>{const n=norm($('tbt'+i).value);let got=d[2].map(gp=>gp.some(k=>n.includes(norm(k))));if(d[4]&&d[4].some(k=>n.includes(norm(k))))got=got.map(()=>true);const s=got.filter(Boolean).length;B+=s;if(s<2)weak[d[0]]=1;
+  $('tb'+i).classList.add(s===2?'right':'shown');$('tbt'+i).disabled=true;
+  $('tbf'+i).innerHTML=`<div class="box"><b class="${s===2?'ok':'no'}">${s}/2</b> ${s<2?L('Kata kunci yang tiada: ','Missing key words: ')+d[2].filter((gp,k)=>!got[k]).map(gp=>gp.slice(0,2).join(' / ')).join(', ')+'. ':''}<br><b>${L('Jawapan model:','Model answer:')}</b> ${d[3]}<br><small>${L('Semakan automatik mencari kata kunci. Pensyarah mungkin menilai secara berbeza.','The automatic check looks for key words. Your lecturer may mark differently.')}</small></div>`;});
+ TS.cs.forEach((c,i)=>{const w=TS.wid[i],r=w.grade();C+=r.got;if(r.got<r.total)weak[c.t.p]=1;w.lock();w.show();});
+ const tot=A+B+C,pass=tot>=15,rv=Object.keys(weak).map(Number).sort((a,b)=>a-b);
+ $('tRes').innerHTML=`<div class="card" style="border-left:6px solid ${pass?'var(--green)':'var(--red)'}"><div class="big ${pass?'ok':'no'}">${tot} / 30</div><p><b>${fx(tot/30*100,0)}% · ${pass?L('LULUS','PASS'):L('BELUM LULUS','NOT YET A PASS')}</b></p>
+  <table><tbody><tr><td>${L('A: Konsep','A: Concepts')}</td><td>${A} / 6</td></tr><tr><td>${L('B: Takrif','B: Definitions')}</td><td>${B} / 4</td></tr><tr><td>${L('C: Pengiraan','C: Calculations')}</td><td>${C} / 20</td></tr></tbody></table>
+  ${rv.length?`<p><b>${L('Ulang kaji topik ini:','Revise these topics:')}</b></p><div class="rev">${rv.map(p=>`<button data-go="${p}">${tName(p)}</button>`).join('')}</div>`:`<p>${L('Semua topik dikuasai. Cuba ujian baharu untuk nombor lain.','All topics mastered. Try a new test with different numbers.')}</p>`}
+  <p>${L('Semak setiap soalan di atas untuk jalan kerja penuh.','Scroll up to see the full working for every question.')}</p></div>`;
+ $('tRes').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+ $('tWrap').querySelector('.tbar').hidden=true;$('tSub2').hidden=true;$('tStart').hidden=false;$('tRes').scrollIntoView({behavior:reduce?'auto':'smooth'});}
+$('tSub').onclick=submitTest;$('tSub2').onclick=submitTest;
+
+/* ===== menu ===== */
+$('menuL').innerHTML=TITLES.map((t,i)=>`<button data-p="${i}">${i+1}. ${tName(i)}</button>`).join('');
+$('menuL').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('menu').hidden=true;go(+b.dataset.p);});
+$('menuB').onclick=()=>{$('menu').hidden=!$('menu').hidden;};
+
+const h0=parseInt((location.hash||'').replace('#p',''));go(isNaN(h0)?0:h0);
+
+window.__T={TPL,MCB,DEF,SQ,near};
+}
+</script>
+</body>
+</html>

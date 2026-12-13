@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMT 3063 | Motor drives</title>
+<meta name="description" content="An interactive smartphone lesson on motor drives: P = T omega, a chopper-fed DC motor with back EMF, current and torque-speed operating point, an AC variable frequency drive with V/f control and danger zones, constant and variable torque loads, and a plant diagnostics workshop,, with self-checking exercises. Bilingual Malay and English with a language toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../practice.css"></head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BMT 3063 · Chapter 5</b>
+<button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
+<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero">
+<h1><span class="bm">Pemacu Motor</span><span class="en">Motor Drives</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg viewBox="0 0 360 120" aria-hidden="true">
+<polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
+<rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">Drive</text>
+<polyline id="hout" fill="none" stroke="#b8f5d0" stroke-width="3" points=""/>
+</svg>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Mengapa kawalan kelajuan motor penting</span><span class="en">1. Why motor speed control matters</span></h2>
+<p class="bm">Pemacu motor menggunakan elektronik kuasa untuk mengawal kelajuan dan daya kilas motor dengan tepat. Ia menjimatkan tenaga, membolehkan kawalan proses, pergerakan jitu, permulaan lembut dan keselamatan, dalam lif, robot, kenderaan elektrik, penghantar, pam dan kipas. Enjin teras menukar input elektrik kepada daya mekanikal: <b>voltan mengawal kelajuan</b> dan <b>arus mengawal daya kilas</b>.</p>
+<p class="en">A motor drive uses power electronics to control a motor's speed and torque precisely. It saves energy and enables process control, precise movement, soft starting and safety, in lifts, robots, electric vehicles, conveyors, pumps and fans. The core engine turns electrical inputs into mechanical force: <b>voltage controls speed</b> and <b>current controls torque</b>.</p>
+<div class="row"><div class="f">P = T ω</div><div class="f">ω = 2πN/60</div></div>
+<img class="sch" src="img/s2.webp" alt="Operational drivers and real-world applications of motor drives, from the notes">
+<img class="sch" src="img/s3.webp" alt="Electrical input to mechanical output, P equals T omega, from the notes" loading="lazy">
+<div class="zone">
+<h3><span class="bm">Kalkulator kuasa mekanikal</span><span class="en">Mechanical power calculator</span></h3>
+<div class="ctl"><label for="pt_t"><span><span class="bm">Daya kilas</span><span class="en">Torque</span> T</span><span class="iv" id="pt_tv"></span></label><input type="range" id="pt_t" min="1" max="100" step="1" value="10"></div>
+<div class="ctl"><label for="pt_n"><span><span class="bm">Kelajuan</span><span class="en">Speed</span> N</span><span class="iv" id="pt_nv"></span></label><input type="range" id="pt_n" min="0" max="3000" step="50" value="1500"></div>
+<div class="out" id="pt_out"></div>
+<ol class="steps" id="pt_steps"></ol><button id="pt_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Makmal pemacu motor DC</span><span class="en">2. DC motor drive lab</span></h2>
+<p class="bm">Pencincang menurunkan voltan purata ke motor: V<sub>avg</sub> = D × V<sub>DC</sub>. Apabila motor berputar, ia menjana voltan balik E = kω yang menentang bekalan. Arus hanya cukup untuk menghasilkan daya kilas yang diperlukan beban: V = E + IR dan T = kI. Jadi motor <b>menyesuaikan arusnya secara automatik</b> mengikut beban.</p>
+<p class="en">A chopper lowers the average voltage to the motor: V<sub>avg</sub> = D × V<sub>DC</sub>. As the motor turns it generates a back EMF E = kω that opposes the supply. The current is just enough to make the torque the load needs: V = E + IR and T = kI. So the motor <b>adjusts its current automatically</b> to the load.</p>
+<div class="row"><div class="f">V<sub>avg</sub> = D V<sub>DC</sub></div><div class="f">E = kω</div><div class="f">V = E + IR</div><div class="f">T = kI</div></div>
+<div class="zone">
+<svg id="dm_svg" viewBox="0 0 700 300" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px" aria-label="Chopper driving a DC motor with rotating shaft"></svg>
+<div class="ctl"><label for="dm_d"><span><span class="bm">Kitar tugas</span><span class="en">Duty cycle</span> D (V<sub>DC</sub> = 24 V)</span><span class="iv" id="dm_dv"></span></label><input type="range" id="dm_d" min="0" max="1" step="0.05" value="0.5"></div>
+<div class="ctl"><label for="dm_tl"><span><span class="bm">Daya kilas beban</span><span class="en">Load torque</span></span><span class="iv" id="dm_tlv"></span></label><input type="range" id="dm_tl" min="0" max="5" step="0.1" value="1"></div>
+<canvas id="cv_dm" height="250" aria-label="Torque-speed line with the operating point"></canvas>
+<div class="out" id="dm_out"></div>
+<div class="msg" id="dm_msg"></div>
+</div>
+
+<img class="sch" src="img/s5.webp" alt="Chopper duty cycle controlling DC motor speed, from the notes" loading="lazy">
+<img class="sch" src="img/s6.webp" alt="DC motor torque-speed characteristic, from the notes" loading="lazy">
+</section>
+
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Pemacu motor AC: frekuensi sebagai dail induk</span><span class="en">3. AC motor drives: frequency as the master dial</span></h2>
+<p class="bm">Pemacu frekuensi boleh ubah (VFD) mempunyai empat peringkat: bekalan grid → penerus → pautan DC → penyongsang → motor AC. Penyongsang ialah nod kawalan aktif. Kelajuan motor aruhan berkadar terus dengan frekuensi: N<sub>s</sub> = 120f/p. Voltan mesti berubah bersama frekuensi supaya <b>V/f kekal malar</b>; jika tidak, teras motor tepu atau fluks menjadi lemah.</p>
+<p class="en">A variable frequency drive (VFD) has four stages: grid supply → rectifier → DC link → inverter → AC motor. The inverter is the active control node. An induction motor's speed is directly proportional to frequency: N<sub>s</sub> = 120f/p. The voltage must change with the frequency so that <b>V/f stays constant</b>; otherwise the motor core saturates or the flux becomes weak.</p>
+<div class="row"><div class="f">N<sub>s</sub> = 120f/p</div><div class="f">V/f = <span class="bm">malar</span><span class="en">constant</span></div></div>
+<img class="sch" src="img/s7.webp" alt="Four-stage AC drive: grid, rectifier, DC link, inverter, motor, from the notes">
+<div class="zone">
+<svg id="ac_svg" viewBox="0 0 700 230" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px" aria-label="VFD stages with rotating motor"></svg>
+<div class="ctl"><label for="ac_f"><span><span class="bm">Frekuensi keluaran</span><span class="en">Output frequency</span></span><span class="iv" id="ac_fv"></span></label><input type="range" id="ac_f" min="5" max="60" step="1" value="50"></div>
+<div class="ctl"><label for="ac_v"><span><span class="bm">Voltan keluaran (manual)</span><span class="en">Output voltage (manual)</span></span><span class="iv" id="ac_vv"></span></label><input type="range" id="ac_v" min="20" max="460" step="10" value="400"></div>
+<div class="row"><button class="ghost" id="ac_auto" aria-pressed="true"><span class="bm">V/f automatik: HIDUP</span><span class="en">Automatic V/f: ON</span></button></div>
+<canvas id="cv_ac" height="230" aria-label="V/f graph with safe line and operating point"></canvas>
+<div class="out" id="ac_out"></div>
+<div class="msg" id="ac_msg"></div>
+</div>
+<img class="sch" src="img/s8.webp" alt="Frequency as the master dial for speed, from the notes" loading="lazy">
+<img class="sch" src="img/s9.webp" alt="V/f safe zone graph, from the notes" loading="lazy">
+</section>
+
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Profil beban mekanikal</span><span class="en">4. Mechanical load profiles</span></h2>
+<p class="bm">Beban <b>daya kilas malar</b> (penghantar, pengangkat) memerlukan daya kilas yang sama pada semua kelajuan, jadi kuasa berkadar dengan kelajuan. Beban <b>daya kilas berubah</b> (kipas, pam) memerlukan daya kilas ∝ N², jadi kuasa ∝ N³. Sebab itu memperlahankan kipas sedikit sahaja menjimatkan tenaga yang besar.</p>
+<p class="en">A <b>constant torque</b> load (conveyor, hoist) needs the same torque at all speeds, so power is proportional to speed. A <b>variable torque</b> load (fan, pump) needs torque ∝ N², so power ∝ N³. That is why slowing a fan only a little saves a lot of energy.</p>
+<img class="sch" src="img/s11.webp" alt="Constant torque compared with variable torque load, from the notes">
+<div class="zone">
+<div class="tabs" id="lp_tabs"></div>
+<div class="ctl"><label for="lp_n"><span><span class="bm">Kelajuan (% kadaran)</span><span class="en">Speed (% of rated)</span></span><span class="iv" id="lp_nv"></span></label><input type="range" id="lp_n" min="10" max="100" step="5" value="80"></div>
+<canvas id="cv_lp" height="230" aria-label="Torque and power against speed"></canvas>
+<div class="out" id="lp_out"></div>
+<div class="msg" id="lp_msg"></div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Sintesis, buku panduan dan diagnostik</span><span class="en">5. Synthesis, playbook and diagnostics</span></h2>
+<img class="sch" src="img/s10.webp" alt="DC compared with AC drive control variables, from the notes">
+<img class="sch" src="img/s12.webp" alt="Analyst's playbook for any drive system, from the notes" loading="lazy">
+<img class="sch" src="img/s13.webp" alt="Rapid diagnostic dashboard, from the notes" loading="lazy">
+<div class="zone">
+<h3><span class="bm">Bilik kawalan kilang: diagnosis pemacu</span><span class="en">Plant control room: diagnose the drive</span></h3>
+<div id="dg_case"></div>
+<div class="out" id="dg_meas"></div>
+<div class="opts" id="dg_opts"></div>
+<div class="msg" id="dg_msg"></div>
+<div class="row"><button id="dg_next"><span class="bm">Kes seterusnya</span><span class="en">Next case</span></button></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Prinsip pakar dan ringkasan</span><span class="en">6. Expert principles and summary</span></h2>
+<img class="sch" src="img/s14.webp" alt="Five non-negotiable rules for motor drive control, from the notes">
+<ul>
+<li class="bm">P = Tω; voltan menentukan kelajuan, arus menentukan daya kilas.</li><li class="en">P = Tω; voltage sets speed, current sets torque.</li>
+<li class="bm">Motor DC: E = kω, V = E + IR, T = kI. Beban berat → arus tinggi, kelajuan sedikit rendah.</li><li class="en">DC motor: E = kω, V = E + IR, T = kI. Heavy load → high current, slightly lower speed.</li>
+<li class="bm">Pemacu DC: pencincang, pemboleh ubah kawalan D, V<sub>avg</sub> = D V<sub>DC</sub>.</li><li class="en">DC drive: chopper, control variable D, V<sub>avg</sub> = D V<sub>DC</sub>.</li>
+<li class="bm">Pemacu AC: penyongsang, pemboleh ubah kawalan V/f, N<sub>s</sub> = 120f/p.</li><li class="en">AC drive: inverter, control variable V/f, N<sub>s</sub> = 120f/p.</li>
+<li class="bm">Kipas dan pam: kuasa ∝ N³. Tutup gelung dengan suap balik.</li><li class="en">Fans and pumps: power ∝ N³. Close the loop with feedback.</li>
+</ul>
+</section>
+
+<!-- 7 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Latihan</span><span class="en">7. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BMT 3063 · Chapter 5 · Motor Drives<br>Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</footer>
+</main>
+
+<script id="exlogic">
+var EX=[
+{bm:'Motor menghasilkan 10 N·m pada 1500 rpm. Kira kuasa mekanikal.',en:'A motor produces 10 N·m at 1500 rpm. Calculate the mechanical power.',
+ parts:[{l:'P',u:'W',a:1570.8,t:3,d:[[v=>near(v,15000,10),'Tukar rpm kepada rad/s dahulu: ω = 2π × 1500/60.','Convert rpm to rad/s first: ω = 2π × 1500/60.'],[v=>near(v,1.571,0.005),'Nilai dalam kW. Soalan minta W.','Value is in kW. The question asks for W.']]}],
+ sol:['ω = 2π × 1500/60 = 157.1 rad/s; P = 10 × 157.1 = <b>1571 W</b>','ω = 2π × 1500/60 = 157.1 rad/s; P = 10 × 157.1 = <b>1571 W</b>'],h:['P = Tω, ω dalam rad/s.','P = Tω, ω in rad/s.']},
+{bm:'Pencincang 24 V memacu motor DC dengan D = 0.25. Kira V<sub>avg</sub>.',en:'A 24 V chopper drives a DC motor with D = 0.25. Calculate V<sub>avg</sub>.',
+ parts:[{l:'V<sub>avg</sub>',u:'V',a:6,t:0.05,d:[[v=>near(v,18,0.05),'Itu (1 − D) × 24. Gunakan D × 24.','That is (1 − D) × 24. Use D × 24.'],[v=>near(v,96,0.1),'Darab, jangan bahagi.','Multiply, do not divide.']]}],
+ sol:['V<sub>avg</sub> = 0.25 × 24 = <b>6 V</b>','V<sub>avg</sub> = 0.25 × 24 = <b>6 V</b>'],h:['V<sub>avg</sub> = D V<sub>DC</sub>.','V<sub>avg</sub> = D V<sub>DC</sub>.']},
+{bm:'Motor DC dengan k = 0.5 V·s/rad berputar pada 100 rad/s. Kira voltan balik E.',en:'A DC motor with k = 0.5 V·s/rad turns at 100 rad/s. Calculate the back EMF E.',
+ parts:[{l:'E',u:'V',a:50,t:0.2,d:[[v=>near(v,200,0.5),'Darab, jangan bahagi: E = kω.','Multiply, do not divide: E = kω.']]}],
+ sol:['E = 0.5 × 100 = <b>50 V</b>','E = 0.5 × 100 = <b>50 V</b>'],h:['E = kω.','E = kω.']},
+{bm:'Motor DC: V = 24 V, E = 20 V, R<sub>a</sub> = 0.5 Ω. Kira arus angker.',en:'DC motor: V = 24 V, E = 20 V, R<sub>a</sub> = 0.5 Ω. Calculate the armature current.',
+ parts:[{l:'I',u:'A',a:8,t:0.05,d:[[v=>near(v,48,0.1),'Gunakan (V − E), bukan V sahaja: I = (24 − 20)/0.5.','Use (V − E), not V alone: I = (24 − 20)/0.5.'],[v=>near(v,2,0.05),'Bahagi dengan R, jangan darab.','Divide by R, do not multiply.']]}],
+ sol:['I = (V − E)/R = (24 − 20)/0.5 = <b>8 A</b>','I = (V − E)/R = (24 − 20)/0.5 = <b>8 A</b>'],h:['V = E + IR.','V = E + IR.']},
+{bm:'Motor DC: V = 24 V, I = 4 A, R<sub>a</sub> = 1 Ω, k = 0.1 V·s/rad. Kira kelajuan dalam rad/s.',en:'DC motor: V = 24 V, I = 4 A, R<sub>a</sub> = 1 Ω, k = 0.1 V·s/rad. Calculate the speed in rad/s.',
+ parts:[{l:'ω',u:'rad/s',a:200,t:0.5,d:[[v=>near(v,240,0.5),'Tolak kejatuhan IR dahulu: E = 24 − 4 × 1 = 20 V.','Subtract the IR drop first: E = 24 − 4 × 1 = 20 V.'],[v=>near(v,2,0.05),'Bahagi E dengan k, jangan darab.','Divide E by k, do not multiply.']]}],
+ sol:['E = 24 − 4 = 20 V; ω = 20/0.1 = <b>200 rad/s</b>','E = 24 − 4 = 20 V; ω = 20/0.1 = <b>200 rad/s</b>'],h:['ω = (V − IR)/k.','ω = (V − IR)/k.']},
+{bm:'Motor aruhan 4 kutub. Kira kelajuan segerak pada 50 Hz dan pada 25 Hz.',en:'A 4-pole induction motor. Calculate the synchronous speed at 50 Hz and at 25 Hz.',
+ parts:[{l:'50 Hz',u:'rpm',a:1500,t:2,d:[[v=>near(v,3000,2),'p = 4 kutub, bukan 2.','p = 4 poles, not 2.']]},{l:'25 Hz',u:'rpm',a:750,t:2,d:[[v=>near(v,1500,2),'Kelajuan berkadar dengan frekuensi: separuh frekuensi, separuh kelajuan.','Speed is proportional to frequency: half the frequency, half the speed.']]}],
+ sol:['N<sub>s</sub> = 120 × 50/4 = <b>1500 rpm</b>; pada 25 Hz = <b>750 rpm</b>','N<sub>s</sub> = 120 × 50/4 = <b>1500 rpm</b>; at 25 Hz = <b>750 rpm</b>'],h:['N<sub>s</sub> = 120f/p.','N<sub>s</sub> = 120f/p.']},
+{bm:'Motor 400 V, 50 Hz dipacu pada 30 Hz. Berapakah voltan yang diperlukan untuk V/f malar?',en:'A 400 V, 50 Hz motor is driven at 30 Hz. What voltage is needed for constant V/f?',
+ parts:[{l:'V',u:'V',a:240,t:1,d:[[v=>near(v,400,1),'Voltan mesti turun bersama frekuensi, jika tidak teras tepu.','The voltage must fall with the frequency, otherwise the core saturates.'],[v=>near(v,666.7,1),'Nisbah terbalik. V = 400 × 30/50.','The ratio is flipped. V = 400 × 30/50.']]}],
+ sol:['V/f = 400/50 = 8 V/Hz; V = 8 × 30 = <b>240 V</b>','V/f = 400/50 = 8 V/Hz; V = 8 × 30 = <b>240 V</b>'],h:['V/f = 400/50.','V/f = 400/50.']},
+{bm:'Kipas diperlahankan kepada 80% kelajuan kadaran. Berapakah peratus kuasa kadaran yang diperlukan?',en:'A fan is slowed to 80% of rated speed. What percentage of rated power is needed?',
+ parts:[{l:'P',u:'%',a:51.2,t:0.3,d:[[v=>near(v,80,0.3),'Kipas ialah beban daya kilas berubah: kuasa ∝ N³, bukan N.','A fan is a variable torque load: power ∝ N³, not N.'],[v=>near(v,64,0.3),'Itu daya kilas (N²). Kuasa ∝ N³ = 0.8³.','That is the torque (N²). Power ∝ N³ = 0.8³.']]}],
+ sol:['P = 0.8³ = 0.512 → <b>51.2 %</b>','P = 0.8³ = 0.512 → <b>51.2 %</b>'],h:['Kipas: P ∝ N³.','Fan: P ∝ N³.']},
+{mc:1,bm:'Beban pada motor DC bertambah, voltan tetap. Apakah yang berlaku?',en:'The load on a DC motor increases at a fixed voltage. What happens?',
+ o:[['Arus naik dan kelajuan turun sedikit','Current rises and speed falls slightly'],['Arus turun dan kelajuan naik','Current falls and speed rises'],['Tiada perubahan','No change']],c:0,
+ w:['Daya kilas lebih memerlukan arus lebih (T = kI). Lebih kejatuhan IR menjadikan E dan kelajuan sedikit lebih rendah.','More torque needs more current (T = kI). The larger IR drop makes E and the speed slightly lower.']},
+{mc:1,bm:'Dalam pemacu AC, apakah "dail induk" yang menentukan kelajuan motor?',en:'In an AC drive, what is the "master dial" that sets motor speed?',
+ o:[['Kitar tugas','Duty cycle'],['Frekuensi keluaran','Output frequency'],['Arus angker','Armature current']],c:1,
+ w:['N<sub>s</sub> = 120f/p: kelajuan motor aruhan mengikut frekuensi keluaran penyongsang.','N<sub>s</sub> = 120f/p: induction motor speed follows the inverter output frequency.']},
+{mc:1,bm:'Motor AC dipacu pada 400 V tetapi hanya 20 Hz. Apakah risikonya?',en:'An AC motor is driven at 400 V but only 20 Hz. What is the risk?',
+ o:[['Fluks lemah dan daya kilas rendah','Weak flux and low torque'],['Teras tepu dan motor terlalu panas','Core saturation and motor overheating'],['Kelajuan terlalu tinggi','Speed too high']],c:1,
+ w:['V/f = 20 V/Hz, jauh melebihi 8 V/Hz. Teras tepu, arus pemagnetan melonjak dan motor terlalu panas.','V/f = 20 V/Hz, far above 8 V/Hz. The core saturates, magnetising current shoots up and the motor overheats.']},
+{mc:1,bm:'Pemboleh ubah kawalan manakah digunakan oleh pemacu DC?',en:'Which control variable does a DC drive use?',
+ o:[['Kitar tugas D','Duty cycle D'],['Nisbah V/f','V/f ratio'],['Bilangan kutub','Number of poles']],c:0,
+ w:['Pencincang mengubah D untuk mengubah voltan purata, dan voltan menentukan kelajuan motor DC.','The chopper changes D to change the average voltage, and voltage sets the DC motor speed.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */
+(function(){let p1='',p2='';for(let i=0;i<=120;i++){const x=i,y=60-10*Math.sin(i/120*4*Math.PI);p1+=`${x},${y} `;p2+=`${230+i*1.08},${60-34*Math.sin(i/120*4*Math.PI)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#d9480f',FP='#7a3bb8',FR='#b42318';
+function Dots(id,defs){const D={defs,pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.step=dt=>{const g=$(id+'_d');if(!g)return;let h='';D.defs.forEach((p,i)=>{const el=$(id+'p'+i);if(!el)return;D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});g.innerHTML=h};
+ D.paths=()=>D.defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+`<g id="${id}_d"></g>`;return D}
+function outRows(el,rows){el.innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function lanes(cv,t0,rows,span,cursor){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=84;span=span||4;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit,refs]=r;const top=i*lh,yy=v=>top+lh-6-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(refs)refs.forEach(([v,c2])=>{x.setLineDash([5,4]);x.strokeStyle=c2;x.lineWidth=1.5;x.beginPath();x.moveTo(Lm,yy(v));x.lineTo(w,yy(v));x.stroke();x.setLineDash([])});
+  const N=Math.max(2,Math.floor(w-Lm));x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=N;k++){const t=t0-(N-k)/N*span;const v=f(t,k,N);k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  if(cursor!=null){const cx=Lm+(cursor-(t0-span))/span*N;x.strokeStyle=FR;x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(cx,top+2);x.lineTo(cx,top+lh-2);x.stroke();x.setLineDash([]);x.fillStyle=FR;x.beginPath();x.arc(cx,yy(f(cursor,0,N)),5,0,7);x.fill()}
+  x.fillStyle=col;x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+/* schematic pieces (SVG) */
+const INK='#22303c';
+function dio(cx,cy,ang,on,lbl,lx,ly){const c=on?FO:'#b8bec6';return `<g transform="translate(${cx},${cy}) rotate(${ang})"><polygon points="-16,-17 -16,17 15,0" fill="${c}" stroke="${on?FO:'#8a929b'}" stroke-width="3"/><line x1="16" y1="-18" x2="16" y2="18" stroke="${on?FO:'#8a929b'}" stroke-width="5"/></g><text x="${lx}" y="${ly}" font-size="22" font-weight="700" fill="${on?FO:'#6b7480'}">${lbl}</text>`}
+function resH(x1,x2,y){let p=`M${x1},${y}`;const n=6,d=(x2-x1)/n;for(let i=0;i<n;i++)p+=` L${x1+d*(i+0.5)},${y+(i%2?14:-14)}`;p+=` L${x2},${y}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function src(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M${cx-r*0.6},${cy} q${r*0.3},-${r*0.6} ${r*0.6},0 t${r*0.6},0" fill="none" stroke="${INK}" stroke-width="3.5"/>`}
+function coil(x,y1,y2,dir){const n=5,d=(y2-y1)/n;let p=`M${x},${y1}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 ${dir>0?1:0} 0,${d}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+const W=d=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+
+function resV(x,y1,y2){let p=`M${x},${y1}`;const n=6,d=(y2-y1)/n;for(let i=0;i<n;i++)p+=` L${x+(i%2?14:-14)},${y1+d*(i+0.5)}`;p+=` L${x},${y2}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function coilH(x1,x2,y){const n=4,d=(x2-x1)/n;let p=`M${x1},${y}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 1 ${d},0`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+function cap(x,y1,y2){const m=(y1+y2)/2;return W(`M${x},${y1} V${m-8} M${x},${m+8} V${y2}`)+`<line x1="${x-24}" y1="${m-8}" x2="${x+24}" y2="${m-8}" stroke="${INK}" stroke-width="5"/><line x1="${x-24}" y1="${m+8}" x2="${x+24}" y2="${m+8}" stroke="${INK}" stroke-width="5"/>`}
+function swH(x1,x2,y,cl){return `<circle cx="${x1}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x2}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x1}" y1="${y}" x2="${cl?x2:x2-8}" y2="${cl?y:y-34}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+function swV(x,y1,y2,cl){return `<circle cx="${x}" cy="${y1}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y2}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x}" y1="${y2}" x2="${cl?x:x+34}" y2="${cl?y1:y1+8}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${INK}"/>`;
+const lbl=(x,y,t,c,s)=>`<text x="${x}" y="${y}" font-size="${s||22}" font-weight="700" fill="${c||INK}">${t}</text>`;
+
+/* 1 P = T omega */
+function ptUpd(){const Tq=+$('pt_t').value,N=+$('pt_n').value,w=2*Math.PI*N/60;$('pt_tv').textContent=Tq+' N·m';$('pt_nv').textContent=N+' rpm';outRows($('pt_out'),[['ω = 2πN/60',fmt(w,1)+' rad/s'],['P = Tω',fmt(Tq*w,0)+' W ('+fmt(Tq*w/1000,2)+' kW)']]);ptS.reset()}
+const ptS=stepper($('pt_steps'),$('pt_next'),()=>{const Tq=+$('pt_t').value,N=+$('pt_n').value,w=2*Math.PI*N/60;return[[`ω = 2π × ${N}/60 = <span class="rv">${fmt(w,1)} rad/s</span>`,T('Tukar rpm kepada rad/s dahulu.','Convert rpm to rad/s first.')],[`P = T ω = ${Tq} × ${fmt(w,1)} = <span class="rv">${fmt(Tq*w,0)} W</span>`,T('Darab daya kilas dengan halaju sudut.','Multiply torque by angular speed.')]]});
+['pt_t','pt_n'].forEach(i=>$(i).oninput=ptUpd);
+
+/* 2 DC motor */
+const KM=0.2,RA=0.5;let dmTh=0,dmPh=0;const dmD=Dots('dm_svg',[{d:'M60,122 V60 H520 V240 H60 V178',n:12,c:FG,r:8},{d:'M300,240 V60 H520 V240 H300',n:10,c:FO,r:8}]);
+function dmCalc(){const D=+$('dm_d').value,Tl=+$('dm_tl').value,V=24*D;let I=Tl/KM,w=(V-I*RA)/KM,st=false;if(w<0){w=0;I=V/RA;st=true}const E=KM*w;return{D,Tl,V,I,w,E,N:w*60/(2*Math.PI),st,Pm:st?0:Tl*w,Pin:V*I}}
+function dmSvg(){const c=dmCalc(),on=(dmPh%1)<c.D;let g=src(60,150,28)+lbl(16,108,'24 V',INK,16)+W('M60,122 V60 H140 M220,60 H520 V95 M520,205 V240 H60 V178 M300,60 V130 M300,170 V240')+swH(140,220,60,on)+dio(300,150,-90,!on&&c.I>0.01,'D',316,156)+dot(300,60)+dot(300,240);
+ g+=`<circle cx="520" cy="150" r="55" fill="#fff" stroke="${INK}" stroke-width="5"/><g transform="rotate(${dmTh.toFixed(1)} 520 150)">${[0,60,120].map(a=>`<line x1="${520+44*Math.cos(a*Math.PI/180)}" y1="${150+44*Math.sin(a*Math.PI/180)}" x2="${520-44*Math.cos(a*Math.PI/180)}" y2="${150-44*Math.sin(a*Math.PI/180)}" stroke="${FB}" stroke-width="6"/>`).join('')}</g><circle cx="520" cy="150" r="10" fill="${INK}"/><line x1="575" y1="150" x2="625" y2="150" stroke="${INK}" stroke-width="8"/><circle cx="655" cy="150" r="30" fill="#e8ecf1" stroke="${INK}" stroke-width="4"/><g transform="rotate(${dmTh.toFixed(1)} 655 150)"><line x1="655" y1="124" x2="655" y2="176" stroke="${FO}" stroke-width="6"/></g>`;
+ g+=lbl(600,215,T('beban','load'),INK,16)+`<rect x="606" y="222" width="${Math.max(4,c.Tl/5*90)}" height="10" rx="4" fill="${FR}"/>`+lbl(330,30,on?T('HIDUP','ON'):T('MATI: roda bebas','OFF: freewheel'),on?FG:FO,18)+lbl(470,288,fmt(c.N,0)+' rpm',FB,20);
+ if(!$('dm_g'))$('dm_svg').innerHTML='<g id="dm_g"></g>'+dmD.paths();$('dm_g').innerHTML=g;dmD.on=[on&&c.V>0,!on&&c.I>0.01&&c.D>0];dmD.sp=[0.05+c.I/25*0.4,0.05+c.I/25*0.4]}
+function dmUpd(){const c=dmCalc();$('dm_dv').textContent=fmt(c.D,2)+' → '+fmt(c.V,1)+' V';$('dm_tlv').textContent=c.Tl+' N·m';
+ outRows($('dm_out'),[['V<sub>avg</sub> = D × 24',fmt(c.V,1)+' V'],['I = T/k',fmt(c.I,1)+' A'],['E = V − IR',fmt(c.E,1)+' V'],['ω = E/k',fmt(c.w,1)+' rad/s ('+fmt(c.N,0)+' rpm)'],['P<sub>mech</sub> = Tω',fmt(c.Pm,0)+' W'],['η = P<sub>mech</sub>/VI',c.Pin>0?fmt(c.Pm/c.Pin*100,0)+' %':'—']]);
+ const m=$('dm_msg');m.className='msg '+(c.st?'no':c.I>18?'w':'');m.innerHTML=c.st?T('Motor terhenti: voltan tidak cukup untuk mengatasi beban. Arus = V/R menjadi sangat tinggi dan motor akan panas. Naikkan D atau kurangkan beban.','The motor has stalled: the voltage is not enough to overcome the load. Current = V/R becomes very high and the motor will overheat. Raise D or reduce the load.'):T('Naikkan D: voltan naik, jadi kelajuan naik. Naikkan beban: arus naik untuk memberi daya kilas, dan kelajuan turun sedikit kerana kejatuhan IR. Semasa suis MATI, arus motor beredar melalui diod roda bebas (oren).','Raise D: the voltage rises, so the speed rises. Raise the load: the current rises to give the torque, and the speed drops slightly because of the IR drop. While the switch is OFF, the motor current circulates through the freewheeling diode (orange).');dmDraw()}
+function dmDraw(){dmSvg();const cv=$('cv_dm');if(!cv.offsetParent)return;const c=dmCalc(),{x,w,h}=sizeCv(cv),L=50,B=h-30,Tp=10,R=w-10,X=n=>L+n/1200*(R-L),Y=t=>B-t/6*(B-Tp);x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();x.font='11px Inter,sans-serif';x.fillStyle=ink();[0,400,800,1200].forEach(n=>x.fillText(n+' rpm',X(n)-14,B+15));[0,2,4,6].forEach(t=>x.fillText(t+' N·m',2,Y(t)+4));
+ const line=(V,col,dash)=>{x.setLineDash(dash?[5,4]:[]);x.strokeStyle=col;x.lineWidth=dash?1.5:3;x.beginPath();for(let t=0;t<=6;t+=0.05){const n=Math.max(0,(V-t/KM*RA)/KM)*60/(2*Math.PI);t?x.lineTo(X(n),Y(t)):x.moveTo(X(n),Y(t))}x.stroke();x.setLineDash([])};line(24,'#9aa5b1',true);line(c.V,FB,false);
+ x.setLineDash([4,4]);x.strokeStyle=FR;x.beginPath();x.moveTo(L,Y(c.Tl));x.lineTo(R,Y(c.Tl));x.stroke();x.setLineDash([]);x.fillStyle=FR;x.beginPath();x.arc(X(c.N),Y(c.Tl),7,0,7);x.fill();x.fillStyle=FR;x.fillText(T('beban','load'),R-34,Y(c.Tl)-5);x.fillStyle=FB;x.fillText(T('motor pada V_avg','motor at V_avg'),L+6,Tp+12);x.fillStyle='#8a929b';x.fillText('24 V',X(1100),Y(0.3))}
+['dm_d','dm_tl'].forEach(i=>$(i).oninput=dmUpd);
+
+/* 3 AC drive */
+let acAuto=true,acTh=0,acT=0;function acCalc(){const f=+$('ac_f').value;let V=acAuto?Math.min(460,8*f):+$('ac_v').value;const r=V/f/8,Ns=30*f,N=Ns*(r<0.85?0.88:0.96);return{f,V,r,Ns,N}}
+function acSvg(){const c=acCalc();const box=(x,t,hl)=>`<rect x="${x}" y="60" width="96" height="70" rx="10" fill="${hl?'rgba(11,122,59,.12)':'#fff'}" stroke="${hl?FG:INK}" stroke-width="${hl?5:3}"/><text x="${x+48}" y="150" font-size="15" font-weight="700" fill="${INK}" text-anchor="middle">${t}</text>`;
+ let s=box(20,T('Grid','Grid'))+box(150,T('Penerus','Rectifier'))+box(280,T('Pautan DC','DC link'))+box(410,T('Penyongsang','Inverter'),true);[116,246,376,506].forEach(x0=>s+=`<path d="M${x0+4},95 h26 m-8,-7 l8,7 l-8,7" fill="none" stroke="${INK}" stroke-width="3"/>`);
+ let p='';for(let i=0;i<=80;i++){const tt=i/80;p+=(i?' L':'M')+(30+tt*76)+','+(95-22*Math.sin(2*Math.PI*2*tt))}s+=`<path d="${p}" fill="none" stroke="${FB}" stroke-width="2.5"/>`;p='';for(let i=0;i<=80;i++){const tt=i/80;p+=(i?' L':'M')+(160+tt*76)+','+(95-22*Math.abs(Math.sin(2*Math.PI*2*tt)))}s+=`<path d="${p}" fill="none" stroke="${FB}" stroke-width="2.5"/><line x1="290" y1="78" x2="366" y2="78" stroke="${FB}" stroke-width="3"/>`;
+ const cyc=Math.max(1,c.f/12.5);p='';for(let i=0;i<=120;i++){const tt=i/120,v=Math.min(1,c.V/400)*Math.sin(2*Math.PI*cyc*tt+acT*c.f/10);p+=(i?' L':'M')+(420+tt*76)+','+(95-24*v)}s+=`<path d="${p}" fill="none" stroke="${FG}" stroke-width="2.5"/>`;
+ s+=`<circle cx="610" cy="95" r="48" fill="#fff" stroke="${c.r>1.15?FR:INK}" stroke-width="${c.r>1.15?6:4}"/><g transform="rotate(${acTh.toFixed(1)} 610 95)">${[0,60,120].map(a=>`<line x1="${610+38*Math.cos(a*Math.PI/180)}" y1="${95+38*Math.sin(a*Math.PI/180)}" x2="${610-38*Math.cos(a*Math.PI/180)}" y2="${95-38*Math.sin(a*Math.PI/180)}" stroke="${FO}" stroke-width="6"/>`).join('')}</g><circle cx="610" cy="95" r="9" fill="${INK}"/>`+lbl(560,175,fmt(c.N,0)+' rpm',FB,20)+lbl(400,200,c.f+' Hz, '+fmt(c.V,0)+' V',FG,18);$('ac_svg').innerHTML=s}
+function acUpd(){const c=acCalc();$('ac_fv').textContent=c.f+' Hz';$('ac_vv').textContent=acAuto?fmt(c.V,0)+' V (auto)':c.V+' V';$('ac_v').disabled=acAuto;$('ac_auto').setAttribute('aria-pressed',acAuto);$('ac_auto').innerHTML=acAuto?T('V/f automatik: HIDUP','Automatic V/f: ON'):T('V/f automatik: MATI','Automatic V/f: OFF');
+ outRows($('ac_out'),[['N<sub>s</sub> = 120f/4',fmt(c.Ns,0)+' rpm'],[T('Kelajuan sebenar (gelincir)','Actual speed (slip)'),fmt(c.N,0)+' rpm'],['V/f',fmt(c.V/c.f,1)+' V/Hz'],[T('Fluks relatif','Relative flux'),fmt(c.r*100,0)+' %']]);
+ const m=$('ac_msg');m.className='msg '+(c.r>1.15?'no':c.r<0.85?'w':'ok');m.innerHTML=c.r>1.15?T('ZON BAHAYA: V/f terlalu tinggi. Teras motor tepu, arus pemagnetan melonjak dan motor cepat panas.','DANGER ZONE: V/f is too high. The motor core saturates, the magnetising current shoots up and the motor overheats quickly.'):c.r<0.85?T('V/f terlalu rendah: fluks lemah, daya kilas berkurang dan motor tergelincir lebih banyak di bawah beban.','V/f is too low: weak flux, reduced torque and the motor slips more under load.'):T('Laluan operasi selamat: V/f malar (8 V/Hz untuk motor 400 V, 50 Hz). Kelajuan mengikut frekuensi.','Safe operating path: constant V/f (8 V/Hz for a 400 V, 50 Hz motor). Speed follows frequency.');acSvg();acDraw()}
+function acDraw(){const cv=$('cv_ac');if(!cv.offsetParent)return;const c=acCalc(),{x,w,h}=sizeCv(cv),L=50,B=h-28,Tp=10,R=w-10,X=f=>L+f/60*(R-L),Y=v=>B-v/500*(B-Tp);x.fillStyle='rgba(180,35,24,.10)';x.beginPath();x.moveTo(X(0),Y(0));x.lineTo(X(60),Y(8*60*1.15));x.lineTo(X(60),Y(500));x.lineTo(X(0),Y(500));x.fill();x.fillStyle='rgba(154,91,0,.10)';x.beginPath();x.moveTo(X(0),Y(0));x.lineTo(X(60),Y(8*60*0.85));x.lineTo(X(60),Y(0));x.fill();
+ x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();x.font='11px Inter,sans-serif';x.fillStyle=ink();[0,20,40,60].forEach(f=>x.fillText(f+' Hz',X(f)-10,B+15));[0,200,400].forEach(v=>x.fillText(v+' V',2,Y(v)+4));x.strokeStyle=FG;x.lineWidth=3;x.beginPath();x.moveTo(X(0),Y(0));x.lineTo(X(57.5),Y(460));x.stroke();x.fillStyle=FR;x.fillText(T('ZON BAHAYA (tepu)','DANGER ZONE (saturation)'),L+8,Tp+14);x.fillStyle='#9a5b00';x.fillText(T('fluks lemah','weak flux'),X(42),Y(120));x.fillStyle=FB;x.beginPath();x.arc(X(c.f),Y(c.V),7,0,7);x.fill()}
+$('ac_f').oninput=acUpd;$('ac_v').oninput=acUpd;$('ac_auto').onclick=()=>{acAuto=!acAuto;if(!acAuto)$('ac_v').value=Math.round(acCalc().V/10)*10||400;acUpd()};
+
+/* 4 load profiles */
+let lpM='var';function lpUpd(){$('lp_tabs').innerHTML=[['const',['Daya kilas malar (penghantar)','Constant torque (conveyor)']],['var',['Daya kilas berubah (kipas, pam)','Variable torque (fan, pump)']]].map(t=>`<button aria-pressed="${t[0]===lpM}" data-m="${t[0]}">${T(...t[1])}</button>`).join('');document.querySelectorAll('#lp_tabs button').forEach(b=>b.onclick=()=>{lpM=b.dataset.m;lpUpd()});
+ const s=+$('lp_n').value/100,Tq=lpM==='const'?1:s*s,P=lpM==='const'?s:s*s*s;$('lp_nv').textContent=fmt(s*100,0)+' %';outRows($('lp_out'),[[T('Daya kilas','Torque'),fmt(Tq*100,1)+' %'],[T('Kuasa','Power'),fmt(P*100,1)+' %'],[T('Penjimatan kuasa','Power saved'),fmt((1-P)*100,1)+' %']]);
+ $('lp_msg').innerHTML=lpM==='var'?T(`Kipas pada ${fmt(s*100,0)}% kelajuan hanya memerlukan ${fmt(P*100,1)}% kuasa (∝ N³). Inilah sebab VFD sangat menjimatkan tenaga untuk pam dan kipas.`,`A fan at ${fmt(s*100,0)}% speed needs only ${fmt(P*100,1)}% power (∝ N³). This is why VFDs save so much energy on pumps and fans.`):T('Penghantar memerlukan daya kilas penuh walaupun pada kelajuan rendah, jadi pemacu mesti membekalkan arus penuh pada frekuensi rendah.','A conveyor needs full torque even at low speed, so the drive must supply full current at low frequency.');lpDraw()}
+function lpDraw(){const cv=$('cv_lp');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=46,B=h-28,Tp=10,R=w-10,X=s=>L+s*(R-L),Y=v=>B-v*(B-Tp);const s0=+$('lp_n').value/100;x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();x.font='11px Inter,sans-serif';x.fillStyle=ink();[0,0.5,1].forEach(s=>{x.fillText(s*100+'%',X(s)-10,B+15);x.fillText(s*100+'%',4,Y(s)+4)});
+ [[s=>lpM==='const'?1:s*s,FB,T('daya kilas','torque')],[s=>lpM==='const'?s:s*s*s,FO,T('kuasa','power')]].forEach(([f,c2,t],j)=>{x.strokeStyle=c2;x.lineWidth=3;x.beginPath();for(let k=0;k<=100;k++){const s=k/100;k?x.lineTo(X(s),Y(f(s))):x.moveTo(X(s),Y(f(s)))}x.stroke();x.fillStyle=c2;x.beginPath();x.arc(X(s0),Y(f(s0)),6,0,7);x.fill();x.fillText(t,L+8,Tp+14+j*15)})}
+$('lp_n').oninput=lpUpd;
+
+/* 5 diagnostics */
+const DGO=[['Tiada isyarat pensuisan / bekalan','Missing switching signal / supply'],['Frekuensi terlalu rendah','Frequency too low'],['Nisbah V/f salah','Incorrect V/f ratio'],['Masalah sensor suap balik','Feedback sensor issue'],['Perlindungan beban lampau dicetuskan','Overload protection triggered']];
+const DGC=[{c:0,d:['Motor pam tidak berputar.','The pump motor does not turn.'],m:[['V<sub>DC link</sub>','560 V'],[T('Keluaran VFD','VFD output'),'0 V'],[T('LED PWM','PWM LED'),T('mati','off')]],w:['Pautan DC sihat tetapi keluaran sifar: penyongsang tidak menerima isyarat pensuisan.','The DC link is healthy but the output is zero: the inverter is not receiving switching signals.']},
+{c:1,d:['Penghantar bergerak sangat perlahan tetapi lancar.','The conveyor moves very slowly but smoothly.'],m:[[T('Frekuensi keluaran','Output frequency'),'12 Hz'],[T('Voltan keluaran','Output voltage'),'96 V'],[T('Arus','Current'),'60 % kadaran / of rated']],w:['V/f betul (8 V/Hz) tetapi frekuensi hanya 12 Hz, jadi kelajuan ≈ 360 rpm. Tetapan frekuensi terlalu rendah.','V/f is correct (8 V/Hz) but the frequency is only 12 Hz, so speed ≈ 360 rpm. The frequency setting is too low.']},
+{c:2,d:['Motor kipas terlalu panas dalam 10 minit.','The fan motor overheats within 10 minutes.'],m:[[T('Frekuensi keluaran','Output frequency'),'25 Hz'],[T('Voltan keluaran','Output voltage'),'400 V'],[T('Arus','Current'),'150 % kadaran / of rated']],w:['400 V pada 25 Hz memberi 16 V/Hz, dua kali ganda nilai selamat. Teras tepu dan arus melonjak.','400 V at 25 Hz gives 16 V/Hz, twice the safe value. The core saturates and the current shoots up.']},
+{c:3,d:['Kelajuan lif turun naik walaupun beban tetap.','The lift speed hunts up and down even with a steady load.'],m:[[T('Isyarat pengekod','Encoder signal'),T('berhingar, denyut hilang','noisy, missing pulses')],[T('Frekuensi','Frequency'),T('berubah ±8 Hz','varying ±8 Hz')],[T('Bekalan','Supply'),T('stabil','stable')]],w:['Pengawal bertindak balas kepada bacaan kelajuan yang salah daripada pengekod yang berhingar: masalah sensor suap balik.','The controller reacts to wrong speed readings from the noisy encoder: a feedback sensor issue.']},
+{c:4,d:['Penggaul berhenti tiba-tiba semasa adunan menjadi pekat.','The mixer stops suddenly as the mix becomes thick.'],m:[[T('Kod kerosakan','Fault code'),'OL (overload)'],[T('Arus sebelum henti','Current before stop'),'180 % kadaran / of rated'],[T('Pautan DC','DC link'),'560 V']],w:['Arus 180% untuk tempoh yang lama mencetuskan perlindungan beban lampau, jadi pemacu berhenti untuk melindungi motor.','A 180% current for too long triggers the overload protection, so the drive stops to protect the motor.']}];let dgI=0;
+function dgUpd(){const c=DGC[dgI];$('dg_case').innerHTML=`<p><b>${T('Kes','Case')} ${dgI+1}/${DGC.length}:</b> ${T(...c.d)}</p>`;outRows($('dg_meas'),c.m);$('dg_opts').innerHTML=DGO.map((o,i)=>`<button class="ghost" data-i="${i}">${T(...o)}</button>`).join('');$('dg_msg').className='msg';$('dg_msg').innerHTML=T('Pilih punca yang paling mungkin.','Pick the most likely cause.');
+ document.querySelectorAll('#dg_opts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===c.c;b.style.borderColor=ok?FG:FR;$('dg_msg').className='msg '+(ok?'ok':'no');$('dg_msg').innerHTML=(ok?T('Betul. ','Correct. '):T('Belum tepat. ','Not quite. '))+T(...c.w)})}
+$('dg_next').onclick=()=>{dgI=(dgI+1)%DGC.length;dgUpd()};
+
+/* animation loop */
+let last=0;function loop(t){const dt=Math.min(0.1,(t-last)/1000);if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');
+ if(on(1)){const c=dmCalc();dmTh=(dmTh+c.N*dt*0.6)%360;dmPh=(dmPh+dt*0.8)%1;dmD.step(dt);dmSvg()}if(on(2)){const c=acCalc();acTh=(acTh+c.N*dt*0.25)%360;acT+=dt;acSvg()}}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){ptUpd();dmUpd();acUpd();lpUpd();dgUpd()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 6, kemudian cuba lagi.','Keep going. Reread sections 1 to 6, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+show(0);setLang(true);
+}
+</script>
+<script src="../practice.js" data-n="5"></script></body>
+</html>

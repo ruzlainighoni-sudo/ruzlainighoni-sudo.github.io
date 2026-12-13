@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMT 2013 | Oscillators</title>
+<meta name="description" content="An interactive smartphone lesson on oscillators: start-up and loop gain, Wien-bridge, phase-shift and twin-T, Colpitts, Clapp, Hartley, Armstrong and crystal oscillators, relaxation oscillators and the 555 timer, built on the lecturer's own schematics with animated currents, live waveforms and self-checking exercises. Bilingual Malay and English with a language toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../lab.css">
+<style>
+/* Hide neighbouring slide text. Keep the animated circuit at its native ratio. */
+img.sch[src="img/s13.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1088/738;object-fit:cover;object-position:right center}
+img.sch[src="img/s18.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1100/709;object-fit:cover;object-position:center bottom}
+img.sch[src="img/s29.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1100/716;object-fit:cover;object-position:center bottom}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BMT 2013 · Chapter 7</b>
+<button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
+<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero">
+<h1><span class="bm">Pengayun</span><span class="en">Oscillators</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg viewBox="0 0 360 120" aria-hidden="true">
+<polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
+<rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">Osc</text>
+<polyline id="hout" fill="none" stroke="#b8f5d0" stroke-width="3" points=""/>
+</svg>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Prinsip pengayun</span><span class="en">1. Oscillator principles</span></h2>
+<p class="bm">Pengayun menghasilkan isyarat berulang daripada voltan DC, tanpa isyarat masukan. Ia digunakan dalam sistem komunikasi, sistem digital (termasuk komputer) dan peralatan ujian. <b>Pengayun suap balik</b> menggunakan suap balik positif (sefasa) untuk mengekalkan ayunan sinus. <b>Pengayun santai</b> menggunakan pemasaan RC untuk menghasilkan gelombang bukan sinus seperti gelombang segi empat.</p>
+<p class="en">An oscillator produces a repetitive signal from a DC voltage, with no input signal. It is used in communication systems, digital systems (including computers) and test equipment. A <b>feedback oscillator</b> uses positive (in-phase) feedback to sustain a sine wave. A <b>relaxation oscillator</b> uses RC timing to produce a non-sinusoidal wave such as a square wave.</p>
+<div class="f"><span class="bm">Syarat ayunan: anjakan fasa gelung = 0° dan gandaan gelung A<sub>v</sub>B = 1</span><span class="en">Conditions for oscillation: loop phase shift = 0° and loop gain A<sub>v</sub>B = 1</span></div>
+<div class="zone">
+<h3 style="margin-top:0"><span class="bm">Makmal permulaan ayunan</span><span class="en">Oscillation start-up lab</span></h3>
+<img class="sch" src="img/s5.webp" alt="Feedback oscillator principle, from the notes">
+<div class="ctl"><label for="su_g"><span><span class="bm">Gandaan gelung A<sub>v</sub>B</span><span class="en">Loop gain A<sub>v</sub>B</span></span><span class="iv" id="su_gv"></span></label><input type="range" id="su_g" min="0.9" max="1.2" step="0.01" value="1.05"></div>
+<div class="tabs" id="su_tabs"><button data-a="0" aria-pressed="false"><span class="bm">Tanpa kawalan gandaan</span><span class="en">No gain control</span></button><button data-a="1" aria-pressed="true"><span class="bm">Dengan kawalan gandaan automatik</span><span class="en">With automatic gain control</span></button></div>
+<canvas id="cv_su" height="220" aria-label="Oscillator output building up from noise"></canvas>
+<div class="msg w" id="su_msg"></div>
+<button id="su_on"><span class="bm">Hidupkan semula bekalan</span><span class="en">Switch the supply on again</span></button>
+</div>
+<div class="eg"><span class="bm">Contoh: pengayun hablur dalam jam tangan digital berayun pada 32 768 Hz. Cip membahagikannya 2<sup>15</sup> kali untuk mendapat tepat satu denyut sesaat.</span><span class="en">Example: the crystal oscillator in a digital watch runs at 32 768 Hz. The chip divides it by 2<sup>15</sup> to get exactly one pulse per second.</span></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Pengayun tetimbang Wien</span><span class="en">2. Wien-bridge oscillator</span></h2>
+<p class="bm">Litar mendulu-mengekor (lead-lag) dalam gelung suap balik positif ialah penapis jalur lulus sempit. Pada f<sub>r</sub>, anjakan fasanya 0° dan ia mengurangkan isyarat kepada 1/3. Maka penguat mesti memberi <b>A<sub>cl</sub> = 3</b> (R<sub>1</sub> = 2R<sub>2</sub>) supaya gandaan gelung = 1.</p>
+<p class="en">The lead-lag circuit in the positive feedback loop is a narrow bandpass filter. At f<sub>r</sub> its phase shift is 0° and it reduces the signal to 1/3. So the amplifier must give <b>A<sub>cl</sub> = 3</b> (R<sub>1</sub> = 2R<sub>2</sub>) for a loop gain of 1.</p>
+<div class="f">f<sub>r</sub> = 1/(2πRC)</div>
+<div class="zone">
+<div class="fbox"><img class="sch" src="img/s8.webp" alt="Wien-bridge oscillator from the notes"><svg id="wb_ov" viewBox="0 0 1100 1031" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="probes" id="wb_pr"></div>
+<div class="ctl"><label for="wb_r"><span>R = R<sub>3</sub> = R<sub>4</sub></span><span class="iv" id="wb_rv"></span></label><input type="range" id="wb_r" min="1" max="100" step="1" value="10"></div>
+<div class="ctl"><label for="wb_c"><span>C = C<sub>1</sub> = C<sub>2</sub></span><span class="iv" id="wb_cv"></span></label><input type="range" id="wb_c" min="0.001" max="0.1" step="0.001" value="0.01"></div>
+<div class="ctl"><label for="wb_a"><span>A<sub>cl</sub> = 1 + R<sub>1</sub>/R<sub>2</sub></span><span class="iv" id="wb_av"></span></label><input type="range" id="wb_a" min="2.5" max="3.5" step="0.05" value="3.1"></div>
+<canvas id="cv_wbf" height="200" aria-label="Lead-lag response curve"></canvas>
+<canvas id="cv_wb" height="220" aria-label="Output and feedback voltage"></canvas>
+<div class="msg w" id="wb_msg"></div>
+<p class="note"><span class="bm">Titik ungu = arus AU dalam rangkaian mendulu-mengekor (bolak-balik), oren = arus dalam pembahagi R<sub>1</sub>-R<sub>2</sub>.</span><span class="en">Purple dots = AC current in the lead-lag network (back and forth), orange = current in the R<sub>1</sub>-R<sub>2</sub> divider.</span></p>
+</div>
+<h3><span class="bm">Permulaan dan kawalan gandaan automatik</span><span class="en">Start-up and automatic gain control</span></h3>
+<p class="bm">Semasa bekalan dihidupkan, gandaan mesti lebih daripada 1 supaya hingar permulaan berkembang. Diod zener belakang-ke-belakang kelihatan terbuka pada mulanya, kemudian mengurangkan gandaan apabila keluaran mencapai voltan runtuh. Kaedah ini mudah tetapi menyebabkan herotan. JFET dalam gelung suap balik negatif mengawal gandaan dengan lebih tepat.</p>
+<p class="en">When the supply is switched on, the gain must be above 1 so the start-up noise grows. Back-to-back zener diodes look open at first, then reduce the gain when the output reaches their breakdown voltage. This is simple but causes distortion. A JFET in the negative feedback loop controls the gain more precisely.</p>
+<div class="row"><img class="sch" src="img/s10.webp" alt="Zener start-up circuit, from the notes" loading="lazy" style="flex:1 1 160px"><img class="sch" src="img/s11.webp" alt="JFET automatic gain control, from the notes" loading="lazy" style="flex:1 1 160px"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Pengayun anjakan fasa dan twin-T</span><span class="en">3. Phase-shift and twin-T oscillators</span></h2>
+<p class="bm">Tiga litar RC memberi anjakan fasa 180°. Ditambah dengan 180° daripada penguat songsang, jumlahnya 360° (sefasa). Rangkaian RC mengurangkan isyarat kepada 1/29 pada f<sub>r</sub>, jadi gandaan mesti sekurang-kurangnya <b>29</b> (R<sub>f</sub> ≥ 29R<sub>3</sub>).</p>
+<p class="en">Three RC circuits give 180° of phase shift. Added to the 180° of the inverting amplifier, the total is 360° (in phase). The RC network reduces the signal to 1/29 at f<sub>r</sub>, so the gain must be at least <b>29</b> (R<sub>f</sub> ≥ 29R<sub>3</sub>).</p>
+<div class="f">f<sub>r</sub> = 1/(2π√6 RC)</div>
+<div class="zone">
+<img class="sch" src="img/s12.webp" alt="Phase-shift oscillator from the notes">
+<div class="ctl"><label for="ps_r"><span>R</span><span class="iv" id="ps_rv"></span></label><input type="range" id="ps_r" min="1" max="100" step="1" value="10"></div>
+<div class="ctl"><label for="ps_c"><span>C</span><span class="iv" id="ps_cv"></span></label><input type="range" id="ps_c" min="0.001" max="0.1" step="0.001" value="0.001"></div>
+<div class="ctl"><label for="ps_f"><span><span class="bm">Frekuensi ujian (× f<sub>r</sub>)</span><span class="en">Test frequency (× f<sub>r</sub>)</span></span><span class="iv" id="ps_fv"></span></label><input type="range" id="ps_f" min="0.3" max="3" step="0.05" value="1"></div>
+<div class="ctl"><label for="ps_g"><span>R<sub>f</sub>/R<sub>3</sub></span><span class="iv" id="ps_gv"></span></label><input type="range" id="ps_g" min="10" max="40" step="1" value="29"></div>
+<canvas id="cv_ps" height="330" aria-label="Signal after each RC section"></canvas>
+<div class="out" id="ps_out"></div>
+<div class="msg w" id="ps_msg"></div>
+</div>
+<h3><span class="bm">Pengayun twin-T</span><span class="en">Twin-T oscillator</span></h3>
+<p class="bm">Penapis henti jalur twin-T dalam gelung suap balik negatif menyekat semua frekuensi kecuali f<sub>r</sub>, jadi hanya frekuensi salunan yang boleh berayun.</p><p class="en">A twin-T bandstop filter in the negative feedback loop blocks all frequencies except f<sub>r</sub>, so only the resonant frequency can oscillate.</p>
+<img class="sch" src="img/s13.webp" alt="Twin-T oscillator and response, from the notes" loading="lazy">
+</section>
+
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Pengayun suap balik LC</span><span class="en">4. LC feedback oscillators</span></h2>
+<p class="bm">Pengayun RC terhad kepada kira-kira 1 MHz. Untuk frekuensi lebih tinggi, pengayun LC digunakan dengan transistor sebagai peranti aktif. Litar tangki LC menentukan frekuensi: tenaga berayun bolak-balik antara medan elektrik kapasitor dan medan magnet induktor.</p>
+<p class="en">RC oscillators are limited to about 1 MHz. For higher frequencies, LC oscillators are used with a transistor as the active device. The LC tank sets the frequency: energy swings back and forth between the capacitor's electric field and the inductor's magnetic field.</p>
+<div class="zone">
+<div class="tabs" id="lc_tabs"></div>
+<div class="fbox" id="lc_box"><img class="sch" id="lc_img" src="img/s15.webp" alt="LC oscillator from the notes"><svg id="lc_ov" viewBox="0 0 1100 734" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div id="lc_ctl"></div>
+<div id="lc_bars"></div>
+<div class="out" id="lc_out"></div>
+<div class="msg w" id="lc_msg"></div>
+</div>
+<h3><span class="bm">Pengayun kawalan hablur</span><span class="en">Crystal-controlled oscillator</span></h3>
+<p class="bm">Hablur kuarza mempunyai frekuensi salunan semula jadi dan ialah pengayun yang paling stabil dan tepat. Hablur di bawah kira-kira 20 MHz; frekuensi lebih tinggi dicapai dalam mod overton (gandaan ganjil frekuensi asas).</p>
+<p class="en">A quartz crystal has a natural resonant frequency and gives the most stable and accurate oscillator. Crystals are below about 20 MHz; higher frequencies are reached in overtone mode (odd multiples of the fundamental).</p>
+<img class="sch" src="img/s19.webp" alt="Quartz crystal and its electrical equivalent, from the notes" loading="lazy">
+<img class="sch" src="img/s20.webp" alt="Crystal-controlled oscillator, from the notes" loading="lazy">
+</section>
+
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Pengayun santai</span><span class="en">5. Relaxation oscillators</span></h2>
+<p class="bm">Pengayun santai menggunakan pemasaan RC dan peranti yang bertukar keadaan untuk menghasilkan gelombang berkala bukan sinus.</p>
+<p class="en">Relaxation oscillators use RC timing and a device that changes state to produce a periodic non-sinusoidal waveform.</p>
+<div class="zone">
+<div class="tabs" id="rx_tabs"></div>
+<img class="sch" id="rx_img" src="img/s22.webp" alt="Relaxation oscillator from the notes">
+<div id="rx_ctl"></div>
+<canvas id="cv_rx" height="250" aria-label="Relaxation oscillator waveforms"></canvas>
+<div class="out" id="rx_out"></div>
+<div class="msg w" id="rx_msg"></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Pemasa 555 sebagai pengayun</span><span class="en">6. The 555 timer as an oscillator</span></h2>
+<p class="bm">Dalam mod astabil, C<sub>ext</sub> mengecas melalui R<sub>1</sub> + R<sub>2</sub> hingga 2/3 V<sub>CC</sub>, kemudian menyahcas melalui R<sub>2</sub> ke pin DISCH hingga 1/3 V<sub>CC</sub>. Keluaran tinggi semasa mengecas dan rendah semasa menyahcas.</p>
+<p class="en">In astable mode, C<sub>ext</sub> charges through R<sub>1</sub> + R<sub>2</sub> up to 2/3 V<sub>CC</sub>, then discharges through R<sub>2</sub> into the DISCH pin down to 1/3 V<sub>CC</sub>. The output is high while charging and low while discharging.</p>
+<div class="row"><div class="f">f<sub>r</sub> = 1.44/((R<sub>1</sub> + 2R<sub>2</sub>)C<sub>ext</sub>)</div><div class="f"><span class="bm">Kitar tugas</span><span class="en">Duty cycle</span> = (R<sub>1</sub> + R<sub>2</sub>)/(R<sub>1</sub> + 2R<sub>2</sub>) × 100%</div><div class="f"><span class="bm">Dengan diod</span><span class="en">With diode</span>: R<sub>1</sub>/(R<sub>1</sub> + R<sub>2</sub>) × 100%</div></div>
+<div class="zone">
+<div class="fbox"><img class="sch" src="img/s28.webp" alt="555 timer astable circuit with diode option, from the notes"><svg id="tm_ov" viewBox="0 0 1100 734" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="probes" id="tm_pr"></div>
+<div class="tabs" id="tm_tabs"><button data-d="0" aria-pressed="true"><span class="bm">Tanpa diod (kitar tugas &gt; 50%)</span><span class="en">No diode (duty cycle &gt; 50%)</span></button><button data-d="1" aria-pressed="false"><span class="bm">Dengan diod D<sub>1</sub></span><span class="en">With diode D<sub>1</sub></span></button></div>
+<div class="ctl"><label for="tm_r1"><span>R<sub>1</sub></span><span class="iv" id="tm_r1v"></span></label><input type="range" id="tm_r1" min="1" max="100" step="1" value="10"></div>
+<div class="ctl"><label for="tm_r2"><span>R<sub>2</sub></span><span class="iv" id="tm_r2v"></span></label><input type="range" id="tm_r2" min="1" max="100" step="1" value="47"></div>
+<div class="ctl"><label for="tm_c"><span>C<sub>ext</sub></span><span class="iv" id="tm_cv"></span></label><input type="range" id="tm_c" min="0.001" max="1" step="0.001" value="0.01"></div>
+<canvas id="cv_tm" height="230" aria-label="Capacitor voltage and output"></canvas>
+<div class="out" id="tm_out"></div>
+<div class="msg w" id="tm_msg"></div>
+<p class="note"><span class="bm">Titik hijau = arus mengecas, merah = arus menyahcas. Masa diperlahankan supaya mudah dilihat.</span><span class="en">Green dots = charging current, red = discharging current. Time is slowed down so it is easy to see.</span></p>
+</div>
+<p class="bm">Pemasa 555 juga boleh menjadi pengayun kawalan voltan (VCO): voltan kawalan pada pin CONT (5) mengubah frekuensi keluaran.</p><p class="en">The 555 can also be a voltage-controlled oscillator (VCO): a control voltage on the CONT pin (5) changes the output frequency.</p>
+<img class="sch" src="img/s29.webp" alt="555 timer as a VCO, from the notes" loading="lazy">
+<div class="eg"><span class="bm">Contoh: lampu LED berkelip, penggera dan pembaz mainan sering menggunakan 555 kerana ia murah dan hanya memerlukan dua perintang dan satu kapasitor.</span><span class="en">Example: flashing LEDs, alarms and toy buzzers often use a 555 because it is cheap and needs only two resistors and one capacitor.</span></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Ringkasan</span><span class="en">7. Summary</span></h2>
+<table class="stack"><thead><tr><th><span class="bm">Pengayun</span><span class="en">Oscillator</span></th><th><span class="bm">Frekuensi</span><span class="en">Frequency</span></th><th><span class="bm">Syarat / ciri</span><span class="en">Condition / feature</span></th></tr></thead><tbody>
+<tr><td>Wien bridge</td><td>1/(2πRC)</td><td>A<sub>cl</sub> = 3</td></tr>
+<tr><td><span class="bm">Anjakan fasa</span><span class="en">Phase shift</span></td><td>1/(2π√6 RC)</td><td>A<sub>cl</sub> ≥ 29</td></tr>
+<tr><td>Colpitts / Clapp</td><td>1/(2π√(LC<sub>T</sub>))</td><td>C<sub>T</sub> = <span class="bm">siri</span><span class="en">series</span> C</td></tr>
+<tr><td>Hartley</td><td>1/(2π√(L<sub>T</sub>C))</td><td>L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub></td></tr>
+<tr><td><span class="bm">Hablur</span><span class="en">Crystal</span></td><td><span class="bm">Frekuensi hablur</span><span class="en">Crystal frequency</span></td><td><span class="bm">Paling stabil</span><span class="en">Most stable</span></td></tr>
+<tr><td><span class="bm">Segi tiga</span><span class="en">Triangle</span></td><td>(1/4R<sub>1</sub>C)(R<sub>2</sub>/R<sub>3</sub>)</td><td><span class="bm">Pembanding + pengamir</span><span class="en">Comparator + integrator</span></td></tr>
+<tr><td>555</td><td>1.44/((R<sub>1</sub>+2R<sub>2</sub>)C)</td><td><span class="bm">Astabil</span><span class="en">Astable</span></td></tr>
+</tbody></table>
+</section>
+
+<!-- 8 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="8">
+<h2><span class="bm">8. Latihan</span><span class="en">8. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BMT 2013 · Chapter 7 · Oscillators<br>Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</footer>
+</main>
+
+<script id="exlogic">
+var EX=[
+{bm:'Pengayun tetimbang Wien: R = 10 kΩ, C = 0.01 µF. Kira f<sub>r</sub>.',en:'Wien-bridge oscillator: R = 10 kΩ, C = 0.01 µF. Calculate f<sub>r</sub>.',
+ parts:[{l:'f<sub>r</sub>',u:'kHz',a:1.592,t:0.01,d:[[v=>near(v,10,0.05),'Anda lupa 2π. f<sub>r</sub> = 1/(2πRC).','You forgot the 2π. f<sub>r</sub> = 1/(2πRC).'],[v=>near(v,1592,5),'Nilai dalam Hz. Soalan minta kHz.','Value is in Hz. The question asks for kHz.'],[v=>near(v,0.628,0.005),'Anda darab 2πRC. Ambil salingan: 1/(2πRC).','You multiplied 2πRC. Take the reciprocal: 1/(2πRC).']]}],
+ sol:['RC = 10 kΩ × 0.01 µF = 0.1 ms<br>f<sub>r</sub> = 1/(2π × 0.1 ms) = <b>1.59 kHz</b>','RC = 10 kΩ × 0.01 µF = 0.1 ms<br>f<sub>r</sub> = 1/(2π × 0.1 ms) = <b>1.59 kHz</b>'],h:['f<sub>r</sub> = 1/(2πRC).','f<sub>r</sub> = 1/(2πRC).']},
+{bm:'Penguat dalam pengayun Wien mempunyai R<sub>2</sub> = 10 kΩ. Berapakah R<sub>1</sub> supaya A<sub>cl</sub> = 3?',en:'The amplifier in a Wien oscillator has R<sub>2</sub> = 10 kΩ. What R<sub>1</sub> gives A<sub>cl</sub> = 3?',
+ parts:[{l:'R<sub>1</sub>',u:'kΩ',a:20,t:0.1,d:[[v=>near(v,30,0.1),'A<sub>cl</sub> = 1 + R<sub>1</sub>/R<sub>2</sub> = 3, jadi R<sub>1</sub>/R<sub>2</sub> = 2, bukan 3.','A<sub>cl</sub> = 1 + R<sub>1</sub>/R<sub>2</sub> = 3, so R<sub>1</sub>/R<sub>2</sub> = 2, not 3.'],[v=>near(v,5,0.1),'Terbalik. R<sub>1</sub> = 2R<sub>2</sub>.','Flipped. R<sub>1</sub> = 2R<sub>2</sub>.']]}],
+ sol:['1 + R<sub>1</sub>/R<sub>2</sub> = 3 → R<sub>1</sub> = 2R<sub>2</sub> = <b>20 kΩ</b>','1 + R<sub>1</sub>/R<sub>2</sub> = 3 → R<sub>1</sub> = 2R<sub>2</sub> = <b>20 kΩ</b>'],h:['A<sub>cl</sub> = 1 + R<sub>1</sub>/R<sub>2</sub>.','A<sub>cl</sub> = 1 + R<sub>1</sub>/R<sub>2</sub>.']},
+{bm:'Pengayun anjakan fasa: R = 10 kΩ, C = 0.001 µF, R<sub>3</sub> = 10 kΩ. Kira f<sub>r</sub> dan R<sub>f</sub> minimum.',en:'Phase-shift oscillator: R = 10 kΩ, C = 0.001 µF, R<sub>3</sub> = 10 kΩ. Calculate f<sub>r</sub> and the minimum R<sub>f</sub>.',
+ parts:[{l:'f<sub>r</sub>',u:'kHz',a:6.497,t:0.03,d:[[v=>near(v,15.92,0.05),'Anda lupa √6. f<sub>r</sub> = 1/(2π√6 RC).','You forgot the √6. f<sub>r</sub> = 1/(2π√6 RC).'],[v=>near(v,2.653,0.02),'Guna √6 = 2.449, bukan 6.','Use √6 = 2.449, not 6.']]},
+ {l:'R<sub>f(min)</sub>',u:'kΩ',a:290,t:1,d:[[v=>near(v,30,0.5),'Gandaan mesti ≥ 29, bukan 3. R<sub>f</sub> = 29R<sub>3</sub>.','The gain must be ≥ 29, not 3. R<sub>f</sub> = 29R<sub>3</sub>.'],[v=>near(v,0.345,0.01),'Terbalik. R<sub>f</sub> = 29 × R<sub>3</sub>.','Flipped. R<sub>f</sub> = 29 × R<sub>3</sub>.']]}],
+ sol:['f<sub>r</sub> = 1/(2π × 2.449 × 10 µs) = <b>6.50 kHz</b><br>R<sub>f</sub> = 29 × 10 kΩ = <b>290 kΩ</b>','f<sub>r</sub> = 1/(2π × 2.449 × 10 µs) = <b>6.50 kHz</b><br>R<sub>f</sub> = 29 × 10 kΩ = <b>290 kΩ</b>'],h:['f<sub>r</sub> = 1/(2π√6 RC); A<sub>cl</sub> ≥ 29.','f<sub>r</sub> = 1/(2π√6 RC); A<sub>cl</sub> ≥ 29.']},
+{bm:'Pengayun Colpitts: C<sub>1</sub> = 0.1 µF, C<sub>2</sub> = 0.01 µF, L = 50 mH. Kira C<sub>T</sub> dan f<sub>r</sub>.',en:'Colpitts oscillator: C<sub>1</sub> = 0.1 µF, C<sub>2</sub> = 0.01 µF, L = 50 mH. Calculate C<sub>T</sub> and f<sub>r</sub>.',
+ parts:[{l:'C<sub>T</sub>',u:'nF',a:9.09,t:0.02,d:[[v=>near(v,110,0.5),'Anda tambah secara selari. Dalam Colpitts, C<sub>1</sub> dan C<sub>2</sub> bersiri: C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>).','You added them in parallel. In a Colpitts, C<sub>1</sub> and C<sub>2</sub> are in series: C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>).'],[v=>near(v,0.00909,0.0001),'Nilai dalam µF. Soalan minta nF.','Value is in µF. The question asks for nF.']]},
+ {l:'f<sub>r</sub>',u:'kHz',a:7.465,t:0.03,d:[[v=>near(v,2.145,0.02),'Anda guna C selari (110 nF). Guna C<sub>T</sub> = 9.09 nF.','You used the parallel C (110 nF). Use C<sub>T</sub> = 9.09 nF.']]}],
+ sol:['C<sub>T</sub> = (0.1 × 0.01)/(0.11) = 0.00909 µF = <b>9.09 nF</b><br>f<sub>r</sub> = 1/(2π√(0.05 × 9.09 × 10⁻⁹)) = <b>7.46 kHz</b>','C<sub>T</sub> = (0.1 × 0.01)/(0.11) = 0.00909 µF = <b>9.09 nF</b><br>f<sub>r</sub> = 1/(2π√(0.05 × 9.09 × 10⁻⁹)) = <b>7.46 kHz</b>'],h:['C<sub>T</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>).','C<sub>T</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>).']},
+{bm:'Pengayun Hartley: L<sub>1</sub> = 1 mH, L<sub>2</sub> = 2 mH, C = 0.01 µF. Kira f<sub>r</sub>.',en:'Hartley oscillator: L<sub>1</sub> = 1 mH, L<sub>2</sub> = 2 mH, C = 0.01 µF. Calculate f<sub>r</sub>.',
+ parts:[{l:'f<sub>r</sub>',u:'kHz',a:29.06,t:0.1,d:[[v=>near(v,50.33,0.2),'Anda guna L<sub>1</sub> sahaja. L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub> = 3 mH.','You used L<sub>1</sub> only. L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub> = 3 mH.'],[v=>near(v,61.6,0.3),'Anda guna L selari. Dalam Hartley, L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub>.','You used L in parallel. In a Hartley, L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub>.']]}],
+ sol:['L<sub>T</sub> = 1 + 2 = 3 mH<br>f<sub>r</sub> = 1/(2π√(3 × 10⁻³ × 10⁻⁸)) = <b>29.1 kHz</b>','L<sub>T</sub> = 1 + 2 = 3 mH<br>f<sub>r</sub> = 1/(2π√(3 × 10⁻³ × 10⁻⁸)) = <b>29.1 kHz</b>'],h:['L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub>.','L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub>.']},
+{bm:'Pemasa 555 astabil: R<sub>1</sub> = 2.2 kΩ, R<sub>2</sub> = 4.7 kΩ, C<sub>ext</sub> = 0.022 µF. Kira f<sub>r</sub> dan kitar tugas.',en:'Astable 555 timer: R<sub>1</sub> = 2.2 kΩ, R<sub>2</sub> = 4.7 kΩ, C<sub>ext</sub> = 0.022 µF. Calculate f<sub>r</sub> and the duty cycle.',
+ parts:[{l:'f<sub>r</sub>',u:'kHz',a:5.643,t:0.03,d:[[v=>near(v,9.49,0.05),'Anda guna R<sub>1</sub> + R<sub>2</sub>. Formula: R<sub>1</sub> + 2R<sub>2</sub>.','You used R<sub>1</sub> + R<sub>2</sub>. The formula uses R<sub>1</sub> + 2R<sub>2</sub>.'],[v=>near(v,5643,10),'Nilai dalam Hz. Soalan minta kHz.','Value is in Hz. The question asks for kHz.']]},
+ {l:'Duty cycle',u:'%',a:59.48,t:0.2,d:[[v=>near(v,31.9,0.3),'Itu formula dengan diod. Tanpa diod: (R<sub>1</sub>+R<sub>2</sub>)/(R<sub>1</sub>+2R<sub>2</sub>).','That is the diode formula. Without the diode: (R<sub>1</sub>+R<sub>2</sub>)/(R<sub>1</sub>+2R<sub>2</sub>).'],[v=>near(v,0.5948,0.003),'Itu pecahan. Darab 100.','That is a fraction. Multiply by 100.']]}],
+ sol:['R<sub>1</sub> + 2R<sub>2</sub> = 11.6 kΩ<br>f<sub>r</sub> = 1.44/(11.6 kΩ × 0.022 µF) = <b>5.64 kHz</b><br>Kitar tugas = 6.9/11.6 × 100 = <b>59.5%</b>','R<sub>1</sub> + 2R<sub>2</sub> = 11.6 kΩ<br>f<sub>r</sub> = 1.44/(11.6 kΩ × 0.022 µF) = <b>5.64 kHz</b><br>Duty cycle = 6.9/11.6 × 100 = <b>59.5%</b>'],h:['f<sub>r</sub> = 1.44/((R<sub>1</sub>+2R<sub>2</sub>)C).','f<sub>r</sub> = 1.44/((R<sub>1</sub>+2R<sub>2</sub>)C).']},
+{bm:'Pengayun gelombang segi tiga: R<sub>1</sub> = 10 kΩ, C = 0.01 µF, R<sub>2</sub> = 33 kΩ, R<sub>3</sub> = 10 kΩ. Kira f<sub>r</sub> = (1/4R<sub>1</sub>C)(R<sub>2</sub>/R<sub>3</sub>).',en:'Triangle-wave oscillator: R<sub>1</sub> = 10 kΩ, C = 0.01 µF, R<sub>2</sub> = 33 kΩ, R<sub>3</sub> = 10 kΩ. Calculate f<sub>r</sub> = (1/4R<sub>1</sub>C)(R<sub>2</sub>/R<sub>3</sub>).',
+ parts:[{l:'f<sub>r</sub>',u:'kHz',a:8.25,t:0.05,d:[[v=>near(v,2.5,0.02),'Anda lupa darab dengan R<sub>2</sub>/R<sub>3</sub> = 3.3.','You forgot to multiply by R<sub>2</sub>/R<sub>3</sub> = 3.3.'],[v=>near(v,0.758,0.01),'Guna R<sub>2</sub>/R<sub>3</sub>, bukan R<sub>3</sub>/R<sub>2</sub>.','Use R<sub>2</sub>/R<sub>3</sub>, not R<sub>3</sub>/R<sub>2</sub>.']]}],
+ sol:['1/(4R<sub>1</sub>C) = 1/(4 × 10⁴ × 10⁻⁸) = 2500 Hz<br>f<sub>r</sub> = 2500 × 3.3 = <b>8.25 kHz</b>','1/(4R<sub>1</sub>C) = 1/(4 × 10⁴ × 10⁻⁸) = 2500 Hz<br>f<sub>r</sub> = 2500 × 3.3 = <b>8.25 kHz</b>'],h:['Kira 1/(4R<sub>1</sub>C) dahulu.','Find 1/(4R<sub>1</sub>C) first.']},
+{mc:1,bm:'Apakah dua syarat untuk ayunan berterusan dalam pengayun suap balik?',en:'What are the two conditions for sustained oscillation in a feedback oscillator?',
+ o:[['Anjakan fasa 180° dan gandaan gelung 29','180° phase shift and loop gain 29'],['Anjakan fasa gelung 0° dan gandaan gelung 1','0° loop phase shift and loop gain 1'],['Suap balik negatif dan gandaan tinggi','Negative feedback and high gain']],c:1,
+ w:['Suap balik mesti sefasa (0° atau 360° sekitar gelung) dan gandaan gelung A<sub>v</sub>B = 1 supaya isyarat tidak membesar atau mengecil.','The feedback must be in phase (0° or 360° around the loop) and the loop gain A<sub>v</sub>B = 1 so the signal neither grows nor shrinks.']},
+{mc:1,bm:'Mengapa gandaan gelung mesti lebih daripada 1 semasa bekalan mula dihidupkan?',en:'Why must the loop gain be above 1 when the supply is first switched on?',
+ o:[['Supaya hingar permulaan yang kecil membesar menjadi ayunan','So the small start-up noise grows into an oscillation'],['Supaya keluaran tepu','So the output saturates'],['Untuk mengurangkan frekuensi','To lower the frequency']],c:0,
+ w:['Pada mula, satu-satunya isyarat ialah hingar yang sangat kecil. Dengan A<sub>v</sub>B > 1 ia membesar setiap pusingan, kemudian kawalan gandaan menurunkan A<sub>v</sub>B kepada 1.','At the start the only signal is very small noise. With A<sub>v</sub>B > 1 it grows every trip, then gain control brings A<sub>v</sub>B down to 1.']},
+{mc:1,bm:'Pengayun manakah paling stabil dan tepat?',en:'Which oscillator is the most stable and accurate?',
+ o:[['Tetimbang Wien','Wien bridge'],['Kawalan hablur','Crystal-controlled'],['Pemasa 555','555 timer']],c:1,
+ w:['Hablur kuarza mempunyai frekuensi salunan semula jadi dengan Q yang sangat tinggi, jadi frekuensinya sangat stabil.','A quartz crystal has a natural resonant frequency with a very high Q, so its frequency is very stable.']},
+{mc:1,bm:'Untuk frekuensi melebihi 1 MHz, pengayun jenis manakah biasanya digunakan?',en:'For frequencies above 1 MHz, which type of oscillator is usually used?',
+ o:[['Pengayun RC','RC oscillators'],['Pengayun LC','LC oscillators'],['Pengayun santai','Relaxation oscillators']],c:1,
+ w:['Pengayun RC terhad kepada kira-kira 1 MHz. Pengayun LC (Colpitts, Clapp, Hartley, Armstrong, hablur) digunakan untuk frekuensi lebih tinggi.','RC oscillators are limited to about 1 MHz. LC oscillators (Colpitts, Clapp, Hartley, Armstrong, crystal) are used for higher frequencies.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */
+(function(){let p1='',p2='';for(let i=0;i<=120;i++){const x=i,y=60-10*Math.sin(i/120*4*Math.PI);p1+=`${x},${y} `;p2+=`${230+i*1.08},${60-34*Math.sin(i/120*4*Math.PI)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#b25e00',FP='#7a3bb8',FR='#b42318';
+function dbBars(el,rows,max){el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><i style="width:${Math.max(1,Math.min(100,r[1]/max*100))}%;background:${r[3]||'var(--out)'}"></i><b>${r[2]}</b></div>`).join('')}
+function Dots(id,defs){const D={defs,pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.init=()=>{$(id).innerHTML=D.defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+`<g id="${id}_d"></g>`;D.pos=D.defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n))};
+ D.step=dt=>{if(!$(id+'p0'))D.init();let h='';D.defs.forEach((p,i)=>{const el=$(id+'p'+i);if(!el)return;D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});$(id+'_d').innerHTML=h};return D}
+function probeHtml(el,rows){el.innerHTML=rows.map((r,i)=>`<div><i style="background:${r[2]}">${i+1}</i>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function lanes(cv,t0,rows,span){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=92;span=span||4;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit,refs]=r;const top=i*lh,yy=v=>top+lh-6-(v-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(refs)refs.forEach(([v,c2])=>{x.setLineDash([5,4]);x.strokeStyle=c2;x.beginPath();x.moveTo(Lm,yy(v));x.lineTo(w,yy(v));x.stroke();x.setLineDash([])});
+  x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=w-Lm;k++){const t=t0-(w-Lm-k)/(w-Lm)*span;const v=Math.max(lo,Math.min(hi,f(t,k,w-Lm)));k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  x.fillStyle=ink();x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+const fmtF=f=>f<1e3?fmt(f,1)+' Hz':f<1e6?fmt(f/1e3,2)+' kHz':fmt(f/1e6,3)+' MHz';
+const sat=v=>Math.max(-13,Math.min(13,v));
+
+/* 1 start-up lab: envelope simulation */
+function Startup(gainFn,agcFn){const S={t:0,env:0.002,hist:[]};S.reset=()=>{S.t=0;S.env=0.002;S.hist=[]};
+ S.step=dt=>{const G=gainFn(),agc=agcFn();let g=G;if(agc&&S.env>8)g=Math.min(G,1-0.3*(S.env-8)/8);S.env*=Math.pow(g,dt*45);S.env=Math.max(1e-4,Math.min(agc?9:20,S.env));S.t+=dt;S.hist.push([S.t,S.env]);if(S.hist.length>400)S.hist.shift()};
+ S.val=t=>{let e=S.env;for(let i=S.hist.length-1;i>=0;i--){if(S.hist[i][0]<=t){e=S.hist[i][1];break}}if(S.hist.length&&t<S.hist[0][0])e=S.hist[0][1];return sat(e*Math.sin(Math.PI*4*t))};return S}
+let suA=1;const SU=Startup(()=>+$('su_g').value,()=>suA===1);
+function suDraw(){lanes('cv_su',SU.t,[['v_out',FG,t=>SU.val(t),-14,14,'V',[[13,FR],[-13,FR]]]],4)}
+function suMsg(){const g=+$('su_g').value;$('su_gv').textContent=fmt(g,2);document.querySelectorAll('#su_tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===suA));
+ $('su_msg').innerHTML=g<0.995?T('A<sub>v</sub>B < 1: setiap pusingan gelung, isyarat menjadi lebih kecil. Hingar permulaan mati dan tiada ayunan.','A<sub>v</sub>B < 1: every trip around the loop the signal gets smaller. The start-up noise dies away and there is no oscillation.')
+ :g<1.005?T('A<sub>v</sub>B = 1 tepat: isyarat kekal, tetapi hingar permulaan yang sangat kecil tidak pernah membesar. Sebab itu gandaan permulaan mesti > 1.','A<sub>v</sub>B = exactly 1: the signal holds steady, but the tiny start-up noise never grows. That is why the start-up gain must be > 1.')
+ :suA?T('A<sub>v</sub>B > 1 semasa mula: hingar membesar setiap pusingan. Apabila keluaran mencapai kira-kira 8 V, kawalan gandaan menurunkan gandaan kepada tepat 1, jadi gelombang sinus bersih dan stabil.','A<sub>v</sub>B > 1 at start-up: the noise grows every trip. When the output reaches about 8 V, gain control brings the gain down to exactly 1, so the sine wave is clean and stable.')
+ :T('A<sub>v</sub>B > 1 tanpa kawalan gandaan: isyarat terus membesar sehingga terpotong pada bekalan (±13 V). Keluaran herot.','A<sub>v</sub>B > 1 without gain control: the signal keeps growing until it clips at the supply (±13 V). The output is distorted.')}
+$('su_g').oninput=suMsg;$('su_on').onclick=()=>{SU.reset();suMsg()};document.querySelectorAll('#su_tabs button').forEach(b=>b.onclick=()=>{suA=+b.dataset.a;SU.reset();suMsg()});
+
+/* 2 Wien bridge */
+const WB=Startup(()=>+$('wb_a').value/3,()=>true);
+const wbD=Dots('wb_ov',[{d:'M915 468V124H223V162H337V795',c:FP,n:9},{d:'M223 162H100V795',c:FO,n:5,r:10}]);
+function wbV(){const R=+$('wb_r').value,C=+$('wb_c').value,A=+$('wb_a').value,fr=1/(2*Math.PI*R*1e3*C*1e-6);return{R,C,A,fr}}
+function wbUpd(){const v=wbV();$('wb_rv').textContent=v.R+' kΩ';$('wb_cv').textContent=v.C+' µF';$('wb_av').textContent=fmt(v.A,2)+' (R₁/R₂ = '+fmt(v.A-1,2)+')';
+ $('wb_msg').innerHTML=T(`f<sub>r</sub> = 1/(2π × ${v.R} kΩ × ${v.C} µF) = <b>${fmtF(v.fr)}</b>. Gandaan gelung = A<sub>cl</sub> × 1/3 = ${fmt(v.A/3,3)}. `,`f<sub>r</sub> = 1/(2π × ${v.R} kΩ × ${v.C} µF) = <b>${fmtF(v.fr)}</b>. Loop gain = A<sub>cl</sub> × 1/3 = ${fmt(v.A/3,3)}. `)+(v.A<2.99?T('A<sub>cl</sub> < 3: ayunan mati. Naikkan R<sub>1</sub>/R<sub>2</sub> ke 2.','A<sub>cl</sub> < 3: the oscillation dies. Raise R<sub>1</sub>/R<sub>2</sub> to 2.'):v.A<3.01?T('A<sub>cl</sub> = 3 tepat: ayunan stabil, tetapi perlu gandaan > 3 sekejap untuk bermula.','A<sub>cl</sub> = exactly 3: stable oscillation, but a gain above 3 is briefly needed to start.'):T('A<sub>cl</sub> > 3: ayunan bermula dan kawalan gandaan mengekalkannya pada A<sub>cl</sub> = 3.','A<sub>cl</sub> > 3: oscillation starts and gain control holds it at A<sub>cl</sub> = 3.'));
+ const c=$('cv_wbf');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const L=40,R=w-10,Tp=10,B=h-28,X=r=>L+(R-L)*(Math.log10(r)+1)/2,Y=g=>B-(B-Tp)*g/0.4;
+ x.strokeStyle=css('--line');x.fillStyle=ink();x.font='11px Inter,sans-serif';x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();[0.1,0.3,1,3,10].forEach(r=>x.fillText(r===1?'f_r':r+'f_r',X(r)-10,B+14));x.fillText('1/3',L-28,Y(1/3)+4);
+ x.setLineDash([4,4]);x.beginPath();x.moveTo(L,Y(1/3));x.lineTo(R,Y(1/3));x.stroke();x.setLineDash([]);
+ x.strokeStyle=FP;x.lineWidth=3;x.beginPath();for(let k=0;k<=200;k++){const r=Math.pow(10,k/100-1),g=1/Math.sqrt(9+(r-1/r)**2);k?x.lineTo(X(r),Y(g)):x.moveTo(X(r),Y(g))}x.stroke();x.fillStyle=FP;x.fillText(T('|V_f/V_out| rangkaian mendulu-mengekor (fasa 0° pada f_r)','lead-lag |V_f/V_out| (0° phase at f_r)'),L+6,Tp+10)}
+function wbStep(dt){WB.step(dt);const s=WB.val(WB.t);wbD.sp=[0.5*Math.cos(Math.PI*4*WB.t)*Math.min(1,WB.env/8),0.5*Math.cos(Math.PI*4*WB.t)*Math.min(1,WB.env/8)];wbD.step(dt);
+ probeHtml($('wb_pr'),[['v<sub>out</sub>',fmt(s,2)+' V',FG],['v(+) = v<sub>out</sub>/3',fmt(s/3,2)+' V',FP],['v(−)',fmt(s/(+$('wb_a').value),2)+' V',FO]]);
+ lanes('cv_wb',WB.t,[['v_out',FG,t=>WB.val(t),-14,14,'V'],['v(+) = v_out/3',FP,t=>WB.val(t)/3,-5,5,'V']],4)}
+['wb_r','wb_c'].forEach(i=>$(i).oninput=wbUpd);$('wb_a').oninput=()=>{WB.reset();wbUpd()};
+
+/* 3 phase shift ladder */
+function cdiv(a,b){const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]}
+function psV(){const R=+$('ps_r').value*1e3,C=+$('ps_c').value*1e-6,k=+$('ps_f').value,g=+$('ps_g').value,fr=1/(2*Math.PI*Math.sqrt(6)*R*C),f=k*fr,w=2*Math.PI*f,Zc=[0,-1/(w*C)];
+ const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],sc=(a,s)=>[a[0]*s,a[1]*s];
+ const V3=[1,0],I3=sc(V3,1/R),V2=add(V3,mul(I3,Zc)),I2=add(sc(V2,1/R),I3),V1=add(V2,mul(I2,Zc)),I1=add(sc(V1,1/R),I2),Vin=add(V1,mul(I1,Zc));
+ const n=[cdiv(V1,Vin),cdiv(V2,Vin),cdiv(V3,Vin)].map(z=>({m:Math.hypot(z[0],z[1]),p:Math.atan2(z[1],z[0])}));return{R,C,k,g,fr,f,n}}
+let psT=0;
+function psDraw(){const v=psV(),A=1;const rows=[['v_out',FG,t=>Math.sin(Math.PI*t),-1.2,1.2,'1 V']];v.n.forEach((z,i)=>rows.push([`RC${i+1}`,[FB,FP,FR][i],t=>z.m*Math.sin(Math.PI*t+z.p)/Math.max(z.m,0.02),-1.2,1.2,`×${fmt(z.m,3)} ${fmt(z.p*180/Math.PI,0)}°`]));lanes('cv_ps',psT,rows,4)}
+function psUpd(){const v=psV(),b=v.n[2],ph=((b.p*180/Math.PI)%360+360)%360,lg=v.g*b.m;$('ps_rv').textContent=fmt(v.R/1e3,0)+' kΩ';$('ps_cv').textContent=fmt(v.C*1e6,3)+' µF';$('ps_fv').textContent=fmt(v.k,2)+' × f_r = '+fmtF(v.f);$('ps_gv').textContent=v.g;
+ $('ps_out').innerHTML=`<div>f<sub>r</sub> = 1/(2π√6 RC)<b>${fmtF(v.fr)}</b></div><div>${T('Anjakan fasa RC','RC phase shift')}<b>${fmt(ph,0)}°</b></div><div>|B| = |V<sub>3</sub>/V<sub>out</sub>|<b>1/${fmt(1/b.m,1)}</b></div><div>${T('Gandaan gelung','Loop gain')} = (R<sub>f</sub>/R<sub>3</sub>)|B|<b>${fmt(lg,3)}</b></div>`;
+ const ok=Math.abs(ph-180)<3;$('ps_msg').className='msg '+(ok&&lg>=0.99?'ok':'w');
+ $('ps_msg').innerHTML=(ok?T('Pada f<sub>r</sub>, tiga bahagian RC (setiap satu ≈ 60°) memberi tepat 180°. Ditambah 180° op-amp songsang = 360°: suap balik sefasa. ','At f<sub>r</sub> the three RC sections (about 60° each) give exactly 180°. Plus 180° from the inverting op-amp = 360°: in-phase feedback. '):T(`Pada frekuensi ini anjakan RC ialah ${fmt(ph,0)}°, bukan 180°, jadi syarat fasa tidak dipenuhi. Kembali ke 1.00 × f<sub>r</sub>. `,`At this frequency the RC shift is ${fmt(ph,0)}°, not 180°, so the phase condition is not met. Go back to 1.00 × f<sub>r</sub>. `))+(lg>=0.99?T('Gandaan gelung ≥ 1: litar boleh berayun.','Loop gain ≥ 1: the circuit can oscillate.'):T(`Gandaan gelung ${fmt(lg,2)} < 1: perlukan R<sub>f</sub>/R<sub>3</sub> ≥ 29.`,`Loop gain ${fmt(lg,2)} < 1: R<sub>f</sub>/R<sub>3</sub> ≥ 29 is needed.`));psDraw()}
+['ps_r','ps_c','ps_f','ps_g'].forEach(i=>$(i).oninput=psUpd);
+
+/* 4 LC oscillators */
+const LCT=[['co',['Colpitts','Colpitts'],'s15',[['c1','C<sub>1</sub>','nF',100,1,500,1],['c2','C<sub>2</sub>','nF',10,1,500,1],['l','L','mH',50,0.01,100,0.01]]],['cl',['Clapp','Clapp'],'s16',[['c1','C<sub>1</sub>','nF',100,1,500,1],['c2','C<sub>2</sub>','nF',100,1,500,1],['c3','C<sub>3</sub>','nF',1,0.1,50,0.1],['l','L','mH',1,0.01,100,0.01]]],['ha',['Hartley','Hartley'],'s17',[['l1','L<sub>1</sub>','mH',1,0.01,50,0.01],['l2','L<sub>2</sub>','mH',2,0.01,50,0.01],['c','C','nF',10,0.1,500,0.1]]],['ar',['Armstrong','Armstrong'],'s18',[['l','L<sub>pri</sub>','mH',1,0.01,50,0.01],['c','C<sub>1</sub>','nF',10,0.1,500,0.1]]]];
+let lcI=0,lcT=0;const lcVals={};LCT.forEach(t=>{lcVals[t[0]]={};t[3].forEach(f=>lcVals[t[0]][f[0]]=f[3])});
+const lcD=Dots('lc_ov',[{d:'M351 523H622V636H351Z',c:FP,n:8},{d:'M491 92V450',c:FG,n:5,r:10}]);
+function lcRender(){$('lc_tabs').innerHTML=LCT.map((t,i)=>`<button aria-pressed="${i===lcI}" data-i="${i}">${t[1][EN?1:0]}</button>`).join('');document.querySelectorAll('#lc_tabs button').forEach(b=>b.onclick=()=>{lcI=+b.dataset.i;lcRender()});
+ const t=LCT[lcI];$('lc_img').src='img/'+t[2]+'.webp';$('lc_ov').style.display=t[0]==='co'?'':'none';
+ $('lc_ctl').innerHTML=t[3].map(f=>`<div class="ctl"><label for="lc_${f[0]}"><span>${f[1]}</span><span class="iv" id="lc_${f[0]}v"></span></label><input type="range" id="lc_${f[0]}" min="${f[4]}" max="${f[5]}" step="${f[6]}" value="${lcVals[t[0]][f[0]]}"></div>`).join('');
+ t[3].forEach(f=>$('lc_'+f[0]).oninput=e=>{lcVals[t[0]][f[0]]=+e.target.value;lcUpd()});lcUpd()}
+function lcCalc(){const t=LCT[lcI],v=lcVals[t[0]];let L,C,txt;
+ if(t[0]==='co'){C=v.c1*v.c2/(v.c1+v.c2);L=v.l;txt=`C<sub>T</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>) = ${fmt(C,3)} nF`}
+ else if(t[0]==='cl'){C=1/(1/v.c1+1/v.c2+1/v.c3);L=v.l;txt=`1/C<sub>T</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + 1/C<sub>3</sub> → C<sub>T</sub> = ${fmt(C,3)} nF ≈ C<sub>3</sub>`}
+ else if(t[0]==='ha'){L=v.l1+v.l2;C=v.c;txt=`L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub> = ${fmt(L,3)} mH`}
+ else{L=v.l;C=v.c;txt=T('Tangki L<sub>pri</sub>C<sub>1</sub>; suap balik melalui gandingan transformer.','Tank L<sub>pri</sub>C<sub>1</sub>; feedback through transformer coupling.')}
+ return{L,C,fr:1/(2*Math.PI*Math.sqrt(L*1e-3*C*1e-9)),txt}}
+function lcUpd(){const t=LCT[lcI],c=lcCalc();t[3].forEach(f=>{const el=$('lc_'+f[0]+'v');if(el)el.textContent=lcVals[t[0]][f[0]]+' '+f[2]});
+ $('lc_out').innerHTML=`<div>${c.txt}</div><div>f<sub>r</sub> = 1/(2π√(LC))<b>${fmtF(c.fr)}</b></div>`;
+ $('lc_msg').innerHTML={co:T('Colpitts: dua kapasitor (pembahagi voltan) memberi suap balik. FET dipilih kerana galangan masukannya tinggi dan tidak merendahkan Q tangki.','Colpitts: two capacitors (a voltage divider) provide the feedback. A FET is chosen because its high input impedance does not lower the tank Q.'),cl:T('Clapp: C<sub>3</sub> kecil bersiri dengan L menentukan frekuensi, jadi kapasitans transistor kurang mempengaruhinya: lebih stabil.','Clapp: a small C<sub>3</sub> in series with L sets the frequency, so the transistor capacitance affects it less: more stable.'),ha:T('Hartley: dua induktor dan satu kapasitor. Formula frekuensi sama, dengan L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub>.','Hartley: two inductors and one capacitor. Same frequency formula, with L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub>.'),ar:T('Armstrong: suap balik melalui transformer. Kurang popular kerana transformer besar dan mahal.','Armstrong: feedback through a transformer. Less popular because the transformer is large and costly.')}[t[0]]}
+function lcStep(dt){lcT+=dt;const ph=Math.PI*2*lcT*0.5,eC=Math.cos(ph)**2,eL=Math.sin(ph)**2;lcD.sp=[0.4*Math.sin(ph),0.12];if(LCT[lcI][0]==='co')lcD.step(dt);
+ dbBars($('lc_bars'),[[T('Tenaga medan elektrik (C)','Electric field energy (C)'),eC*100,fmt(eC*100,0)+' %',FB],[T('Tenaga medan magnet (L)','Magnetic field energy (L)'),eL*100,fmt(eL*100,0)+' %',FP]],100)}
+
+/* 5 relaxation */
+const RXT=[['tri',['Segi tiga (pembanding + pengamir)','Triangle (comparator + integrator)'],'s22',[['r1','R<sub>1</sub>','kΩ',10,1,100,1],['c','C','µF',0.01,0.001,0.1,0.001],['r2','R<sub>2</sub>','kΩ',33,1,100,1],['r3','R<sub>3</sub>','kΩ',10,1,100,1]]],['sq',['Gelombang segi empat','Square wave'],'s25',[['r','R<sub>1</sub>','kΩ',10,1,100,1],['c','C','µF',0.01,0.001,0.1,0.001],['b','B = R<sub>3</sub>/(R<sub>2</sub>+R<sub>3</sub>)','',0.5,0.1,0.9,0.05]]],['saw',['Gigi gergaji kawalan voltan (PUT)','Voltage-controlled sawtooth (PUT)'],'s24',[['vin','V<sub>IN</sub>','V',2,0.5,10,0.1],['ri','R<sub>i</sub>','kΩ',100,10,500,10],['c','C','µF',0.01,0.001,0.1,0.001]]]];
+let rxI=0,rxT=0;const rxVals={};RXT.forEach(t=>{rxVals[t[0]]={};t[3].forEach(f=>rxVals[t[0]][f[0]]=f[3])});
+function rxRender(){$('rx_tabs').innerHTML=RXT.map((t,i)=>`<button aria-pressed="${i===rxI}" data-i="${i}">${T(...t[1])}</button>`).join('');document.querySelectorAll('#rx_tabs button').forEach(b=>b.onclick=()=>{rxI=+b.dataset.i;rxRender()});
+ const t=RXT[rxI];$('rx_img').src='img/'+t[2]+'.webp';$('rx_ctl').innerHTML=t[3].map(f=>`<div class="ctl"><label for="rx_${f[0]}"><span>${f[1]}</span><span class="iv" id="rx_${f[0]}v"></span></label><input type="range" id="rx_${f[0]}" min="${f[4]}" max="${f[5]}" step="${f[6]}" value="${rxVals[t[0]][f[0]]}"></div>`).join('');
+ t[3].forEach(f=>$('rx_'+f[0]).oninput=e=>{rxVals[t[0]][f[0]]=+e.target.value;rxUpd()});rxUpd()}
+function rxCalc(){const t=RXT[rxI][0],v=rxVals[t];if(t==='tri'){const f=(1/(4*v.r1*1e3*v.c*1e-6))*(v.r2/v.r3),utp=13*v.r3/v.r2;return{f,utp}}
+ if(t==='sq'){const T0=2*v.r*1e3*v.c*1e-6*Math.log((1+v.b)/(1-v.b));return{f:1/T0,vf:13*v.b}}const Vp=3,VF=1;return{f:(v.vin/(v.ri*1e3*v.c*1e-6))*(1/(Vp-VF)),Vp,VF}}
+function rxDraw(){const t=RXT[rxI][0],c=rxCalc(),v=rxVals[t];const ph=tt=>((tt/2)%1+1)%1;
+ if(t==='tri')lanes('cv_rx',rxT,[[T('pembanding','comparator'),FB,tt=>ph(tt)<0.5?13:-13,-15,15,'V'],[T('pengamir','integrator'),FG,tt=>{const p=ph(tt);return c.utp*(p<0.5?1-4*p:4*p-3)},-c.utp*1.3,c.utp*1.3,'V',[[c.utp,FR],[-c.utp,FO]]]]);
+ else if(t==='sq'){const b=v.b,vc=tt=>{const p=ph(tt),half=p<0.5,q=half?p*2:(p-0.5)*2,k=Math.log((1+b)/(1-b));const x=13-(13+13*b)*Math.exp(-q*k);return half?x:-x};lanes('cv_rx',rxT,[['v_C',FP,vc,-14,14,'V',[[13*b,FR],[-13*b,FO]]],['v_out',FB,tt=>ph(tt)<0.5?13:-13,-15,15,'V']])}
+ else lanes('cv_rx',rxT,[['v_out',FG,tt=>{const p=ph(tt*2);return -(c.VF+(c.Vp-c.VF)*p)},-3.5,0.3,'V',[[-c.Vp,FR],[-c.VF,FO]]]])}
+function rxUpd(){const t=RXT[rxI],c=rxCalc(),v=rxVals[t[0]];t[3].forEach(f=>{const el=$('rx_'+f[0]+'v');if(el)el.textContent=v[f[0]]+(f[2]?' '+f[2]:'')});
+ if(t[0]==='tri'){$('rx_out').innerHTML=`<div>f<sub>r</sub> = (1/4R<sub>1</sub>C)(R<sub>2</sub>/R<sub>3</sub>)<b>${fmtF(c.f)}</b></div><div>UTP/LTP = ±V<sub>max</sub>(R<sub>3</sub>/R<sub>2</sub>)<b>±${fmt(c.utp,2)} V</b></div>`;$('rx_msg').innerHTML=T('Pengamir mengecas ke atas atau ke bawah secara linear. Apabila ia mencapai UTP atau LTP, pembanding bertukar keadaan dan arah tanjakan berbalik. Kita mendapat gelombang segi empat dan segi tiga serentak.','The integrator ramps up or down linearly. When it reaches the UTP or LTP, the comparator switches and the ramp reverses. We get a square wave and a triangle wave at the same time.')}
+ else if(t[0]==='sq'){$('rx_out').innerHTML=`<div>T = 2RC ln((1+B)/(1−B))<b>${fmt(1/c.f*1000,3)} ms</b></div><div>f<b>${fmtF(c.f)}</b></div>`;$('rx_msg').innerHTML=T(`Kapasitor mengecas secara eksponen ke arah keluaran. Apabila v<sub>C</sub> mencapai ±${fmt(c.vf,1)} V (= B × V<sub>max</sub>), op-amp bertukar keadaan dan kapasitor mula mengecas ke arah bertentangan. Pemalar masa RC menentukan frekuensi.`,`The capacitor charges exponentially towards the output. When v<sub>C</sub> reaches ±${fmt(c.vf,1)} V (= B × V<sub>max</sub>), the op-amp switches and the capacitor starts charging the other way. The RC time constant sets the frequency.`)}
+ else{$('rx_out').innerHTML=`<div>f = (V<sub>IN</sub>/R<sub>i</sub>C)(1/(V<sub>p</sub> − V<sub>F</sub>))<b>${fmtF(c.f)}</b></div><div>V<sub>p</sub>, V<sub>F</sub><b>3 V, 1 V</b></div>`;$('rx_msg').innerHTML=T('Pengamir membina tanjakan sehingga voltan puncak PUT (V<sub>p</sub>). PUT hidup dan menyahcas kapasitor dengan pantas ke V<sub>F</sub>, kemudian tanjakan bermula semula. Naikkan V<sub>IN</sub>: tanjakan lebih curam, frekuensi lebih tinggi.','The integrator ramps up until the PUT peak voltage (V<sub>p</sub>). The PUT turns on and rapidly discharges the capacitor to V<sub>F</sub>, then the ramp starts again. Raise V<sub>IN</sub>: a steeper ramp, a higher frequency.')}
+ rxDraw()}
+
+/* 6 555 timer */
+let tmDi=0,tmT=0;const tmD=Dots('tm_ov',[{d:'M666 170H353V594',c:FG,n:8},{d:'M666 170H353V333H227V499H353V594',c:FG,n:8},{d:'M353 594V333H475',c:FR,n:6}]);
+function tmV(){const r1=+$('tm_r1').value,r2=+$('tm_r2').value,C=+$('tm_c').value,th=0.693*(tmDi?r1:r1+r2)*1e3*C*1e-6,tl=0.693*r2*1e3*C*1e-6,f=tmDi?1/(th+tl):1.44/((r1+2*r2)*1e3*C*1e-6),d=tmDi?r1/(r1+r2):(r1+r2)/(r1+2*r2);return{r1,r2,C,th,tl,f,d}}
+function tmPhase(t,v){const per=2,hi=v.th/(v.th+v.tl)*per,p=((t%per)+per)%per;return p<hi?{hi:true,q:p/hi}:{hi:false,q:(p-hi)/(per-hi)}}
+function tmVc(t,v){const s=tmPhase(t,v);return s.hi?12-8*Math.pow(0.5,s.q):8*Math.pow(0.5,s.q)}
+function tmStep(dt){tmT+=dt;const v=tmV(),s=tmPhase(tmT,v);tmD.on=[s.hi&&!tmDi,s.hi&&!!tmDi,!s.hi];tmD.sp=[0.35,0.35,0.35];tmD.step(dt);
+ probeHtml($('tm_pr'),[['v<sub>C</sub>',fmt(tmVc(tmT,v),2)+' V',FP],[T('Keluaran (pin 3)','Output (pin 3)'),s.hi?T('TINGGI ≈ 12 V','HIGH ≈ 12 V'):T('RENDAH ≈ 0 V','LOW ≈ 0 V'),FB],[T('Keadaan','State'),s.hi?T('Mengecas','Charging'):T('Menyahcas','Discharging'),s.hi?FG:FR]]);
+ lanes('cv_tm',tmT,[['v_C',FP,t=>tmVc(t,v),0,13,'V',[[8,FR],[4,FO]]],['v_out',FB,t=>tmPhase(t,v).hi?12:0,-1,13,'V']],4)}
+function tmUpd(){const v=tmV();$('tm_r1v').textContent=v.r1+' kΩ';$('tm_r2v').textContent=v.r2+' kΩ';$('tm_cv').textContent=v.C+' µF';document.querySelectorAll('#tm_tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===tmDi));
+ $('tm_out').innerHTML=`<div>f<sub>r</sub><b>${fmtF(v.f)}</b></div><div>${T('Kitar tugas','Duty cycle')}<b>${fmt(v.d*100,1)} %</b></div><div>t<sub>H</sub> = 0.693${tmDi?'R<sub>1</sub>':'(R<sub>1</sub>+R<sub>2</sub>)'}C<b>${fmt(v.th*1000,3)} ms</b></div><div>t<sub>L</sub> = 0.693R<sub>2</sub>C<b>${fmt(v.tl*1000,3)} ms</b></div>`;
+ $('tm_msg').innerHTML=tmDi?T('Dengan D<sub>1</sub>, arus mengecas memintas R<sub>2</sub> melalui diod, jadi masa tinggi hanya bergantung pada R<sub>1</sub>. Kitar tugas = R<sub>1</sub>/(R<sub>1</sub>+R<sub>2</sub>) boleh kurang daripada 50%.','With D<sub>1</sub>, the charging current bypasses R<sub>2</sub> through the diode, so the high time depends only on R<sub>1</sub>. Duty cycle = R<sub>1</sub>/(R<sub>1</sub>+R<sub>2</sub>) can go below 50%.'):T('Tanpa diod, kapasitor mengecas melalui R<sub>1</sub> + R<sub>2</sub> tetapi menyahcas melalui R<sub>2</sub> sahaja. Masa tinggi sentiasa lebih panjang, jadi kitar tugas tidak boleh kurang daripada 50%.','Without the diode, the capacitor charges through R<sub>1</sub> + R<sub>2</sub> but discharges through R<sub>2</sub> only. The high time is always longer, so the duty cycle cannot go below 50%.')}
+['tm_r1','tm_r2','tm_c'].forEach(i=>$(i).oninput=tmUpd);document.querySelectorAll('#tm_tabs button').forEach(b=>b.onclick=()=>{tmDi=+b.dataset.d;tmUpd()});
+
+/* animation loop */
+let last=0;function loop(t){if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');if(on(0)){SU.step(0.04);suDraw()}if(on(1))wbStep(0.04);if(on(2)){psT+=0.04;psDraw()}if(on(3))lcStep(0.04);if(on(4)){rxT+=0.04;rxDraw()}if(on(5))tmStep(0.04)}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){suMsg();suDraw();wbUpd();wbStep(0);psUpd();lcRender();lcStep(0);rxRender();tmUpd();tmStep(0)}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 6, kemudian cuba lagi.','Keep going. Reread sections 1 to 6, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+show(0);setLang(true);
+}
+</script>
+<script src="../lab.js" data-chapter="7"></script></body>
+</html>

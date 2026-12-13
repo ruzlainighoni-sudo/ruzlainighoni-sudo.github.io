@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMT 3063 | Inverters</title>
+<meta name="description" content="An interactive smartphone lesson on DC-to-AC inverters: half-bridge and H-bridge with animated current paths and freewheeling diodes, shoot-through and dead time, square-wave harmonics, sinusoidal PWM with modulation index and frequency control, and an inverter test bench,, with self-checking exercises. Bilingual Malay and English with a language toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../practice.css"></head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BMT 3063 · Chapter 4</b>
+<button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
+<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero">
+<h1><span class="bm">Penyongsang DC ke AC</span><span class="en">DC-to-AC Inverters</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg viewBox="0 0 360 120" aria-hidden="true">
+<polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
+<rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">Inverter</text>
+<polyline id="hout" fill="none" stroke="#b8f5d0" stroke-width="3" points=""/>
+</svg>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Konsep teras: seli buatan</span><span class="en">1. The core concept: artificial alternation</span></h2>
+<p class="bm">Penyongsang menukar DC kepada AC. Tidak seperti penjana AC semula jadi, penyongsang <b>memaksa corak pensuisan buatan</b> untuk menghasilkan gelombang AC daripada sumber DC yang rata. Suis bertindak sebagai pengawal trafik yang menterbalikkan arah arus melalui beban mengikut arahan.</p>
+<p class="en">An inverter converts DC to AC. Unlike a natural AC generator, an inverter <b>forces an artificial switching pattern</b> to create an AC waveform from a flat DC source. The switches act as traffic controllers that reverse the direction of current through the load on command.</p>
+<img class="sch" src="img/s2.webp" alt="The inverter and its applications: solar, UPS, EV motor, VFD, from the notes">
+<img class="sch" src="img/s3.webp" alt="Positive and negative half cycle current through the load, from the notes" loading="lazy">
+<div class="eg"><span class="bm">Contoh harian: apabila bekalan elektrik terputus, UPS komputer menyongsangkan DC bateri 12 V kepada AC 230 V supaya komputer terus berfungsi.</span><span class="en">Daily example: when the power fails, a computer UPS inverts the 12 V battery DC into 230 V AC so the computer keeps running.</span></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Makmal tetimbang: separuh dan penuh (H)</span><span class="en">2. Bridge lab: half-bridge and full (H) bridge</span></h2>
+<p class="bm">Tetimbang separuh memerlukan bekalan DC terpisah dan hanya memberi ±V/2. Tetimbang penuh (H) menggunakan empat suis dalam pasangan pepenjuru (S1 + S4, kemudian S2 + S3) untuk memberi ±V penuh daripada satu bekalan.</p>
+<p class="en">The half-bridge needs a split DC supply and only gives ±V/2. The full (H) bridge uses four switches in diagonal pairs (S1 + S4, then S2 + S3) to give the full ±V from a single supply.</p>
+<div class="zone">
+<div class="tabs" id="hb_tabs"></div>
+<svg id="hb_svg" viewBox="0 0 700 400" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px" aria-label="Inverter bridge with current flow"></svg>
+<div class="tabs" id="hb_mode"></div>
+<div class="ctl"><label for="hb_v"><span>V<sub>DC</sub></span><span class="iv" id="hb_vv"></span></label><input type="range" id="hb_v" min="12" max="400" step="4" value="100"></div>
+<div class="ctl"><label for="hb_l"><span><span class="bm">Beban: rintangan → motor (induktif)</span><span class="en">Load: resistive → motor (inductive)</span></span><span class="iv" id="hb_lv"></span></label><input type="range" id="hb_l" min="0" max="1" step="0.05" value="0.6"></div>
+<div class="ctl"><label for="hb_dt"><span><span class="bm">Masa mati</span><span class="en">Dead time</span></span><span class="iv" id="hb_dtv"></span></label><input type="range" id="hb_dt" min="0" max="0.15" step="0.01" value="0.05"></div>
+<canvas id="cv_hb" height="300" aria-label="Gate signals, load voltage and load current"></canvas>
+<div class="out" id="hb_out"></div>
+<div class="msg" id="hb_msg"></div>
+</div>
+<img class="sch" src="img/s4.webp" alt="Half-bridge inverter, from the notes" loading="lazy">
+
+<p><span class="en">The left leg contains S1 above S3. The right leg contains S2 above S4. The diagonal pairs S1 and S4, then S2 and S3, reverse the voltage across the load.</span><span class="bm">Kaki kiri mempunyai S1 di atas S3. Kaki kanan mempunyai S2 di atas S4. Pasangan pepenjuru S1 dan S4, kemudian S2 dan S3, menyongsangkan voltan merentasi beban.</span></p><img class="sch" src="img/s6.webp" alt="Topology comparison matrix, from the notes" loading="lazy">
+</section>
+
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Bahaya kritikal: tembus lintas dan masa mati</span><span class="en">3. The critical hazard: shoot-through and dead time</span></h2>
+<p class="bm">Jika kedua-dua suis dalam kaki yang sama HIDUP serentak, bekalan DC dipintas terus. Arus sangat besar mengalir dan peranti musnah. Penyelesaiannya ialah <b>masa mati</b>: kelewatan beberapa mikrosaat supaya satu suis MATI sepenuhnya sebelum suis yang lain HIDUP.</p>
+<p class="en">If both switches in the same leg turn ON at the same time, the DC supply is shorted directly. A huge current flows and the devices are destroyed. The solution is <b>dead time</b>: a delay of a few microseconds so one switch is fully OFF before the other turns ON.</p>
+
+<div class="zone">
+<h3><span class="bm">Ujian pemacu get</span><span class="en">Gate driver test</span></h3>
+<p class="cap"><span class="bm">Pemacu get untuk kaki kiri (S1 dan S3). Suis mengambil masa untuk mati sepenuhnya (t<sub>off</sub> = 0.6 µs).</span><span class="en">The gate driver for the left leg (S1 and S3). A switch takes time to turn fully off (t<sub>off</sub> = 0.6 µs).</span></p>
+<div class="ctl"><label for="st_d"><span><span class="bm">Masa mati yang diprogram</span><span class="en">Programmed dead time</span></span><span class="iv" id="st_dv"></span></label><input type="range" id="st_d" min="0" max="2" step="0.1" value="0"></div>
+<canvas id="cv_st" height="240" aria-label="S1 and S3 gate timing and shoot-through current"></canvas>
+<div class="out" id="st_out"></div>
+<div class="msg" id="st_msg"></div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Masalah gelombang: segi empat berbanding sinus</span><span class="en">4. The waveform problem: square compared with sine</span></h2>
+<p class="bm">Tetimbang penuh menghasilkan gelombang segi empat. Walaupun ia AC, gelombang segi empat mengandungi harmonik yang menyebabkan motor panas dan bergetar. Mengikut siri Fourier, gelombang segi empat ialah hasil tambah sinus pada frekuensi ganjil: 1, 3, 5, 7, …</p>
+<p class="en">A full bridge produces a square wave. Although it is AC, a square wave contains harmonics that make motors run hot and rough. By Fourier series, a square wave is a sum of sines at odd frequencies: 1, 3, 5, 7, …</p>
+<div class="row"><div class="f">V<sub>rms</sub> = V<sub>DC</sub></div><div class="f">V<sub>fund(peak)</sub> = 4V<sub>DC</sub>/π</div><div class="f">V<sub>n(peak)</sub> = 4V<sub>DC</sub>/(nπ)</div></div>
+<img class="sch" src="img/s8.webp" alt="Square wave compared with sine wave, from the notes">
+<div class="zone">
+<div class="ctl"><label for="fo_v"><span>V<sub>DC</sub></span><span class="iv" id="fo_vv"></span></label><input type="range" id="fo_v" min="10" max="400" step="10" value="100"></div>
+<div class="ctl"><label for="fo_n"><span><span class="bm">Harmonik dijumlahkan sehingga</span><span class="en">Harmonics added up to</span> n</span><span class="iv" id="fo_nv"></span></label><input type="range" id="fo_n" min="1" max="31" step="2" value="1"></div>
+<canvas id="cv_fo" height="220" aria-label="Square wave built from harmonics"></canvas>
+<canvas id="cv_fb" height="160" aria-label="Harmonic amplitude bar chart"></canvas>
+<div class="out" id="fo_out"></div>
+<div class="msg" id="fo_msg"></div>
+</div>
+<img class="sch" src="img/s12.webp" alt="The math behind the wave, from the notes" loading="lazy">
+</section>
+
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. PWM sinus: mengawal voltan dan frekuensi</span><span class="en">5. Sinusoidal PWM: controlling voltage and frequency</span></h2>
+<p class="bm">Pengawal membandingkan gelombang sinus rujukan dengan gelombang pembawa segi tiga. Apabila rujukan melebihi pembawa, suis HIDUP. Lebar denyut berubah mengikut sinus, jadi purata voltan meniru gelombang sinus sebenar. <b>Indeks modulasi m<sub>a</sub></b> mengawal amplitud, dan <b>frekuensi rujukan</b> mengawal frekuensi keluaran.</p>
+<p class="en">The controller compares a reference sine wave with a triangular carrier. When the reference is above the carrier, the switch is ON. The pulse widths vary with the sine, so the average voltage mimics a true sine wave. The <b>modulation index m<sub>a</sub></b> controls the amplitude, and the <b>reference frequency</b> controls the output frequency.</p>
+<div class="row"><div class="f">V<sub>fund(peak)</sub> = m<sub>a</sub> × V<sub>DC</sub> (m<sub>a</sub> ≤ 1)</div><div class="f">N<sub>s</sub> = 120f/p</div></div>
+<img class="sch" src="img/s9.webp" alt="Sinusoidal PWM: reference, carrier and switching pulses, from the notes">
+<div class="zone">
+<div class="ctl"><label for="sp_m"><span><span class="bm">Indeks modulasi</span><span class="en">Modulation index</span> m<sub>a</sub></span><span class="iv" id="sp_mv"></span></label><input type="range" id="sp_m" min="0" max="1.3" step="0.05" value="0.8"></div>
+<div class="ctl"><label for="sp_f"><span><span class="bm">Frekuensi keluaran</span><span class="en">Output frequency</span></span><span class="iv" id="sp_fv"></span></label><input type="range" id="sp_f" min="5" max="100" step="5" value="50"></div>
+<div class="ctl"><label for="sp_c"><span><span class="bm">Nisbah pembawa</span><span class="en">Carrier ratio</span> m<sub>f</sub></span><span class="iv" id="sp_cv"></span></label><input type="range" id="sp_c" min="5" max="31" step="2" value="15"></div>
+<canvas id="cv_sp" height="300" aria-label="Reference, carrier, PWM output and fundamental"></canvas>
+<div class="out" id="sp_out"></div>
+<div class="msg" id="sp_msg"></div>
+</div>
+<img class="sch" src="img/s10.webp" alt="Controlling amplitude and frequency, from the notes" loading="lazy">
+</section>
+
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Beban induktif dan diod roda bebas</span><span class="en">6. Inductive loads and freewheeling diodes</span></h2>
+<p class="bm">Dalam beban induktif seperti motor, arus ketinggalan voltan dan terus mengalir walaupun suis dibuka. Diod roda bebas yang selari songsang dengan setiap suis memberi laluan selamat kepada arus ini, mengelakkan lonjakan voltan. Dalam makmal bahagian 2, pilih beban motor dan lihat diod (D1 hingga D4) mengalir semasa masa mati.</p>
+<p class="en">In inductive loads like motors, current lags the voltage and keeps flowing even when the switches open. A freewheeling diode in anti-parallel with each switch gives this current a safe path, preventing voltage spikes. In the section 2 lab, pick a motor load and watch the diodes (D1 to D4) conduct during the dead time.</p>
+<img class="sch" src="img/s11.webp" alt="H-bridge with freewheeling diodes and current lagging voltage, from the notes">
+</section>
+
+<!-- 7 -->
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Analisis dan diagnostik</span><span class="en">7. Analysis and diagnostics</span></h2>
+<img class="sch" src="img/s13.webp" alt="Five step analysis protocol, from the notes">
+<img class="sch" src="img/s14.webp" alt="Diagnostic matrix for inverters, from the notes" loading="lazy">
+<div class="zone">
+<h3><span class="bm">Meja ujian penyongsang</span><span class="en">Inverter test bench</span></h3>
+<canvas id="cv_ix" height="200" aria-label="Measured inverter output"></canvas>
+<div id="ix_case"></div>
+<div class="opts" id="ix_opts"></div>
+<div class="msg" id="ix_msg"></div>
+<div class="row"><button id="ix_next"><span class="bm">Kes seterusnya</span><span class="en">Next case</span></button></div>
+</div>
+
+</section>
+
+<!-- 8 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="8">
+<h2><span class="bm">8. Latihan</span><span class="en">8. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BMT 3063 · Chapter 4 · Inverters<br>Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</footer>
+</main>
+
+<script id="exlogic">
+var EX=[
+{bm:'Penyongsang tetimbang penuh gelombang segi empat dengan V<sub>DC</sub> = 100 V. Kira puncak komponen asas.',en:'A square-wave full-bridge inverter has V<sub>DC</sub> = 100 V. Calculate the peak of the fundamental component.',
+ parts:[{l:'V<sub>fund</sub>',u:'V',a:127.3,t:0.3,d:[[v=>near(v,100,0.3),'Itu V<sub>rms</sub> gelombang segi empat. Komponen asas = 4V<sub>DC</sub>/π.','That is the square wave V<sub>rms</sub>. The fundamental = 4V<sub>DC</sub>/π.'],[v=>near(v,31.8,0.3),'Darab dengan 4 juga: 4 × 100/π.','Multiply by 4 as well: 4 × 100/π.'],[v=>near(v,90,0.3),'Itu nilai rms komponen asas (0.9V). Soalan minta puncak.','That is the rms of the fundamental (0.9V). The question asks for the peak.']]}],
+ sol:['V<sub>fund</sub> = 4 × 100/π = 400/π = <b>127.3 V</b>','V<sub>fund</sub> = 4 × 100/π = 400/π = <b>127.3 V</b>'],h:['V<sub>fund</sub> = 4V<sub>DC</sub>/π.','V<sub>fund</sub> = 4V<sub>DC</sub>/π.']},
+{bm:'Penyongsang tetimbang penuh gelombang segi empat dengan V<sub>DC</sub> = 48 V. Kira V<sub>rms</sub> keluaran.',en:'A square-wave full-bridge inverter has V<sub>DC</sub> = 48 V. Calculate the output V<sub>rms</sub>.',
+ parts:[{l:'V<sub>rms</sub>',u:'V',a:48,t:0.2,d:[[v=>near(v,33.9,0.2),'48/√2 hanya untuk gelombang sinus. Gelombang segi empat ±V mempunyai V<sub>rms</sub> = V.','48/√2 is only for a sine wave. A ±V square wave has V<sub>rms</sub> = V.'],[v=>near(v,61.1,0.3),'Itu puncak komponen asas. V<sub>rms</sub> segi empat = V<sub>DC</sub>.','That is the fundamental peak. The square V<sub>rms</sub> = V<sub>DC</sub>.']]}],
+ sol:['V<sub>rms</sub> = V<sub>DC</sub> = <b>48 V</b>','V<sub>rms</sub> = V<sub>DC</sub> = <b>48 V</b>'],h:['Kuasa dua ±V sentiasa V².','The square of ±V is always V².']},
+{bm:'Tetimbang separuh dengan bekalan terpisah jumlah 200 V (±100 V). Berapakah amplitud voltan pada beban?',en:'A half-bridge with a split supply totalling 200 V (±100 V). What is the voltage amplitude at the load?',
+ parts:[{l:'V<sub>o</sub>',u:'V',a:100,t:0.5,d:[[v=>near(v,200,0.5),'Tetimbang separuh hanya memberi separuh bekalan: ±V/2.','A half-bridge only gives half the supply: ±V/2.'],[v=>near(v,50,0.5),'Bekalan sudah terpisah ±100 V. Beban melihat ±100 V.','The supply is already split ±100 V. The load sees ±100 V.']]}],
+ sol:['V<sub>o</sub> = ±V/2 = ±<b>100 V</b>','V<sub>o</sub> = ±V/2 = ±<b>100 V</b>'],h:['Tetimbang separuh: ±V/2.','Half-bridge: ±V/2.']},
+{bm:'SPWM tetimbang penuh: V<sub>DC</sub> = 400 V, m<sub>a</sub> = 0.8. Kira puncak dan rms komponen asas.',en:'Full-bridge SPWM: V<sub>DC</sub> = 400 V, m<sub>a</sub> = 0.8. Calculate the peak and rms of the fundamental.',
+ parts:[{l:'V<sub>fund(peak)</sub>',u:'V',a:320,t:1,d:[[v=>near(v,500,1),'Darab dengan m<sub>a</sub>, jangan bahagi.','Multiply by m<sub>a</sub>, do not divide.'],[v=>near(v,407.4,1),'4V/π hanya untuk gelombang segi empat. SPWM: m<sub>a</sub> × V<sub>DC</sub>.','4V/π is only for a square wave. SPWM: m<sub>a</sub> × V<sub>DC</sub>.']]},{l:'V<sub>fund(rms)</sub>',u:'V',a:226.3,t:1,d:[[v=>near(v,452.5,1),'Bahagi dengan √2, jangan darab.','Divide by √2, do not multiply.']]}],
+ sol:['V<sub>peak</sub> = 0.8 × 400 = <b>320 V</b>; V<sub>rms</sub> = 320/√2 = <b>226.3 V</b>','V<sub>peak</sub> = 0.8 × 400 = <b>320 V</b>; V<sub>rms</sub> = 320/√2 = <b>226.3 V</b>'],h:['V<sub>fund(peak)</sub> = m<sub>a</sub> V<sub>DC</sub>.','V<sub>fund(peak)</sub> = m<sub>a</sub> V<sub>DC</sub>.']},
+{bm:'Motor aruhan 4 kutub dipacu pada 30 Hz. Kira kelajuan segerak N<sub>s</sub> = 120f/p.',en:'A 4-pole induction motor is driven at 30 Hz. Calculate the synchronous speed N<sub>s</sub> = 120f/p.',
+ parts:[{l:'N<sub>s</sub>',u:'rpm',a:900,t:2,d:[[v=>near(v,1500,2),'Itu pada 50 Hz. Gunakan f = 30 Hz.','That is at 50 Hz. Use f = 30 Hz.'],[v=>near(v,1800,2),'p ialah bilangan kutub (4), bukan pasangan kutub (2).','p is the number of poles (4), not pole pairs (2).']]}],
+ sol:['N<sub>s</sub> = 120 × 30/4 = <b>900 rpm</b>','N<sub>s</sub> = 120 × 30/4 = <b>900 rpm</b>'],h:['N<sub>s</sub> = 120f/p.','N<sub>s</sub> = 120f/p.']},
+{bm:'Gelombang segi empat dengan V<sub>DC</sub> = 100 V. Kira amplitud puncak harmonik ke-3.',en:'A square wave with V<sub>DC</sub> = 100 V. Calculate the peak amplitude of the 3rd harmonic.',
+ parts:[{l:'V<sub>3</sub>',u:'V',a:42.4,t:0.2,d:[[v=>near(v,381.97,0.5),'Bahagi dengan n = 3, jangan darab.','Divide by n = 3, do not multiply.'],[v=>near(v,127.3,0.3),'Itu komponen asas (n = 1). Untuk n = 3, bahagi lagi dengan 3.','That is the fundamental (n = 1). For n = 3, divide again by 3.']]}],
+ sol:['V<sub>3</sub> = 4 × 100/(3π) = <b>42.4 V</b>','V<sub>3</sub> = 4 × 100/(3π) = <b>42.4 V</b>'],h:['V<sub>n</sub> = 4V/(nπ).','V<sub>n</sub> = 4V/(nπ).']},
+{bm:'Suis IGBT memerlukan 0.6 µs untuk mati sepenuhnya. Masa mati diprogram 0.2 µs. Berapa lama kedua-dua suis mengalir serentak?',en:'An IGBT needs 0.6 µs to turn fully off. The programmed dead time is 0.2 µs. For how long do both switches conduct together?',
+ parts:[{l:'Overlap',u:'µs',a:0.4,t:0.02,d:[[v=>near(v,0.8,0.02),'Tolak, jangan tambah: 0.6 − 0.2.','Subtract, do not add: 0.6 − 0.2.'],[v=>near(v,0,0.01),'Masa mati lebih pendek daripada masa mati suis, jadi masih ada pertindihan.','The dead time is shorter than the switch turn-off time, so there is still an overlap.']]}],
+ sol:['Pertindihan = 0.6 − 0.2 = <b>0.4 µs</b> (tembus lintas!)','Overlap = 0.6 − 0.2 = <b>0.4 µs</b> (shoot-through!)'],h:['Bandingkan masa mati dengan t<sub>off</sub>.','Compare the dead time with t<sub>off</sub>.']},
+{bm:'Penyongsang SPWM dengan frekuensi keluaran 50 Hz dan nisbah pembawa m<sub>f</sub> = 21. Kira frekuensi pensuisan.',en:'An SPWM inverter has an output frequency of 50 Hz and a carrier ratio m<sub>f</sub> = 21. Calculate the switching frequency.',
+ parts:[{l:'f<sub>sw</sub>',u:'Hz',a:1050,t:1,d:[[v=>near(v,2.38,0.05),'Darab, jangan bahagi: f<sub>sw</sub> = m<sub>f</sub> × f.','Multiply, do not divide: f<sub>sw</sub> = m<sub>f</sub> × f.'],[v=>near(v,1.05,0.01),'Nilai dalam kHz. Soalan minta Hz.','Value is in kHz. The question asks for Hz.']]}],
+ sol:['f<sub>sw</sub> = 21 × 50 = <b>1050 Hz</b>','f<sub>sw</sub> = 21 × 50 = <b>1050 Hz</b>'],h:['m<sub>f</sub> = f<sub>sw</sub>/f.','m<sub>f</sub> = f<sub>sw</sub>/f.']},
+{mc:1,bm:'Dalam tetimbang H (S1 atas kiri, S2 atas kanan, S3 bawah kiri, S4 bawah kanan), pasangan manakah yang memacu arus A → B?',en:'In an H-bridge (S1 top left, S2 top right, S3 bottom left, S4 bottom right), which pair drives current A → B?',
+ o:[['S1 dan S3','S1 and S3'],['S1 dan S4','S1 and S4'],['S2 dan S4','S2 and S4']],c:1,
+ w:['S1 dan S4 ialah pasangan pepenjuru. S1 + S3 atau S2 + S4 berada pada kaki yang sama dan akan memintas bekalan.','S1 and S4 are the diagonal pair. S1 + S3 or S2 + S4 are in the same leg and would short the supply.']},
+{mc:1,bm:'Apakah penyelesaian kepada tembus lintas?',en:'What is the solution to shoot-through?',
+ o:[['Menambah frekuensi pensuisan','Increasing the switching frequency'],['Masa mati antara suis dalam kaki yang sama','Dead time between switches in the same leg'],['Membuang diod roda bebas','Removing the freewheeling diodes']],c:1,
+ w:['Masa mati memastikan satu suis mati sepenuhnya sebelum suis dalam kaki yang sama dihidupkan.','Dead time makes sure one switch is fully off before the switch in the same leg is turned on.']},
+{mc:1,bm:'Pemacu motor ingin menaikkan kelajuan motor. Apakah yang perlu dinaikkan?',en:'A motor drive wants to raise the motor speed. What must be raised?',
+ o:[['Frekuensi pembawa (pensuisan)','The carrier (switching) frequency'],['Frekuensi keluaran (rujukan)','The output (reference) frequency'],['Masa mati','The dead time']],c:1,
+ w:['Kelajuan motor mengikut frekuensi keluaran. Frekuensi pembawa hanya mengubah kelicinan gelombang dan kehilangan pensuisan.','Motor speed follows the output frequency. The carrier frequency only changes the waveform smoothness and the switching loss.']},
+{mc:1,bm:'Mengapakah setiap suis penyongsang mempunyai diod roda bebas?',en:'Why does each inverter switch have a freewheeling diode?',
+ o:[['Untuk memberi laluan kepada arus induktif apabila suis dibuka','To give the inductive current a path when the switches open'],['Untuk menaikkan voltan keluaran','To raise the output voltage'],['Untuk menggantikan masa mati','To replace the dead time']],c:0,
+ w:['Arus motor ketinggalan dan tidak boleh berhenti serta-merta. Diod mengalirkannya dengan selamat dan mengembalikan tenaga ke bekalan DC.','The motor current lags and cannot stop instantly. The diodes carry it safely and return energy to the DC supply.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */
+(function(){let p1='',p2='';for(let i=0;i<=120;i++){const x=i,y=60-10*Math.sin(i/120*4*Math.PI);p1+=`${x},${y} `;p2+=`${230+i*1.08},${60-34*Math.sin(i/120*4*Math.PI)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#d9480f',FP='#7a3bb8',FR='#b42318';
+function Dots(id,defs){const D={defs,pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.step=dt=>{const g=$(id+'_d');if(!g)return;let h='';D.defs.forEach((p,i)=>{const el=$(id+'p'+i);if(!el)return;D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});g.innerHTML=h};
+ D.paths=()=>D.defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+`<g id="${id}_d"></g>`;return D}
+function outRows(el,rows){el.innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function lanes(cv,t0,rows,span,cursor){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=84;span=span||4;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit,refs]=r;const top=i*lh,yy=v=>top+lh-6-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(refs)refs.forEach(([v,c2])=>{x.setLineDash([5,4]);x.strokeStyle=c2;x.lineWidth=1.5;x.beginPath();x.moveTo(Lm,yy(v));x.lineTo(w,yy(v));x.stroke();x.setLineDash([])});
+  const N=Math.max(2,Math.floor(w-Lm));x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=N;k++){const t=t0-(N-k)/N*span;const v=f(t,k,N);k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  if(cursor!=null){const cx=Lm+(cursor-(t0-span))/span*N;x.strokeStyle=FR;x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(cx,top+2);x.lineTo(cx,top+lh-2);x.stroke();x.setLineDash([]);x.fillStyle=FR;x.beginPath();x.arc(cx,yy(f(cursor,0,N)),5,0,7);x.fill()}
+  x.fillStyle=col;x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+/* schematic pieces (SVG) */
+const INK='#22303c';
+function dio(cx,cy,ang,on,lbl,lx,ly){const c=on?FO:'#b8bec6';return `<g transform="translate(${cx},${cy}) rotate(${ang})"><polygon points="-16,-17 -16,17 15,0" fill="${c}" stroke="${on?FO:'#8a929b'}" stroke-width="3"/><line x1="16" y1="-18" x2="16" y2="18" stroke="${on?FO:'#8a929b'}" stroke-width="5"/></g><text x="${lx}" y="${ly}" font-size="22" font-weight="700" fill="${on?FO:'#6b7480'}">${lbl}</text>`}
+function resH(x1,x2,y){let p=`M${x1},${y}`;const n=6,d=(x2-x1)/n;for(let i=0;i<n;i++)p+=` L${x1+d*(i+0.5)},${y+(i%2?14:-14)}`;p+=` L${x2},${y}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function src(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M${cx-r*0.6},${cy} q${r*0.3},-${r*0.6} ${r*0.6},0 t${r*0.6},0" fill="none" stroke="${INK}" stroke-width="3.5"/>`}
+function coil(x,y1,y2,dir){const n=5,d=(y2-y1)/n;let p=`M${x},${y1}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 ${dir>0?1:0} 0,${d}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+const W=d=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+
+function resV(x,y1,y2){let p=`M${x},${y1}`;const n=6,d=(y2-y1)/n;for(let i=0;i<n;i++)p+=` L${x+(i%2?14:-14)},${y1+d*(i+0.5)}`;p+=` L${x},${y2}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function coilH(x1,x2,y){const n=4,d=(x2-x1)/n;let p=`M${x1},${y}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 1 ${d},0`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+function cap(x,y1,y2){const m=(y1+y2)/2;return W(`M${x},${y1} V${m-8} M${x},${m+8} V${y2}`)+`<line x1="${x-24}" y1="${m-8}" x2="${x+24}" y2="${m-8}" stroke="${INK}" stroke-width="5"/><line x1="${x-24}" y1="${m+8}" x2="${x+24}" y2="${m+8}" stroke="${INK}" stroke-width="5"/>`}
+function swH(x1,x2,y,cl){return `<circle cx="${x1}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x2}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x1}" y1="${y}" x2="${cl?x2:x2-8}" y2="${cl?y:y-34}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+function swV(x,y1,y2,cl){return `<circle cx="${x}" cy="${y1}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y2}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x}" y1="${y2}" x2="${cl?x:x+34}" y2="${cl?y1:y1+8}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${INK}"/>`;
+const lbl=(x,y,t,c,s)=>`<text x="${x}" y="${y}" font-size="${s||22}" font-weight="700" fill="${c||INK}">${t}</text>`;
+
+/* 2 bridge lab */
+let hbTop='fb',hbMode='auto',hbT=0,hbI=0,hbH=[],hbDead=false;
+const HBP={fb:{p14:'M60,172 V50 H220 V200 H500 V350 H60 V228',p23:'M60,172 V50 H500 V200 H220 V350 H60 V228',fp:'M60,228 V350 H265 V200 H545 V50 H60 V172',fn:'M60,228 V350 H545 V200 H265 V50 H60 V172',sh:'M60,172 V50 H220 V350 H60 V228'},hb:{p14:'M60,96 V50 H300 V200 H60 V144',p23:'M60,256 V200 H300 V350 H60 V304',fp:'M60,304 V350 H345 V200 H60 V256',fn:'M60,144 V200 H345 V50 H60 V96',sh:'M60,96 V50 H300 V350 H60 V304'}};
+const HBD={};['fb','hb'].forEach(k=>{const p=HBP[k];HBD[k]=Dots('hb_svg',[{d:p.p14,n:14,c:FG,r:8},{d:p.p23,n:14,c:FB,r:8},{d:p.fp,n:14,c:FO,r:8},{d:p.fn,n:14,c:FO,r:8},{d:p.sh,n:10,c:FR,r:10}])});
+function hbGates(ph){const dt=+$('hb_dt').value;if(hbMode==='s1')return[1,0];if(hbMode==='s2')return[0,1];if(hbMode==='off')return[0,0];if(hbMode==='shoot')return[2,2];return[ph>=dt&&ph<0.5?1:0,ph>=0.5+dt?1:0]}
+function hbV(g,i){const V=+$('hb_v').value*(hbTop==='hb'?0.5:1);if(g[0]===2)return 0;if(g[0])return V;if(g[1])return -V;if(i>0.002)return -V;if(i<-0.002)return V;return 0}
+function hbStep(dP){const R=10,tau=+$('hb_l').value*0.25,N=20,h=dP/N;for(let k=0;k<N;k++){hbT+=h;const ph=((hbT%1)+1)%1,g=hbGates(ph);if(g[0]===2){hbDead=true;hbMode='off';hbI=0;hbUpd();return}let v=hbV(g,hbI);
+  if(tau<0.01)hbI=v/R;else{const ni=hbI+(v/R-hbI)*h/tau;if(!g[0]&&!g[1]&&Math.sign(ni)!==Math.sign(hbI)&&hbI!==0)hbI=0;else hbI=ni}v=hbV(g,hbI);hbH.push([g[0],g[1],v,hbI]);}while(hbH.length>900)hbH.shift()}
+function hbSvg(){const ph=((hbT%1)+1)%1,g=hbGates(ph),fb=hbTop==='fb',i=hbI,on=k=>!hbDead&&k;let s='';const Vmax=+$('hb_v').value*(fb?1:0.5)/10;
+ const dON=!g[0]&&!g[1]&&Math.abs(i)>0.002?(i>0?'p':'n'):'';const ind=+$('hb_l').value>=0.05;
+ if(fb){s+=src(60,200,28)+lbl(22,160,'+',FG,24)+lbl(18,262,'V<tspan font-size="14" dy="4">DC</tspan>',INK,18)+W('M60,172 V50 H545 M60,228 V350 H545 M220,50 V80 M220,160 V240 M220,320 V350 M500,50 V80 M500,160 V240 M500,320 V350 M265,50 V100 M265,140 V260 M265,300 V350 M545,50 V100 M545,140 V260 M545,300 V350 M220,200 H300 M500,200 H545 M370,200 H385 M465,200 H500')+swV(220,80,160,on(g[0]))+swV(220,240,320,on(g[1]))+swV(500,80,160,on(g[1]))+swV(500,240,320,on(g[0]))+dio(265,120,-90,dON==='n','D1',275,96)+dio(265,280,-90,dON==='p','D3',275,312)+dio(545,120,-90,dON==='p','D2',555,96)+dio(545,280,-90,dON==='n','D4',555,312)+resH(300,370,200)+(ind?coilH(385,465,200):W('M385,200 H465'))+lbl(166,128,'S1')+lbl(166,288,'S3')+lbl(446,128,'S2')+lbl(446,288,'S4')+lbl(226,190,'A',INK,18)+lbl(484,190,'B',INK,18)+[[220,200],[500,200],[265,200],[545,200],[220,50],[220,350],[500,50],[500,350],[265,50],[265,350]].map(p=>dot(...p)).join('')+lbl(330,240,ind?T('beban motor (R + L)','motor load (R + L)'):T('beban R','R load'),INK,16)}
+ else{s+=src(60,120,24)+src(60,280,24)+lbl(20,92,'+',FG,22)+lbl(20,252,'+',FG,22)+lbl(92,126,'V/2',INK,18)+lbl(92,286,'V/2',INK,18)+W('M60,96 V50 H345 M60,144 V256 M60,304 V350 H345 M300,50 V80 M300,160 V240 M300,320 V350 M345,50 V100 M345,140 V260 M345,300 V350 M300,200 H345 M60,200 H100 M160,200 H175 M255,200 H300')+swV(300,80,160,on(g[0]))+swV(300,240,320,on(g[1]))+dio(345,120,-90,dON==='n','D1',355,96)+dio(345,280,-90,dON==='p','D2',355,312)+resH(100,160,200)+(ind?coilH(175,255,200):W('M175,200 H255'))+lbl(246,128,'S1')+lbl(246,288,'S2')+lbl(306,190,'A',INK,18)+lbl(30,222,'M',INK,18)+[[60,200],[300,200],[345,200]].map(p=>dot(...p)).join('')+`<path d="M60,200 H40 M28,208 H52 M33,215 H47" stroke="${INK}" stroke-width="3"/>`}
+ s+=`<rect x="440" y="358" width="250" height="36" rx="9" fill="${hbDead?FR:FG}"/><text x="565" y="383" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">${hbDead?T('SUIS MUSNAH','SWITCHES DESTROYED'):'v_load = '+fmt(hbV(g,i),0)+' V'}</text>`;
+ const sv=$('hb_svg');if(sv.dataset.m!==hbTop){sv.innerHTML='<g id="hb_g"></g>'+HBD[hbTop].paths();sv.dataset.m=hbTop}$('hb_g').innerHTML=s;const D=HBD[hbTop],sp=0.06+0.3*Math.min(1,Math.abs(i)/Math.max(Vmax,0.1));
+ D.on=[!hbDead&&!!g[0]&&i>0.002,!hbDead&&!!g[1]&&i<-0.002,!hbDead&&dON==='p'||(!!g[1]&&i>0.002),!hbDead&&dON==='n'||(!!g[0]&&i<-0.002),hbDead];D.sp=D.on.map(()=>sp)}
+function hbUpd(){$('hb_tabs').innerHTML=[['hb',['Tetimbang separuh','Half-bridge']],['fb',['Tetimbang penuh (H)','Full bridge (H)']]].map(t=>`<button aria-pressed="${t[0]===hbTop}" data-m="${t[0]}">${T(...t[1])}</button>`).join('');document.querySelectorAll('#hb_tabs button').forEach(b=>b.onclick=()=>{hbTop=b.dataset.m;hbDead=false;hbH=[];hbUpd()});
+ const fb=hbTop==='fb';$('hb_mode').innerHTML=[['auto',['Gelombang segi empat automatik','Automatic square wave']],['s1',[fb?'S1 + S4 sahaja':'S1 sahaja',fb?'S1 + S4 only':'S1 only']],['s2',[fb?'S2 + S3 sahaja':'S2 sahaja',fb?'S2 + S3 only':'S2 only']],['shoot',[fb?'Uji: S1 + S3 bersama':'Uji: S1 + S2 bersama',fb?'Test: S1 + S3 together':'Test: S1 + S2 together']]].map(t=>`<button aria-pressed="${t[0]===hbMode}" data-m="${t[0]}">${T(...t[1])}</button>`).join('');
+ document.querySelectorAll('#hb_mode button').forEach(b=>b.onclick=()=>{hbMode=b.dataset.m;if(hbMode!=='shoot')hbDead=false;hbUpd()});
+ const V=+$('hb_v').value,Vo=fb?V:V/2;$('hb_vv').textContent=V+' V';$('hb_lv').textContent=+$('hb_l').value<0.05?T('rintangan','resistive'):'τ = '+fmt(+$('hb_l').value*0.25,2)+' T';$('hb_dtv').textContent=fmt(+$('hb_dt').value*100,0)+' % T';
+ outRows($('hb_out'),[[T('Voltan keluaran puncak','Peak output voltage'),'±'+fmt(Vo,0)+' V'],[T('Bekalan','Supply'),fb?T('satu DC','single DC'):T('DC terpisah ±V/2','split DC ±V/2')],[T('Bilangan suis','Switch count'),fb?4:2],['V<sub>fund(peak)</sub> = 4V<sub>o</sub>/π',fmt(4*Vo/Math.PI,1)+' V']]);
+ const m=$('hb_msg');m.className='msg '+(hbDead?'no':'');m.innerHTML=hbDead?T('Tembus lintas! Kedua-dua suis dalam kaki yang sama HIDUP, jadi bekalan DC dipintas melalui laluan merah. Arus sangat besar memusnahkan suis. Pilih mod lain untuk memasang suis baru.','Shoot-through! Both switches in the same leg are ON, so the DC supply is shorted through the red path. The huge current destroys the switches. Pick another mode to fit new switches.'):(fb?T('Hijau: S1 + S4 memacu arus A → B. Biru: S2 + S3 memacu arus B → A. ','Green: S1 + S4 drive current A → B. Blue: S2 + S3 drive current B → A. '):T('Hijau: S1 menyambung A ke +V/2. Biru: S2 menyambung A ke −V/2. Beban hanya melihat separuh bekalan. ','Green: S1 connects A to +V/2. Blue: S2 connects A to −V/2. The load only sees half the supply. '))+(+$('hb_l').value>=0.05?T('Oren: dengan beban motor, arus ketinggalan dan diod roda bebas mengalirkannya semasa masa mati, mengembalikan tenaga ke bekalan.','Orange: with a motor load the current lags, and the freewheeling diodes carry it during the dead time, returning energy to the supply.'):T('Dengan beban rintangan, arus mengikut voltan serta-merta.','With a resistive load the current follows the voltage instantly.'));hbDraw()}
+function hbDraw(){hbSvg();const H=hbH,n=H.length,V=+$('hb_v').value*(hbTop==='hb'?0.5:1),Im=V/10;const g=j=>(t,k,N)=>{const q=n-1-Math.round((N-k)/N*599);return q>=0?H[q][j]:0};const fb=hbTop==='fb';
+ lanes('cv_hb',0,[[fb?'S1 + S4':'S1',FG,g(0),-0.1,1.2,'gate'],[fb?'S2 + S3':'S2',FB,g(1),-0.1,1.2,'gate'],['v_load',FO,g(2),-1.15*V,1.15*V,'V'],['i_load',FP,g(3),-1.15*Im,1.15*Im,'A']],1)}
+['hb_v','hb_l','hb_dt'].forEach(i=>$(i).oninput=hbUpd);
+
+/* 3 shoot-through gate test */
+function stUpd(){const d=+$('st_d').value,ov=Math.max(0,0.6-d);$('st_dv').textContent=fmt(d,1)+' µs';outRows($('st_out'),[[T('Masa mati','Dead time'),fmt(d,1)+' µs'],[T('Pertindihan konduksi','Conduction overlap'),fmt(ov,1)+' µs'],[T('Arus tembus lintas puncak','Peak shoot-through current'),ov>0?fmt(ov*800,0)+' A':'0 A']]);
+ const m=$('st_msg');m.className='msg '+(ov>0?'no':d>1.5?'w':'ok');m.innerHTML=ov>0?T('S1 masih belum mati sepenuhnya apabila S3 HIDUP. Untuk seketika, kedua-dua suis mengalir dan bekalan dipintas. Tambah masa mati melebihi masa mati suis (0.6 µs).','S1 has not fully turned off when S3 turns ON. For a moment both switches conduct and the supply is shorted. Raise the dead time above the switch turn-off time (0.6 µs).'):d>1.5?T('Selamat, tetapi masa mati yang terlalu panjang menghasilkan herotan keluaran kerana voltan dikawal oleh diod semasa tempoh itu.','Safe, but too long a dead time distorts the output because the voltage is set by the diodes during that time.'):T('Selamat: S1 mati sepenuhnya sebelum S3 HIDUP. Masa mati sekitar 1 µs.','Safe: S1 is fully off before S3 turns ON. A dead time of about 1 µs.');stDraw()}
+function stDraw(){const d=+$('st_d').value,ov=Math.max(0,0.6-d);lanes('cv_st',6,[[T('S1 arahan','S1 command'),FG,t=>t<2?1:0,-0.1,1.2,'gate'],[T('S1 sebenar','S1 actual'),'#5c8f6b',t=>t<2?1:t<2.6?1-(t-2)/0.6:0,-0.1,1.2,T('mengalir','conducts')],[T('S3 arahan','S3 command'),FB,t=>t>=2+d?1:0,-0.1,1.2,'gate'],[T('i pintasan','i short'),FR,t=>ov>0&&t>=2+d&&t<2.6?ov*800*Math.sin(Math.PI*(t-2-d)/ov):0,-20,520,'A']],6)}
+$('st_d').oninput=stUpd;
+
+/* 4 Fourier */
+function foUpd(){const V=+$('fo_v').value,n=+$('fo_n').value;$('fo_vv').textContent=V+' V';$('fo_nv').textContent=n;outRows($('fo_out'),[['V<sub>rms</sub> = V<sub>DC</sub>',V+' V'],['V<sub>1(peak)</sub> = 4V/π',fmt(4*V/Math.PI,1)+' V'],['V<sub>1(rms)</sub> = 0.9V',fmt(0.9003*V,1)+' V'],['V<sub>3(peak)</sub> = 4V/3π',fmt(4*V/(3*Math.PI),1)+' V'],['THD',' ≈ 48 %']]);
+ $('fo_msg').innerHTML=n===1?T('Dengan hanya komponen asas, kita mendapat sinus dengan puncak 4V/π, lebih tinggi daripada V<sub>DC</sub>. Tambah harmonik untuk melihat gelombang segi empat terbentuk.','With only the fundamental we get a sine with peak 4V/π, higher than V<sub>DC</sub>. Add harmonics to watch the square wave build up.'):T(`Menjumlahkan harmonik ganjil sehingga ke-${n} menghampiri gelombang segi empat. Harmonik ini yang menyebabkan motor panas dan bising, jadi kita mahu membuangnya dengan PWM sinus atau penapis.`,`Adding odd harmonics up to the ${n}th approaches the square wave. These harmonics make motors hot and noisy, so we want to remove them with sinusoidal PWM or filtering.`);foDraw()}
+function foDraw(){const V=+$('fo_v').value,n=+$('fo_n').value,sum=t=>{let s=0;for(let k=1;k<=n;k+=2)s+=4*V/(k*Math.PI)*Math.sin(2*Math.PI*k*t);return s};lanes('cv_fo',2,[[T('segi empat','square'),'#9aa5b1',t=>(((t%1)+1)%1)<0.5?V:-V,-1.4*V,1.4*V,'V'],[T('jumlah','sum'),FG,sum,-1.4*V,1.4*V,'n ≤ '+n]],2);
+ const c=$('cv_fb');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const L=40,B=h-22,bw=(w-L-10)/16;x.font='11px Inter,sans-serif';x.fillStyle=ink();x.fillText(T('Amplitud harmonik','Harmonic amplitude'),L,12);for(let k=1;k<=31;k+=2){const a=4*V/(k*Math.PI),hh=a/(4*V/Math.PI)*(B-20),xx=L+((k-1)/2)*bw;x.fillStyle=k<=n?(k===1?FG:FO):css('--line');x.fillRect(xx+2,B-hh,bw-4,hh);if(k<=11||k%4===1){x.fillStyle=ink();x.fillText(k,xx+bw/2-4,B+14)}}}
+['fo_v','fo_n'].forEach(i=>$(i).oninput=foUpd);
+
+/* 5 SPWM */
+let spT=0;function spUpd(){const m=+$('sp_m').value,f=+$('sp_f').value,c=+$('sp_c').value,V=400;$('sp_mv').textContent=fmt(m,2);$('sp_fv').textContent=f+' Hz';$('sp_cv').textContent=c+' ('+fmt(c*f/1000,2)+' kHz)';const vf=m<=1?m*V:Math.min(4*V/Math.PI,V*(1+0.27*(m-1)/0.3));
+ outRows($('sp_out'),[['V<sub>fund(peak)</sub> = m<sub>a</sub> × 400 V',fmt(vf,0)+' V'],['V<sub>fund(rms)</sub>',fmt(vf/Math.SQRT2,0)+' V'],[T('Kelajuan motor 4 kutub','4-pole motor speed')+' = 120f/4',30*f+' rpm'],[T('Frekuensi pensuisan','Switching frequency'),fmt(c*f,0)+' Hz']]);
+ const ms=$('sp_msg');ms.className='msg '+(m>1?'w':'');ms.innerHTML=m>1?T('Lebih modulasi (m<sub>a</sub> &gt; 1): rujukan melebihi pembawa, sesetengah denyut hilang dan harmonik rendah kembali. Hubungan linear tidak lagi tepat.','Overmodulation (m<sub>a</sub> &gt; 1): the reference exceeds the carrier, some pulses vanish and low harmonics return. The linear relationship no longer holds.'):T('Ubah m<sub>a</sub> untuk mengawal amplitud dan f untuk mengawal kelajuan motor. Nisbah pembawa yang lebih tinggi menjadikan arus lebih licin tetapi menambah kehilangan pensuisan.','Change m<sub>a</sub> to control the amplitude and f to control the motor speed. A higher carrier ratio makes the current smoother but adds switching loss.');spDraw()}
+function spDraw(){const m=+$('sp_m').value,c=+$('sp_c').value,ref=t=>m*Math.sin(2*Math.PI*t),car=t=>{const p=((t*c)%1+1)%1;return 4*Math.abs(p-0.5)-1};const cv=$('cv_sp');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv);const L=70,lh=h/3,N=w-L,span=1.5,t0=spT;
+ const X=k=>L+k,tt=k=>t0-span+k/N*span;for(let r=0;r<3;r++){x.strokeStyle=css('--line');x.beginPath();x.moveTo(L,r*lh+lh/2);x.lineTo(w,r*lh+lh/2);x.stroke()}const Y=(r,v)=>r*lh+lh/2-v*(lh/2-8)/1.35;
+ x.lineWidth=1.3;x.strokeStyle='#9aa5b1';x.beginPath();for(let k=0;k<=N;k++){const v=car(tt(k));k?x.lineTo(X(k),Y(0,v)):x.moveTo(X(k),Y(0,v))}x.stroke();x.lineWidth=2.5;x.strokeStyle=FG;x.beginPath();for(let k=0;k<=N;k++){const v=ref(tt(k));k?x.lineTo(X(k),Y(0,v)):x.moveTo(X(k),Y(0,v))}x.stroke();
+ x.strokeStyle=FO;x.lineWidth=2;x.beginPath();for(let k=0;k<=N;k++){const v=ref(tt(k))>car(tt(k))?1:-1;k?x.lineTo(X(k),Y(1,v)):x.moveTo(X(k),Y(1,v))}x.stroke();
+ x.strokeStyle=FB;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=N;k++){let s=0;const M=12;for(let j=0;j<M;j++){const t=tt(k)-j/(c*M);s+=ref(t)>car(t)?1:-1}const v=s/M;k?x.lineTo(X(k),Y(2,v)):x.moveTo(X(k),Y(2,v))}x.stroke();x.setLineDash([4,4]);x.strokeStyle=FG;x.lineWidth=1.2;x.beginPath();for(let k=0;k<=N;k++){const v=Math.max(-1,Math.min(1,ref(tt(k))));k?x.lineTo(X(k),Y(2,v)):x.moveTo(X(k),Y(2,v))}x.stroke();x.setLineDash([]);
+ x.font='bold 12px Inter,sans-serif';[[FG,T('rujukan','reference'),0],[FO,'PWM',1],[FB,T('purata','average'),2]].forEach(([c2,t,r])=>{x.fillStyle=c2;x.fillText(t,4,r*lh+16)});x.fillStyle='#8a929b';x.font='11px Inter,sans-serif';x.fillText(T('pembawa','carrier'),4,32)}
+['sp_m','sp_f','sp_c'].forEach(i=>$(i).oninput=spUpd);
+
+/* 7 test bench */
+const IXO=[['Tiada isyarat get atau bekalan DC','Missing gate signal or no DC supply'],['Tembus lintas: tiada masa mati','Shoot-through: no dead time'],['Ralat PWM / masalah pengawal','PWM error / controller problem'],['Frekuensi terlalu rendah / gelombang lemah','Frequency too low / poor waveform']];
+const IXC=[{c:0,f:t=>0,d:['Keluaran sifar. Bekalan DC 400 V hadir di terminal masukan. LED pemacu get tidak menyala.','Zero output. The 400 V DC supply is present at the input. The gate driver LED is off.'],w:['Tiada keluaran dengan bekalan yang baik: suis tidak menerima isyarat get. Periksa pemacu.','No output with a good supply: the switches are not receiving gate signals. Check the driver.']},
+{c:1,f:t=>0,d:['Fius masukan putus dan dua IGBT dalam kaki kiri retak. Isyarat get S1 dan S3 dilihat bertindih.','The input fuse has blown and both IGBTs in the left leg are cracked. The S1 and S3 gate signals are seen overlapping.'],w:['Peranti dalam kaki yang sama rosak dan get bertindih: tembus lintas kerana masa mati tidak diprogram.','Devices in the same leg are damaged and the gates overlap: shoot-through because no dead time was programmed.']},
+{c:2,f:t=>{const p=((t%1)+1)%1;return 300*Math.sin(2*Math.PI*t)*(p>0.3&&p<0.42?0.2:1)+60*Math.sin(2*Math.PI*7*t)},d:['Keluaran wujud tetapi bentuknya cacat dan tidak simetri.','The output exists but its shape is irregular and not symmetrical.'],w:['Bentuk tidak sekata menunjukkan corak PWM yang salah atau masalah pengawal.','An irregular shape points to a wrong PWM pattern or a controller problem.']},
+{c:3,f:t=>(((t/3%1)+1)%1)<0.5?300:-300,d:['Motor bergetar dan berbunyi kasar pada kelajuan rendah. Osiloskop menunjukkan gelombang segi empat pada 8 Hz.','The motor shakes and runs rough at low speed. The scope shows a square wave at 8 Hz.'],w:['Gelombang segi empat penuh harmonik pada frekuensi rendah menyebabkan operasi tidak licin. Gunakan PWM sinus dan frekuensi yang betul.','A square wave full of harmonics at a low frequency gives rough running. Use sinusoidal PWM and the correct frequency.']}];let ixI=0;
+function ixUpd(){const c=IXC[ixI];lanes('cv_ix',3,[['v_out',FO,c.f,-420,420,'V']],3);$('ix_case').innerHTML=`<p><b>${T('Kes','Case')} ${ixI+1}/${IXC.length}:</b> ${T(...c.d)}</p>`;$('ix_opts').innerHTML=IXO.map((o,i)=>`<button class="ghost" data-i="${i}">${T(...o)}</button>`).join('');$('ix_msg').className='msg';$('ix_msg').innerHTML=T('Pilih punca yang paling mungkin.','Pick the most likely cause.');
+ document.querySelectorAll('#ix_opts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===c.c;b.style.borderColor=ok?FG:FR;$('ix_msg').className='msg '+(ok?'ok':'no');$('ix_msg').innerHTML=(ok?T('Betul. ','Correct. '):T('Belum tepat. ','Not quite. '))+T(...c.w)})}
+$('ix_next').onclick=()=>{ixI=(ixI+1)%IXC.length;ixUpd()};
+
+/* animation loop */
+let last=0;function loop(t){const dt=Math.min(0.1,(t-last)/1000);if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');
+ if(on(1)){hbStep(dt/3);HBD[hbTop].step(dt);hbDraw()}if(on(4)){spT+=0.004;spDraw()}}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){hbUpd();stUpd();foUpd();spUpd();ixUpd()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 7, kemudian cuba lagi.','Keep going. Reread sections 1 to 7, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+show(0);setLang(true);
+}
+</script>
+<script src="../practice.js" data-n="4"></script></body>
+</html>

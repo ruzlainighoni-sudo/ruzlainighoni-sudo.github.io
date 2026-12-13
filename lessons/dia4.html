@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 4: Reading and Creating Charts | DIA 2023 Technical Mathematics</title>
+<meta name="claude:search" content="An interactive mobile lesson on tables, bar charts, line graphs, coordinates, slope and Excel charts for diploma technical mathematics, in English with Malay below. Students edit tables and sliders to watch charts update, plot points, check functions, measure slope with a rise-and-run triangle and build a bar chart, then answer self-checking practice questions. A bilingual phone-friendly data and graphs tutorial and quiz.">
+<style>
+
+:root{color-scheme:light;
+  --navy:#12263f; --ink:#1f2937; --muted:#5b6575; --line:#d9dee7; --bg:#f4f6fa; --card:#ffffff;
+  --in:#1d5fd1; --in-soft:#e6efff; --out:#13874b; --out-soft:#e3f6ec; --warn:#c2410c; --warn-soft:#fff1e6;
+  --bad:#b91c1c; --bad-soft:#fdecec; --hl:#fde68a; --accent:#ea7a1e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+.bm{font-style:italic;font-size:.86em;opacity:.78;font-weight:400}
+span.bm{display:block}
+p.bm,li.bm{margin-top:-4px}
+span.bm.i,.sl span.bm,.row label span.bm,.legend span.bm,.formula span.bm,.lvl span.bm,.status span.bm,.fr span.bm,.qn span.bm,.result span.bm.i,.ex span.bm.i{display:inline}
+span.bm.i::before,.sl span.bm::before,.row label span.bm::before,.legend span.bm::before,.formula span.bm::before,.lvl span.bm::before,.status span.bm::before,.fr span.bm::before,.qn span.bm::before{content:" / ";font-style:normal}
+.btn{flex-direction:column;line-height:1.2;gap:1px}
+.btn span.bm{font-size:.76em}
+li.bm{list-style:none}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:640px;margin:0 auto}
+.brand{font-size:14px;line-height:1.25;opacity:.95}
+.brand b{display:block;font-size:16px}
+.lang{display:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden;flex-shrink:0}
+.lang button{background:transparent;color:#fff;border:0;min-height:40px;min-width:52px;font-size:15px;font-weight:700;cursor:pointer}
+.lang button.on{background:#fff;color:var(--navy)}
+.prog{max-width:640px;margin:8px auto 0;height:6px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.secname{max-width:640px;margin:4px auto 0;font-size:13px;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:14px 14px 110px}
+.sec{display:none;animation:fade .35s ease}
+.sec.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:25px;line-height:1.25;margin:6px 0 10px;color:var(--navy)}
+h2{font-size:21px;line-height:1.3;margin:4px 0 10px;color:var(--navy)}
+h3{font-size:18px;margin:16px 0 6px;color:var(--navy)}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.real{background:var(--warn-soft);border-color:#f6c9a3}
+.real .tag{color:var(--warn)}
+.tag{display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.legend{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.vin{color:var(--in);font-weight:700}
+.vout{color:var(--out);font-weight:700}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.big{font-size:20px}
+.formula{background:#f7f9fc;border:1px dashed #c5cede;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:19px;overflow-x:auto}
+label.sl{display:block;margin:12px 0 4px;font-weight:600}
+input[type=range]{width:100%;height:36px;accent-color:var(--in)}
+input.num{font-size:18px;min-height:46px;width:110px;padding:6px 10px;border:2px solid #b7c3d6;border-radius:10px;color:var(--in);font-weight:700;background:#fff}
+input.num:focus{outline:3px solid #bcd3ff;border-color:var(--in)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:16px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.ok{background:var(--out);border-color:var(--out);color:#fff}
+.btn.ghost{border-color:#c5cede;color:var(--muted)}
+.btn:disabled{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#f3f4f6;color:#6b7280;opacity:0;animation:pop .3s forwards}
+.chip.yes{background:var(--out-soft);border-color:#9fd8b8;color:var(--out);font-weight:700}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.keys{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}
+.key{display:inline-block;min-width:28px;padding:3px 7px;text-align:center;border:1.5px solid #8a97ab;border-bottom-width:3px;border-radius:7px;background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:700;color:var(--navy)}
+.steps{margin:10px 0 4px;padding:0;list-style:none}
+.steps li{border-left:4px solid var(--in);background:#f7f9fc;border-radius:0 10px 10px 0;padding:8px 10px;margin:8px 0;animation:fade .35s ease}
+.steps li .ex{font-size:19px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.steps li .why{font-size:15px;color:var(--muted);margin-top:2px}
+.steps li.final{border-left-color:var(--out);background:var(--out-soft)}
+mark{background:var(--hl);padding:0 3px;border-radius:4px;color:inherit}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 2px;font-size:.95em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.fr>span{padding:0 3px}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.pop{animation:popc .35s both}
+@keyframes popc{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.result{background:var(--out-soft);border:1px solid #9fd8b8;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:18px}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tool{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px}
+.tool b{display:block;color:var(--navy);font-size:16px}
+.tool .ic{font-size:24px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;min-height:30px}
+.bodmas{list-style:none;padding:0;margin:8px 0}
+.bodmas li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #eef1f5;font-size:17px}
+.bodmas .L{width:38px;height:38px;flex-shrink:0;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick .btn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;padding:6px 10px}
+.pick .btn.sel{background:var(--in);border-color:var(--in);color:#fff}
+/* exercises */
+.q{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;margin:14px 0}
+.q .qh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.q .qn{font-weight:800;color:var(--navy)}
+.lvl{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef1f5;color:var(--muted)}
+.q .prompt{font-size:18px;margin:8px 0}
+.q .fld{margin:10px 0}
+.q .fld label{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+.q .fld.badf input{border-color:var(--bad);background:var(--bad-soft)}
+.q .fld.goodf input{border-color:var(--out);background:var(--out-soft);color:var(--out)}
+.fracin{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.fracin input{width:90px;text-align:center}
+.fracin hr{width:100px;border:0;border-top:3px solid var(--ink);margin:0}
+.fb{border-radius:10px;padding:10px 12px;margin-top:10px;font-size:16px;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.good{background:var(--out-soft);border:1px solid #9fd8b8}
+.fb.bad{background:var(--bad-soft);border:1px solid #f3b4b4}
+.fb.rev{background:#eef3ff;border:1px solid #bcd0f5}
+.fb .sol{margin-top:6px}
+.fb .sol div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:3px 0}
+.status{font-size:13px;font-weight:700}
+.status.c{color:var(--out)} .status.r{color:var(--in)}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice .btn.sel{background:var(--in);border-color:var(--in);color:#fff}
+.scorebox{text-align:center;padding:18px}
+.scorebox .n{font-size:46px;font-weight:800;color:var(--out)}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+nav.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+nav.bar .btn{flex:1;min-height:50px;font-size:17px}
+nav.bar .cnt{font-size:14px;color:var(--muted);min-width:46px;text-align:center}
+.small{font-size:14px;color:var(--muted)}
+.note{font-size:15px;background:#fffbea;border:1px solid #f1df9c;border-radius:10px;padding:8px 10px;margin:10px 0}
+
+.credit{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:12px 14px;margin:14px 0}
+.credit .av{width:46px;height:46px;flex-shrink:0;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.credit b{display:block;color:var(--navy)}
+.credit .small{margin-top:2px}
+
+.qfig{margin:8px 0}
+.dtable{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+.dtable th,.dtable td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.dtable th{background:#eef2f8;color:var(--navy)}
+.dtable td.hi{background:var(--out-soft);color:var(--out);font-weight:800}
+.dtable td.lo{background:#eef3ff;color:var(--in);font-weight:800}
+.dtable input{width:70px;min-height:40px;font-size:16px;text-align:center}
+select.num{width:auto;font-size:17px;min-height:46px;padding:4px 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg .btn.sel{background:var(--in);border-color:var(--in);color:#fff}
+.steps li .ex span.bm,.steps li .ex span.en{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.part{display:inline-block;padding:2px 6px;border-radius:8px;transition:background .3s,color .3s}
+.part.lit{background:var(--hl)}
+</style>
+<style>
+body.en .bm{display:none!important}
+header .toprow .lang{display:flex}
+header .lang button{font-size:14px;min-width:44px;padding:0 10px}
+.brand b{display:block}
+</style></head>
+<body class="en">
+<header>
+  <div class="toprow">
+    <div class="brand"><b>Chapter 4: Reading and Creating Charts</b><span class="bm">Bab 4: Membaca dan Membina Carta</span><span style="display:block">DIA 2023 Technical Mathematics</span><span class="bm">DIA 2023 Matematik Teknikal</span></div>
+    <div class="lang" role="group" aria-label="Lesson language">
+      <button id="bEN" class="on" aria-pressed="true">EN</button>
+      <button id="bBM" aria-pressed="false" aria-label="English and Bahasa Melayu">EN + BM</button>
+    </div>
+  </div>
+  <div class="prog"><i id="progbar"></i></div>
+  <div class="secname" id="secname"></div>
+</header>
+<main id="main">
+<!-- 0 INTRO -->
+<section class="sec" data-bm="Pengenalan" data-en="Introduction">
+  <h1><span class="bm">Kotak Alat Penyiasat Data</span><span class="en">The Data-Sleuth's Toolkit</span></h1>
+  <p class="bm">Data mentah hanyalah himpunan fakta. Tugas anda ialah mengubahnya menjadi cerita, iaitu mencari corak, perbandingan dan arah aliran yang tersembunyi. Bab ini membekalkan alat untuk membaca dan membina carta penting bagi pelajar kejuruteraan.</p>
+  <p class="en">Raw data is just a collection of facts. Your mission is to turn it into a story by finding the patterns, comparisons and trends hiding inside. This chapter gives you the tools to read and build the essential charts for engineering students.</p>
+  <div class="toolgrid">
+    <div class="tool"><b><span class="bm">1. Log bukti</span><span class="en">1. The evidence log</span></b><span class="bm">Jadual untuk menyusun fakta</span><span class="en">Tables to organise facts</span></div>
+    <div class="tool"><b><span class="bm">2. Pembanding</span><span class="en">2. The comparator</span></b><span class="bm">Carta bar untuk membandingkan kategori</span><span class="en">Bar charts to compare categories</span></div>
+    <div class="tool"><b><span class="bm">3. Kronometer</span><span class="en">3. The chronometer</span></b><span class="bm">Graf garis untuk arah aliran masa</span><span class="en">Line graphs for trends over time</span></div>
+    <div class="tool"><b><span class="bm">4. Ruang kerja</span><span class="en">4. The workspace</span></b><span class="bm">Koordinat dan Excel</span><span class="en">Coordinates and Excel</span></div>
+  </div>
+  <div class="credit"><div class="av">RG</div><div><span class="en">This module is prepared by</span><span class="bm">Modul ini disediakan oleh</span><b>Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</b><span class="bm">Prof. Madya Ts. Dr. Ruzlaini Ghoni</span><div class="small"><span class="en">Department of Electrical and Automation Engineering Technology, University College TATI</span><span class="bm">Jabatan Teknologi Kejuruteraan Elektrik dan Automasi, Kolej Universiti TATI</span></div></div></div>
+  <div class="card">
+    <span class="tag"><span class="bm">Cara guna pelajaran ini</span><span class="en">How to use this lesson</span></span>
+    <p class="bm">Tekan <b>Seterusnya</b> di bawah untuk bergerak. Ubah nombor dalam jadual dan peluncur untuk melihat carta berubah. Di akhir pelajaran ada soalan latihan yang disemak serta-merta.</p>
+    <p class="en">Tap <b>Next</b> at the bottom to move on. Change the numbers in the tables and sliders to watch the charts change. At the end there are practice questions that are checked instantly.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--in)"></i><span class="bm">Biru = nombor yang anda masukkan</span><span class="en">Blue = numbers you put in</span></span><span><i class="sw" style="background:var(--out)"></i><span class="bm">Hijau = jawapan</span><span class="en">Green = answer</span></span></div>
+  </div>
+</section>
+
+<!-- 1 TABLES -->
+<section class="sec" data-bm="Jadual" data-en="Tables">
+  <h2><span class="bm">Alat 1: Log Bukti, Menyusun Data dengan Jadual</span><span class="en">Tool 1: The Evidence Log, Organising Data with Tables</span></h2>
+  <p class="bm">Jadual ialah langkah pertama dalam setiap siasatan. Ia menyusun data mentah ke dalam baris dan lajur supaya maklumat tertentu mudah dicari.</p>
+  <p class="en">A table is the first step in any investigation. It organises raw data into rows and columns, making it easy to find specific pieces of information.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Suhu bengkel minggu ini (ubah nombornya)</span><span class="en">Workshop temperature this week (change the numbers)</span></span>
+    <table class="dtable" id="tbTable"></table>
+    <div class="result" id="tbRes"></div>
+  </div>
+  <div class="card">
+    <span class="tag"><span class="bm">Semakan kalkulator: logik maksimum dan minimum</span><span class="en">Calculator check: max and min logic</span></span>
+    <p class="bm">Satu tolakan memberitahu nombor mana yang lebih besar. Jawapan positif bermaksud nombor pertama lebih besar.</p>
+    <p class="en">A simple subtraction tells you which number is larger. A positive result means the first number is greater.</p>
+    <div class="row"><input class="num" id="cmA" inputmode="decimal" value="45" aria-label="first"><b class="big">−</b><input class="num" id="cmB" inputmode="decimal" value="52" aria-label="second"></div>
+    <div class="result" id="cmRes"></div>
+  </div>
+</section>
+
+<!-- 2 BAR -->
+<section class="sec" data-bm="Carta bar" data-en="Bar charts">
+  <h2><span class="bm">Alat 2: Pembanding, Carta Bar</span><span class="en">Tool 2: The Comparator, Bar Charts</span></h2>
+  <p class="bm">Apabila anda perlu membandingkan kuantiti merentas kumpulan atau kategori yang berbeza, carta bar ialah alat utama. Bar yang lebih tinggi terus menunjukkan kategori yang mempunyai nilai lebih besar.</p>
+  <p class="en">When you need to compare quantities across different groups or categories, the bar chart is your go-to tool. Taller bars instantly show you which category has a higher value.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Bilangan pelajar dalam setiap kelab</span><span class="en">Number of students in each club</span></span>
+    <div id="brSl"></div>
+    <div id="brSvg"></div>
+    <div class="row"><select class="num" id="brA" aria-label="club A"></select><b>−</b><select class="num" id="brB" aria-label="club B"></select></div>
+    <div class="result" id="brRes"></div>
+    <div class="row"><button class="btn" id="brUp"><span class="bm">+10 ahli Robotik</span><span class="en">+10 Robotics members</span></button><button class="btn" id="brDn"><span class="bm">−8 ahli Sukan</span><span class="en">−8 Sports members</span></button><button class="btn ghost" id="brRs"><span class="bm">Set semula</span><span class="en">Reset</span></button></div>
+  </div>
+</section>
+
+<!-- 3 LINE -->
+<section class="sec" data-bm="Graf garis" data-en="Line graphs">
+  <h2><span class="bm">Alat 3: Kronometer, Graf Garis</span><span class="en">Tool 3: The Chronometer, Line Graphs</span></h2>
+  <p class="bm">Untuk memahami bagaimana sesuatu nilai berubah sepanjang masa, graf garis amat penting. Ia menyambungkan titik data untuk menunjukkan cerita sesuatu proses: arah aliran naik, turun, puncak dan lembah.</p>
+  <p class="en">To understand how a value changes over a continuous interval like time, the line graph is indispensable. It connects individual data points to reveal the story of a process: its trends, peaks and valleys.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Suhu mesin mengikut jam</span><span class="en">Machine temperature over time</span></span>
+    <div id="lnSl"></div>
+    <div id="lnSvg"></div>
+    <div class="row"><span class="small"><span class="bm">Dari jam</span><span class="en">From hour</span></span><select class="num" id="lnA"></select><span class="small"><span class="bm">ke jam</span><span class="en">to hour</span></span><select class="num" id="lnB"></select></div>
+    <div class="result" id="lnRes"></div>
+  </div>
+</section>
+
+<!-- 4 COORDINATES -->
+<section class="sec" data-bm="Sistem koordinat" data-en="Coordinates">
+  <h2><span class="bm">Asas: Sistem Koordinat</span><span class="en">The Foundation: The Coordinate System</span></h2>
+  <p class="bm">Semua carta dibina atas satu asas, iaitu sistem koordinat. Setiap kedudukan diterangkan dengan pasangan tertib (x, y): x bergerak ke kanan atau kiri dari asalan (0, 0), kemudian y bergerak ke atas atau bawah.</p>
+  <p class="en">All charts are built on one common foundation: the coordinate system. Every position is described by an ordered pair (x, y): x moves right or left from the origin (0, 0), then y moves up or down.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Plot satu titik</span><span class="en">Plot a point</span></span>
+    <label class="sl" for="coX">x: <span class="vin" id="coXv">3</span></label><input type="range" id="coX" min="-5" max="5" value="3">
+    <label class="sl" for="coY">y: <span class="vin" id="coYv">4</span></label><input type="range" id="coY" min="-5" max="5" value="4">
+    <div id="coSvg"></div>
+    <div class="result" id="coRes"></div>
+  </div>
+  <h3><span class="bm">Semakan fungsi: y = mx + c</span><span class="en">Functional check: y = mx + c</span></h3>
+  <p class="bm">Dalam kejuruteraan, titik data sering mengikut fungsi yang boleh diramal. Gantikan nilai x untuk mendapat y, kemudian plot titik (x, y).</p>
+  <p class="en">In engineering, data points often follow a predictable function. Substitute an x-value to find y, then plot the point (x, y).</p>
+  <div class="card">
+    <label class="sl" for="fnM">m: <span class="vin" id="fnMv">2</span></label><input type="range" id="fnM" min="-3" max="3" value="2">
+    <label class="sl" for="fnC">c: <span class="vin" id="fnCv">3</span></label><input type="range" id="fnC" min="-4" max="6" value="3">
+    <div class="formula mono" id="fnEq"></div>
+    <table class="dtable" id="fnTable"></table>
+    <div id="fnSvg"></div>
+  </div>
+</section>
+
+<!-- 5 SLOPE -->
+<section class="sec" data-bm="Kecerunan" data-en="Slope">
+  <h2><span class="bm">Mengukur Kadar Perubahan: Kecerunan</span><span class="en">Measuring the Rate of Change: Slope</span></h2>
+  <p class="bm">Kecerunan memberitahu betapa curamnya garis, iaitu berapa banyak y berubah bagi setiap satu unit x.</p>
+  <p class="en">The slope tells you how steep a line is: how much y changes for every one unit of x.</p>
+  <div class="formula"><span class="bm">Kecerunan</span><span class="en">Slope</span> = <span class="fr"><span><span class="bm">perubahan y</span><span class="en">change in y</span></span><span><span class="bm">perubahan x</span><span class="en">change in x</span></span></span></div>
+  <div class="card">
+    <span class="tag"><span class="bm">Segi tiga kecerunan</span><span class="en">The slope triangle</span></span>
+    <p class="small"><span class="bm">Titik pertama ialah (1, 50) daripada graf suhu. Gerakkan titik kedua.</span><span class="en">The first point is (1, 50) from the temperature graph. Move the second point.</span></p>
+    <label class="sl" for="slX">x₂ (<span class="bm">jam</span><span class="en">hour</span>): <span class="vin" id="slXv">2</span></label><input type="range" id="slX" min="2" max="6" value="2">
+    <label class="sl" for="slY">y₂ (°C): <span class="vin" id="slYv">55</span></label><input type="range" id="slY" min="44" max="62" value="55">
+    <div id="slSvg"></div>
+    <ul class="steps" id="slSteps"></ul>
+    <button class="btn pri" id="slNext"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<!-- 6 EXCEL -->
+<section class="sec" data-bm="Microsoft Excel" data-en="Microsoft Excel">
+  <h2><span class="bm">Alat Kuasa: Automasi dengan Microsoft Excel</span><span class="en">The Power Tool: Automating Your Analysis with Microsoft Excel</span></h2>
+  <p class="bm">Jurutera perlu menghasilkan carta yang jelas dengan cepat. Excel ialah alat piawai industri yang mengubah data tersusun menjadi carta dalam beberapa saat. Tetapi Excel tidak sempurna, jadi semak hasilnya dengan kalkulator.</p>
+  <p class="en">Engineers need to produce clear charts quickly. Excel is the industry-standard tool that turns organised data into charts in seconds. But Excel is not infallible, so check its output with your calculator.</p>
+  <div class="card">
+    <span class="tag"><span class="bm">Tiga langkah dalam Excel</span><span class="en">Three steps in Excel</span></span>
+    <div id="xlSvg"></div>
+    <ul class="steps" id="xlSteps"></ul>
+    <button class="btn pri" id="xlNext"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card">
+    <span class="tag"><span class="bm">Cabaran: bina carta bar ini</span><span class="en">Challenge: build this bar chart</span></span>
+    <p class="bm">Data: Robot A = 12 tugasan, Robot B = 9 tugasan, Robot C = 15 tugasan. Gerakkan peluncur supaya setiap bar sama dengan data, kemudian tekan Semak.</p>
+    <p class="en">Data: Robot A = 12 tasks, Robot B = 9 tasks, Robot C = 15 tasks. Move the sliders so each bar matches the data, then tap Check.</p>
+    <div id="chSl"></div>
+    <div id="chSvg"></div>
+    <div class="row"><button class="btn pri" id="chChk"><span class="bm">Semak carta saya</span><span class="en">Check my chart</span></button></div>
+    <div class="result" id="chRes" style="display:none"></div>
+  </div>
+</section>
+
+<section class="sec" id="exSec" data-bm="Latihan" data-en="Practice">
+  <h2><span class="bm">Latihan Interaktif</span><span class="en">Interactive Practice</span></h2>
+  <p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Bagi soalan berpandu, isi setiap langkah supaya anda tahu di mana silapnya. Anda ada dua cubaan sebelum butang jawapan muncul.</p>
+  <p class="en">Type your answer and tap <b>Check</b>. For guided questions, fill in each step so you can see where a mistake happens. You get two tries before the answer button appears.</p>
+  <div class="result" id="liveScore"></div>
+  <div id="qs"></div>
+</section>
+<section class="sec" id="sumSec" data-bm="Rumusan" data-en="Summary">
+  <h2><span class="bm">Kotak Alat Penyiasat Data Anda Sudah Lengkap</span><span class="en">Your Data-Sleuth's Toolkit Is Assembled</span></h2>
+  <div class="card scorebox" id="finalScore"></div>
+  <div class="row" style="justify-content:center"><button class="btn pri" id="retryWrong"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the questions I missed</span></button></div>
+  <h3><span class="bm">Rumusan bab</span><span class="en">Chapter summary</span></h3>
+  <ul>
+<li class="en">Tables organise facts into rows and columns so you can find highest and lowest values.</li><li class="bm">Jadual menyusun fakta dalam baris dan lajur supaya nilai tertinggi dan terendah mudah dicari.</li>
+<li class="en">Bar charts compare separate categories; the taller bar has the bigger value.</li><li class="bm">Carta bar membandingkan kategori berasingan; bar lebih tinggi bernilai lebih besar.</li>
+<li class="en">Line graphs track change over time; change = later value − earlier value.</li><li class="bm">Graf garis menjejak perubahan sepanjang masa; perubahan = nilai kemudian − nilai awal.</li>
+<li class="en">A point (x, y): move along x first, then up or down y.</li><li class="bm">Titik (x, y): gerak mengikut x dahulu, kemudian ke atas atau bawah mengikut y.</li>
+<li class="en">Slope = change in y ÷ change in x.</li><li class="bm">Kecerunan = perubahan y ÷ perubahan x.</li>
+<li class="en">Excel builds charts fast, but always check its output with your calculator.</li><li class="bm">Excel membina carta dengan pantas, tetapi sentiasa semak hasilnya dengan kalkulator.</li>
+  </ul>
+  <p class="bm">Seterusnya, Bab 5: Statistik Asas.</p><p class="en">Next up, Chapter 5: Basic Statistics.</p>
+  <div class="credit"><div class="av">RG</div><div><span class="en">This module is prepared by</span><span class="bm">Modul ini disediakan oleh</span><b>Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</b><span class="bm">Prof. Madya Ts. Dr. Ruzlaini Ghoni</span><div class="small"><span class="en">Department of Electrical and Automation Engineering Technology, University College TATI</span><span class="bm">Jabatan Teknologi Kejuruteraan Elektrik dan Automasi, Kolej Universiti TATI</span></div></div></div>
+</section>
+</main>
+<nav class="bar"><div class="in">
+  <button class="btn" id="navBack"><span class="bm">‹ Kembali</span><span class="en">‹ Back</span></button>
+  <span class="cnt" id="navCnt"></span>
+  <button class="btn pri" id="navNext"><span class="bm">Seterusnya ›</span><span class="en">Next ›</span></button>
+</div></nav>
+<script>
+{
+"use strict";
+const $=id=>document.getElementById(id);
+const B=(bm,en)=>`<span class="en">${en}</span><span class="bm">${bm}</span>`;
+const Bi=(bm,en)=>`<span class="en">${en}</span><span class="bm i">${bm}</span>`;
+const BL=(bm,en)=>document.body.classList.contains('en')?en:en+' / '+bm;
+const FR=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const M=x=>`<mark>${x}</mark>`;
+const V=x=>`<span class="vout">${x}</span>`;
+const I=x=>`<span class="vin">${x}</span>`;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const r2=(x,d)=>{const f=Math.pow(10,d==null?2:d);return Math.round(x*f)/f};
+const fmt=x=>{if(!isFinite(x))return '?';const r=Math.round(x*1e6)/1e6;return String(r).replace('-','−')};
+const NS='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function newSvg(host,w,h){host.innerHTML='';const s=svgEl('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'});host.appendChild(s);return s}
+function txt(s,x,y,t,o){const e=svgEl('text',Object.assign({x,y,'font-size':13,fill:'#1f2937'},o||{}),s);e.textContent=t;return e}
+function parseNum(s){if(s==null)return NaN;s=String(s).trim().replace(/,/g,'.').replace(/[−–]/g,'-').replace(/%$/,'').replace(/°$/,'').replace(/\s+/g,'');if(s===''||!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+function parseList(s){return String(s).split(/[,;\s]+/).map(x=>parseNum(x)).filter(x=>!isNaN(x))}
+function intIn(el,lo,hi,def){let v=parseInt(String(el.value).replace(/[^\d-]/g,''),10);if(isNaN(v))v=def;return Math.max(lo,Math.min(hi,v))}
+function numIn(el,lo,hi,def){let v=parseNum(el.value);if(isNaN(v))v=def;return Math.max(lo,Math.min(hi,v))}
+const near=(v,t,tol)=>v!=null&&Math.abs(v-t)<=(tol==null?1e-6:tol);
+const fracEq=(n,d,N,D)=>d!==0&&n*D===N*d;
+const raf2=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
+function keys(){document.querySelectorAll('.keys[data-k]').forEach(k=>{k.innerHTML=k.dataset.k.split(' ').map(x=>`<span class="key">${x}</span>`).join('')})}
+const keyHtml=s=>`<span class="keys">${s.split(' ').map(x=>`<span class="key">${x}</span>`).join('')}</span>`;
+document.querySelectorAll('.bm').forEach(b=>{const n=b.nextElementSibling;if(n&&n.classList.contains('en')&&n.tagName===b.tagName)b.parentNode.insertBefore(n,b)});
+keys();
+const secs=[...document.querySelectorAll('.sec')];let cur=0;const onShow={};
+function setLang(en){
+ document.body.classList.toggle('en',en);
+ for(const [id,active] of [['bEN',en],['bBM',!en]]){
+  $(id).classList.toggle('on',active);$(id).setAttribute('aria-pressed',active);
+ }
+ updNav();
+}
+$('bBM').onclick=()=>setLang(false);$('bEN').onclick=()=>setLang(true);
+function updNav(){$('secname').textContent=(cur+1)+'. '+secs[cur].dataset.en+(document.body.classList.contains('en')?'':' / '+secs[cur].dataset.bm);$('navCnt').textContent=(cur+1)+' / '+secs.length;$('progbar').style.width=((cur+1)/secs.length*100)+'%';$('navBack').disabled=cur===0;$('navNext').disabled=cur===secs.length-1}
+function go(i){secs[cur].classList.remove('on');cur=Math.max(0,Math.min(secs.length-1,i));secs[cur].classList.add('on');window.scrollTo(0,0);updNav();if(onShow[cur])onShow[cur]()}
+$('navBack').onclick=()=>go(cur-1);$('navNext').onclick=()=>go(cur+1);
+function stepper(listEl,btnEl,getLines,onStep){let shown=0,lines=[];
+  function render(){listEl.innerHTML='';lines.slice(0,shown).forEach((L,i)=>{const li=document.createElement('li');if(i===lines.length-1)li.className='final';li.innerHTML=`<div class="ex">${L.ex}</div>`+(L.why?`<div class="why">${L.why}</div>`:'');listEl.appendChild(li)});btnEl.disabled=shown>=lines.length;if(onStep)onStep(shown)}
+  btnEl.onclick=()=>{if(shown<lines.length){shown++;render()}};
+  return{reset(){lines=getLines();shown=lines.length?1:0;render()},get shown(){return shown}}}
+function pickList(host,data,onPick){host.innerHTML='';data.forEach((d,i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' sel':'');b.innerHTML=d.lab;b.onclick=()=>{[...host.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');onPick(i)};host.appendChild(b)})}
+function onIn(ids,f){ids.forEach(i=>$(i).addEventListener('input',f))}
+
+/* ===== Chapter 4: Charts and Graphs ===== */
+const isEN=()=>true;
+function axes(s,X0,Y0,W,H,ymin,ymax,step,ylab,xlab){for(let v=ymin;v<=ymax+1e-9;v+=step){const y=Y0-(v-ymin)/(ymax-ymin)*H;svgEl('line',{x1:X0,y1:y,x2:X0+W,y2:y,stroke:'#e5e9f0'},s);txt(s,X0-6,y+4,fmt(v),{'text-anchor':'end','font-size':11,fill:'#5b6575'})}
+  svgEl('line',{x1:X0,y1:Y0,x2:X0+W,y2:Y0,stroke:'#1f2937','stroke-width':1.5},s);svgEl('line',{x1:X0,y1:Y0,x2:X0,y2:Y0-H,stroke:'#1f2937','stroke-width':1.5},s);
+  if(ylab){const t=txt(s,12,Y0-H/2,ylab,{'text-anchor':'middle','font-size':11,fill:'#5b6575',transform:`rotate(-90 12 ${Y0-H/2})`})}if(xlab)txt(s,X0+W/2,Y0+44,xlab,{'text-anchor':'middle','font-size':11,fill:'#5b6575'})}
+function sl(host,defs,cb){$(host).innerHTML=defs.map(d=>`<label class="sl" for="${d.id}">${d.lab}: <span class="vin" id="${d.id}v">${d.v}</span></label><input type="range" id="${d.id}" min="${d.min}" max="${d.max}" step="${d.step||1}" value="${d.v}">`).join('');defs.forEach(d=>$(d.id).addEventListener('input',()=>{$(d.id+'v').textContent=$(d.id).value;cb()}))}
+const sv=(id,v)=>{$(id).value=v;$(id+'v').textContent=v};
+
+/* 1 table */
+const days=[['Isn','Mon'],['Sel','Tue'],['Rab','Wed'],['Kha','Thu'],['Jum','Fri']];let temps=[30,31,29,32,30];
+function buildTb(){$('tbTable').innerHTML=`<tr><th>${Bi('Hari','Day')}</th><th>${Bi('Suhu','Temperature')} (°C)</th></tr>`+days.map((d,i)=>`<tr><td>${d[1]} <span class="small">/ ${d[0]}</span></td><td id="tbc${i}"><input class="num" id="tb${i}" inputmode="decimal" value="${temps[i]}" aria-label="${d[1]}"></td></tr>`).join('');
+  days.forEach((d,i)=>$('tb'+i).addEventListener('input',()=>{const v=parseNum($('tb'+i).value);if(!isNaN(v)){temps[i]=v;drawTb()}}));drawTb()}
+function drawTb(){const mx=Math.max(...temps),mn=Math.min(...temps);days.forEach((d,i)=>{const c=$('tbc'+i);c.className=temps[i]===mx?'hi':temps[i]===mn?'lo':''});
+  const di=temps.map((t,i)=>t===mx?days[i][1]:null).filter(Boolean),dn=temps.map((t,i)=>t===mn?days[i][1]:null).filter(Boolean);
+  $('tbRes').innerHTML=`${B(`Tertinggi: <b>${fmt(mx)}°C</b> (${di.join(', ')}), kotak hijau. Terendah: <b>${fmt(mn)}°C</b> (${dn.join(', ')}), kotak biru.`,`Highest: <b>${fmt(mx)}°C</b> (${di.join(', ')}), green cell. Lowest: <b>${fmt(mn)}°C</b> (${dn.join(', ')}), blue cell.`)}<br>${B('Beza tertinggi dan terendah','Difference between highest and lowest')}: ${fmt(mx)} − ${fmt(mn)} = ${V(fmt(r2(mx-mn,2))+'°C')}`}
+function drawCm(){const a=numIn($('cmA'),-1e6,1e6,45),b=numIn($('cmB'),-1e6,1e6,52),d=r2(a-b,4);
+  $('cmRes').innerHTML=`${I(fmt(a))} − ${I(fmt(b))} = ${V(fmt(d))}<br>`+(d>0?B(`Positif, jadi ${fmt(a)} lebih besar.`,`Positive, so ${fmt(a)} is larger.`):d<0?B(`Negatif, jadi ${fmt(b)} lebih besar.`,`Negative, so ${fmt(b)} is larger.`):B('Sifar, jadi kedua-duanya sama.','Zero, so they are equal.'))+`<div class="small">${keyHtml(`${fmt(a)} − ${fmt(b)} =`)}</div>`}
+
+/* 2 bar */
+const clubs=[['Robotik','Robotics',40],['Sukan','Sports',55],['Muzik','Music',25]];
+function drawBr(){const vals=clubs.map((c,i)=>+$('br'+i).value);const s=newSvg($('brSvg'),340,252);const X0=46,Y0=200,W=280,H=170,mx=Math.max(70,Math.ceil(Math.max(...vals)/10)*10);
+  axes(s,X0,Y0,W,H,0,mx,10,BL('Bilangan pelajar','Number of students'),BL('Kelab','Club'));
+  const big=Math.max(...vals),sm=Math.min(...vals);
+  vals.forEach((v,i)=>{const bw=56,x=X0+20+i*90,h=v/mx*H;const r=svgEl('rect',{x,y:Y0,width:bw,height:0,fill:v===big?'#13874b':v===sm?'#1d5fd1':'#12263f',rx:3},s);r.style.transition='y .7s, height .7s';raf2(()=>{r.setAttribute('y',Y0-h);r.setAttribute('height',h)});
+    txt(s,x+bw/2,Y0-h-6,String(v),{'text-anchor':'middle','font-weight':800,'font-size':13});txt(s,x+bw/2,Y0+16,clubs[i][1],{'text-anchor':'middle','font-size':12});txt(s,x+bw/2,Y0+28,clubs[i][0],{'text-anchor':'middle','font-size':10,fill:'#5b6575','font-style':'italic'})});
+  const a=+$('brA').value,b=+$('brB').value;const va=vals[a],vb=vals[b];
+  if(a!==b){const xa=X0+20+a*90+28,xb=X0+20+b*90+28,ya=Y0-va/mx*H,yb=Y0-vb/mx*H;svgEl('line',{x1:Math.min(xa,xb),y1:Math.min(ya,yb),x2:Math.max(xa,xb)+40,y2:Math.min(ya,yb),stroke:'#ea7a1e','stroke-width':1.5,'stroke-dasharray':'4 3'},s);const xm=Math.max(xa,xb)+40;svgEl('line',{x1:xm,y1:ya,x2:xm,y2:yb,stroke:'#ea7a1e','stroke-width':3},s);svgEl('line',{x1:Math.max(xa,xb),y1:Math.max(ya,yb),x2:xm,y2:Math.max(ya,yb),stroke:'#ea7a1e','stroke-width':1.5,'stroke-dasharray':'4 3'},s)}
+  $('brRes').innerHTML=`${B(`Bar hijau ialah yang tertinggi (${big}). Bar biru ialah yang terendah (${sm}).`,`The green bar is the tallest (${big}). The blue bar is the shortest (${sm}).`)}<br>${clubs[a][1]} − ${clubs[b][1]} = ${I(va)} − ${I(vb)} = ${V(va-vb)}<div class="small">${B('Garis oren menunjukkan beza ketinggian antara dua bar yang dipilih.','The orange line shows the height difference between the two chosen bars.')}</div>`}
+
+/* 3 line */
+const hrs=[1,2,3,4];
+function drawLn(){const vals=hrs.map((h,i)=>+$('ln'+i).value);const s=newSvg($('lnSvg'),340,250);const X0=46,Y0=205,W=270,H=175,ymin=44,ymax=64;
+  axes(s,X0,Y0,W,H,ymin,ymax,4,BL('Suhu (°C)','Temperature (°C)'),BL('Jam','Hour'));
+  const P=vals.map((v,i)=>[X0+25+i*(W-50)/3,Y0-(v-ymin)/(ymax-ymin)*H]);hrs.forEach((h,i)=>txt(s,P[i][0],Y0+16,String(h),{'text-anchor':'middle','font-size':12}));
+  for(let i=0;i<3;i++){const up=vals[i+1]>vals[i],eq=vals[i+1]===vals[i];const ln=svgEl('line',{x1:P[i][0],y1:P[i][1],x2:P[i+1][0],y2:P[i+1][1],stroke:eq?'#5b6575':up?'#13874b':'#b91c1c','stroke-width':3.5},s);const L=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L;ln.style.transition=`stroke-dashoffset .5s linear ${i*0.5}s`;raf2(()=>ln.style.strokeDashoffset=0);
+    txt(s,(P[i][0]+P[i+1][0])/2,Math.min(P[i][1],P[i+1][1])-10,eq?'→':up?'↗':'↘',{'text-anchor':'middle','font-size':16,'font-weight':800,fill:eq?'#5b6575':up?'#13874b':'#b91c1c'})}
+  const mx=Math.max(...vals);P.forEach((p,i)=>{svgEl('circle',{cx:p[0],cy:p[1],r:vals[i]===mx?7:5,fill:vals[i]===mx?'#ea7a1e':'#12263f'},s);txt(s,p[0]+8,p[1]+16,String(vals[i]),{'font-size':11,fill:'#5b6575'})});
+  const a=+$('lnA').value,b=+$('lnB').value,d=vals[b]-vals[a];
+  $('lnRes').innerHTML=`${B('Hijau ↗ = naik (arah aliran menaik). Merah ↘ = turun. Titik oren = puncak.','Green ↗ = rising (upward trend). Red ↘ = falling. Orange dot = the peak.')}<br>${B('Perubahan','Change')} ${B('dari jam','from hour')} ${hrs[a]} ${B('ke jam','to hour')} ${hrs[b]} = ${I(vals[b])} − ${I(vals[a])} = ${V((d>0?'+':'')+fmt(d)+'°C')} ${d>0?Bi('kenaikan','an increase'):d<0?Bi('penurunan','a decrease'):Bi('tiada perubahan','no change')}<div class="small">${B('Sentiasa tolak: nilai kemudian − nilai awal.','Always subtract: later value − earlier value.')}</div>`}
+
+/* 4 coordinates */
+function grid(s,X0,Y0,u,n){for(let k=-n;k<=n;k++){svgEl('line',{x1:X0+k*u,y1:Y0-n*u,x2:X0+k*u,y2:Y0+n*u,stroke:'#e5e9f0'},s);svgEl('line',{x1:X0-n*u,y1:Y0+k*u,x2:X0+n*u,y2:Y0+k*u,stroke:'#e5e9f0'},s);if(k){txt(s,X0+k*u,Y0+14,fmt(k),{'text-anchor':'middle','font-size':10,fill:'#5b6575'});txt(s,X0-6,Y0-k*u+4,fmt(k),{'text-anchor':'end','font-size':10,fill:'#5b6575'})}}
+  svgEl('line',{x1:X0-n*u,y1:Y0,x2:X0+n*u,y2:Y0,stroke:'#1f2937','stroke-width':1.6},s);svgEl('line',{x1:X0,y1:Y0-n*u,x2:X0,y2:Y0+n*u,stroke:'#1f2937','stroke-width':1.6},s);txt(s,X0+n*u-4,Y0-6,'x',{'font-weight':800,'text-anchor':'end'});txt(s,X0+6,Y0-n*u+12,'y',{'font-weight':800})}
+function drawCo(){const x=+$('coX').value,y=+$('coY').value;$('coXv').textContent=x;$('coYv').textContent=y;const u=28,n=5,X0=170,Y0=160;const s=newSvg($('coSvg'),340,320);grid(s,X0,Y0,u,n);
+  const h=svgEl('line',{x1:X0,y1:Y0,x2:X0,y2:Y0,stroke:'#ea7a1e','stroke-width':3,'stroke-dasharray':'6 4'},s);h.style.transition='x2 .6s';const v=svgEl('line',{x1:X0+x*u,y1:Y0,x2:X0+x*u,y2:Y0,stroke:'#ea7a1e','stroke-width':3,'stroke-dasharray':'6 4'},s);v.style.transition='y2 .6s .6s';
+  const dot=svgEl('circle',{cx:X0+x*u,cy:Y0-y*u,r:8,fill:'#1d5fd1',opacity:0},s);dot.style.transition='opacity .3s 1.2s';
+  raf2(()=>{h.setAttribute('x2',X0+x*u);v.setAttribute('y2',Y0-y*u);dot.setAttribute('opacity',1)});txt(s,X0+x*u+10,Y0-y*u-10,`(${fmt(x)}, ${fmt(y)})`,{'font-weight':800,fill:'#1d5fd1'});
+  const mx=x===0?B('Tidak bergerak ke kiri atau kanan','No move left or right'):x>0?B(`Gerak ke kanan ${x} unit`,`Move right ${x} units`):B(`Gerak ke kiri ${-x} unit`,`Move left ${-x} units`);const my=y===0?B('tidak bergerak ke atas atau bawah','no move up or down'):y>0?B(`kemudian ke atas ${y} unit`,`then up ${y} units`):B(`kemudian ke bawah ${-y} unit`,`then down ${-y} units`);
+  $('coRes').innerHTML=`${V(`(${fmt(x)}, ${fmt(y)})`)}<br>${mx}<br>${my}<div class="small">${B('x sentiasa dahulu, y kemudian. Ingat: "masuk rumah dahulu, kemudian naik tangga".','x always comes first, then y. Remember: "walk along the corridor, then up the stairs".')}</div>`}
+function drawFn(){const m=+$('fnM').value,c=+$('fnC').value;$('fnMv').textContent=m;$('fnCv').textContent=c;const eq=`y = ${m===0?'':m===1?'':m===-1?'−':fmt(m)}${m===0?'':'x'}${m===0?fmt(c):c>0?' + '+c:c<0?' − '+(-c):''}`;$('fnEq').innerHTML=eq;
+  const xs=[0,1,2,3];$('fnTable').innerHTML=`<tr><th>x</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th>y</th>${xs.map(x=>`<td class="hi">${fmt(m*x+c)}</td>`).join('')}</tr><tr><th class="small">${Bi('Kira','Work')}</th>${xs.map(x=>`<td class="small">${fmt(m)}×${x}${c<0?'−':'+'}${Math.abs(c)}</td>`).join('')}</tr>`;
+  const u=16,n=9,X0=110,Y0=170;const s=newSvg($('fnSvg'),340,330);for(let k=-n;k<=n;k++){svgEl('line',{x1:X0-6*u,y1:Y0+k*u,x2:X0+12*u,y2:Y0+k*u,stroke:'#eef1f5'},s)}for(let k=-6;k<=12;k++)svgEl('line',{x1:X0+k*u,y1:Y0-n*u,x2:X0+k*u,y2:Y0+n*u,stroke:'#eef1f5'},s);
+  svgEl('line',{x1:X0-6*u,y1:Y0,x2:X0+12*u,y2:Y0,stroke:'#1f2937','stroke-width':1.5},s);svgEl('line',{x1:X0,y1:Y0-n*u,x2:X0,y2:Y0+n*u,stroke:'#1f2937','stroke-width':1.5},s);[3,6,9].forEach(k=>{txt(s,X0-5,Y0-k*u+4,String(k),{'text-anchor':'end','font-size':10,fill:'#5b6575'});txt(s,X0-5,Y0+k*u+4,'−'+k,{'text-anchor':'end','font-size':10,fill:'#5b6575'})});[1,2,3,4,5,6].forEach(k=>txt(s,X0+k*u,Y0+13,String(k),{'text-anchor':'middle','font-size':10,fill:'#5b6575'}));
+  const clip=(y)=>Math.max(-n,Math.min(n,y));const x1=-6,x2=12;const L=svgEl('line',{x1:X0+x1*u,y1:Y0-(m*x1+c)*u,x2:X0+x2*u,y2:Y0-(m*x2+c)*u,stroke:'#13874b','stroke-width':2.5,opacity:0},s);L.style.transition='opacity .6s 1.6s';
+  svgEl('clipPath',{id:'fc'},s).appendChild(svgEl('rect',{x:X0-6*u,y:Y0-n*u,width:18*u,height:2*n*u}));L.setAttribute('clip-path','url(#fc)');
+  xs.forEach((x,i)=>{const y=m*x+c;if(Math.abs(y)<=n){const d=svgEl('circle',{cx:X0+x*u,cy:Y0-y*u,r:6,fill:'#1d5fd1',class:'pop'},s);d.style.transformOrigin=`${X0+x*u}px ${Y0-y*u}px`;d.style.animationDelay=(i*0.4)+'s'}});raf2(()=>L.setAttribute('opacity',1))}
+
+/* 5 slope */
+function drawSl(){const x2=+$('slX').value,y2=+$('slY').value;$('slXv').textContent=x2;$('slYv').textContent=y2;const x1=1,y1=50;const s=newSvg($('slSvg'),340,240);const X0=46,Y0=200,W=270,H=170,ymin=44,ymax=64;
+  axes(s,X0,Y0,W,H,ymin,ymax,4,'°C',BL('Jam','Hour'));const px=x=>X0+(x)*W/7,py=y=>Y0-(y-ymin)/(ymax-ymin)*H;for(let k=1;k<=6;k++)txt(s,px(k),Y0+16,String(k),{'text-anchor':'middle','font-size':11});
+  svgEl('line',{x1:px(x1),y1:py(y1),x2:px(x2),y2:py(y2),stroke:'#12263f','stroke-width':3},s);
+  const run=svgEl('line',{x1:px(x1),y1:py(y1),x2:px(x2),y2:py(y1),stroke:'#1d5fd1','stroke-width':3,'stroke-dasharray':'6 4',opacity:0},s);const rise=svgEl('line',{x1:px(x2),y1:py(y1),x2:px(x2),y2:py(y2),stroke:'#13874b','stroke-width':3,'stroke-dasharray':'6 4',opacity:0},s);
+  const tr=txt(s,(px(x1)+px(x2))/2,py(y1)+(y2>=y1?18:-8),String(x2-x1),{'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#1d5fd1',opacity:0},s);const tu=txt(s,px(x2)+6,(py(y1)+py(y2))/2,String(y2-y1),{'font-size':13,'font-weight':800,fill:'#13874b',opacity:0});
+  [[x1,y1],[x2,y2]].forEach(([x,y])=>svgEl('circle',{cx:px(x),cy:py(y),r:6,fill:'#ea7a1e'},s));slParts={run,rise,tr,tu};slS.reset()}
+let slParts={};
+const slS=stepper($('slSteps'),$('slNext'),()=>{const x2=+$('slX').value,y2=+$('slY').value,x1=1,y1=50;const dy=y2-y1,dx=x2-x1;return[
+  {ex:`(${I(x1)}, ${I(y1)}) ${Bi('dan','and')} (${I(x2)}, ${I(y2)})`,why:B('Dua titik pada garis.','Two points on the line.')},
+  {ex:`${Bi('perubahan x','change in x')} = ${x2} − ${x1} = ${dx}`,why:B('Garis biru: berapa jauh ke kanan.','Blue line: how far across.')},
+  {ex:`${Bi('perubahan y','change in y')} = ${y2} − ${y1} = ${dy}`,why:B('Garis hijau: berapa jauh ke atas (atau ke bawah jika negatif).','Green line: how far up (or down if negative).')},
+  {ex:`${Bi('kecerunan','slope')} = ${FR(dy,dx)} = ${V(fmt(r2(dy/dx,2)))} °C/h`,why:dy>0?B('Positif: suhu meningkat.','Positive: the temperature is rising.'):dy<0?B('Negatif: suhu menurun.','Negative: the temperature is falling.'):B('Sifar: garis mendatar, tiada perubahan.','Zero: a flat line, no change.')}]},
+ n=>{if(!slParts.run)return;slParts.run.setAttribute('opacity',n>=2?1:0);slParts.tr.setAttribute('opacity',n>=2?1:0);slParts.rise.setAttribute('opacity',n>=3?1:0);slParts.tu.setAttribute('opacity',n>=3?1:0)});
+
+/* 6 excel */
+let xlStage=0;
+function drawXl(n){const s=newSvg($('xlSvg'),340,200);const data=[[1,50],[2,55],[3,53],[4,60]];
+  const cw=50,rh=24,x0=10,y0=10;const hdr=[['','A','B'],['1','Hour','Temp'],...data.map((d,i)=>[String(i+2),String(d[0]),String(d[1])])];
+  hdr.forEach((r,ri)=>r.forEach((c,ci)=>{const sel=n>=2&&ri>=1&&ci>=1;svgEl('rect',{x:x0+[0,22,22+cw][ci],y:y0+ri*rh,width:ci?cw:22,height:rh,fill:ri===0||ci===0?'#eef2f8':sel?'#fde68a':'#fff',stroke:'#c5cede'},s);txt(s,x0+[11,22+cw/2,22+cw*1.5][ci],y0+ri*rh+16,c,{'text-anchor':'middle','font-size':12,'font-weight':ri===1?800:400})}));
+  if(n>=2){svgEl('rect',{x:140,y:12,width:76,height:30,rx:5,fill:'#13874b'},s);txt(s,178,32,BL('Sisip','Insert'),{'text-anchor':'middle',fill:'#fff','font-size':11,'font-weight':700});txt(s,178,58,BL('Carta Garis','Line Chart'),{'text-anchor':'middle','font-size':10,fill:'#13874b','font-weight':700})}
+  if(n>=3){const X0=150,Y0=190,W=180,H=88;svgEl('rect',{x:X0-10,y:Y0-H-30,width:W+20,height:H+44,fill:'#fff',stroke:'#c5cede'},s);txt(s,X0+W/2,Y0-H-14,BL('Suhu Mesin','Machine Temperature'),{'text-anchor':'middle','font-size':11,'font-weight':800});
+    const pts=data.map(([h,t])=>[X0+10+(h-1)*(W-20)/3,Y0-(t-46)/16*H]);const pl=svgEl('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#1d5fd1','stroke-width':2.5},s);const L=300;pl.style.strokeDasharray=L;pl.style.strokeDashoffset=L;pl.style.transition='stroke-dashoffset 1.2s';raf2(()=>pl.style.strokeDashoffset=0);pts.forEach(p=>svgEl('circle',{cx:p[0],cy:p[1],r:3.5,fill:'#1d5fd1'},s));svgEl('line',{x1:X0,y1:Y0,x2:X0+W,y2:Y0,stroke:'#1f2937'},s);svgEl('line',{x1:X0,y1:Y0,x2:X0,y2:Y0-H,stroke:'#1f2937'},s)}}
+const xlS=stepper($('xlSteps'),$('xlNext'),()=>[
+  {ex:B('Langkah 1: masukkan data','Step 1: enter the data'),why:B('Taip tajuk lajur (Hour, Temp) di baris 1, kemudian satu nilai bagi setiap sel.','Type the column headings (Hour, Temp) in row 1, then one value per cell.')},
+  {ex:B('Langkah 2: pilih data dan sisip carta','Step 2: select the data and insert a chart'),why:B('Seret untuk memilih sel A1 hingga B5. Tekan Insert, kemudian Line Chart.','Drag to select cells A1 to B5. Click Insert, then Line Chart.')},
+  {ex:B('Langkah 3: format dan siapkan','Step 3: format and finalise'),why:B('Tambah tajuk carta yang jelas dan label kedua-dua paksi dengan unitnya.','Add a clear chart title and label both axes with their units.')},
+  {ex:B(`Semak dengan kalkulator: kecerunan jam 1 ke 2 = ${FR('55 − 50','2 − 1')} = 5`,`Check with your calculator: slope from hour 1 to 2 = ${FR('55 − 50','2 − 1')} = 5`),why:B('Excel pantas, tetapi penyiasat data yang baik sentiasa menyemak kerja mesin.','Excel is fast, but a good data sleuth always checks the machine\'s work.')}],n=>drawXl(n));
+
+/* 6 challenge */
+const robots=[['Robot A',12],['Robot B',9],['Robot C',15]];
+function drawCh(){const vals=robots.map((r,i)=>+$('rb'+i).value);const s=newSvg($('chSvg'),340,220);const X0=46,Y0=185,W=270,H=160;axes(s,X0,Y0,W,H,0,20,5,BL('Tugasan','Tasks'),'Robots');
+  vals.forEach((v,i)=>{const x=X0+25+i*85,h=v/20*H;const r=svgEl('rect',{x,y:Y0-h,width:55,height:h,fill:'#1d5fd1',rx:3},s);txt(s,x+27,Y0-h-5,String(v),{'text-anchor':'middle','font-weight':800,'font-size':12});txt(s,x+27,Y0+15,robots[i][0],{'text-anchor':'middle','font-size':12})});$('chRes').style.display='none'}
+function checkCh(){const vals=robots.map((r,i)=>+$('rb'+i).value);const wrong=robots.filter((r,i)=>vals[i]!==r[1]);const el=$('chRes');el.style.display='';
+  if(!wrong.length){el.style.background='var(--out-soft)';el.innerHTML=B('Hebat! Carta anda tepat. Dalam Excel, tambah tajuk seperti "Tugasan Siap Mengikut Robot" dan label kedua-dua paksi.','Excellent! Your chart is exact. In Excel, add a title such as "Tasks Completed by Robot" and label both axes.')}
+  else{el.style.background='var(--bad-soft)';el.innerHTML=B(`Belum tepat: ${wrong.map(r=>`${r[0]} sepatutnya ${r[1]}`).join(', ')}. Baca ketinggian bar pada paksi menegak.`,`Not quite: ${wrong.map(r=>`${r[0]} should be ${r[1]}`).join(', ')}. Read each bar's height on the vertical axis.`)}}
+
+/* ===== exercises ===== */
+const tFig=`<table class="dtable"><tr><th>${Bi('Hari','Day')}</th><td>Mon</td><td>Tue</td><td>Wed</td><td>Thu</td><td>Fri</td></tr><tr><th>°C</th><td>30</td><td>31</td><td>29</td><td>32</td><td>30</td></tr></table>`;
+const lFig=`<table class="dtable"><tr><th>${Bi('Jam','Hour')}</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>°C</th><td>50</td><td>55</td><td>53</td><td>60</td></tr></table>`;
+function ptFig(px,py){let g='';const u=20,n=5,X0=120,Y0=110;for(let k=-n;k<=n;k++){g+=`<line x1="${X0+k*u}" y1="${Y0-n*u}" x2="${X0+k*u}" y2="${Y0+n*u}" stroke="#e5e9f0"/><line x1="${X0-n*u}" y1="${Y0+k*u}" x2="${X0+n*u}" y2="${Y0+k*u}" stroke="#e5e9f0"/>`;if(k)g+=`<text x="${X0+k*u}" y="${Y0+13}" font-size="9" text-anchor="middle" fill="#5b6575">${k<0?'−'+(-k):k}</text><text x="${X0-4}" y="${Y0-k*u+3}" font-size="9" text-anchor="end" fill="#5b6575">${k<0?'−'+(-k):k}</text>`}
+  g+=`<line x1="${X0-n*u}" y1="${Y0}" x2="${X0+n*u}" y2="${Y0}" stroke="#1f2937" stroke-width="1.5"/><line x1="${X0}" y1="${Y0-n*u}" x2="${X0}" y2="${Y0+n*u}" stroke="#1f2937" stroke-width="1.5"/><circle cx="${X0+px*u}" cy="${Y0-py*u}" r="6" fill="#c2410c"/><text x="${X0+px*u+9}" y="${Y0-py*u-6}" font-weight="800" fill="#c2410c">P</text>`;
+  return `<svg viewBox="0 0 240 225" style="max-width:280px">${g}</svg>`}
+const Q=[
+ {lvl:1,prompt:B('Berdasarkan jadual, apakah suhu tertinggi?','From the table, what is the highest temperature?'),fig:tFig,fields:[{id:'a',lab:B('Jawapan','Answer'),unit:'°C'}],
+  check(v){const a=v.a;if(near(a,32))return{ok:1};if(near(a,29))return{bad:'a',m:B('Itu suhu terendah. Cari nombor terbesar.','That is the lowest temperature. Look for the biggest number.')};if(near(a,31))return{bad:'a',m:B('31 ialah suhu hari Selasa. Ada satu nilai yang lebih besar.','31 is Tuesday. There is a bigger value.')};return{bad:'a',m:B('Bandingkan semua lima nilai.','Compare all five values.')}},sol:[B('Nilai: 30, 31, 29, 32, 30','Values: 30, 31, 29, 32, 30'),B('Tertinggi = 32°C (Khamis)','Highest = 32°C (Thursday)')]},
+ {lvl:1,prompt:B('Berdasarkan jadual yang sama, berapakah beza antara suhu tertinggi dan terendah?','From the same table, what is the difference between the highest and lowest temperatures?'),fig:tFig,fields:[{id:'a',lab:B('Beza','Difference'),unit:'°C'}],
+  check(v){const a=v.a;if(near(a,3))return{ok:1};if(near(a,61))return{bad:'a',m:B('Anda menambah. Beza bermaksud tolak.','You added. Difference means subtract.')};if(near(a,-3))return{bad:'a',m:B('Tolak dalam susunan tertinggi − terendah supaya beza positif.','Subtract highest − lowest so the difference is positive.')};if(near(a,2)||near(a,1))return{bad:'a',m:B('Gunakan nilai tertinggi (32) dan terendah (29).','Use the highest (32) and lowest (29) values.')};return{bad:'a',m:B('32 − 29.','32 − 29.')}},sol:['32 − 29 = 3°C']},
+ {lvl:1,prompt:B('Kelab Robotik ada 40 ahli dan kelab Muzik ada 25 ahli. Berapakah beza bilangan ahli?','The Robotics club has 40 members and the Music club has 25. What is the difference in members?'),fields:[{id:'a',lab:B('Beza','Difference')}],
+  check(v){const a=v.a;if(near(a,15))return{ok:1};if(near(a,65))return{bad:'a',m:B('Anda menambah. Beza bermaksud tolak.','You added. Difference means subtract.')};if(near(a,-15))return{bad:'a',m:B('Tolak yang besar dengan yang kecil: 40 − 25.','Subtract the smaller from the larger: 40 − 25.')};return{bad:'a',m:B('40 − 25.','40 − 25.')}},sol:['40 − 25 = 15']},
+ {lvl:1,prompt:B('Kelab Sukan ada 55 ahli. Jika 8 ahli keluar, berapakah jumlah baharunya?','The Sports club has 55 members. If 8 members leave, what is the new total?'),fields:[{id:'a',lab:B('Jumlah baharu','New total')}],
+  check(v){const a=v.a;if(near(a,47))return{ok:1};if(near(a,63))return{bad:'a',m:B('Ahli keluar bermaksud jumlah berkurang. Tolak, jangan tambah.','Members leaving means the total goes down. Subtract, do not add.')};return{bad:'a',m:B('55 − 8.','55 − 8.')}},sol:['55 − 8 = 47']},
+ {lvl:2,prompt:B('Berapakah perubahan suhu dari jam 2 ke jam 3? Gunakan tanda negatif jika suhu turun.','What is the temperature change from hour 2 to hour 3? Use a negative sign if it falls.'),fig:lFig,fields:[{id:'a',lab:B('Perubahan','Change'),unit:'°C'}],
+  check(v){const a=v.a;if(near(a,-2))return{ok:1};if(near(a,2))return{bad:'a',m:B('Saiznya betul, tetapi suhu turun dari 55 ke 53. Perubahan = 53 − 55, jadi negatif.','The size is right, but the temperature fell from 55 to 53. Change = 53 − 55, so it is negative.')};if(near(a,108))return{bad:'a',m:B('Anda menambah. Perubahan = nilai kemudian − nilai awal.','You added. Change = later value − earlier value.')};return{bad:'a',m:B('Perubahan = 53 − 55.','Change = 53 − 55.')}},sol:[B('Perubahan = kemudian − awal','Change = later − earlier'),'= 53 − 55 = −2°C',B('(penurunan 2°C)','(a decrease of 2°C)')]},
+ {lvl:2,prompt:B('Berapakah jumlah kenaikan suhu dari jam 1 ke jam 4?','What is the total temperature rise from hour 1 to hour 4?'),fig:lFig,fields:[{id:'a',lab:B('Kenaikan','Rise'),unit:'°C'}],
+  check(v){const a=v.a;if(near(a,10))return{ok:1};if(near(a,7))return{bad:'a',m:B('Itu perubahan dari jam 3 ke jam 4. Gunakan jam 1 (50°C) dan jam 4 (60°C).','That is the change from hour 3 to 4. Use hour 1 (50°C) and hour 4 (60°C).')};if(near(a,5))return{bad:'a',m:B('Itu perubahan jam 1 ke jam 2 sahaja.','That is only hour 1 to hour 2.')};if(near(a,110))return{bad:'a',m:B('Anda menambah. Tolak: 60 − 50.','You added. Subtract: 60 − 50.')};return{bad:'a',m:B('60 − 50.','60 − 50.')}},sol:['60 − 50 = 10°C']},
+ {lvl:1,prompt:B('Bagi y = 3x − 2, cari y apabila x = 5.','For y = 3x − 2, find y when x = 5.'),fields:[{id:'a',lab:'y ='}],
+  check(v){const a=v.a;if(near(a,13))return{ok:1};if(near(a,17))return{bad:'a',m:B('Persamaan menolak 2, bukan menambah.','The equation subtracts 2, it does not add.')};if(near(a,9))return{bad:'a',m:B('Anda mengira 3 × (5 − 2). Darab dahulu: 3 × 5 = 15, kemudian tolak 2.','You worked out 3 × (5 − 2). Multiply first: 3 × 5 = 15, then subtract 2.')};if(near(a,33))return{bad:'a',m:B('3x bermaksud 3 × 5, bukan 35.','3x means 3 × 5, not 35.')};return{bad:'a',m:B('y = 3 × 5 − 2.','y = 3 × 5 − 2.')}},sol:['y = 3(5) − 2','= 15 − 2 = 13']},
+ {lvl:2,prompt:B('Bagi y = −2x + 6, cari y apabila x = 1.','For y = −2x + 6, find y when x = 1.'),fields:[{id:'a',lab:'y ='}],
+  check(v){const a=v.a;if(near(a,4))return{ok:1};if(near(a,8))return{bad:'a',m:B('Tanda negatif penting: −2 × 1 = −2, jadi −2 + 6.','The negative sign matters: −2 × 1 = −2, so −2 + 6.')};if(near(a,-8))return{bad:'a',m:B('−2 + 6 = 4. Anda telah menukar tanda 6.','−2 + 6 = 4. You changed the sign of the 6.')};return{bad:'a',m:B('y = −2 × 1 + 6.','y = −2 × 1 + 6.')}},sol:['y = −2(1) + 6','= −2 + 6 = 4']},
+ {lvl:2,prompt:B('Tuliskan koordinat titik P.','Write down the coordinates of point P.'),fig:ptFig(-2,4),fields:[{id:'x',lab:'x ='},{id:'y',lab:'y ='}],
+  check(v){if(v.x==null||v.y==null)return{bad:v.x==null?'x':'y',m:B('Isi kedua-dua kotak.','Fill in both boxes.')};if(near(v.x,-2)&&near(v.y,4))return{ok:1};if(near(v.x,4)&&near(v.y,-2))return{bad:'x',m:B('Anda menukar susunan. x (kiri/kanan) sentiasa dahulu, kemudian y (atas/bawah).','You swapped the order. x (left/right) always comes first, then y (up/down).')};if(near(v.x,2))return{bad:'x',m:B('P berada di sebelah kiri paksi y, jadi x negatif.','P is to the left of the y-axis, so x is negative.')};if(near(v.y,-4))return{bad:'y',m:B('P berada di atas paksi x, jadi y positif.','P is above the x-axis, so y is positive.')};return{bad:'x',m:B('Kira kotak dari asalan: ke kiri berapa, ke atas berapa?','Count squares from the origin: how far left, how far up?')}},sol:[B('Dari asalan: 2 ke kiri, 4 ke atas','From the origin: 2 left, 4 up'),'P = (−2, 4)']},
+ {lvl:3,prompt:B('Sebuah robot bergerak dari (0 s, 0 m) ke (3 s, 4.5 m) pada graf jarak-masa. Cari kecerunan (laju dalam m/s).','A robot moves from (0 s, 0 m) to (3 s, 4.5 m) on a distance-time graph. Find the slope (speed in m/s).'),fields:[{id:'a',lab:B('Kecerunan','Slope'),unit:'m/s'}],
+  check(v){const a=v.a;if(near(a,1.5))return{ok:1};if(near(a,0.67,0.01))return{bad:'a',m:B('Terbalik. Kecerunan = perubahan y ÷ perubahan x = 4.5 ÷ 3.','Upside down. Slope = change in y ÷ change in x = 4.5 ÷ 3.')};if(near(a,4.5))return{bad:'a',m:B('Itu perubahan y sahaja. Bahagi dengan perubahan x (3).','That is only the change in y. Divide by the change in x (3).')};if(near(a,13.5))return{bad:'a',m:B('Anda mendarab. Kecerunan menggunakan bahagi.','You multiplied. Slope uses division.')};return{bad:'a',m:B('(4.5 − 0) ÷ (3 − 0).','(4.5 − 0) ÷ (3 − 0).')}},sol:[B('Kecerunan = perubahan y ÷ perubahan x','Slope = change in y ÷ change in x'),'= (4.5 − 0) ÷ (3 − 0)','= 1.5 m/s']},
+ {lvl:1,prompt:B('Seorang juruteknik merekod suhu mesin setiap jam. Carta manakah paling sesuai untuk menunjukkan arah aliran suhu?','A technician records a machine\'s temperature every hour. Which chart is best for showing the temperature trend?'),choice:[B('Carta bar','Bar chart'),B('Graf garis','Line graph'),B('Jadual sahaja','Table only')],
+  check(v){if(v.choice===1)return{ok:1};if(v.choice===0)return{bad:'choice',m:B('Carta bar sesuai untuk membandingkan kategori berasingan, bukan perubahan berterusan sepanjang masa.','A bar chart suits comparing separate categories, not continuous change over time.')};return{bad:'choice',m:B('Jadual menyusun nombor, tetapi sukar untuk melihat arah aliran dengan sekali pandang.','A table organises numbers, but it is hard to see a trend at a glance.')}},sol:[B('Graf garis menyambungkan titik mengikut masa dan menunjukkan arah aliran naik, turun dan puncak.','A line graph connects points over time and shows rising and falling trends and peaks.')]},
+ {lvl:2,guided:1,prompt:B('Lengkapkan jadual bagi y = 2x + 1.','Complete the table for y = 2x + 1.'),fields:[{id:'a',lab:'x = 0, y ='},{id:'b',lab:'x = 1, y ='},{id:'c',lab:'x = 2, y ='}],
+  check(v){const want=[['a',1],['b',3],['c',5]];for(const [k,t] of want){if(v[k]==null)return{bad:k,m:B('Isi ketiga-tiga kotak.','Fill in all three boxes.')};if(!near(v[k],t)){const x={a:0,b:1,c:2}[k];if(near(v[k],2*x))return{bad:k,m:B(`Jangan lupa + 1: 2 × ${x} + 1.`,`Do not forget the + 1: 2 × ${x} + 1.`)};if(near(v[k],2*(x+1)))return{bad:k,m:B(`Darab dahulu: 2 × ${x} = ${2*x}, kemudian + 1.`,`Multiply first: 2 × ${x} = ${2*x}, then + 1.`)};return{bad:k,m:B(`Kira 2 × ${x} + 1.`,`Work out 2 × ${x} + 1.`)}}}return{ok:1}},sol:['x = 0: 2(0) + 1 = 1','x = 1: 2(1) + 1 = 3','x = 2: 2(2) + 1 = 5']}
+];
+function chInit(){buildTb();onIn(['cmA','cmB'],drawCm);drawCm();
+  sl('brSl',clubs.map((c,i)=>({id:'br'+i,lab:c[1],min:0,max:80,v:c[2]})),drawBr);
+  ['brA','brB'].forEach((id,k)=>{$(id).innerHTML=clubs.map((c,i)=>`<option value="${i}"${i===(k?2:0)?' selected':''}>${c[1]}</option>`).join('');$(id).addEventListener('change',drawBr)});
+  $('brUp').onclick=()=>{sv('br0',Math.min(80,+$('br0').value+10));drawBr()};$('brDn').onclick=()=>{sv('br1',Math.max(0,+$('br1').value-8));drawBr()};$('brRs').onclick=()=>{clubs.forEach((c,i)=>sv('br'+i,c[2]));drawBr()};drawBr();
+  sl('lnSl',hrs.map((h,i)=>({id:'ln'+i,lab:BL('Jam','Hour')+' '+h+' (°C)',min:44,max:64,v:[50,55,53,60][i]})),drawLn);
+  ['lnA','lnB'].forEach((id,k)=>{$(id).innerHTML=hrs.map((h,i)=>`<option value="${i}"${i===(k?3:0)?' selected':''}>${h}</option>`).join('');$(id).addEventListener('change',drawLn)});drawLn();
+  onIn(['coX','coY'],drawCo);drawCo();onIn(['fnM','fnC'],drawFn);drawFn();
+  onIn(['slX','slY'],drawSl);drawSl();xlS.reset();
+  sl('chSl',robots.map((r,i)=>({id:'rb'+i,lab:r[0],min:0,max:20,v:[5,5,5][i]})),drawCh);drawCh();$('chChk').onclick=checkCh;
+  onShow[2]=drawBr;onShow[3]=drawLn;onShow[4]=()=>{drawCo();drawFn()}}
+
+/* ===== exercise engine ===== */
+const st=Q.map(()=>({tries:0,status:'pending'}));
+const exIdx=secs.indexOf($('exSec')),sumIdx=secs.indexOf($('sumSec'));
+function renderQ(i){const q=Q[i];const box=document.createElement('div');box.className='q';box.id='q'+i;
+  const lv=['',Bi('Mudah','Easy'),Bi('Sederhana','Medium'),Bi('Mencabar','Challenging')][q.lvl];
+  let h=`<div class="qh"><span class="qn">${Bi('Soalan','Question')} ${i+1}</span><span class="lvl">${lv}</span></div><div class="prompt">${q.prompt}</div>`;
+  if(q.fig)h+=`<div class="qfig">${q.fig}</div>`;
+  if(q.guided)h+=`<div class="small">${B('Kotak langkah adalah pilihan tetapi membantu kami mengesan silap anda.','The step boxes are optional, but they help us spot where you went wrong.')}</div>`;
+  if(q.choice)h+=`<div class="fld" data-f="choice"><div class="choice">${q.choice.map((c,k)=>`<button class="btn" data-c="${k}">${c}</button>`).join('')}</div></div>`;
+  if(q.fields)q.fields.forEach(f=>{h+=`<div class="fld" data-f="${f.id}"><label for="q${i}${f.id}">${f.lab}</label><span class="row" style="gap:6px">${f.pre||''}<input class="num" id="q${i}${f.id}" inputmode="decimal" autocomplete="off">${f.unit?`<span>${f.unit}</span>`:''}</span></div>`});
+  if(q.frac)h+=`<div class="fld" data-f="n"><span class="row">${q.frac.pre||''}<span class="fracin"><span class="row" style="gap:4px"><input class="num" id="q${i}n" inputmode="decimal" aria-label="numerator" autocomplete="off">${q.frac.top||''}</span><hr><span class="row" style="gap:4px"><input class="num" id="q${i}d" inputmode="decimal" aria-label="denominator" autocomplete="off">${q.frac.bot||''}</span></span></span></div>`;
+  h+=`<div class="row" style="margin-top:8px"><button class="btn pri" data-act="check">${B('Semak','Check')}</button><button class="btn" data-act="show" style="display:none">${B('Tunjuk jawapan','Show answer')}</button><span class="status"></span></div><div class="fb"></div>`;
+  box.innerHTML=h;
+  if(q.choice)box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{box.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');box.dataset.choice=b.dataset.c});
+  box.querySelector('[data-act=check]').onclick=()=>doCheck(i);box.querySelector('[data-act=show]').onclick=()=>doShow(i);
+  box.querySelectorAll('input').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doCheck(i)}}));
+  return box}
+function readVals(i){const q=Q[i],box=$('q'+i),v={};
+  if(q.fields)q.fields.forEach(f=>{const s=$(`q${i}${f.id}`).value;const n=parseNum(s);v[f.id]=String(s).trim()===''?null:(isNaN(n)?NaN:n)});
+  if(q.frac){const sn=$(`q${i}n`).value,sd=$(`q${i}d`).value;const n=parseNum(sn),d=parseNum(sd);v.n=String(sn).trim()===''?null:(isNaN(n)?NaN:n);v.d=String(sd).trim()===''?null:(isNaN(d)?NaN:d)}
+  if(q.choice)v.choice=box.dataset.choice==null?null:+box.dataset.choice;return v}
+const solHtml=q=>`<div class="sol">${q.sol.map(s=>`<div>${s}</div>`).join('')}</div>`;
+function doCheck(i){const q=Q[i],S=st[i],box=$('q'+i);if(S.status!=='pending')return;const v=readVals(i);
+  box.querySelectorAll('.fld').forEach(f=>f.classList.remove('badf','goodf'));const fb=box.querySelector('.fb');
+  for(const k in v){if(typeof v[k]==='number'&&isNaN(v[k])){fb.className='fb show bad';fb.innerHTML=B('Sila taip nombor sahaja, contohnya 12, −3 atau 0.5.','Please type a number only, such as 12, −3 or 0.5.');box.querySelector(`.fld[data-f="${k}"]`)?.classList.add('badf');return}}
+  const mainEmpty=q.frac?(v.n==null&&v.d==null):q.choice?v.choice==null:q.fields.filter(f=>!f.opt).every(f=>v[f.id]==null);
+  if(mainEmpty){fb.className='fb show bad';fb.innerHTML=B('Anda belum memasukkan jawapan. Cuba dahulu, tidak mengapa jika salah.','You have not entered an answer yet. Have a go, it is fine to be wrong.');return}
+  const r=q.check(v);
+  if(r.ok){S.status='correct';box.querySelectorAll('.fld').forEach(f=>f.classList.add('goodf'));const praise=[B('Hebat!','Excellent!'),B('Betul sekali!','Spot on!'),B('Bagus, teruskan!','Great, keep going!'),B('Tepat!','Exactly right!')][i%4];
+    fb.className='fb show good';fb.innerHTML=`<b>${praise}</b> ${B('Ini jalan kerja penuh:','Here is the full working:')}${solHtml(q)}`;lock(i)}
+  else{S.tries++;box.querySelector(`.fld[data-f="${r.bad}"]`)?.classList.add('badf');fb.className='fb show bad';fb.innerHTML=`<b>${B('Belum tepat.','Not quite.')}</b> ${r.m}<div class="small" style="margin-top:4px">${B('Betulkan dan tekan Semak sekali lagi.','Fix it and tap Check again.')}</div>`;
+    if(S.tries>=2)box.querySelector('[data-act=show]').style.display=''}
+  updScore()}
+function doShow(i){const S=st[i],box=$('q'+i),fb=box.querySelector('.fb');S.status='revealed';fb.className='fb show rev';fb.innerHTML=`<b>${B('Jawapan dan jalan kerja:','Answer and working:')}</b>${solHtml(Q[i])}<div class="small">${B('Baca setiap baris, kemudian cuba soalan ini lagi melalui butang di halaman Rumusan.','Read each line, then try this question again from the Summary page.')}</div>`;lock(i);updScore()}
+function lock(i){const box=$('q'+i);box.querySelectorAll('input,[data-c]').forEach(e=>e.disabled=true);box.querySelector('[data-act=check]').disabled=true;box.querySelector('[data-act=show]').style.display='none';const s=box.querySelector('.status');const S=st[i];s.className='status '+(S.status==='correct'?'c':'r');s.innerHTML=S.status==='correct'?'✓ '+Bi('Betul','Correct'):'ⓘ '+Bi('Jawapan ditunjukkan','Answer shown')}
+function updScore(){const c=st.filter(s=>s.status==='correct').length,done=st.filter(s=>s.status!=='pending').length;$('liveScore').innerHTML=B(`Skor: <b>${c}</b> betul daripada ${Q.length} soalan. Sudah dijawab: ${done}.`,`Score: <b>${c}</b> correct out of ${Q.length}. Answered: ${done}.`)}
+function buildQs(only){const host=$('qs');if(!only){host.innerHTML='';Q.forEach((q,i)=>host.appendChild(renderQ(i)))}else{only.forEach(i=>{st[i]={tries:0,status:'pending'};$('q'+i).replaceWith(renderQ(i))})}updScore()}
+buildQs();
+if($('qcount'))$('qcount').textContent=Q.length;
+onShow[sumIdx]=()=>{const c=st.filter(s=>s.status==='correct').length,wrong=Q.length-c,n=Q.length;
+  const msg=c===n?B('Cemerlang! Semua betul.','Outstanding! All correct.'):c>=0.75*n?B('Sangat baik! Anda hampir menguasai semua alat.','Very good! You have nearly mastered every tool.'):c>=0.45*n?B('Baik. Ulang kaji bahagian yang salah dan cuba lagi.','Good. Review the parts you missed and try again.'):B('Permulaan yang baik. Kembali ke nota, gerakkan peluncur, dan cuba lagi. Anda boleh!','A good start. Go back through the notes, play with the sliders and try again. You can do it!');
+  $('finalScore').innerHTML=`<div class="n">${c} / ${n}</div><div>${msg}</div>`;$('retryWrong').style.display=wrong?'':'none'};
+$('retryWrong').onclick=()=>{const idx=st.map((s,i)=>s.status!=='correct'?i:-1).filter(i=>i>=0);buildQs(idx);go(exIdx);setTimeout(()=>{const el=$('q'+idx[0]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},100)};
+chInit();
+go(0);
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMT 2013 | Active filters</title>
+<meta name="description" content="An interactive smartphone lesson on active filters: low-pass, high-pass, band-pass and band-stop responses with a live test signal, Butterworth, Bessel and Chebyshev damping, Sallen-Key, multiple-feedback and state-variable filters, a 50 Hz notch and a virtual frequency response practical, with the lecturer's own schematics and self-checking exercises. Bilingual Malay and English with a language toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../lab.css">
+<style>
+/* Hide neighbouring slide text. Keep the animated circuit at its native ratio. */
+img.sch[src="img/s11.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1100/737;object-fit:cover;object-position:center bottom}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BMT 2013 · Chapter 8</b>
+<button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
+<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero">
+<h1><span class="bm">Penapis Aktif</span><span class="en">Active Filters</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg viewBox="0 0 360 120" aria-hidden="true">
+<polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
+<rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">Filter</text>
+<polyline id="hout" fill="none" stroke="#b8f5d0" stroke-width="3" points=""/>
+</svg>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Sambutan penapis asas</span><span class="en">1. Basic filter responses</span></h2>
+<p class="bm">Penapis aktif menggabungkan penguatan op-amp dengan penapis RC pasif. Penapis membenarkan julat frekuensi tertentu lalu (jalur lulus) dan menyekat yang lain (jalur henti). Frekuensi genting f<sub>c</sub> ialah titik −3 dB, iaitu apabila keluaran jatuh kepada 0.707 daripada nilai jalur lulus.</p>
+<p class="en">An active filter combines op-amp amplification with a passive RC filter. A filter lets a certain range of frequencies through (the passband) and blocks the rest (the stopband). The critical frequency f<sub>c</sub> is the −3 dB point, where the output falls to 0.707 of its passband value.</p>
+<div class="row"><div class="f">f<sub>c</sub> = 1/(2πRC)</div><div class="f">Q = f<sub>0</sub>/BW</div></div>
+<div class="zone" id="z1">
+<div class="tabs" id="b_tabs"></div>
+<img class="sch" id="b_img" src="img/s4.webp" alt="Filter response from the notes">
+<div id="b_ctl"></div>
+<div class="ctl"><label for="b_t"><span><span class="bm">Frekuensi isyarat ujian</span><span class="en">Test signal frequency</span></span><span class="iv" id="b_tv"></span></label><input type="range" id="b_t" min="1" max="5" step="0.01" value="3"></div>
+<canvas id="cv_bb" height="240" aria-label="Frequency response with test frequency marker"></canvas>
+<canvas id="cv_bw" height="200" aria-label="Input and output of the filter at the test frequency"></canvas>
+<div class="out" id="b_out"></div>
+<div class="row"><button class="ghost" id="b_sw"><span class="bm">Sapu frekuensi automatik</span><span class="en">Auto frequency sweep</span></button></div>
+</div>
+<div class="eg"><span class="bm">Contoh harian: pembesar suara 2-hala menggunakan penapis lulus rendah untuk woofer (bass) dan penapis lulus tinggi untuk tweeter (treble). Radio menggunakan penapis jalur lulus untuk memilih satu stesen.</span><span class="en">Daily example: a 2-way speaker uses a low-pass filter for the woofer (bass) and a high-pass filter for the tweeter (treble). A radio uses a band-pass filter to pick one station.</span></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Ciri sambutan penapis</span><span class="en">2. Filter response characteristics</span></h2>
+<p class="bm"><b>Butterworth</b>: jalur lulus sangat rata, paling banyak digunakan. <b>Chebyshev</b>: kecuraman lebih tinggi tetapi ada riak dalam jalur lulus dan fasa tidak linear. <b>Bessel</b>: fasa paling linear, sesuai untuk menapis denyut tanpa herotan. Jenis sambutan ditentukan oleh <b>faktor redaman DF</b> yang ditetapkan oleh suap balik negatif R<sub>1</sub> dan R<sub>2</sub>.</p>
+<p class="en"><b>Butterworth</b>: a very flat passband, the most widely used. <b>Chebyshev</b>: a steeper roll-off but with ripples in the passband and a non-linear phase. <b>Bessel</b>: the most linear phase, good for filtering pulses without distortion. The response type is set by the <b>damping factor DF</b>, fixed by the negative feedback R<sub>1</sub> and R<sub>2</sub>.</p>
+<div class="row"><div class="f">DF = 2 − R<sub>1</sub>/R<sub>2</sub></div><div class="f"><span class="bm">Setiap kutub: −20 dB/dekad</span><span class="en">Each pole: −20 dB/decade</span></div></div>
+<div class="zone">
+<img class="sch" src="img/s10.webp" alt="Active filter with negative feedback setting the damping factor, from the notes">
+<div class="tabs" id="df_tabs"></div>
+<div class="ctl"><label for="df_d"><span>DF</span><span class="iv" id="df_dv"></span></label><input type="range" id="df_d" min="0.6" max="1.9" step="0.01" value="1.414"></div>
+<div class="ctl"><label for="df_p"><span><span class="bm">Bilangan kutub</span><span class="en">Number of poles</span></span><span class="iv" id="df_pv"></span></label><input type="range" id="df_p" min="1" max="4" step="1" value="2"></div>
+<canvas id="cv_df" height="240" aria-label="Response curves for different damping factors"></canvas>
+<canvas id="cv_ds" height="190" aria-label="Pulse response"></canvas>
+<div class="out" id="df_out"></div>
+<div class="msg w" id="df_msg"></div>
+</div>
+<img class="sch" src="img/s11.webp" alt="Cascaded filter stages for more poles, from the notes" loading="lazy">
+<p class="cap"><span class="bm">Menyambung peringkat secara lata menambah kutub. Setiap kutub menambah −20 dB/dekad pada kecuraman.</span><span class="en">Cascading stages adds poles. Each pole adds −20 dB/decade to the roll-off.</span></p>
+</section>
+
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Penapis Sallen-Key lulus rendah dan lulus tinggi</span><span class="en">3. Sallen-Key low-pass and high-pass filters</span></h2>
+<p class="bm">Sallen-Key ialah konfigurasi penapis tertib kedua (dua kutub) yang paling biasa. Untuk lulus tinggi, kedudukan perintang dan kapasitor ditukar.</p>
+<p class="en">The Sallen-Key is the most common second-order (two-pole) filter configuration. For high-pass, the positions of the resistors and capacitors are swapped.</p>
+<div class="f">f<sub>c</sub> = 1/(2π√(R<sub>A</sub>R<sub>B</sub>C<sub>A</sub>C<sub>B</sub>))</div>
+<div class="zone">
+<div class="tabs" id="sk_tabs"><button data-m="lp" aria-pressed="true"><span class="bm">Lulus rendah</span><span class="en">Low-pass</span></button><button data-m="hp" aria-pressed="false"><span class="bm">Lulus tinggi</span><span class="en">High-pass</span></button></div>
+<img class="sch" id="sk_img" src="img/s12.webp" alt="Sallen-Key filter from the notes">
+<div id="sk_ctl"></div>
+<div class="ctl"><label for="sk_t"><span><span class="bm">Frekuensi isyarat ujian</span><span class="en">Test signal frequency</span></span><span class="iv" id="sk_tv"></span></label><input type="range" id="sk_t" min="1" max="5" step="0.01" value="3"></div>
+<canvas id="cv_skb" height="240" aria-label="Sallen-Key response"></canvas>
+<canvas id="cv_skw" height="200" aria-label="Input and output"></canvas>
+<div class="out" id="sk_out"></div>
+<ol class="steps" id="sk_steps"></ol>
+<button id="sk_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Penapis jalur lulus aktif</span><span class="en">4. Active band-pass filters</span></h2>
+<p class="bm">Tiga cara: (1) lata lulus tinggi dan lulus rendah, (2) suap balik berbilang (MFB), dan (3) pemboleh ubah keadaan (summing amplifier + dua pengamir) yang memberi keluaran lulus rendah, lulus tinggi dan jalur lulus serentak.</p>
+<p class="en">Three ways: (1) a cascade of high-pass and low-pass, (2) multiple feedback (MFB), and (3) state-variable (a summing amplifier + two integrators) which gives low-pass, high-pass and band-pass outputs at once.</p>
+<div class="zone">
+<div class="tabs" id="bp_tabs"></div>
+<img class="sch" id="bp_img" src="img/s14.webp" alt="Band-pass filter from the notes">
+<div id="bp_ctl"></div>
+<div class="ctl"><label for="bp_t"><span><span class="bm">Frekuensi isyarat ujian</span><span class="en">Test signal frequency</span></span><span class="iv" id="bp_tv"></span></label><input type="range" id="bp_t" min="1" max="5" step="0.01" value="3"></div>
+<canvas id="cv_bpb" height="240" aria-label="Band-pass response"></canvas>
+<canvas id="cv_bpw" height="200" aria-label="Input and output"></canvas>
+<div class="out" id="bp_out"></div>
+<div class="msg w" id="bp_msg"></div>
+<div class="row"><button class="ghost" id="bp_sw"><span class="bm">Sapu frekuensi automatik</span><span class="en">Auto frequency sweep</span></button></div>
+</div>
+<img class="sch" src="img/s19.webp" alt="State-variable band-pass peak, from the notes" loading="lazy">
+</section>
+
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Penapis henti jalur aktif</span><span class="en">5. Active band-stop filters</span></h2>
+<p class="bm">Penapis henti jalur menyekat satu jalur frekuensi tertentu. Reka bentuk MFB serupa dengan jalur lulus, kecuali kedudukan R<sub>3</sub> dan penambahan R<sub>4</sub>. Penapis takuk (notch) yang sempit sering digunakan untuk membuang dengung 50 Hz daripada bekalan elektrik.</p>
+<p class="en">A band-stop filter blocks one particular band of frequencies. The MFB design is similar to the band-pass, except for the position of R<sub>3</sub> and the addition of R<sub>4</sub>. A narrow notch filter is often used to remove 50 Hz hum from the mains supply.</p>
+<div class="zone">
+<img class="sch" src="img/s20.webp" alt="Multiple-feedback band-stop filter from the notes">
+<div class="ctl"><label for="bs_f"><span>f<sub>0</sub></span><span class="iv" id="bs_fv"></span></label><input type="range" id="bs_f" min="20" max="200" step="1" value="50"></div>
+<div class="ctl"><label for="bs_q"><span>Q</span><span class="iv" id="bs_qv"></span></label><input type="range" id="bs_q" min="0.5" max="20" step="0.5" value="5"></div>
+<canvas id="cv_bsb" height="220" aria-label="Notch response"></canvas>
+<canvas id="cv_bsw" height="240" aria-label="Signal with hum before and after the notch"></canvas>
+<div class="msg w" id="bs_msg"></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Pengukuran sambutan penapis</span><span class="en">6. Filter response measurements</span></h2>
+<p class="bm">Dengan peralatan makmal biasa, tetapkan frekuensi penjana isyarat dalam langkah tertentu (di dalam dan di luar frekuensi genting), ukur voltan keluaran, kemudian plot graf. Pengukuran lebih tepat dibuat dengan penjana sapuan bersama osiloskop, penganalisis spektrum atau penganalisis skalar.</p>
+<p class="en">With ordinary bench equipment, set the signal generator frequency in steps (inside and outside the critical frequencies), measure the output voltage, then plot a graph. More accurate measurements use a sweep generator with an oscilloscope, a spectrum analyzer or a scalar analyzer.</p>
+<div class="zone">
+<p class="bm"><b>Amali maya:</b> penapis lulus rendah yang tidak diketahui. Tekan <b>Ukur titik seterusnya</b> untuk menetapkan penjana dan membaca V<sub>out</sub> (V<sub>in</sub> = 1 V). Kemudian anggarkan f<sub>c</sub> daripada graf.</p>
+<p class="en"><b>Virtual practical:</b> an unknown low-pass filter. Tap <b>Measure next point</b> to set the generator and read V<sub>out</sub> (V<sub>in</sub> = 1 V). Then estimate f<sub>c</sub> from the graph.</p>
+<canvas id="cv_ms" height="240" aria-label="Measured points"></canvas>
+<div class="row"><button id="ms_next"><span class="bm">Ukur titik seterusnya</span><span class="en">Measure next point</span></button><button class="ghost" id="ms_reset"><span class="bm">Mula semula</span><span class="en">Start again</span></button></div>
+<div class="scroll"><table id="ms_tab"></table></div>
+<div class="msg w" id="ms_msg"></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Ringkasan</span><span class="en">7. Summary</span></h2>
+<ul>
+<li class="bm">Lebar jalur penapis lulus rendah sama dengan frekuensi genting atas.</li><li class="en">The bandwidth of a low-pass filter equals the upper critical frequency.</li>
+<li class="bm">Lebar jalur lulus tinggi bermula dari frekuensi genting bawah hingga had litar.</li><li class="en">A high-pass bandwidth runs from the lower critical frequency up to the circuit's limits.</li>
+<li class="bm">Jalur lulus melalukan frekuensi antara f<sub>c1</sub> dan f<sub>c2</sub>; henti jalur menolak frekuensi antara f<sub>c1</sub> dan f<sub>c2</sub>.</li><li class="en">A band-pass passes frequencies between f<sub>c1</sub> and f<sub>c2</sub>; a band-stop rejects frequencies between f<sub>c1</sub> and f<sub>c2</sub>.</li>
+<li class="bm">Butterworth rata; Chebyshev curam tetapi beriak; Bessel fasa linear untuk denyut.</li><li class="en">Butterworth is flat; Chebyshev is steep but rippled; Bessel has linear phase for pulses.</li>
+<li class="bm">Setiap kutub (satu litar RC) menambah −20 dB/dekad pada kecuraman.</li><li class="en">Each pole (one RC circuit) adds −20 dB/decade to the roll-off.</li>
+<li class="bm">Q yang tinggi bermaksud lebar jalur yang sempit (lebih memilih).</li><li class="en">A high Q means a narrow bandwidth (more selective).</li>
+<li class="bm">Faktor redaman DF = 2 − R<sub>1</sub>/R<sub>2</sub> menentukan jenis sambutan.</li><li class="en">The damping factor DF = 2 − R<sub>1</sub>/R<sub>2</sub> sets the response type.</li>
+</ul>
+<table class="stack"><thead><tr><th><span class="bm">Sambutan</span><span class="en">Response</span></th><th>DF (2-<span class="bm">kutub</span><span class="en">pole</span>)</th><th>R<sub>1</sub>/R<sub>2</sub></th></tr></thead><tbody>
+<tr><td>Bessel</td><td>1.732</td><td>0.268</td></tr><tr><td>Butterworth</td><td>1.414</td><td>0.586</td></tr><tr><td>Chebyshev (1 dB)</td><td>1.045</td><td>0.955</td></tr></tbody></table>
+</section>
+
+<!-- 8 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="8">
+<h2><span class="bm">8. Latihan</span><span class="en">8. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BMT 2013 · Chapter 8 · Active Filters<br>Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</footer>
+</main>
+
+<script id="exlogic">
+var EX=[
+{bm:'Penapis lulus rendah satu kutub: R = 10 kΩ, C = 0.01 µF. Kira f<sub>cu</sub>.',en:'Single-pole low-pass filter: R = 10 kΩ, C = 0.01 µF. Calculate f<sub>cu</sub>.',
+ parts:[{l:'f<sub>cu</sub>',u:'kHz',a:1.592,t:0.01,d:[[v=>near(v,10,0.05),'Anda lupa 2π.','You forgot the 2π.'],[v=>near(v,1592,5),'Nilai dalam Hz. Soalan minta kHz.','Value is in Hz. The question asks for kHz.']]}],
+ sol:['f<sub>cu</sub> = 1/(2π × 10 kΩ × 0.01 µF) = <b>1.59 kHz</b>','f<sub>cu</sub> = 1/(2π × 10 kΩ × 0.01 µF) = <b>1.59 kHz</b>'],h:['f<sub>c</sub> = 1/(2πRC).','f<sub>c</sub> = 1/(2πRC).']},
+{bm:'Penapis jalur lulus mempunyai f<sub>0</sub> = 10 kHz dan BW = 500 Hz. Kira Q.',en:'A band-pass filter has f<sub>0</sub> = 10 kHz and BW = 500 Hz. Calculate Q.',
+ parts:[{l:'Q',u:'',a:20,t:0.05,d:[[v=>near(v,0.05,0.002),'Terbalik. Q = f<sub>0</sub>/BW.','Flipped. Q = f<sub>0</sub>/BW.'],[v=>near(v,0.02,0.002),'Unit: tukar 10 kHz kepada 10 000 Hz.','Units: convert 10 kHz to 10 000 Hz.']]}],
+ sol:['Q = 10 000/500 = <b>20</b> (sangat memilih)','Q = 10 000/500 = <b>20</b> (very selective)'],h:['Q = f<sub>0</sub>/BW.','Q = f<sub>0</sub>/BW.']},
+{bm:'Untuk penapis Butterworth 2 kutub (DF = 1.414) dengan R<sub>2</sub> = 10 kΩ, kira R<sub>1</sub>.',en:'For a 2-pole Butterworth filter (DF = 1.414) with R<sub>2</sub> = 10 kΩ, calculate R<sub>1</sub>.',
+ parts:[{l:'R<sub>1</sub>',u:'kΩ',a:5.86,t:0.03,d:[[v=>near(v,14.14,0.05),'DF = 2 − R<sub>1</sub>/R<sub>2</sub>, jadi R<sub>1</sub>/R<sub>2</sub> = 2 − 1.414 = 0.586.','DF = 2 − R<sub>1</sub>/R<sub>2</sub>, so R<sub>1</sub>/R<sub>2</sub> = 2 − 1.414 = 0.586.'],[v=>near(v,17.07,0.05),'Terbalik. R<sub>1</sub> = 0.586 × R<sub>2</sub>.','Flipped. R<sub>1</sub> = 0.586 × R<sub>2</sub>.']]}],
+ sol:['R<sub>1</sub>/R<sub>2</sub> = 2 − 1.414 = 0.586 → R<sub>1</sub> = 0.586 × 10 kΩ = <b>5.86 kΩ</b>','R<sub>1</sub>/R<sub>2</sub> = 2 − 1.414 = 0.586 → R<sub>1</sub> = 0.586 × 10 kΩ = <b>5.86 kΩ</b>'],h:['R<sub>1</sub>/R<sub>2</sub> = 2 − DF.','R<sub>1</sub>/R<sub>2</sub> = 2 − DF.']},
+{bm:'Berapakah kecuraman bagi penapis Butterworth 4 kutub?',en:'What is the roll-off rate of a 4-pole Butterworth filter?',
+ parts:[{l:'Roll-off',u:'dB/decade',a:-80,t:0.5,d:[[v=>near(v,80,0.5),'Kecuraman ialah kejatuhan, jadi negatif.','Roll-off is a fall, so it is negative.'],[v=>near(Math.abs(v),320,1),'Setiap kutub MENAMBAH −20 dB/dekad, bukan menggandakan. 4 × (−20) = −80.','Each pole ADDS −20 dB/decade, it does not double. 4 × (−20) = −80.'],[v=>near(Math.abs(v),40,0.5),'Itu untuk 2 kutub. 4 kutub = 4 × (−20).','That is for 2 poles. 4 poles = 4 × (−20).']]}],
+ sol:['4 × (−20 dB/dekad) = <b>−80 dB/dekad</b>','4 × (−20 dB/decade) = <b>−80 dB/decade</b>'],h:['Setiap kutub: −20 dB/dekad.','Each pole: −20 dB/decade.']},
+{bm:'Penapis Sallen-Key lulus rendah: R<sub>A</sub> = R<sub>B</sub> = 10 kΩ, C<sub>A</sub> = C<sub>B</sub> = 0.01 µF. Kira f<sub>c</sub>.',en:'Sallen-Key low-pass filter: R<sub>A</sub> = R<sub>B</sub> = 10 kΩ, C<sub>A</sub> = C<sub>B</sub> = 0.01 µF. Calculate f<sub>c</sub>.',
+ parts:[{l:'f<sub>c</sub>',u:'kHz',a:1.592,t:0.01,d:[[v=>near(v,0.796,0.005),'Ambil punca kuasa dua: √(R<sub>A</sub>R<sub>B</sub>C<sub>A</sub>C<sub>B</sub>) = RC apabila semua sama.','Take the square root: √(R<sub>A</sub>R<sub>B</sub>C<sub>A</sub>C<sub>B</sub>) = RC when all are equal.']]}],
+ sol:['√(R<sub>A</sub>R<sub>B</sub>C<sub>A</sub>C<sub>B</sub>) = 10 kΩ × 0.01 µF = 0.1 ms<br>f<sub>c</sub> = 1/(2π × 0.1 ms) = <b>1.59 kHz</b>','√(R<sub>A</sub>R<sub>B</sub>C<sub>A</sub>C<sub>B</sub>) = 10 kΩ × 0.01 µF = 0.1 ms<br>f<sub>c</sub> = 1/(2π × 0.1 ms) = <b>1.59 kHz</b>'],h:['f<sub>c</sub> = 1/(2π√(R<sub>A</sub>R<sub>B</sub>C<sub>A</sub>C<sub>B</sub>)).','f<sub>c</sub> = 1/(2π√(R<sub>A</sub>R<sub>B</sub>C<sub>A</sub>C<sub>B</sub>)).']},
+{bm:'Penapis jalur lulus lata: f<sub>c1</sub> = 1 kHz (HP), f<sub>c2</sub> = 10 kHz (LP). Kira f<sub>0</sub> dan BW.',en:'Cascaded band-pass filter: f<sub>c1</sub> = 1 kHz (HP), f<sub>c2</sub> = 10 kHz (LP). Calculate f<sub>0</sub> and BW.',
+ parts:[{l:'f<sub>0</sub>',u:'kHz',a:3.162,t:0.02,d:[[v=>near(v,5.5,0.05),'Itu purata aritmetik. f<sub>0</sub> = √(f<sub>c1</sub>f<sub>c2</sub>) (purata geometri).','That is the arithmetic mean. f<sub>0</sub> = √(f<sub>c1</sub>f<sub>c2</sub>) (geometric mean).']]},
+ {l:'BW',u:'kHz',a:9,t:0.05,d:[[v=>near(v,11,0.05),'BW = f<sub>c2</sub> − f<sub>c1</sub>, tolak, bukan tambah.','BW = f<sub>c2</sub> − f<sub>c1</sub>, subtract, not add.']]}],
+ sol:['f<sub>0</sub> = √(1 × 10) kHz = <b>3.16 kHz</b>; BW = 10 − 1 = <b>9 kHz</b>','f<sub>0</sub> = √(1 × 10) kHz = <b>3.16 kHz</b>; BW = 10 − 1 = <b>9 kHz</b>'],h:['f<sub>0</sub> = √(f<sub>c1</sub>f<sub>c2</sub>).','f<sub>0</sub> = √(f<sub>c1</sub>f<sub>c2</sub>).']},
+{bm:'Penapis jalur lulus MFB: R<sub>1</sub> = 68 kΩ, R<sub>3</sub> = 2.7 kΩ, R<sub>2</sub> = 180 kΩ, C<sub>1</sub> = C<sub>2</sub> = 0.01 µF. Kira f<sub>0</sub>.',en:'MFB band-pass filter: R<sub>1</sub> = 68 kΩ, R<sub>3</sub> = 2.7 kΩ, R<sub>2</sub> = 180 kΩ, C<sub>1</sub> = C<sub>2</sub> = 0.01 µF. Calculate f<sub>0</sub>.',
+ parts:[{l:'f<sub>0</sub>',u:'Hz',a:736,t:4,d:[[v=>near(v,149,2),'Anda guna R<sub>1</sub> sahaja. Guna R<sub>1</sub> ∥ R<sub>3</sub> = 2.6 kΩ.','You used R<sub>1</sub> only. Use R<sub>1</sub> ∥ R<sub>3</sub> = 2.6 kΩ.'],[v=>near(v,0.736,0.005),'Nilai dalam kHz. Soalan minta Hz.','Value is in kHz. The question asks for Hz.']]}],
+ sol:['R<sub>1</sub> ∥ R<sub>3</sub> = 2.597 kΩ<br>f<sub>0</sub> = 1/(2π√(2597 × 180 000 × 10⁻⁸ × 10⁻⁸)) = <b>736 Hz</b>','R<sub>1</sub> ∥ R<sub>3</sub> = 2.597 kΩ<br>f<sub>0</sub> = 1/(2π√(2597 × 180 000 × 10⁻⁸ × 10⁻⁸)) = <b>736 Hz</b>'],h:['f<sub>0</sub> = 1/(2π√((R<sub>1</sub>∥R<sub>3</sub>)R<sub>2</sub>C<sub>1</sub>C<sub>2</sub>)).','f<sub>0</sub> = 1/(2π√((R<sub>1</sub>∥R<sub>3</sub>)R<sub>2</sub>C<sub>1</sub>C<sub>2</sub>)).']},
+{mc:1,bm:'Sambutan penapis manakah mempunyai jalur lulus paling rata?',en:'Which filter response has the flattest passband?',
+ o:[['Chebyshev','Chebyshev'],['Butterworth','Butterworth'],['Bessel','Bessel']],c:1,
+ w:['Butterworth sangat rata tanpa riak. Chebyshev beriak; Bessel menurun lebih awal tetapi fasanya linear.','Butterworth is very flat with no ripple. Chebyshev has ripple; Bessel droops earlier but has linear phase.']},
+{mc:1,bm:'Anda perlu menapis gelombang denyut digital tanpa herotan bentuk. Sambutan manakah paling sesuai?',en:'You need to filter digital pulse waveforms without distorting their shape. Which response is best?',
+ o:[['Bessel','Bessel'],['Chebyshev','Chebyshev'],['Butterworth','Butterworth']],c:0,
+ w:['Bessel mempunyai fasa paling linear, jadi semua komponen frekuensi denyut ditunda sama rata dan tiada lajakan.','Bessel has the most linear phase, so all frequency components of the pulse are delayed equally and there is no overshoot.']},
+{mc:1,bm:'Penapis jenis apakah digunakan untuk membuang dengung 50 Hz daripada isyarat ECG?',en:'What type of filter is used to remove 50 Hz hum from an ECG signal?',
+ o:[['Jalur lulus','Band-pass'],['Henti jalur (takuk)','Band-stop (notch)'],['Lulus tinggi','High-pass']],c:1,
+ w:['Penapis takuk menyekat jalur sempit di sekitar 50 Hz dan membiarkan isyarat jantung lain lalu.','A notch filter blocks a narrow band around 50 Hz and lets the rest of the heart signal through.']},
+{mc:1,bm:'Apakah keluaran yang diberikan oleh penapis pemboleh ubah keadaan?',en:'What outputs does a state-variable filter provide?',
+ o:[['Jalur lulus sahaja','Band-pass only'],['Lulus rendah, lulus tinggi dan jalur lulus','Low-pass, high-pass and band-pass'],['Henti jalur sahaja','Band-stop only']],c:1,
+ w:['Penguat penjumlah dan dua pengamir memberi tiga keluaran serentak: lulus tinggi, jalur lulus dan lulus rendah.','The summing amplifier and two integrators give three outputs at once: high-pass, band-pass and low-pass.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */
+(function(){let p1='',p2='';for(let i=0;i<=120;i++){const x=i,y=60-10*Math.sin(i/120*4*Math.PI);p1+=`${x},${y} `;p2+=`${230+i*1.08},${60-34*Math.sin(i/120*4*Math.PI)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#b25e00',FP='#7a3bb8',FR='#b42318';
+const fmtF=f=>f<1e3?fmt(f,1)+' Hz':f<1e6?fmt(f/1e3,2)+' kHz':fmt(f/1e6,3)+' MHz';
+const C2={mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0])};
+const H={lp1:x=>C2.div([1,0],[1,x]),hp1:x=>C2.div([0,x],[1,x]),lp2:(x,Q)=>C2.div([1,0],[1-x*x,x/Q]),hp2:(x,Q)=>C2.div([-x*x,0],[1-x*x,x/Q]),bp2:(x,Q)=>C2.div([0,x/Q],[1-x*x,x/Q]),bs2:(x,Q)=>C2.div([1-x*x,0],[1-x*x,x/Q])};
+function lanes(cv,t0,rows,span){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=92;span=span||4;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit]=r;const top=i*lh,yy=v=>top+lh-6-(v-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=w-Lm;k++){const t=t0-(w-Lm-k)/(w-Lm)*span;const v=Math.max(lo,Math.min(hi,f(t,k)));k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  x.fillStyle=ink();x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+/* Bode plot: fns = [{h:f=>complex, col, lw}] ; marks [[f,label]]; test f */
+function bode(cv,lf0,lf1,fns,ft,opt){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);opt=opt||{};const dbLo=opt.lo!=null?opt.lo:-60,dbHi=opt.hi!=null?opt.hi:10;const L=48,R=w-10,Tp=12,B=h-30,X=lf=>L+(R-L)*(lf-lf0)/(lf1-lf0),Y=db=>B-(B-Tp)*(Math.max(dbLo,Math.min(dbHi,db))-dbLo)/(dbHi-dbLo);
+ x.font='11px Inter,sans-serif';x.strokeStyle=css('--line');x.fillStyle=ink();x.lineWidth=1;
+ for(let d=Math.ceil(lf0);d<=lf1;d++){x.beginPath();x.moveTo(X(d),Tp);x.lineTo(X(d),B);x.stroke();x.fillText(fmtF(Math.pow(10,d)).replace('.0 ',' ').replace('.00 ',' '),X(d)-12,B+14)}
+ for(let db=dbLo;db<=dbHi;db+=(dbHi-dbLo>40?20:10)){x.beginPath();x.moveTo(L,Y(db));x.lineTo(R,Y(db));x.stroke();x.fillText(db+' dB',2,Y(db)+4)}
+ x.setLineDash([4,4]);x.strokeStyle=FO;x.beginPath();x.moveTo(L,Y(-3));x.lineTo(R,Y(-3));x.stroke();x.setLineDash([]);x.fillStyle=FO;x.fillText('−3 dB',R-36,Y(-3)-4);
+ fns.forEach(fn=>{x.strokeStyle=fn.col;x.lineWidth=fn.lw||3;x.beginPath();for(let k=0;k<=300;k++){const lf=lf0+(lf1-lf0)*k/300,m=fn.h(Math.pow(10,lf)),db=20*Math.log10(Math.max(1e-6,typeof m==='number'?m:C2.abs(m)));k?x.lineTo(X(lf),Y(db)):x.moveTo(X(lf),Y(db))}x.stroke()});
+ if(opt.pts)opt.pts.forEach(p=>{x.fillStyle=FR;x.beginPath();x.arc(X(Math.log10(p[0])),Y(20*Math.log10(p[1])),5,0,7);x.fill()});
+ if(ft){const lf=Math.log10(ft),m=fns[0].h(ft),db=20*Math.log10(C2.abs(m));x.setLineDash([4,4]);x.strokeStyle=FR;x.beginPath();x.moveTo(X(lf),Tp);x.lineTo(X(lf),B);x.stroke();x.setLineDash([]);x.fillStyle=FR;x.beginPath();x.arc(X(lf),Y(db),6,0,7);x.fill()}
+ if(opt.labels)opt.labels.forEach(([lf,db,t,col])=>{x.fillStyle=col;x.fillText(t,X(lf),Y(db))})}
+function waves(cv,t0,hf,ft){const m=C2.abs(hf),p=C2.arg(hf);lanes(cv,t0,[['v_in',FB,t=>Math.sin(Math.PI*t),-1.2,1.2,'1 V'],['v_out',FG,t=>m*Math.sin(Math.PI*t+p),-1.2,1.2,`×${fmt(m,3)}`]],4)}
+function outRows(el,rows){el.innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function sliders(el,prefix,fields,vals,cb){el.innerHTML=fields.map(f=>`<div class="ctl"><label for="${prefix}_${f[0]}"><span>${f[1]}</span><span class="iv" id="${prefix}_${f[0]}v"></span></label><input type="range" id="${prefix}_${f[0]}" min="${f[3]}" max="${f[4]}" step="${f[5]}" value="${vals[f[0]]}"></div>`).join('');fields.forEach(f=>{$(prefix+'_'+f[0]).oninput=e=>{vals[f[0]]=+e.target.value;cb()};$(prefix+'_'+f[0]+'v').textContent=vals[f[0]]+' '+f[2]})}
+function labelVals(prefix,fields,vals){fields.forEach(f=>{const el=$(prefix+'_'+f[0]+'v');if(el)el.textContent=vals[f[0]]+' '+f[2]})}
+
+/* 1 basic responses */
+const BT=[['lp',['Lulus rendah','Low-pass'],'s4',[['fc','f<sub>c</sub>','Hz',1000,10,50000,10]]],['hp',['Lulus tinggi','High-pass'],'s5',[['fc','f<sub>c</sub>','Hz',1000,10,50000,10]]],['bp',['Jalur lulus','Band-pass'],'s6',[['f0','f<sub>0</sub>','Hz',1000,10,50000,10],['q','Q','',2,0.5,20,0.5]]],['bs',['Henti jalur','Band-stop'],'s7',[['f0','f<sub>0</sub>','Hz',1000,10,50000,10],['q','Q','',2,0.5,20,0.5]]]];
+let bI=0,bT=0,bSw=false;const bV={};BT.forEach(t=>{bV[t[0]]={};t[3].forEach(f=>bV[t[0]][f[0]]=f[3])});
+function bH(){const t=BT[bI][0],v=bV[t];return t==='lp'?f=>H.lp1(f/v.fc):t==='hp'?f=>H.hp1(f/v.fc):t==='bp'?f=>H.bp2(f/v.f0,v.q):f=>H.bs2(f/v.f0,v.q)}
+function bRender(){$('b_tabs').innerHTML=BT.map((t,i)=>`<button aria-pressed="${i===bI}" data-i="${i}">${T(...t[1])}</button>`).join('');document.querySelectorAll('#b_tabs button').forEach(b=>b.onclick=()=>{bI=+b.dataset.i;bRender()});
+ const t=BT[bI];$('b_img').src='img/'+t[2]+'.webp';sliders($('b_ctl'),'b',t[3],bV[t[0]],bUpd);bUpd()}
+function bUpd(){const t=BT[bI],v=bV[t[0]];labelVals('b',t[3],v);const ft=Math.pow(10,+$('b_t').value),hf=bH()(ft);$('b_tv').textContent=fmtF(ft);
+ const g=C2.abs(hf);let rows=[[T('Gandaan pada f ujian','Gain at the test f'),fmt(g,3)+' ('+fmt(20*Math.log10(Math.max(g,1e-6)),1)+' dB)'],[T('Anjakan fasa','Phase shift'),fmt(C2.arg(hf)*180/Math.PI,0)+'°']];
+ if(t[0]==='bp'||t[0]==='bs'){const bw=v.f0/v.q;rows.push(['BW = f<sub>0</sub>/Q',fmtF(bw)]);rows.push(['f<sub>c1</sub>, f<sub>c2</sub>',fmtF(v.f0*(Math.sqrt(1+1/(4*v.q*v.q))-1/(2*v.q)))+', '+fmtF(v.f0*(Math.sqrt(1+1/(4*v.q*v.q))+1/(2*v.q)))])}
+ else rows.push([T('Dengan C = 0.01 µF, R =','With C = 0.01 µF, R ='),fmt(1/(2*Math.PI*v.fc*1e-8)/1000,2)+' kΩ']);outRows($('b_out'),rows);bDraw()}
+function bDraw(){const ft=Math.pow(10,+$('b_t').value),h=bH();bode('cv_bb',1,5,[{h,col:FB}],ft);waves('cv_bw',bT,h(ft),ft)}
+$('b_t').oninput=bUpd;$('b_sw').onclick=()=>{bSw=!bSw;$('b_sw').setAttribute('aria-pressed',bSw)};
+
+/* 2 damping factor */
+const DFP=[[1.732,'Bessel'],[1.414,'Butterworth'],[1.045,'Chebyshev 1 dB']];
+let dsT=0;
+function dfH(df,n){return f=>{const x=f/1000;let m=1;const Q=1/df,pairs=Math.floor(n/2);for(let k=0;k<pairs;k++)m*=C2.abs(H.lp2(x,Q));if(n%2)m*=C2.abs(H.lp1(x));return m}}
+function dfRender(){$('df_tabs').innerHTML=DFP.map(p=>`<button aria-pressed="${Math.abs(+$('df_d').value-p[0])<0.005}" data-d="${p[0]}">${p[1]}</button>`).join('');document.querySelectorAll('#df_tabs button').forEach(b=>b.onclick=()=>{$('df_d').value=b.dataset.d;dfUpd()})}
+function dfUpd(){const df=+$('df_d').value,n=+$('df_p').value;$('df_dv').textContent=fmt(df,3)+' (R₁/R₂ = '+fmt(2-df,3)+')';$('df_pv').textContent=n;dfRender();
+ const typ=df>1.6?'Bessel':df>1.3?'Butterworth':'Chebyshev',pk=Math.max(...Array.from({length:200},(_,k)=>dfH(df,n)(Math.pow(10,2+k/100))));
+ outRows($('df_out'),[[T('Jenis','Type'),typ],[T('Kecuraman','Roll-off'),'−'+20*n+' dB/'+T('dekad','decade')],['Q = 1/DF',fmt(1/df,3)],[T('Puncak jalur lulus','Passband peak'),'+'+fmt(Math.max(0,20*Math.log10(pk)),2)+' dB']]);
+ $('df_msg').innerHTML=(typ==='Bessel'?T('Bessel: tiada lajakan pada denyut kerana fasanya linear, tetapi kecuraman paling perlahan.','Bessel: no overshoot on pulses because its phase is linear, but the slowest roll-off.'):typ==='Butterworth'?T('Butterworth: jalur lulus paling rata tanpa riak. Denyut menunjukkan sedikit lajakan.','Butterworth: the flattest passband with no ripple. Pulses show a little overshoot.'):T('Chebyshev: curam di sekitar f<sub>c</sub>, tetapi ada riak dalam jalur lulus dan denyut berdering (lajakan besar) kerana fasa tidak linear.','Chebyshev: steep around f<sub>c</sub>, but ripple in the passband, and pulses ring (large overshoot) because the phase is non-linear.'))+T(` ${n} kutub → −${20*n} dB/dekad.`,` ${n} poles → −${20*n} dB/decade.`);dfDraw()}
+function dfDraw(){const df=+$('df_d').value,n=+$('df_p').value;bode('cv_df',2,4.5,[{h:dfH(df,n),col:FG,lw:4},{h:dfH(1.732,2),col:FB,lw:1.5},{h:dfH(1.414,2),col:FP,lw:1.5},{h:dfH(1.045,2),col:FR,lw:1.5}],null,{lo:-60,hi:10,labels:[[2.05,4,'Bessel',FB],[2.55,4,'Butterworth',FP],[3.2,4,'Chebyshev',FR]]});
+ const Q=1/df,w=2*Math.PI*1.2;let y=0,v=0,out=[];const N=400,dt=4/N*2;for(let k=0;k<N;k++){const tt=k*dt/2,u=((tt/2)%1)<0.5?1:-1;const a=w*w*(u-y)-(w/Q)*v;v+=a*dt/2;y+=v*dt/2;out.push(y)}
+ const c=$('cv_ds');if(!c.offsetParent)return;lanes('cv_ds',4,[[T('denyut masuk','pulse in'),FB,t=>((t/2)%1+1)%1<0.5?1:-1,-1.6,1.6,'V'],[T('keluar','out'),FG,(t,k)=>out[Math.min(N-1,Math.floor(k/(c.clientWidth-92)*N))],-1.6,1.6,'V']],4)}
+['df_d','df_p'].forEach(i=>$(i).oninput=dfUpd);
+
+/* 3 Sallen-Key */
+let skM='lp',skT=0;const skV={ra:10,rb:10,ca:0.01,cb:0.01,r1:5.86,r2:10};const SKF=[['ra','R<sub>A</sub>','kΩ',1,100,1],['rb','R<sub>B</sub>','kΩ',1,100,1],['ca','C<sub>A</sub>','µF',0.001,0.1,0.001],['cb','C<sub>B</sub>','µF',0.001,0.1,0.001],['r1','R<sub>1</sub>','kΩ',0,15,0.01],['r2','R<sub>2</sub>','kΩ',1,20,0.1]];
+function skCalc(){const v=skV,fc=1/(2*Math.PI*Math.sqrt(v.ra*1e3*v.rb*1e3*v.ca*1e-6*v.cb*1e-6)),df=2-v.r1/v.r2,K=1+v.r1/v.r2;return{fc,df,K,Q:1/Math.max(df,0.01)}}
+function skH(){const c=skCalc();return skM==='lp'?f=>H.lp2(f/c.fc,c.Q):f=>H.hp2(f/c.fc,c.Q)}
+function skUpd(){labelVals('sk',SKF,skV);document.querySelectorAll('#sk_tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===skM));$('sk_img').src='img/'+(skM==='lp'?'s12':'s13')+'.webp';
+ const c=skCalc(),ft=Math.pow(10,+$('sk_t').value),hf=skH()(ft);$('sk_tv').textContent=fmtF(ft);
+ outRows($('sk_out'),[['f<sub>c</sub>',fmtF(c.fc)],['DF = 2 − R<sub>1</sub>/R<sub>2</sub>',fmt(c.df,3)+(c.df<=0?T(' (berayun!)',' (oscillates!)'):'')],[T('Gandaan jalur lulus','Passband gain')+' 1 + R<sub>1</sub>/R<sub>2</sub>',fmt(c.K,3)],[T('Gandaan pada f ujian (ternormal)','Gain at test f (normalised)'),fmt(C2.abs(hf),3)]]);skS.reset();skDraw()}
+function skDraw(){const ft=Math.pow(10,+$('sk_t').value),h=skH();bode('cv_skb',1,5,[{h,col:FB}],ft,{lo:-60,hi:15});waves('cv_skw',skT,h(ft),ft)}
+const skS=stepper($('sk_steps'),$('sk_next'),()=>{const v=skV,c=skCalc();return[[`R<sub>A</sub>R<sub>B</sub>C<sub>A</sub>C<sub>B</sub> = ${v.ra}k × ${v.rb}k × ${v.ca}µ × ${v.cb}µ = ${(v.ra*1e3*v.rb*1e3*v.ca*1e-6*v.cb*1e-6).toExponential(3)} s²`,T('Darab keempat-empat komponen.','Multiply all four components.')],[`f<sub>c</sub> = 1/(2π√(…)) = <span class="rv">${fmtF(c.fc)}</span>`,T('Ambil punca kuasa dua, kemudian salingan.','Take the square root, then the reciprocal.')],[`DF = 2 − ${v.r1}/${v.r2} = ${fmt(c.df,3)} → ${c.df>1.6?'Bessel':c.df>1.3?'Butterworth':'Chebyshev'}`,T('Faktor redaman menentukan bentuk sambutan.','The damping factor sets the response shape.')],[T(`Untuk Butterworth (DF = 1.414) dengan R<sub>2</sub> = ${v.r2} kΩ: R<sub>1</sub> = 0.586 × ${v.r2} = ${fmt(0.586*v.r2,2)} kΩ`,`For Butterworth (DF = 1.414) with R<sub>2</sub> = ${v.r2} kΩ: R<sub>1</sub> = 0.586 × ${v.r2} = ${fmt(0.586*v.r2,2)} kΩ`),T('Nisbah R<sub>1</sub>/R<sub>2</sub> = 2 − DF.','Ratio R<sub>1</sub>/R<sub>2</sub> = 2 − DF.')]]});
+$('sk_t').oninput=skUpd;document.querySelectorAll('#sk_tabs button').forEach(b=>b.onclick=()=>{skM=b.dataset.m;skUpd()});
+
+/* 4 band-pass */
+const BPT=[['ca',['Lata HP + LP','Cascaded HP + LP'],'s14',[['f1','f<sub>c1</sub> (HP)','Hz',500,10,20000,10],['f2','f<sub>c2</sub> (LP)','Hz',5000,10,50000,10]]],['mf',['Suap balik berbilang','Multiple feedback'],'s16',[['r1','R<sub>1</sub>','kΩ',68,1,200,1],['r3','R<sub>3</sub>','kΩ',2.7,0.1,50,0.1],['r2','R<sub>2</sub>','kΩ',180,10,500,10],['c','C<sub>1</sub> = C<sub>2</sub>','µF',0.01,0.001,0.1,0.001]]],['sv',['Pemboleh ubah keadaan','State-variable'],'s18',[['r','R (integrator)','kΩ',10,1,100,1],['c','C (integrator)','µF',0.01,0.001,0.1,0.001],['r5','R<sub>5</sub>','kΩ',100,1,500,1],['r6','R<sub>6</sub>','kΩ',1,0.1,50,0.1]]]];
+let bpI=0,bpT=0,bpSw=false;const bpV={};BPT.forEach(t=>{bpV[t[0]]={};t[3].forEach(f=>bpV[t[0]][f[0]]=f[3])});
+function bpCalc(){const t=BPT[bpI][0],v=bpV[t];if(t==='ca'){const f0=Math.sqrt(v.f1*v.f2);return{f0,bw:v.f2-v.f1,Q:f0/Math.max(1,v.f2-v.f1),h:f=>C2.mul(H.hp2(f/v.f1,0.707),H.lp2(f/v.f2,0.707))}}
+ if(t==='mf'){const rp=v.r1*v.r3/(v.r1+v.r3)*1e3,f0=1/(2*Math.PI*Math.sqrt(rp*v.r2*1e3*v.c*1e-6*v.c*1e-6)),Q=0.5*Math.sqrt(v.r2*1e3/rp);return{f0,Q,bw:f0/Q,rp,h:f=>H.bp2(f/f0,Q)}}
+ const f0=1/(2*Math.PI*v.r*1e3*v.c*1e-6),Q=(1/3)*(v.r5/v.r6+1);return{f0,Q,bw:f0/Q,h:f=>H.bp2(f/f0,Q)}}
+function bpRender(){$('bp_tabs').innerHTML=BPT.map((t,i)=>`<button aria-pressed="${i===bpI}" data-i="${i}">${T(...t[1])}</button>`).join('');document.querySelectorAll('#bp_tabs button').forEach(b=>b.onclick=()=>{bpI=+b.dataset.i;bpRender()});
+ const t=BPT[bpI];$('bp_img').src='img/'+t[2]+'.webp';sliders($('bp_ctl'),'bp',t[3],bpV[t[0]],bpUpd);bpUpd()}
+function bpUpd(){const t=BPT[bpI],c=bpCalc();labelVals('bp',t[3],bpV[t[0]]);const ft=Math.pow(10,+$('bp_t').value);$('bp_tv').textContent=fmtF(ft);
+ const rows=[['f<sub>0</sub>',fmtF(c.f0)],['Q',fmt(c.Q,2)],['BW = f<sub>0</sub>/Q',fmtF(c.bw)]];if(t[0]==='mf')rows.push(['R<sub>1</sub> ∥ R<sub>3</sub>',fmt(c.rp/1000,3)+' kΩ']);outRows($('bp_out'),rows);
+ $('bp_msg').innerHTML={ca:T('f<sub>0</sub> = √(f<sub>c1</sub>f<sub>c2</sub>). Lata sesuai untuk jalur lebar (Q rendah). Jika f<sub>c1</sub> > f<sub>c2</sub>, tiada jalur lulus.','f<sub>0</sub> = √(f<sub>c1</sub>f<sub>c2</sub>). The cascade suits wide bands (low Q). If f<sub>c1</sub> > f<sub>c2</sub>, there is no passband.'),mf:T('f<sub>0</sub> = 1/(2π√((R<sub>1</sub>∥R<sub>3</sub>)R<sub>2</sub>C<sub>1</sub>C<sub>2</sub>)). Laluan suap balik melalui C<sub>1</sub> dan R<sub>2</sub>. R<sub>3</sub> membolehkan f<sub>0</sub> diubah tanpa mengubah gandaan.','f<sub>0</sub> = 1/(2π√((R<sub>1</sub>∥R<sub>3</sub>)R<sub>2</sub>C<sub>1</sub>C<sub>2</sub>)). The feedback paths are through C<sub>1</sub> and R<sub>2</sub>. R<sub>3</sub> lets f<sub>0</sub> be changed without changing the gain.'),sv:T('f<sub>0</sub> ditetapkan oleh RC pengamir: f<sub>0</sub> = 1/(2πRC). R<sub>5</sub> dan R<sub>6</sub> menetapkan Q = (1/3)(R<sub>5</sub>/R<sub>6</sub> + 1). Q tinggi memberi puncak yang sangat tajam.','f<sub>0</sub> is set by the integrator RC: f<sub>0</sub> = 1/(2πRC). R<sub>5</sub> and R<sub>6</sub> set Q = (1/3)(R<sub>5</sub>/R<sub>6</sub> + 1). A high Q gives a very sharp peak.')}[t[0]];bpDraw()}
+function bpDraw(){const c=bpCalc(),ft=Math.pow(10,+$('bp_t').value);bode('cv_bpb',1,5,[{h:c.h,col:FB}],ft);waves('cv_bpw',bpT,c.h(ft),ft)}
+$('bp_t').oninput=bpUpd;$('bp_sw').onclick=()=>{bpSw=!bpSw;$('bp_sw').setAttribute('aria-pressed',bpSw)};
+
+/* 5 band-stop / notch */
+let bsT=0;function bsH(){const f0=+$('bs_f').value,q=+$('bs_q').value;return f=>H.bs2(f/f0,q)}
+function bsUpd(){const f0=+$('bs_f').value,q=+$('bs_q').value,h=bsH();$('bs_fv').textContent=f0+' Hz';$('bs_qv').textContent=q;const h50=C2.abs(h(50)),h500=C2.abs(h(500));
+ $('bs_msg').innerHTML=T(`Dengung 50 Hz dikurangkan kepada ×${fmt(h50,3)} (${fmt(20*Math.log10(Math.max(h50,1e-6)),0)} dB), manakala isyarat 500 Hz kekal ×${fmt(h500,3)}. ${Math.abs(f0-50)>3?'Takuk tidak berada pada 50 Hz: laraskan f<sub>0</sub> ke 50 Hz.':q<2?'Q rendah: takuk lebar dan turut mengurangkan isyarat. Naikkan Q.':'Takuk tepat pada 50 Hz: dengung hilang dan isyarat bersih.'}`,`The 50 Hz hum is reduced to ×${fmt(h50,3)} (${fmt(20*Math.log10(Math.max(h50,1e-6)),0)} dB), while the 500 Hz signal stays at ×${fmt(h500,3)}. ${Math.abs(f0-50)>3?'The notch is not at 50 Hz: set f<sub>0</sub> to 50 Hz.':q<2?'Low Q: the notch is wide and also cuts the signal. Raise Q.':'The notch sits right on 50 Hz: the hum is gone and the signal is clean.'}`);bsDraw()}
+function bsDraw(){const h=bsH(),H50=h(50),H500=h(500),m50=C2.abs(H50),p50=C2.arg(H50),m5=C2.abs(H500),p5=C2.arg(H500);bode('cv_bsb',1,3.5,[{h,col:FB}],50,{lo:-50,hi:5});
+ lanes('cv_bsw',bsT,[[T('masukan: isyarat + dengung','input: signal + hum'),FR,t=>0.4*Math.sin(Math.PI*10*t)+0.8*Math.sin(Math.PI*t),-1.4,1.4,'V'],[T('keluaran','output'),FG,t=>0.4*m5*Math.sin(Math.PI*10*t+p5)+0.8*m50*Math.sin(Math.PI*t+p50),-1.4,1.4,'V']],4)}
+['bs_f','bs_q'].forEach(i=>$(i).oninput=bsUpd);
+
+/* 6 measurement */
+const MSF=[50,100,200,500,1000,1500,2000,3000,5000,10000,20000],msFc=1500;let msN=0;
+function msUpd(){const pts=MSF.slice(0,msN).map(f=>[f,1/Math.sqrt(1+(f/msFc)**4)]);bode('cv_ms',1,4.5,[{h:f=>1,col:'rgba(0,0,0,0)'}],null,{lo:-40,hi:5,pts});
+ $('ms_tab').innerHTML=`<tr><th>f</th><th>V<sub>out</sub> (V)</th><th>${T('Gandaan','Gain')} (dB)</th></tr>`+pts.map(p=>`<tr><td>${fmtF(p[0])}</td><td>${fmt(p[1],3)}</td><td>${fmt(20*Math.log10(p[1]),1)}</td></tr>`).join('');
+ $('ms_next').disabled=msN>=MSF.length;$('ms_msg').innerHTML=msN<MSF.length?T(`${msN} daripada ${MSF.length} titik diukur.`,`${msN} of ${MSF.length} points measured.`):T(`Semua titik diukur. V<sub>out</sub> jatuh ke 0.707 V (−3 dB) di sekitar <b>1.5 kHz</b>, jadi f<sub>c</sub> ≈ 1.5 kHz. Kecuraman ialah −40 dB/dekad: penapis 2 kutub.`,`All points measured. V<sub>out</sub> falls to 0.707 V (−3 dB) around <b>1.5 kHz</b>, so f<sub>c</sub> ≈ 1.5 kHz. The roll-off is −40 dB/decade: a 2-pole filter.`)}
+$('ms_next').onclick=()=>{msN=Math.min(MSF.length,msN+1);msUpd()};$('ms_reset').onclick=()=>{msN=0;msUpd()};
+
+/* animation loop */
+let last=0;function loop(t){if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');
+ if(on(0)){bT+=0.04;if(bSw){let v=+$('b_t').value+0.01;if(v>5)v=1;$('b_t').value=v;bUpd()}else bDraw()}
+ if(on(1)){dsT+=0.04}if(on(2)){skT+=0.04;skDraw()}if(on(3)){bpT+=0.04;if(bpSw){let v=+$('bp_t').value+0.01;if(v>5)v=1;$('bp_t').value=v;bpUpd()}else bpDraw()}if(on(4)){bsT+=0.04;bsDraw()}}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){bRender();dfUpd();sliders($('sk_ctl'),'sk',SKF,skV,skUpd);skUpd();bpRender();bsUpd();msUpd()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 6, kemudian cuba lagi.','Keep going. Reread sections 1 to 6, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+show(0);setLang(true);
+}
+</script>
+<script src="../lab.js" data-chapter="8"></script></body>
+</html>

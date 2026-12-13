@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMT 2013 | A/D and D/A converters</title>
+<meta name="description" content="An interactive smartphone lesson on A/D and D/A converters: resolution and coding, sampling and aliasing, binary weighted and R-2R DACs with current flow on the lecturer's schematics, ramp, successive approximation and flash ADCs, and the sample and hold circuit, with self-checking exercises. Bilingual Malay and English with a language toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="night.css"><link rel="stylesheet" href="mapping.css"></head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BMT 2013 · Chapter 9</b>
+<button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
+<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero">
+<h1><span class="bm">Penukar A/D dan D/A</span><span class="en">A/D and D/A Converters</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<button id="mapJump"><span class="en">Mapping lab · Section 10</span><span class="bm">Makmal pemetaan · Bahagian 10</span></button><button id="nightJump"><span class="en">Arduino sensor project · Section 11</span><span class="bm">Projek penderia Arduino · Bahagian 11</span></button>
+<svg viewBox="0 0 360 120" aria-hidden="true">
+<polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
+<rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">ADC</text>
+<polyline id="hout" fill="none" stroke="#b8f5d0" stroke-width="3" points=""/>
+</svg>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Apakah ADC dan DAC?</span><span class="en">1. What are ADCs and DACs?</span></h2>
+<p class="bm">Penukar analog ke digital (<b>ADC</b>) menerima isyarat analog, biasanya voltan, dan menghasilkan nombor digital yang sepadan. Penukar digital ke analog (<b>DAC</b>) melakukan sebaliknya: menerima nombor digital dan menghasilkan voltan yang sepadan. Kedua-duanya wujud sebagai modul, IC, atau terbina di dalam mikropengawal.</p>
+<p class="en">An analog to digital converter (<b>ADC</b>) accepts an analog input, usually a voltage, and produces a matching digital number. A digital to analog converter (<b>DAC</b>) does the opposite: it accepts a digital number and produces a matching voltage. Both exist as modules, ICs, or built inside microcontrollers.</p>
+<img class="sch" src="img/s1.webp" alt="Analog signal in, digital code out, from the notes">
+<img class="sch" src="img/s4.webp" alt="Typical AD and DA application: ADC to computer to DAC, from the notes" loading="lazy">
+<p class="cap"><span class="bm">Dunia sebenar adalah analog. Komputer bekerja dalam digital. ADC dan DAC ialah jambatan antara keduanya.</span><span class="en">The real world is analog. The computer works in digital. The ADC and DAC are the bridges between them.</span></p>
+<div class="zone">
+<h3><span class="bm">Ikuti isyarat melalui sistem</span><span class="en">Follow the signal through the system</span></h3>
+<div class="ctl"><label for="pp_n"><span><span class="bm">Bilangan bit, n</span><span class="en">Number of bits, n</span></span><span class="iv" id="pp_nv"></span></label><input type="range" id="pp_n" min="2" max="8" step="1" value="3"></div>
+<div class="ctl"><label for="pp_s"><span><span class="bm">Sampel setiap kitar</span><span class="en">Samples per cycle</span></span><span class="iv" id="pp_sv"></span></label><input type="range" id="pp_s" min="4" max="40" step="1" value="12"></div>
+<canvas id="cv_pp" height="330" aria-label="Analog input, sampled codes and DAC output"></canvas>
+<div class="out" id="pp_out"></div>
+<div class="msg" id="pp_msg"></div>
+</div>
+<div class="eg"><span class="bm">Contoh harian: mikrofon telefon anda menghasilkan voltan analog. ADC menukarnya kepada nombor untuk dihantar melalui rangkaian. Telefon rakan anda menggunakan DAC untuk menukar nombor itu semula kepada voltan bagi pembesar suara.</span><span class="en">Daily example: your phone microphone produces an analog voltage. An ADC turns it into numbers to send over the network. Your friend's phone uses a DAC to turn those numbers back into a voltage for the speaker.</span></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Resolusi dan kaedah pengekodan digital</span><span class="en">2. Resolution and digital coding</span></h2>
+<p class="bm">Penukar n-bit mempunyai <b>2<sup>n</sup> aras</b> kod (dari 0 hingga 2<sup>n</sup> − 1), jadi terdapat 2<sup>n</sup> − 1 langkah antara kod terendah dan tertinggi. Saiz satu langkah dipanggil <b>LSB</b> (bit paling kurang bererti). Bit paling bererti dipanggil <b>MSB</b>.</p>
+<p class="en">An n-bit converter has <b>2<sup>n</sup> code levels</b> (from 0 to 2<sup>n</sup> − 1), so there are 2<sup>n</sup> − 1 steps between the lowest and highest code. The size of one step is called the <b>LSB</b> (least significant bit). The most significant bit is the <b>MSB</b>.</p>
+<div class="row"><div class="f"><span class="bm">Aras</span><span class="en">Levels</span> = 2<sup>n</sup></div><div class="f">LSB = FSR/2<sup>n</sup></div><div class="f">1 bit (ppm) = 10<sup>6</sup>/2<sup>n</sup></div></div>
+<table><thead><tr><th>n (bit)</th><th>2<sup>n</sup></th><th>2<sup>n</sup> − 1</th><th>LSB (ppm)</th></tr></thead><tbody><tr><td>8</td><td>256</td><td>255</td><td>3906.25</td></tr><tr><td>10</td><td>1,024</td><td>1,023</td><td>976.56</td></tr><tr><td>12</td><td>4,096</td><td>4,095</td><td>244.14</td></tr><tr><td>14</td><td>16,384</td><td>16,383</td><td>61.04</td></tr><tr><td>16</td><td>65,536</td><td>65,535</td><td>15.26</td></tr><tr><td>18</td><td>262,144</td><td>262,143</td><td>3.81</td></tr><tr><td>20</td><td>1,048,576</td><td>1,048,575</td><td>0.95</td></tr><tr><td>22</td><td>4,194,304</td><td>4,194,303</td><td>0.24</td></tr><tr><td>24</td><td>16,777,216</td><td>16,777,215</td><td>0.06</td></tr></tbody></table>
+<div class="zone">
+<h3><span class="bm">Penukar maya: masukkan voltan, lihat kodnya</span><span class="en">Virtual converter: put in a voltage, see its code</span></h3>
+<div class="tabs" id="rc_tabs"></div>
+<div class="ctl"><label for="rc_n"><span>n (bit)</span><span class="iv" id="rc_nv"></span></label><input type="range" id="rc_n" min="1" max="16" step="1" value="3"></div>
+<div class="ctl"><label for="rc_v"><span>V<sub>in</sub></span><span class="iv" id="rc_vv"></span></label><input type="range" id="rc_v" min="-10" max="10" step="0.01" value="3.3"></div>
+<canvas id="cv_rc" height="300" aria-label="Staircase transfer characteristic with the input marked"></canvas>
+<div class="out" id="rc_out"></div>
+<div class="msg" id="rc_msg"></div>
+</div>
+<img class="sch" src="img/s7.webp" alt="AD/DA bipolar transfer characteristic with offset binary and two's complement codes, from the notes" loading="lazy">
+<p class="cap"><span class="bm">Untuk julat dwikutub ±10 V: binari ofset memberi 0000 pada −10 V, 8000 pada 0 V dan FFFF pada +10 V. Pelengkap dua diperoleh dengan menyongsangkan MSB: 8000 pada −10 V, 0000 pada 0 V dan 7FFF pada +10 V.</span><span class="en">For a ±10 V bipolar range: offset binary gives 0000 at −10 V, 8000 at 0 V and FFFF at +10 V. Two's complement is obtained by inverting the MSB: 8000 at −10 V, 0000 at 0 V and 7FFF at +10 V.</span></p>
+</section>
+
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Pendigitan gelombang dan aliasing</span><span class="en">3. Waveform digitising and aliasing</span></h2>
+<p class="bm">Gelombang disampel pada kadar tetap, setiap Δt. Setiap sampel mewakili amplitud pada saat itu, dan nilainya kekal sehingga sampel seterusnya (<b>pegangan tertib sifar</b>). Jika kadar sampel terlalu rendah, isyarat frekuensi tinggi kelihatan seperti isyarat frekuensi rendah yang palsu. Ini dipanggil <b>aliasing</b>.</p>
+<p class="en">A waveform is sampled at a constant rate, every Δt. Each sample represents the amplitude at that instant, and the value stays constant until the next sample (<b>zero order hold</b>). If the sample rate is too low, a high frequency signal looks like a false, lower frequency signal. This is called <b>aliasing</b>.</p>
+<div class="row"><div class="f"><span class="bm">Kadar Nyquist</span><span class="en">Nyquist rate</span> = 2 × f<sub>max</sub></div><div class="f"><span class="bm">Amalan</span><span class="en">Practice</span>: f<sub>s</sub> ≥ 5 × f<sub>max</sub></div></div>
+<img class="sch" src="img/s9.webp" alt="Sampled waveform with zero order hold, from the notes">
+<div class="zone">
+<h3><span class="bm">Makmal pensampelan</span><span class="en">Sampling lab</span></h3>
+<div class="ctl"><label for="al_f"><span><span class="bm">Frekuensi isyarat</span><span class="en">Signal frequency</span> f</span><span class="iv" id="al_fv"></span></label><input type="range" id="al_f" min="50" max="2000" step="10" value="200"></div>
+<div class="ctl"><label for="al_s"><span><span class="bm">Kadar sampel</span><span class="en">Sample rate</span> f<sub>s</sub></span><span class="iv" id="al_sv"></span></label><input type="range" id="al_s" min="200" max="5000" step="50" value="1000"></div>
+<canvas id="cv_al" height="300" aria-label="Signal, samples, held output and the apparent alias"></canvas>
+<div class="out" id="al_out"></div>
+<div class="msg" id="al_msg"></div>
+<div class="row"><button class="ghost" id="al_p1"><span class="bm">Contoh A: f = f<sub>s</sub></span><span class="en">Case A: f = f<sub>s</sub></span></button><button class="ghost" id="al_p2"><span class="bm">Contoh B: f hampir f<sub>s</sub></span><span class="en">Case B: f near f<sub>s</sub></span></button><button class="ghost" id="al_p3"><span class="bm">Sampel 5×</span><span class="en">Sample 5×</span></button></div>
+</div>
+<img class="sch" src="img/s10.webp" alt="Aliasing in the time domain (A, B) and frequency domain (C, D), from the notes" loading="lazy">
+<p class="cap"><span class="bm">A: apabila f = f<sub>s</sub>, setiap sampel jatuh pada titik yang sama, jadi isyarat kelihatan seperti DC. B: apabila f hampir f<sub>s</sub>, sampel membentuk gelombang perlahan yang palsu. Sebab itu penapis anti-alias mesti membuang semua frekuensi melebihi f<sub>s</sub>/2 <b>sebelum</b> pensampelan.</span><span class="en">A: when f = f<sub>s</sub>, every sample lands on the same point, so the signal looks like DC. B: when f is near f<sub>s</sub>, the samples trace a false slow wave. That is why an anti-alias filter must remove everything above f<sub>s</sub>/2 <b>before</b> sampling.</span></p>
+</section>
+
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Litar DAC</span><span class="en">4. DAC circuits</span></h2>
+<p class="bm">DAC menjumlahkan arus berpemberat binari ke dalam nod hasil tambah penguat songsang. Setiap suis bit menyambung perintangnya sama ada ke V<sub>ref</sub> (bit = 1) atau ke bumi (bit = 0). DAC moden menggunakan <b>tangga R-2R</b> kerana hanya dua nilai perintang diperlukan.</p>
+<p class="en">A DAC sums binary weighted currents into the summing node of an inverting amplifier. Each bit switch connects its resistor either to V<sub>ref</sub> (bit = 1) or to ground (bit = 0). Modern DACs use the <b>R-2R ladder</b> because only two resistor values are needed.</p>
+<div class="zone">
+<div class="tabs" id="da_tabs"></div>
+<div class="fbox"><img class="sch" id="da_img" src="img/s16a.webp" alt="DAC circuit from the notes"><svg id="da_ov" viewBox="0 0 1400 887" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<p class="cap"><span class="bm">Ketik suis bit di bawah. Titik bergerak menunjukkan arus dari V<sub>ref</sub> melalui setiap bit yang hidup, ke nod hasil tambah dan melalui R<sub>f</sub> = 1 kΩ.</span><span class="en">Tap the bit switches below. Moving dots show current from V<sub>ref</sub> through each bit that is on, into the summing node and through R<sub>f</sub> = 1 kΩ.</span></p>
+<div class="tabs" id="da_bits"></div>
+<div class="out" id="da_out"></div>
+<canvas id="cv_da" height="200" aria-label="DAC output staircase as the code changes"></canvas>
+<div class="row"><button class="ghost" id="da_cnt"><span class="bm">Kira 0 hingga 15 secara automatik</span><span class="en">Count 0 to 15 automatically</span></button></div>
+<ol class="steps" id="da_steps"></ol><button id="da_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+<div class="msg w" id="da_msg"></div>
+</div>
+<ul>
+<li class="bm">Penjejakan perintang (suhu dan masa) menentukan ketepatan nisbah.</li><li class="en">Resistor tracking (temperature and time) sets the accuracy of the ratios.</li>
+<li class="bm">Rintangan suis (hidup dan mati) menjadi sebahagian daripada R.</li><li class="en">The switch resistance (on and off) becomes part of R.</li>
+<li class="bm">Masa peralihan suis menghasilkan <b>glitch</b>; sumber arus bersuis lebih pantas.</li><li class="en">Switch transition times produce <b>glitches</b>; switched current sources are faster.</li>
+<li class="bm">Prestasi DAC tidak boleh lebih baik daripada voltan rujukannya.</li><li class="en">DAC performance can never be better than its reference voltage.</li>
+</ul>
+</section>
+
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. ADC tanjakan dan pembanding</span><span class="en">5. Ramp and comparator ADC</span></h2>
+<p class="bm">Pendigitan bermula dengan denyut <b>mula</b>. Pembilang mengira denyut jam dan memacu DAC, jadi keluaran DAC menanjak naik dari sifar. Apabila keluaran DAC mencapai V<sub>in</sub>, pembanding menghentikan pembilang. Nilai pembilang ialah keluaran ADC.</p>
+<p class="en">Digitising begins with a <b>start</b> pulse. A counter counts clock pulses and drives a DAC, so the DAC output ramps up from zero. When the DAC output reaches V<sub>in</sub>, the comparator stops the counter. The counter value is the ADC output.</p>
+<div class="zone">
+<img class="sch" src="img/s18.webp" alt="Simple ramp and comparator ADC, from the notes">
+<div class="ctl"><label for="rp_v"><span>V<sub>in</sub> (0 – 10 V)</span><span class="iv" id="rp_vv"></span></label><input type="range" id="rp_v" min="0" max="9.96" step="0.01" value="6.2"></div>
+<canvas id="cv_rp" height="250" aria-label="DAC ramp rising until it reaches the input"></canvas>
+<div class="out" id="rp_out"></div>
+<div class="row"><button id="rp_go"><span class="bm">Denyut mula</span><span class="en">Start pulse</span></button><button class="ghost" id="rp_trk" aria-pressed="false"><span class="bm">Mod penjejak</span><span class="en">Tracking mode</span></button></div>
+<div class="msg" id="rp_msg"></div>
+</div>
+<p class="bm">Litar ini jarang digunakan kerana <b>perlahan</b>, masa penukaran <b>berubah</b> mengikut V<sub>in</sub>, dan isyarat masukan boleh berubah semasa penukaran. ADC penghampiran berturut-turut menyelesaikan masalah ini.</p>
+<p class="en">This circuit is rarely used because it is <b>slow</b>, its conversion time <b>varies</b> with V<sub>in</sub>, and the input can change during conversion. The successive approximation ADC solves these problems.</p>
+</section>
+
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. ADC penghampiran berturut-turut (SAR)</span><span class="en">6. Successive approximation ADC (SAR)</span></h2>
+<p class="bm">SAR menguji satu bit pada satu masa, bermula dengan MSB. Ia menetapkan bit itu kepada 1, dan pembanding memeriksa sama ada keluaran DAC melebihi V<sub>in</sub>. Jika ya, bit itu dikosongkan semula; jika tidak, bit itu dikekalkan. Hasilnya sentiasa siap selepas <b>n jam</b>.</p>
+<p class="en">The SAR tests one bit at a time, starting with the MSB. It sets that bit to 1, and the comparator checks whether the DAC output is above V<sub>in</sub>. If it is, the bit is cleared again; if not, the bit is kept. The result is always ready after <b>n clocks</b>.</p>
+<div class="zone">
+<div class="fbox"><img class="sch" src="img/s20.webp" alt="Successive approximation ADC block diagram, from the notes"><svg id="sa_ov" viewBox="0 0 1400 1178" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="ctl"><label for="sa_v"><span>V<sub>in</sub> (V<sub>ref</sub> = 10 V)</span><span class="iv" id="sa_vv"></span></label><input type="range" id="sa_v" min="0" max="9.96" step="0.01" value="6.2"></div>
+<canvas id="cv_sa" height="240" aria-label="Binary search of DAC trial voltages"></canvas>
+<div class="row"><button id="sa_step"><span class="bm">Jam seterusnya</span><span class="en">Next clock</span></button><button class="ghost" id="sa_auto"><span class="bm">Main automatik</span><span class="en">Auto play</span></button><button class="ghost" id="sa_rst"><span class="bm">Mula semula</span><span class="en">Restart</span></button></div>
+<div class="scroll"><table id="sa_tab"></table></div>
+<div class="msg" id="sa_msg"></div>
+</div>
+<p class="bm">SAR pantas (1 hingga 100 µs) dan digunakan secara meluas dalam sistem perolehan data 12 hingga 16 bit. Litar <b>sampel dan pegang</b> diletakkan di hadapan pembanding supaya V<sub>in</sub> tidak berubah semasa penukaran.</p>
+<p class="en">The SAR is fast (1 to 100 µs) and is widely used in 12 to 16 bit data acquisition systems. A <b>sample and hold</b> circuit is placed ahead of the comparator so that V<sub>in</sub> does not change during conversion.</p>
+</section>
+
+<!-- 7 -->
+<section class="sec" data-t="7">
+<h2><span class="bm">7. ADC kilat (flash)</span><span class="en">7. Flash ADC</span></h2>
+<p class="bm">ADC kilat ialah kaedah paling pantas (&lt; 50 ns). Pembahagi perintang memberi voltan rujukan kepada 2<sup>n</sup> − 1 pembanding, dan semua pembanding bertukar serentak. Pengekod keutamaan (74F148) menukar corak pembanding kepada kod binari. Kosnya tinggi kerana bilangan pembanding berganda bagi setiap bit tambahan, jadi resolusi biasanya terhad kepada 8 hingga 10 bit.</p>
+<p class="en">The flash ADC is the fastest method (&lt; 50 ns). A resistor divider feeds reference voltages to 2<sup>n</sup> − 1 comparators, and all comparators switch at the same time. A priority encoder (74F148) turns the comparator pattern into a binary code. The cost is high because the number of comparators doubles with every extra bit, so resolution is usually limited to 8 to 10 bits.</p>
+<div class="row"><div class="f"><span class="bm">Pembanding</span><span class="en">Comparators</span> = 2<sup>n</sup> − 1</div></div>
+<div class="zone">
+<div class="fbox" style="max-width:420px;margin:auto"><img class="sch" src="img/s21b.webp" alt="3-bit flash ADC with 74F148 encoder, from the notes"><svg id="fl_ov" viewBox="0 0 1330 2340" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="ctl"><label for="fl_v"><span>V<sub>in</sub></span><span class="iv" id="fl_vv"></span></label><input type="range" id="fl_v" min="0" max="10" step="0.01" value="4.2"></div>
+<div class="row"><button class="ghost" id="fl_sw" aria-pressed="false"><span class="bm">Masukan gelombang segi tiga</span><span class="en">Triangle wave input</span></button></div>
+<div class="out" id="fl_out"></div>
+<div class="msg" id="fl_msg"></div>
+<div class="ctl"><label for="fl_n"><span><span class="bm">Kos untuk n bit</span><span class="en">Cost for n bits</span></span><span class="iv" id="fl_nv"></span></label><input type="range" id="fl_n" min="2" max="12" step="1" value="8"></div>
+<div class="out" id="fl_cost"></div>
+</div>
+<img class="sch" src="img/s21a.webp" alt="Half-flash ADC: two 4-bit flash ADCs and a 4-bit DAC, from the notes" loading="lazy">
+<p class="cap"><span class="bm">Teknik separuh kilat lebih murah: ADC kilat 4 bit pertama mencari 4 MSB, DAC menolak nilai itu daripada masukan, dan ADC kilat 4 bit kedua menukar baki untuk 4 LSB. Hanya 2 × 15 = 30 pembanding diperlukan untuk 8 bit, berbanding 255.</span><span class="en">The half-flash technique is cheaper: a first 4-bit flash ADC finds the 4 MSBs, a DAC subtracts that value from the input, and a second 4-bit flash ADC converts the remainder for the 4 LSBs. Only 2 × 15 = 30 comparators are needed for 8 bits, compared with 255.</span></p>
+</section>
+
+<!-- 8 -->
+<section class="sec" data-t="8">
+<h2><span class="bm">8. Litar sampel dan pegang</span><span class="en">8. Sample and hold circuit</span></h2>
+<p class="bm">Litar sampel dan pegang (S&amp;H) menentukan saat sebenar pensampelan. Semasa <b>sampel</b>, suis FET tertutup dan kapasitor 0.001 µF mengecas mengikut isyarat. Semasa <b>pegang</b>, suis terbuka dan kapasitor menyimpan voltan supaya ADC melihat nilai yang tetap. Litar ini juga membawa ralat: masa perolehan, suntikan cas (langkah pegang) dan susutan (droop).</p>
+<p class="en">The sample and hold (S&amp;H) circuit defines the exact moment of sampling. During <b>sample</b>, the FET switch is closed and the 0.001 µF capacitor charges to follow the signal. During <b>hold</b>, the switch opens and the capacitor stores the voltage so the ADC sees a steady value. The circuit also brings errors: acquisition time, charge injection (hold step) and droop.</p>
+<div class="zone">
+<div class="fbox"><img class="sch" src="img/s22.webp" alt="Sample and hold circuit with FET switch and storage capacitor, from the notes"><svg id="sh_ov" viewBox="0 0 1400 759" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="ctl"><label for="sh_r"><span><span class="bm">Sampel setiap kitar isyarat</span><span class="en">Samples per signal cycle</span></span><span class="iv" id="sh_rv"></span></label><input type="range" id="sh_r" min="3" max="24" step="1" value="8"></div>
+<div class="ctl"><label for="sh_d"><span><span class="bm">Kebocoran kapasitor (susutan)</span><span class="en">Capacitor leakage (droop)</span></span><span class="iv" id="sh_dv"></span></label><input type="range" id="sh_d" min="0" max="10" step="1" value="3"></div>
+<div class="ctl"><label for="sh_a"><span><span class="bm">Masa perolehan</span><span class="en">Acquisition time</span></span><span class="iv" id="sh_av"></span></label><input type="range" id="sh_a" min="1" max="10" step="1" value="3"></div>
+<canvas id="cv_sh" height="300" aria-label="Signal, S/H control and capacitor voltage"></canvas>
+<div class="msg" id="sh_msg"></div>
+</div>
+<img class="sch" src="img/s23.webp" alt="Storage capacitor waveform showing acquisition time, charge injection and droop, from the notes" loading="lazy">
+</section>
+
+<!-- 9 -->
+<section class="sec" data-t="9">
+<h2><span class="bm">9. Perbandingan dan ringkasan</span><span class="en">9. Comparison and summary</span></h2>
+<table class="stack"><thead><tr><th><span class="bm">Kaedah</span><span class="en">Method</span></th><th><span class="bm">Kelajuan</span><span class="en">Speed</span></th><th><span class="bm">Resolusi biasa</span><span class="en">Typical resolution</span></th><th><span class="bm">Masa penukaran (n bit)</span><span class="en">Conversion time (n bits)</span></th></tr></thead><tbody>
+<tr><td><span class="bm">Tanjakan</span><span class="en">Ramp</span></td><td><span class="bm">Perlahan</span><span class="en">Slow</span></td><td>8 – 12</td><td><span class="bm">sehingga</span><span class="en">up to</span> 2<sup>n</sup> − 1 <span class="bm">jam</span><span class="en">clocks</span></td></tr>
+<tr><td>SAR</td><td>1 – 100 µs</td><td>12 – 16</td><td>n <span class="bm">jam</span><span class="en">clocks</span></td></tr>
+<tr><td><span class="bm">Kilat</span><span class="en">Flash</span></td><td>&lt; 50 ns</td><td>8 – 10</td><td>1 <span class="bm">jam</span><span class="en">clock</span></td></tr>
+<tr><td><span class="bm">Kamiran / sigma-delta</span><span class="en">Integrating / sigma-delta</span></td><td><span class="bm">Perlahan</span><span class="en">Slow</span></td><td>16 – 24</td><td><span class="bm">banyak jam</span><span class="en">many clocks</span></td></tr>
+</tbody></table>
+<ul>
+<li class="bm">Penukar n-bit mempunyai 2<sup>n</sup> aras; LSB = FSR/2<sup>n</sup>.</li><li class="en">An n-bit converter has 2<sup>n</sup> levels; LSB = FSR/2<sup>n</sup>.</li>
+<li class="bm">Sampel sekurang-kurangnya 2 × f<sub>max</sub> (Nyquist); dalam amalan 5× atau lebih.</li><li class="en">Sample at least 2 × f<sub>max</sub> (Nyquist); in practice 5× or more.</li>
+<li class="bm">Letakkan penapis anti-alias sebelum ADC, dan tapis keluaran DAC untuk membuang langkah dan glitch.</li><li class="en">Place an anti-alias filter before the ADC, and filter the DAC output to remove the steps and glitches.</li>
+<li class="bm">DAC berpemberat binari memerlukan banyak nilai perintang; tangga R-2R hanya perlukan R dan 2R.</li><li class="en">A binary weighted DAC needs many resistor values; the R-2R ladder needs only R and 2R.</li>
+<li class="bm">ADC tanjakan perlahan dan berubah masa; SAR mengambil tepat n jam; ADC kilat paling pantas tetapi perlukan 2<sup>n</sup> − 1 pembanding.</li><li class="en">The ramp ADC is slow and variable in time; the SAR takes exactly n clocks; the flash ADC is fastest but needs 2<sup>n</sup> − 1 comparators.</li>
+<li class="bm">Litar S&amp;H memegang V<sub>in</sub> tetap semasa penukaran.</li><li class="en">The S&amp;H circuit holds V<sub>in</sub> steady during conversion.</li>
+</ul>
+<div class="zone">
+<h3><span class="bm">Pilih ADC untuk aplikasi</span><span class="en">Pick an ADC for the application</span></h3>
+<div class="tabs" id="pk_tabs"></div>
+<div class="msg" id="pk_msg"></div>
+</div>
+</section>
+
+<!-- 10 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="10" id="mapping">
+<h2>10. <span class="en">From volts to bits to Arduino code</span><span class="bm">Daripada voltan kepada bit dan kod Arduino</span></h2>
+<p><span class="en">A light sensor gives us 2.50 V. How does the Arduino know what this means, and how bright should the LED be? Follow the same reading through four steps.</span><span class="bm">Penderia cahaya memberikan 2.50 V. Bagaimanakah Arduino mentafsir nilai ini dan berapa terang sepatutnya LED menyala? Ikuti bacaan yang sama melalui empat langkah.</span></p>
+<div class="mapLab">
+<label for="mapMV">A1 · <span class="en">Sensor voltage</span><span class="bm">Voltan penderia</span> <b id="mapVin"></b></label>
+<input id="mapMV" type="range" min="0" max="5000" step="1" value="2500">
+<div class="mapBtns"><button data-mv="0">0 V</button><button data-mv="1250">1.25 V</button><button data-mv="2500">2.5 V</button><button data-mv="3750">3.75 V</button><button data-mv="5000">5 V</button></div>
+<div class="mapFlow"><div>ADC<b id="mapN"></b></div><div id="mapBranch">PWM<b></b></div><div><span class="en">Output</span><span class="bm">Output</span><b id="mapOut"></b></div></div>
+</div>
+<h3><span class="en">1 · What does analogRead(A1) return?</span><span class="bm">1 · Apakah nilai yang diberikan oleh analogRead(A1)?</span></h3>
+<p><span class="en">One bit holds either 0 or 1. A 10-bit ADC combines ten bits to represent 2¹⁰ = 1,024 different values. Counting starts at 0, so the largest value is 1,023.</span><span class="bm">Satu bit menyimpan sama ada 0 atau 1. ADC 10 bit menggabungkan sepuluh bit untuk mewakili 2¹⁰ = 1,024 nilai berbeza. Kiraan bermula pada 0, maka nilai terbesar ialah 1,023.</span></p>
+<p><span class="en">Assume a 5 V reference. Divide the voltage range into 1,024 equal intervals. Each interval is 5/1,024 V, about 4.88 mV. In this ideal model, take the whole number of intervals and cap the result at 1,023.</span><span class="bm">Anggap voltan rujukan 5 V. Bahagikan julat voltan kepada 1,024 selang yang sama. Setiap selang ialah 5/1,024 V, kira-kira 4.88 mV. Dalam model unggul ini, ambil bilangan selang penuh dan hadkan hasil kepada 1,023.</span></p>
+<div class="mapEq" id="mapADC"></div>
+<div class="mapBits" id="mapBits"></div><div class="mapEq" id="mapSum"></div>
+<p><span class="en">Read each column as a bit above its weight. Add the weights where the bit is 1. Try 3.75 V. Which two weights add up to 768?</span><span class="bm">Baca bit di atas pemberatnya bagi setiap lajur. Jumlahkan pemberat bagi bit bernilai 1. Cuba 3.75 V. Dua pemberat manakah yang menghasilkan 768?</span></p>
+<details><summary><span class="en">Can I recover the original voltage?</span><span class="bm">Bolehkah saya mendapatkan semula voltan asal?</span></summary>
+<p id="mapBin"></p><pre><code>int raw = analogRead(A1);
+float lowerV = raw * (5.0 / 1024.0);
+float centreV = (raw + 0.5) * (5.0 / 1024.0);</code></pre>
+<p><span class="en">The centre is an estimate. Many analogue voltages share one ADC code. A real board also has reference and conversion errors.</span><span class="bm">Nilai tengah ialah anggaran. Banyak voltan analog berkongsi satu kod ADC. Papan sebenar juga mempunyai ralat rujukan dan penukaran.</span></p></details>
+<h3><span class="en">2 · Decide what the number should do</span><span class="bm">2 · Tentukan tindakan berdasarkan bacaan</span></h3>
+<p><span class="en">For a light meter, the output should rise with light. For a night light, it should rise in darkness. The same ADC reading can drive either project.</span><span class="bm">Bagi meter cahaya, output meningkat apabila cahaya bertambah. Bagi lampu malam, output meningkat dalam gelap. Bacaan ADC yang sama boleh digunakan untuk kedua-dua projek.</span></p>
+<div class="mapLab">
+<div class="mapBtns"><button data-reverse="0"><span class="en">Light meter</span><span class="bm">Meter cahaya</span></button><button data-reverse="1"><span class="en">Night light</span><span class="bm">Lampu malam</span></button></div>
+<div class="mapBtns"><button data-dac="0">UNO R3 · PWM</button><button data-dac="1">UNO R4 Minima · DAC</button></div>
+<label for="mapRaw"><span class="en">Test an ADC count</span><span class="bm">Uji bacaan ADC</span> <b id="mapCount"></b></label><input type="range" min="0" max="1023" id="mapRaw" value="512">
+<div class="mapBtns"><button data-cal="0">0 – 1023</button><button data-cal="1"><span class="en">Measured range</span><span class="bm">Julat terukur</span></button></div>
+<div id="mapEnds" hidden><label><span class="en">Dark reading</span><span class="bm">Bacaan gelap</span><input type="number" min="0" max="1022" value="100" id="mapLo"></label>
+<label><span class="en">Bright reading</span><span class="bm">Bacaan terang</span><input type="number" min="1" max="1023" value="900" id="mapHi"></label></div>
+<div id="mapErr" role="alert"></div>
+<p><span class="en">Use the lowest and highest readings you actually measured. Here the sensor voltage rises with light. Values outside the two limits are held at the nearest endpoint.</span><span class="bm">Gunakan bacaan terendah dan tertinggi yang diukur. Di sini voltan penderia meningkat apabila cahaya bertambah. Nilai di luar julat dihadkan kepada nilai hujung terdekat.</span></p>
+<svg viewBox="0 0 330 160" role="img" aria-label="ADC input and mapped output"><path d="M43 16V132H313" stroke="currentColor" fill="none"/><path id="mapCurve" stroke="var(--in)" fill="none" stroke-width="3"/><path id="mapGuide" stroke="currentColor" fill="none" stroke-dasharray="3 4"/><circle id="mapPoint" fill="var(--out)" r="5"/><g fill="currentColor" font-size="13"><text x="1" y="20" id="mapY"></text><text x="24" y="137">0</text><text x="43" y="151">0</text><text x="154" y="151">ADC</text><text x="285" y="151">1023</text><text id="mapXY" x="178" y="77" text-anchor="middle" font-weight="bold" stroke="var(--zone)" stroke-width="5" paint-order="stroke"></text></g></svg>
+</div>
+<p><span class="en">First find the fraction of the input range already covered. Then multiply that fraction by the output span and add the starting output. A negative span reverses the direction.</span><span class="bm">Cari dahulu pecahan julat input yang telah diliputi. Kemudian darabkan pecahan itu dengan rentang output dan tambah nilai awal output. Rentang negatif menyongsangkan arah.</span></p>
+<div class="mapEq">t = (x − x₀) / (x₁ − x₀)<br>y = y₀ + t × (y₁ − y₀)</div>
+<div id="mapCalc" class="mapEq"></div>
+<p><span class="en">Why divide by 1,023 here? The ADC has 1,024 levels, but the distance from the first code to the last is 1,023. Mapping uses the distance between endpoints.</span><span class="bm">Mengapa bahagi dengan 1,023 di sini? ADC mempunyai 1,024 aras tetapi jarak dari kod pertama ke kod terakhir ialah 1,023. Pemetaan menggunakan beza antara dua nilai hujung.</span></p>
+<details><summary><span class="en">How do I display a sensor value in kPa?</span><span class="bm">Bagaimana memaparkan bacaan penderia dalam kPa?</span></summary>
+<p class="en">Suppose a linear pressure sensor gives 0.50 V at 0 kPa and 4.50 V at 100 kPa. The useful span is 4 V. Subtract the 0.50 V offset before scaling. At 2.50 V the pressure is (2.50 − 0.50) × 100 / 4 = 50 kPa. Use your own sensor specifications for a real project.</p>
+<p class="bm">Andaikan penderia tekanan linear menghasilkan 0.50 V pada 0 kPa dan 4.50 V pada 100 kPa. Rentang yang digunakan ialah 4 V. Tolak ofset 0.50 V sebelum penskalaan. Pada 2.50 V, tekanan ialah (2.50 − 0.50) × 100 / 4 = 50 kPa. Gunakan spesifikasi penderia anda untuk projek sebenar.</p>
+<pre><code>int raw = analogRead(A1);
+float volts = raw * 5.0 / 1024.0;
+float kPa = (volts - 0.50) * 100.0 / 4.0;</code></pre>
+<p class="en">This example uses the lower edge of the ADC interval. Flag a reading outside the calibrated range before using it for control. Keep fractional values for physical measurements.</p><p class="bm">Contoh ini menggunakan had bawah selang ADC. Tandakan bacaan di luar julat penentukuran sebelum menggunakannya untuk kawalan. Kekalkan nilai pecahan bagi ukuran fizikal.</p></details>
+<h3><span class="en">3 · Turn the equation into code</span><span class="bm">3 · Tukar persamaan kepada kod</span></h3>
+<p><span class="en">The sketch below follows your choices. It subtracts the lower limit, scales the result and rounds to the nearest whole output code. For the night light it counts down from the upper limit.</span><span class="bm">Kod di bawah mengikut pilihan anda. Kod ini menolak had bawah, menskalakan hasil dan membundarkannya kepada kod output terdekat. Untuk lampu malam, kiraan bermula dari had atas secara menurun.</span></p>
+<pre><code id="mapCode"></code></pre><a id="mapFile" download="SensorMapping.ino"><span class="en">Download this sketch</span><span class="bm">Muat turun kod ini</span> (.ino)</a>
+<details><summary><span class="en">Can I use Arduino map() instead?</span><span class="bm">Bolehkah saya gunakan map() Arduino?</span></summary>
+<pre><code id="mapShort"></code></pre><p id="mapDifference"></p>
+<p><span class="en">The arguments are the reading, two input endpoints and two output endpoints. Clamp the reading before mapping. The sketch uses long integers to keep the multiplication within range. Adding half the span before integer division rounds the positive result.</span><span class="bm">Parameter terdiri daripada bacaan, dua nilai hujung input dan dua nilai hujung output. Hadkan bacaan sebelum pemetaan. Kod menggunakan integer long supaya hasil darab berada dalam julat. Menambah separuh rentang sebelum pembahagian integer membundarkan hasil positif.</span></p></details>
+<h3><span class="en">4 · What comes out of the pin?</span><span class="bm">4 · Apakah output pada pin?</span></h3>
+<div class="mapLab">
+<label for="mapTest"><span class="en">Change the input again</span><span class="bm">Ubah input sekali lagi</span><b id="mapTestV"></b></label><input type="range" min="0" max="5000" id="mapTest" value="2500">
+<div class="mapBtns"><button data-dac="0">D9 · PWM</button><button data-dac="1">A0 · DAC</button></div>
+<div class="nightScope"><b id="mapCommand"></b><svg viewBox="0 0 340 116" role="img" aria-label="Output signal"><path stroke="#4e6783" d="M40 16H332M40 94H332"/><g fill="white" font-size="13"><text x="2" y="21">5 V</text><text x="2" y="99">0 V</text></g><path id="mapMean" fill="none" stroke="#ffcb73" stroke-dasharray="4 4"/><path id="mapTrace" fill="none" stroke-width="2.6" stroke="#68efd6"/><circle id="mapDot" r="4" fill="white"/></svg><div id="mapSignal"></div><button id="mapPause"></button></div>
+<p id="mapReason"></p></div>
+<p><span class="en">The PWM command has 8 bits, so the maximum is 2⁸ − 1 = 255. The DAC command has 12 bits, so the maximum is 2¹² − 1 = 4,095. Scaling a 10-bit measurement to 12 bits cannot recover detail lost during sampling.</span><span class="bm">Arahan PWM mempunyai 8 bit, maka nilai maksimum ialah 2⁸ − 1 = 255. Arahan DAC mempunyai 12 bit, maka nilai maksimum ialah 2¹² − 1 = 4,095. Penskalaan bacaan 10 bit kepada 12 bit tidak dapat mengembalikan maklumat yang hilang semasa pensampelan.</span></p>
+<h3><span class="en">What if the sensor produces AC?</span><span class="bm">Bagaimana jika penderia menghasilkan AC?</span></h3>
+<p><span class="en">A microphone signal can swing above and below zero. Suppose a signal-conditioning circuit adds a 2.5 V offset to a ±2 V signal before A1. The Arduino then sees 0.5 to 4.5 V. Move through one cycle and subtract the offset in software to estimate the original signal.</span><span class="bm">Isyarat mikrofon boleh berayun di atas dan di bawah sifar. Andaikan litar pelaziman isyarat menambah ofset 2.5 V kepada isyarat ±2 V sebelum A1. Arduino menerima 0.5 hingga 4.5 V. Ikuti satu kitaran dan tolak ofset dalam perisian untuk menganggar isyarat asal.</span></p>
+<div class="mapLab">
+<label for="mapAngle"><span class="en">Phase</span><span class="bm">Fasa</span><b id="mapDeg"></b></label><input type="range" min="0" max="360" value="270" id="mapAngle">
+<div class="mapBtns"><button data-acmode="0"><span class="en">ADC with offset</span><span class="bm">ADC dengan ofset</span></button><button data-acmode="1"><span class="en">AC to DC</span><span class="bm">AC ke DC</span></button><button data-acmode="2"><span class="en">DC to AC</span><span class="bm">DC ke AC</span></button></div>
+<div class="nightScope"><div id="acLabels"></div><svg viewBox="0 0 340 158" role="img" aria-label="Two waveforms with a shared phase marker"><path stroke="#55738f" d="M38 50H333M38 121H333"/><g fill="white" font-size="12"><text x="0" y="54">0 V</text><text x="0" y="125">0 V</text></g><path id="acFirst" fill="none" stroke="#85c8ff" stroke-width="2.5"/><path id="acSecond" fill="none" stroke="#66ebbd" stroke-width="2.5"/><path id="acCursor" stroke="white"/><circle id="acPt1" fill="#85c8ff" r="4"/><circle id="acPt2" fill="#66ebbd" r="4"/></svg><div id="acMath"></div></div><p id="acDetail"></p></div>
+<details><summary><span class="en">Arduino code for a biased AC sample</span><span class="bm">Kod Arduino bagi sampel AC berpincang</span></summary><pre><code>int raw = analogRead(A1);
+float pinV = (raw + 0.5) * 5.0 / 1024.0;
+float signalV = pinV - 2.5;</code></pre>
+<p><span class="en">This calculates one sample. For a waveform, sample at regular intervals above twice the highest signal frequency and filter out higher frequencies before the ADC. The slow night-light loop is for changing room light. Keep the voltage at A1 within the board’s input range.</span><span class="bm">Kod ini mengira satu sampel. Untuk bentuk gelombang, sampel pada sela tetap dengan kadar melebihi dua kali frekuensi tertinggi isyarat dan tapis frekuensi lebih tinggi sebelum ADC. Gelung perlahan lampu malam sesuai untuk perubahan cahaya bilik. Pastikan voltan pada A1 dalam julat input papan.</span></p></details>
+<h3><span class="en">Check your project calculation</span><span class="bm">Semak pengiraan projek anda</span></h3>
+<p><span class="en">A sensor gives 100 counts when dry and 900 when wet. At 300 counts, a pump controller should command more output when drier. First calculate the percentage of the range that is wet. Then calculate the reversed 8-bit PWM command. Round to the nearest integer.</span><span class="bm">Penderia memberikan bacaan 100 apabila kering dan 900 apabila basah. Pada bacaan 300, pengawal pam perlu memberikan output lebih tinggi apabila lebih kering. Kira peratus julat basah dan kemudian arahan PWM 8 bit secara songsang. Bundarkan kepada integer terdekat.</span></p>
+<div class="mapLab"><label><span class="en">Wet range (%)</span><span class="bm">Julat basah (%)</span><input type="number" id="quizWet"></label><label><span class="en">PWM code</span><span class="bm">Kod PWM</span><input type="number" id="quizPwm"></label><button id="quizMap"><span class="en">Check my answer</span><span class="bm">Semak jawapan</span></button><div role="status" id="quizFeed"></div></div>
+<p><span class="en">The next section uses the full input range and the reversed mapping. Follow its wiring diagram before testing a sketch. The pump example requires a separate driver.</span><span class="bm">Bahagian seterusnya menggunakan julat input penuh dan pemetaan songsang. Ikuti rajah sambungan sebelum menguji kod. Contoh pam memerlukan pemacu berasingan.</span></p>
+<p><a href="https://docs.arduino.cc/language-reference/en/functions/math/map/">Arduino map()</a> · <a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReadResolution/">ADC</a> · <a href="https://docs.arduino.cc/tutorials/uno-r4-minima/cheat-sheet/">UNO R4 Minima</a></p>
+</section>
+<section class="sec" data-t="11" id="arduino">
+<h2>11. <span class="en">From a light sensor to an Arduino output</span><span class="bm">Daripada penderia cahaya kepada output Arduino</span></h2>
+<p><span class="en">Design a night light that gets brighter as the room gets darker. Before you move the slider, predict what will happen to the voltage at A1.</span><span class="bm">Reka lampu malam yang semakin terang apabila bilik semakin gelap. Sebelum menggerakkan peluncur, ramalkan perubahan voltan pada A1.</span></p>
+<figure class="nightHero"><img src="night-light.webp" width="1152" height="768" alt="LDR, Arduino and red LED"><figcaption><span class="en">Project illustration · Follow the wiring instructions below.</span><span class="bm">Ilustrasi projek · Ikut panduan sambungan di bawah.</span></figcaption></figure>
+<div class="nightBench">
+<div class="nightHead"><label for="lightLevel"><span class="en">Room light</span><span class="bm">Cahaya bilik</span></label><button id="sweepLight"><span class="en">Run day cycle</span><span class="bm">Simulasi siang dan malam</span></button></div>
+<input type="range" id="lightLevel" min="0" max="100" value="50">
+<div class="nightPresets"><button data-lux="0"><span class="en">Dark</span><span class="bm">Gelap</span></button><button data-lux="50"><span class="en">Midpoint</span><span class="bm">Titik tengah</span></button><button data-lux="100"><span class="en">Bright</span><span class="bm">Terang</span></button></div>
+<div class="nightChain">
+<div><small>01 · LDR</small><b id="rl"></b></div>
+<div><small>02 · A1</small><b id="vA"></b></div>
+<div><small>03 · ADC</small><b id="adNum"></b></div>
+<div><small>04 · <span class="en">Darkness</span><span class="bm">Kegelapan</span></small><b id="darkNum"></b></div>
+</div>
+<div class="nightCalc"><div id="calcA"></div><div id="calcB"></div><div id="bitCode"></div></div>
+<p><span class="en">Light reduces the resistance of the light-dependent resistor (LDR). The fixed 10 kΩ resistor sits below A1, so more light raises the voltage at A1. The program reverses the reading to make the lamp brighter in darkness.</span><span class="bm">Cahaya mengurangkan rintangan perintang peka cahaya (LDR). Perintang tetap 10 kΩ berada di antara A1 dan bumi, maka voltan A1 meningkat apabila cahaya bertambah. Atur cara menyongsangkan bacaan supaya lampu lebih terang dalam gelap.</span></p>
+<div class="nightSwitch"><button data-board="0" aria-pressed="true">UNO R3 · PWM</button><button data-board="1" aria-pressed="false">UNO R4 Minima · DAC</button></div>
+<div class="nightScope">
+<div class="nightHead"><strong id="pinName"></strong><span id="signalNum"></span></div>
+<svg viewBox="0 0 360 124" role="img" aria-label="Output voltage versus time">
+<path stroke="#34516e" fill="none" d="M39 14H350M39 58H350M39 102H350M39 14V102M117 14V102M194 14V102M272 14V102M350 14V102"/>
+<g font-size="13" fill="#ceddec"><text x="6" y="19">5 V</text><text x="6" y="106">0 V</text><text x="350" text-anchor="end" y="120"><tspan class="en">Time</tspan><tspan class="bm">Masa</tspan></text></g>
+<path id="avgLine" stroke="#ffc671" stroke-dasharray="5 4" fill="none" stroke-width="2"/>
+<path id="sigLine" fill="none" stroke="#69edcf" stroke-width="2.5"/>
+<circle id="sigDot" r="4" fill="#fff"/>
+</svg>
+<div class="nightHead"><div><b id="voltageOut"></b><div id="signalText"></div></div><i id="bulb"></i></div>
+</div>
+<p id="modeHelp"></p><div class="nightHead"><button id="pauseTrace"></button><button id="goCode"><span class="en">View Arduino code</span><span class="bm">Lihat kod Arduino</span></button></div>
+</div>
+<details open><summary><span class="en">Build the circuit</span><span class="bm">Bina litar</span></summary>
+<p><span class="en">Disconnect USB while wiring. Use either board. Connect one LDR leg to 5 V and the other to A1. Connect a 10 kΩ resistor from that same A1 junction to GND. A1 measures the divider voltage. The ADC inside the Arduino converts that voltage into a number when the sketch calls <code>analogRead(A1)</code>.</span><span class="bm">Cabut USB semasa membuat sambungan. Gunakan salah satu papan. Sambungkan satu kaki LDR ke 5 V dan kaki satu lagi ke A1. Sambungkan perintang 10 kΩ dari simpang A1 yang sama ke GND. A1 mengukur voltan pembahagi. ADC dalam Arduino menukar voltan itu kepada nombor apabila kod memanggil <code>analogRead(A1)</code>.</span></p>
+<svg class="nightWire" viewBox="0 0 350 174" role="img" aria-label="5 V through LDR to A1 junction, 10 kilohm resistor to ground. D9 through 330 ohms and LED to ground.">
+<g fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M57 28V45M57 79V108M57 139V151m-13 0h26m-21 5h16m-11 5h6M57 93H121"/>
+<rect x="50" y="45" width="14" height="34"/><circle cx="57" cy="62" r="20"/><rect x="50" y="108" width="14" height="31"/>
+<path d="M19 36l14 14m-1-7 1 7-7-1M14 47l14 14m-1-7 1 7-7-1"/>
+<path d="M237 28V46M237 79V98M237 117V151m-13 0h26m-21 5h16m-11 5h6"/><rect x="230" y="46" width="14" height="33"/>
+<path d="M225 98H249L237 117Z M225 117H249M254 102l12-12m-7 1 7-1-1 7M258 111l12-12m-7 1 7-1-1 7"/>
+</g><circle cx="57" cy="93" r="4" fill="var(--in)"/>
+<g fill="currentColor" font-size="14"><text x="45" y="21">5 V</text><text x="84" y="66">LDR</text><text x="126" y="98">A1</text><text x="73" y="129">10 kΩ</text><text x="78" y="160">GND</text><text x="202" y="21">D9 · UNO R3</text><text x="253" y="67">330 Ω</text><text x="276" y="116">LED</text><text x="255" y="160">GND</text></g></svg>
+<p><b>UNO R3 · D9</b> <span class="en">Connect D9 through a 330 Ω resistor to the red LED anode (long leg). Connect the cathode to GND. The LED responds to the fraction of time the pin is HIGH.</span><span class="bm">Sambungkan D9 melalui perintang 330 Ω ke anod LED merah (kaki panjang). Sambungkan katod ke GND. Kecerahan LED bergantung pada tempoh relatif pin berada pada aras TINGGI.</span></p>
+<p><b>UNO R4 Minima · A0</b> <span class="en">Keep the A1 divider. For this alternative, connect a high-impedance DC voltmeter between A0 (+) and GND (−) instead of using the LED branch. The DAC produces a voltage setpoint for a compatible analogue input. Use a suitable driver for a motor, pump or speaker.</span><span class="bm">Kekalkan pembahagi pada A1. Untuk pilihan ini, gunakan voltmeter DC berimpedans tinggi antara A0 (+) dan GND (−) sebagai ganti cabang LED. DAC menghasilkan voltan rujukan untuk input analog yang serasi. Gunakan pemacu yang sesuai bagi motor, pam atau pembesar suara.</span></p></details>
+<h3><span class="en">Upload and test</span><span class="bm">Muat naik dan uji</span></h3>
+<p><span class="en">Select your board and port in the Arduino IDE. Open the matching sketch, upload it and open Serial Monitor at 9600 baud. Each line shows the ADC reading followed by the output code. Cover the LDR, then shine light on it.</span><span class="bm">Pilih papan dan port dalam Arduino IDE. Buka kod yang sepadan, muat naik dan buka Serial Monitor pada 9600 baud. Setiap baris menunjukkan bacaan ADC diikuti kod output. Tutup LDR, kemudian suluh cahaya padanya.</span></p>
+<details id="sketch0"><summary>UNO R3 · PWM</summary><pre><code>// Arduino UNO R3 | Automatic night light
+// 5V -- LDR -- A1 -- 10 kOhm -- GND
+// D9 -- 330 ohm -- red LED anode, cathode to GND
+void setup() {
+  Serial.begin(9600);
+  pinMode(9, OUTPUT);
+}
+
+void loop() {
+  int raw = analogRead(A1);
+  long dark = 1023L - raw;
+  int pwm = (dark * 255L + 511L) / 1023L;
+  analogWrite(9, pwm);
+  Serial.print(raw);
+  Serial.print(',');
+  Serial.println(pwm);
+  delay(100);
+}</code></pre><a href="NightLight.ino" download><span class="en">Download sketch</span><span class="bm">Muat turun kod</span> (.ino)</a></details><details id="sketch1"><summary>UNO R4 Minima · DAC</summary><pre><code>// Arduino UNO R4 Minima | Analogue setpoint
+// 5V -- LDR -- A1 -- 10 kOhm -- GND
+// Measure A0 relative to GND using a high-impedance voltmeter.
+void setup() {
+  Serial.begin(9600);
+  analogReadResolution(10);
+  analogWriteResolution(12);
+}
+
+void loop() {
+  int raw = analogRead(A1);
+  long dark = 1023L - raw;
+  int dac = (dark * 4095L + 511L) / 1023L;
+  analogWrite(A0, dac);
+  Serial.print(raw);
+  Serial.print(',');
+  Serial.println(dac);
+  delay(100);
+}</code></pre><a href="LightSetpoint.ino" download><span class="en">Download sketch</span><span class="bm">Muat turun kod</span> (.ino)</a></details>
+<details><summary><span class="en">What should I measure?</span><span class="bm">Apakah yang perlu diukur?</span></summary><p><span class="en">With a 10 kΩ LDR, A1 is 2.50 V. In this ideal 5 V model the 10-bit ADC reads 512, leaving 511 after inversion. Expect PWM code 127 or DAC code 2045. Check the PWM pulses with an oscilloscope. A DC meter can show a similar average on both boards even though the waveforms differ.</span><span class="bm">Apabila LDR bernilai 10 kΩ, A1 ialah 2.50 V. Dalam model unggul 5 V ini, ADC 10 bit membaca 512 dan hasil songsangan ialah 511. Jangkakan kod PWM 127 atau kod DAC 2045. Semak denyut PWM menggunakan osiloskop. Meter DC boleh menunjukkan purata hampir sama pada kedua-dua papan walaupun bentuk gelombang berbeza.</span></p>
+<p><span class="en">The slider represents relative light, not calibrated lux. The model uses an illustrative 100 kΩ to 1 kΩ LDR range. A real sensor, reference voltage and output range will vary. Record the dark and bright readings from your own board. If A1 rises in darkness, check whether you swapped the two divider components.</span><span class="bm">Peluncur mewakili cahaya relatif tanpa penentukuran lux. Model ini menggunakan contoh julat LDR 100 kΩ hingga 1 kΩ. Penderia sebenar, voltan rujukan dan julat output boleh berbeza. Catat bacaan gelap dan terang daripada papan sendiri. Jika voltan A1 meningkat dalam gelap, semak sama ada kedudukan LDR dan perintang tertukar.</span></p></details>
+<h3><span class="en">Where does AC come in?</span><span class="bm">Bilakah AC diperlukan?</span></h3>
+<p><span class="en">A DAC converts numbers into analogue levels. One fixed code gives a steady DC level. Repeatedly writing a sequence of sine samples gives a changing voltage with an AC component. The example below stays between 0.5 V and 4.5 V. Its average is 2.5 V.</span><span class="bm">DAC menukar nombor kepada aras analog. Satu kod tetap memberikan aras DC yang malar. Menulis jujukan sampel sinus berulang kali menghasilkan voltan berubah dengan komponen AC. Contoh di bawah berada antara 0.5 V dan 4.5 V. Puratanya ialah 2.5 V.</span></p>
+<div class="nightScope"><div class="nightSwitch"><button data-wave="0" aria-pressed="true">DAC · DC + AC</button><button data-wave="1" aria-pressed="false"><span class="en">AC component</span><span class="bm">Komponen AC</span></button></div><svg viewBox="0 0 350 128" role="img" aria-label="Sine samples relative to the selected reference"><path stroke="#617a92" d="M52 17H344M52 109H344M52 63H344" stroke-dasharray="4 4"/><g fill="white" font-size="13"><text x="1" y="22" id="yTop"></text><text x="1" y="68" id="yMid"></text><text x="1" y="114" id="yLow"></text></g><path id="sineSteps" stroke="#70dfeb" fill="none" stroke-width="2.2"/><circle id="sineDot" fill="#fff" r="4"/></svg><div id="acNote"></div><button id="acPause"></button></div>
+<p><span class="en">Subtracting the average in the graph reveals the AC component. The pin still stays above ground. For an AC motor supplied from a DC source, an inverter is the power stage that alternates the voltage across the load. The Arduino can send a command to a compatible drive. The drive supplies the motor power.</span><span class="bm">Menolak nilai purata pada graf menunjukkan komponen AC. Voltan pin masih positif terhadap bumi. Untuk motor AC dengan sumber DC, penyongsang ialah peringkat kuasa yang menyelang-selikan voltan merentasi beban. Arduino boleh menghantar arahan kepada pemacu yang serasi. Pemacu membekalkan kuasa kepada motor.</span></p>
+<div class="eg"><b><span class="en">Mini-project challenge</span><span class="bm">Cabaran projek mini</span></b><p><span class="en">Replace the LDR with an analogue soil-moisture sensor. Measure dry and wet readings first. Which reading means dry? Choose separate start and stop thresholds to avoid rapid switching. Draw the signal path to a pump driver and a separate power path from the supply to the pump.</span><span class="bm">Gantikan LDR dengan penderia kelembapan tanah analog. Ukur bacaan kering dan basah dahulu. Bacaan manakah menunjukkan tanah kering? Pilih ambang mula dan henti yang berbeza bagi mengelakkan pensuisan berulang. Lukis laluan isyarat ke pemacu pam dan laluan kuasa berasingan dari bekalan ke pam.</span></p></div>
+<p class="nightRefs"><a href="https://learn.adafruit.com/photocells/using-a-photocell/">LDR</a> · <a href="https://support.arduino.cc/hc/en-us/articles/9350537961500-Use-PWM-output-with-Arduino">Arduino PWM</a> · <a href="https://docs.arduino.cc/tutorials/uno-r4-minima/cheat-sheet/">UNO R4 Minima</a></p>
+</section>
+
+<section class="sec" data-t="12">
+<h2><span class="bm">12. Latihan</span><span class="en">12. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BMT 2013 · Chapter 9 · A/D and D/A Converters<br>Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</footer>
+</main>
+
+<script id="exlogic">
+var EX=[
+{bm:'Berapakah bilangan aras kod bagi ADC 8 bit?',en:'How many code levels does an 8-bit ADC have?',
+ parts:[{l:'Levels',u:'',a:256,t:0.5,d:[[v=>near(v,255,0.5),'255 ialah kod tertinggi (bilangan langkah). Bilangan aras = 2<sup>n</sup>.','255 is the highest code (the number of steps). The number of levels = 2<sup>n</sup>.'],[v=>near(v,16,0.5),'Itu 2 × 8. Gunakan 2<sup>8</sup>.','That is 2 × 8. Use 2<sup>8</sup>.']]}],
+ sol:['2<sup>8</sup> = <b>256 aras</b> (kod 0 hingga 255)','2<sup>8</sup> = <b>256 levels</b> (codes 0 to 255)'],h:['Aras = 2<sup>n</sup>.','Levels = 2<sup>n</sup>.']},
+{bm:'ADC 12 bit mempunyai julat skala penuh 10 V. Kira saiz LSB.',en:'A 12-bit ADC has a 10 V full scale range. Calculate the LSB size.',
+ parts:[{l:'LSB',u:'mV',a:2.44,t:0.01,d:[[v=>near(v,0.00244,0.0001),'Nilai dalam V. Soalan minta mV.','Value is in V. The question asks for mV.'],[v=>near(v,833,2),'Anda bahagi dengan 12. Bahagi dengan 2<sup>12</sup> = 4096.','You divided by 12. Divide by 2<sup>12</sup> = 4096.'],[v=>near(v,39.06,0.1),'Itu untuk 8 bit. Gunakan 2<sup>12</sup>.','That is for 8 bits. Use 2<sup>12</sup>.']]}],
+ sol:['LSB = 10 V/4096 = <b>2.44 mV</b>','LSB = 10 V/4096 = <b>2.44 mV</b>'],h:['LSB = FSR/2<sup>n</sup>.','LSB = FSR/2<sup>n</sup>.']},
+{bm:'Untuk DAC perintang berpemberat binari dalam nota (V<sub>ref</sub> = 10 V, 2k/4k/8k/16k, R<sub>f</sub> = 1 kΩ), kira magnitud V<sub>out</sub> bagi kod 1011.',en:'For the binary weighted resistor DAC in the notes (V<sub>ref</sub> = 10 V, 2k/4k/8k/16k, R<sub>f</sub> = 1 kΩ), calculate the magnitude of V<sub>out</sub> for code 1011.',
+ parts:[{l:'|V<sub>out</sub>|',u:'V',a:6.875,t:0.01,d:[[v=>near(v,8.75,0.01),'Itu kod 1110. Kod 1011 bermaksud bit [8], [2] dan [1] hidup.','That is code 1110. Code 1011 means bits [8], [2] and [1] are on.'],[v=>near(v,-6.875,0.01),'Soalan minta magnitud. Tanda negatif datang daripada penguat songsang.','The question asks for the magnitude. The negative sign comes from the inverting amplifier.'],[v=>near(v,7.5,0.01),'Anda tertukar susunan bit. Bit paling kiri ialah [8] (2 kΩ).','You reversed the bit order. The leftmost bit is [8] (2 kΩ).']]}],
+ sol:['I = 10/2k + 10/8k + 10/16k = 5 + 1.25 + 0.625 = 6.875 mA<br>|V<sub>out</sub>| = 6.875 mA × 1 kΩ = <b>6.875 V</b> (V<sub>out</sub> = −6.875 V)','I = 10/2k + 10/8k + 10/16k = 5 + 1.25 + 0.625 = 6.875 mA<br>|V<sub>out</sub>| = 6.875 mA × 1 kΩ = <b>6.875 V</b> (V<sub>out</sub> = −6.875 V)'],h:['Tambah arus bagi setiap bit yang hidup, kemudian darab dengan R<sub>f</sub>.','Add the current of every bit that is on, then multiply by R<sub>f</sub>.']},
+{bm:'DAC R-2R 4 bit dengan V<sub>ref</sub> = 10 V. Kira magnitud V<sub>out</sub> bagi kod 0110.',en:'A 4-bit R-2R DAC has V<sub>ref</sub> = 10 V. Calculate the magnitude of V<sub>out</sub> for code 0110.',
+ parts:[{l:'|V<sub>out</sub>|',u:'V',a:3.75,t:0.01,d:[[v=>near(v,4,0.01),'Anda bahagi dengan 15. Bahagi dengan 2<sup>n</sup> = 16.','You divided by 15. Divide by 2<sup>n</sup> = 16.'],[v=>near(v,6,0.01),'Anda guna kod 6 tanpa membahagi dengan 16.','You used code 6 without dividing by 16.']]}],
+ sol:['V<sub>out</sub> = 10 V × 6/16 = <b>3.75 V</b> (magnitud)','V<sub>out</sub> = 10 V × 6/16 = <b>3.75 V</b> (magnitude)'],h:['V<sub>out</sub> = V<sub>ref</sub> × kod/2<sup>n</sup>.','V<sub>out</sub> = V<sub>ref</sub> × code/2<sup>n</sup>.']},
+{bm:'Frekuensi tertinggi yang diperlukan ialah 20 kHz. Kira kadar Nyquist dan kadar sampel praktikal (5×).',en:'The highest frequency of interest is 20 kHz. Calculate the Nyquist rate and the practical sample rate (5×).',
+ parts:[{l:'Nyquist',u:'kHz',a:40,t:0.1,d:[[v=>near(v,10,0.1),'Darab dengan 2, bukan bahagi.','Multiply by 2, do not divide.']]},{l:'5×',u:'kHz',a:100,t:0.5,d:[[v=>near(v,200,0.5),'5 × f<sub>max</sub>, bukan 5 × kadar Nyquist.','5 × f<sub>max</sub>, not 5 × the Nyquist rate.']]}],
+ sol:['Nyquist = 2 × 20 = <b>40 kHz</b>; praktikal = 5 × 20 = <b>100 kHz</b>','Nyquist = 2 × 20 = <b>40 kHz</b>; practical = 5 × 20 = <b>100 kHz</b>'],h:['Nyquist = 2 f<sub>max</sub>.','Nyquist = 2 f<sub>max</sub>.']},
+{bm:'Isyarat 900 Hz disampel pada 1 kHz tanpa penapis anti-alias. Apakah frekuensi yang kelihatan dalam data?',en:'A 900 Hz signal is sampled at 1 kHz with no anti-alias filter. What frequency appears in the data?',
+ parts:[{l:'f<sub>alias</sub>',u:'Hz',a:100,t:1,d:[[v=>near(v,900,1),'900 Hz melebihi f<sub>s</sub>/2 = 500 Hz, jadi ia tidak boleh muncul dengan betul.','900 Hz is above f<sub>s</sub>/2 = 500 Hz, so it cannot appear correctly.'],[v=>near(v,1900,1),'Tolak, jangan tambah: |f − f<sub>s</sub>|.','Subtract, do not add: |f − f<sub>s</sub>|.']]}],
+ sol:['f<sub>alias</sub> = |900 − 1000| = <b>100 Hz</b>','f<sub>alias</sub> = |900 − 1000| = <b>100 Hz</b>'],h:['f<sub>alias</sub> = |f − k f<sub>s</sub>| bagi gandaan terdekat.','f<sub>alias</sub> = |f − k f<sub>s</sub>| for the nearest multiple.']},
+{bm:'ADC SAR 12 bit menggunakan jam 1 MHz. Kira masa penukaran.',en:'A 12-bit SAR ADC uses a 1 MHz clock. Calculate the conversion time.',
+ parts:[{l:'t<sub>conv</sub>',u:'µs',a:12,t:0.05,d:[[v=>near(v,4095,2)||near(v,4096,2),'Itu kes terburuk ADC tanjakan. SAR mengambil satu jam bagi setiap bit.','That is the worst case of a ramp ADC. A SAR takes one clock per bit.'],[v=>near(v,1,0.01),'Satu jam hanya menguji satu bit. 12 bit perlukan 12 jam.','One clock tests only one bit. 12 bits need 12 clocks.']]}],
+ sol:['t = 12 jam × 1 µs = <b>12 µs</b>','t = 12 clocks × 1 µs = <b>12 µs</b>'],h:['SAR: n jam bagi setiap penukaran.','SAR: n clocks per conversion.']},
+{bm:'ADC tanjakan 8 bit dalam nota menggunakan jam 1 kHz. Kira masa penukaran kes terburuk (skala penuh).',en:'The 8-bit ramp ADC in the notes uses a 1 kHz clock. Calculate the worst case (full scale) conversion time.',
+ parts:[{l:'t<sub>max</sub>',u:'ms',a:255,t:1.5,d:[[v=>near(v,8,0.1),'Itu masa SAR. Pembilang tanjakan mesti mengira setiap langkah.','That is the SAR time. The ramp counter must count every step.'],[v=>near(v,0.255,0.002),'Nilai dalam s. Soalan minta ms.','Value is in s. The question asks for ms.']]}],
+ sol:['2<sup>8</sup> − 1 = 255 jam × 1 ms = <b>255 ms</b> (lebih kurang 256 ms)','2<sup>8</sup> − 1 = 255 clocks × 1 ms = <b>255 ms</b> (about 256 ms)'],h:['Kes terburuk: 2<sup>n</sup> − 1 jam.','Worst case: 2<sup>n</sup> − 1 clocks.']},
+{bm:'Berapakah bilangan pembanding diperlukan oleh ADC kilat 8 bit?',en:'How many comparators does an 8-bit flash ADC need?',
+ parts:[{l:'Comparators',u:'',a:255,t:0.5,d:[[v=>near(v,256,0.5),'256 ialah bilangan aras. Pembanding = 2<sup>n</sup> − 1.','256 is the number of levels. Comparators = 2<sup>n</sup> − 1.'],[v=>near(v,8,0.5),'Satu pembanding bagi setiap ambang, bukan bagi setiap bit.','One comparator per threshold, not per bit.'],[v=>near(v,30,0.5),'Itu untuk separuh kilat. Soalan minta kilat penuh.','That is for half-flash. The question asks for a full flash.']]}],
+ sol:['2<sup>8</sup> − 1 = <b>255 pembanding</b>','2<sup>8</sup> − 1 = <b>255 comparators</b>'],h:['Pembanding = 2<sup>n</sup> − 1.','Comparators = 2<sup>n</sup> − 1.']},
+{mc:1,bm:'Di manakah penapis anti-alias mesti diletakkan?',en:'Where must the anti-alias filter be placed?',
+ o:[['Selepas DAC','After the DAC'],['Sebelum ADC (sebelum pensampelan)','Before the ADC (before sampling)'],['Di dalam komputer, selepas pensampelan','Inside the computer, after sampling']],c:1,
+ w:['Selepas pensampelan, frekuensi alias tidak dapat dibezakan daripada isyarat sebenar. Ia mesti dibuang sebelum ADC.','After sampling, an alias frequency cannot be told apart from a real signal. It must be removed before the ADC.']},
+{mc:1,bm:'Mengapakah litar sampel dan pegang diletakkan di hadapan ADC SAR?',en:'Why is a sample and hold circuit placed ahead of a SAR ADC?',
+ o:[['Untuk menguatkan isyarat','To amplify the signal'],['Untuk memastikan V<sub>in</sub> tidak berubah semasa n jam penukaran','To keep V<sub>in</sub> constant during the n conversion clocks'],['Untuk membuang hingar 50 Hz','To remove 50 Hz noise']],c:1,
+ w:['SAR membandingkan V<sub>in</sub> dengan n nilai DAC satu demi satu. Jika V<sub>in</sub> berubah di tengah jalan, kod menjadi salah. S&amp;H membekukannya.','The SAR compares V<sub>in</sub> with n DAC values one after another. If V<sub>in</sub> changes halfway, the code is wrong. The S&amp;H freezes it.']},
+{mc:1,bm:'Mengapakah DAC moden menggunakan tangga R-2R dan bukan perintang berpemberat binari?',en:'Why do modern DACs use the R-2R ladder instead of binary weighted resistors?',
+ o:[['Ia memerlukan hanya dua nilai perintang yang mudah dipadankan','It needs only two resistor values, which are easy to match'],['Ia tidak memerlukan voltan rujukan','It needs no reference voltage'],['Ia memberi keluaran tanpa langkah','It gives an output with no steps']],c:0,
+ w:['Pemberat binari memerlukan nilai yang berganda bagi setiap bit (sangat besar untuk 12 bit). R-2R hanya guna R dan 2R, jadi nisbah lebih tepat.','Binary weighting needs values that double for every bit (huge for 12 bits). R-2R uses only R and 2R, so the ratios are more accurate.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */
+(function(){let p1='',p2='';for(let i=0;i<=120;i++){const x=i,y=60-10*Math.sin(i/120*4*Math.PI);p1+=`${x},${y} `;p2+=`${230+i*1.08},${60-34*Math.sin(i/120*4*Math.PI)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1;
+if(linksActive){
+ const hash=cur===9?'#mapping':cur===10?'#arduino':'';
+ if(hash||['#arduino','#mapping'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search+hash)
+}
+}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#b25e00',FP='#7a3bb8',FR='#b42318';
+const fmtF=f=>f<1e3?fmt(f,0)+' Hz':fmt(f/1e3,2)+' kHz';
+const fmtV=v=>Math.abs(v)<1?fmt(v*1000,2)+' mV':fmt(v,3)+' V';
+const bin=(c,n)=>c.toString(2).padStart(n,'0');const hex=(c,n)=>c.toString(16).toUpperCase().padStart(Math.ceil(n/4),'0');
+function Dots(id,defs){const D={defs,pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.step=dt=>{const g=$(id+'_d');if(!g)return;let h='';D.defs.forEach((p,i)=>{const el=$(id+'p'+i);if(!el)return;D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});g.innerHTML=h};
+ D.paths=()=>D.defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+`<g id="${id}_d"></g>`;return D}
+function axes(x,L,R,T,B){x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke()}
+function outRows(el,rows){el.innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+
+/* 1 pipeline */
+let ppT=0;
+function ppUpd(){const n=+$('pp_n').value,S=+$('pp_s').value;$('pp_nv').textContent=n;$('pp_sv').textContent=S;const L=2**n;
+ outRows($('pp_out'),[[T('Aras kod','Code levels'),`2<sup>${n}</sup> = ${L}`],[T('LSB untuk 10 V','LSB for 10 V'),fmtV(10/L)],[T('Kadar sampel','Sample rate'),S+' × f']]);
+ $('pp_msg').innerHTML=n<=3?T('Dengan bit yang sedikit, keluaran DAC sangat bertangga: ralat pengkuantuman besar. Tambah bit.','With few bits the DAC output is very steppy: the quantisation error is large. Add bits.'):S<8?T('Sampel terlalu jarang: bentuk gelombang hilang. Tambah sampel setiap kitar.','Samples too sparse: the waveform shape is lost. Add more samples per cycle.'):T('Lebih banyak bit menjadikan langkah lebih kecil; lebih banyak sampel menjadikan langkah lebih sempit. Keluaran DAC menghampiri isyarat asal, dan penapis lulus rendah melicinkan baki langkah.','More bits make the steps smaller; more samples make the steps narrower. The DAC output approaches the original, and a low-pass filter smooths the remaining steps.');ppDraw()}
+function ppDraw(){const c=$('cv_pp');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=+$('pp_n').value,S=+$('pp_s').value,L=2**n;const span=2,Lm=70,X=t=>Lm+(t-(ppT-span))/span*(w-Lm-6);
+ const sig=t=>0.5+0.45*Math.sin(2*Math.PI*t+0.3*Math.sin(4*Math.PI*t));const code=v=>Math.min(L-1,Math.max(0,Math.floor(v*L)));
+ const r1=[6,110],r2=[122,190],r3=[202,h-8];x.font='bold 12px Inter,sans-serif';x.fillStyle=ink();x.fillText(T('analog','analog'),4,20);x.fillText('ADC',4,r2[0]+20);x.fillText(T('kod','code'),4,r2[0]+35);x.fillText('DAC',4,r3[0]+20);
+ const Y1=v=>r1[1]-v*(r1[1]-r1[0]),Y3=v=>r3[1]-v*(r3[1]-r3[0]);axes(x,Lm,w,r1[0],r1[1]);axes(x,Lm,w,r3[0],r3[1]);
+ x.strokeStyle=css('--line');for(let k=1;k<L&&L<=32;k++){x.beginPath();x.moveTo(Lm,Y3(k/L));x.lineTo(w,Y3(k/L));x.stroke()}
+ x.strokeStyle=FB;x.lineWidth=2.5;x.beginPath();for(let i=0;i<=w-Lm;i++){const t=ppT-span+i/(w-Lm)*span;i?x.lineTo(Lm+i,Y1(sig(t))):x.moveTo(Lm+i,Y1(sig(t)))}x.stroke();
+ x.setLineDash([4,4]);x.strokeStyle=FB;x.lineWidth=1.2;x.beginPath();for(let i=0;i<=w-Lm;i++){const t=ppT-span+i/(w-Lm)*span;i?x.lineTo(Lm+i,Y3(sig(t))):x.moveTo(Lm+i,Y3(sig(t)))}x.stroke();x.setLineDash([]);
+ const k0=Math.ceil((ppT-span)*S),k1=Math.floor(ppT*S);x.strokeStyle=FG;x.lineWidth=3;x.beginPath();let first=true;
+ for(let k=k0-1;k<=k1;k++){const t=k/S,v=sig(t),cd=code(v),x0=Math.max(Lm,X(t)),x1=Math.min(w,X((k+1)/S));if(x1<Lm)continue;const yv=Y3(cd/L);first?x.moveTo(x0,yv):x.lineTo(x0,yv);x.lineTo(x1,yv);first=false}x.stroke();
+ x.font='11px "JetBrains Mono",monospace';for(let k=k0;k<=k1;k++){const t=k/S,v=sig(t),xx=X(t);x.strokeStyle=FR;x.lineWidth=1;x.beginPath();x.moveTo(xx,Y1(v));x.lineTo(xx,r1[1]);x.stroke();x.fillStyle=FR;x.beginPath();x.arc(xx,Y1(v),4,0,7);x.fill();
+  if(S<=16||k%2===0){x.save();x.translate(xx+4,r2[1]-4);x.rotate(-Math.PI/2);x.fillStyle=ink();x.fillText(bin(code(v),n),0,0);x.restore()}}}
+['pp_n','pp_s'].forEach(i=>$(i).oninput=ppUpd);
+
+/* 2 resolution and coding */
+const RCT=[['uni',['Ekakutub 0–10 V','Unipolar 0–10 V']],['off',['Binari ofset ±10 V','Offset binary ±10 V']],['two',['Pelengkap dua ±10 V',"Two's complement ±10 V"]]];let rcM='uni';
+function rcCalc(){const n=+$('rc_n').value,L=2**n,lo=rcM==='uni'?0:-10,FSR=rcM==='uni'?10:20,lsb=FSR/L;let v=+$('rc_v').value;if(rcM==='uni')v=Math.max(0,v);const c=Math.min(L-1,Math.max(0,Math.floor((v-lo)/lsb)));const out=rcM==='two'?c^(L>>1):c;return{n,L,lo,FSR,lsb,v,c,out,q:lo+c*lsb}}
+function rcUpd(){$('rc_tabs').innerHTML=RCT.map(t=>`<button aria-pressed="${t[0]===rcM}" data-m="${t[0]}">${T(...t[1])}</button>`).join('');document.querySelectorAll('#rc_tabs button').forEach(b=>b.onclick=()=>{rcM=b.dataset.m;rcUpd()});
+ const r=rcCalc();$('rc_nv').textContent=r.n;$('rc_vv').textContent=fmt(r.v,2)+' V';
+ outRows($('rc_out'),[[T('Aras = 2<sup>n</sup>','Levels = 2<sup>n</sup>'),r.L.toLocaleString('en')],['LSB = FSR/2<sup>n</sup>',fmtV(r.lsb)],['1 bit (ppm)',fmt(1e6/r.L,r.n>16?2:1)],[T('Kod (binari)','Code (binary)'),'<span style="font-family:JetBrains Mono,monospace">'+bin(r.out,r.n)+'</span>'],[T('Kod (heks)','Code (hex)'),hex(r.out,r.n)],[T('Nilai terkuantum','Quantised value'),fmt(r.q,4)+' V'],[T('Ralat pengkuantuman','Quantisation error'),fmtV(r.v-r.q)]]);
+ $('rc_msg').innerHTML=(rcM==='uni'&&+$('rc_v').value<0?T('Penukar ekakutub tidak dapat menukar voltan negatif: kod kekal 0. ','A unipolar converter cannot convert negative voltages: the code stays at 0. '):'')+(rcM==='two'?T('Pelengkap dua = binari ofset dengan MSB disongsangkan. Voltan negatif mempunyai MSB = 1.',"Two's complement = offset binary with the MSB inverted. Negative voltages have MSB = 1."):rcM==='off'?T('Binari ofset: kod tengah (MSB = 1, yang lain 0) mewakili 0 V.','Offset binary: the mid code (MSB = 1, the rest 0) represents 0 V.'):T('Ralat pengkuantuman sentiasa kurang daripada 1 LSB. Tambah bit untuk mengecilkannya.','The quantisation error is always less than 1 LSB. Add bits to shrink it.'));rcDraw()}
+function rcDraw(){const c=$('cv_rc');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const r=rcCalc(),Lm=56,R=w-10,Tp=10,B=h-30,hi=r.lo+r.FSR,X=v=>Lm+(v-r.lo)/r.FSR*(R-Lm),Y=k=>B-k/r.L*(B-Tp);axes(x,Lm,R,Tp,B);
+ x.font='11px Inter,sans-serif';x.fillStyle=ink();[r.lo,(r.lo+hi)/2,hi].forEach(v=>x.fillText(fmt(v,0)+' V',X(v)-12,B+15));
+ [0,r.L>>1,r.L-1].forEach(k=>{const lab=rcM==='two'?k^(r.L>>1):k;x.fillText(r.n<=8?bin(lab,r.n):hex(lab,r.n),2,Y(k)+4)});
+ x.strokeStyle=FG;x.lineWidth=2.5;x.beginPath();if(r.n<=7){for(let k=0;k<r.L;k++){x.lineTo(X(r.lo+k*r.lsb),Y(k));x.lineTo(X(r.lo+(k+1)*r.lsb),Y(k))}}else{x.moveTo(X(r.lo),Y(0));x.lineTo(X(hi),Y(r.L))}x.stroke();
+ x.setLineDash([4,4]);x.strokeStyle=css('--line');x.beginPath();x.moveTo(X(r.lo),Y(0));x.lineTo(X(hi),Y(r.L));x.stroke();x.setLineDash([]);
+ x.strokeStyle=FR;x.lineWidth=1.5;x.beginPath();x.moveTo(X(r.v),B);x.lineTo(X(r.v),Y(r.c));x.lineTo(Lm,Y(r.c));x.stroke();x.fillStyle=FR;x.beginPath();x.arc(X(r.v),Y(r.c),6,0,7);x.fill();
+ if(r.n>7){x.fillStyle=ink();x.fillText(T('Langkah terlalu kecil untuk dilihat','Steps too small to see'),Lm+10,Tp+14)}}
+['rc_n','rc_v'].forEach(i=>$(i).oninput=rcUpd);
+
+/* 3 sampling and aliasing */
+let alT=0;
+function alCalc(){const f=+$('al_f').value,fs=+$('al_s').value,k=Math.round(f/fs),fa=Math.abs(f-k*fs);return{f,fs,fa,k}}
+function alUpd(){const a=alCalc();$('al_fv').textContent=fmtF(a.f);$('al_sv').textContent=fmtF(a.fs);const r=a.fs/a.f;
+ outRows($('al_out'),[['f<sub>s</sub>/2 (Nyquist)',fmtF(a.fs/2)],['f<sub>s</sub>/f',fmt(r,2)+' '+T('sampel/kitar','samples/cycle')],[T('Frekuensi yang kelihatan','Apparent frequency'),fmtF(a.fa)]]);
+ const m=$('al_msg');m.className='msg '+(a.f>a.fs/2?'no':r<5?'w':'ok');
+ m.innerHTML=a.f>a.fs/2?(a.fa<1?T('f = f<sub>s</sub> (atau gandaannya): setiap sampel jatuh pada fasa yang sama. Isyarat kelihatan seperti DC.','f = f<sub>s</sub> (or a multiple): every sample lands at the same phase. The signal looks like DC.'):T(`ALIASING: f melebihi f<sub>s</sub>/2. Sampel membentuk gelombang palsu ${fmtF(a.fa)} (garis jingga). Selepas pensampelan, ralat ini tidak boleh dibuang. Penapis anti-alias diperlukan sebelum ADC.`,`ALIASING: f is above f<sub>s</sub>/2. The samples trace a false ${fmtF(a.fa)} wave (orange line). After sampling this error cannot be removed. An anti-alias filter is needed before the ADC.`)):r<5?T('Melepasi had Nyquist, tetapi kurang daripada 5 sampel setiap kitar: bentuk keluaran yang dipegang sangat kasar. Dalam amalan, sampel sekurang-kurangnya 5×.','It passes the Nyquist limit, but with fewer than 5 samples per cycle the held output is very coarse. In practice, sample at least 5×.'):T('Pensampelan yang baik: keluaran pegangan tertib sifar mengikut bentuk isyarat dengan rapat.','Good sampling: the zero order hold output follows the signal shape closely.');alDraw()}
+function alDraw(){const c=$('cv_al');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const a=alCalc(),W=16/a.fs,Lm=10,Y=v=>h/2-v*(h/2-24),X=t=>Lm+(t-alT)/W*(w-Lm-6),s=t=>Math.sin(2*Math.PI*a.f*t);
+ x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,Y(0));x.lineTo(w,Y(0));x.stroke();
+ x.strokeStyle=FB;x.lineWidth=1.5;x.beginPath();const N=Math.max(600,Math.ceil(a.f*W*40));for(let i=0;i<=N;i++){const t=alT+i/N*W;i?x.lineTo(X(t),Y(s(t))):x.moveTo(X(t),Y(s(t)))}x.stroke();
+ const k0=Math.ceil(alT*a.fs),k1=Math.floor((alT+W)*a.fs);x.strokeStyle=FG;x.lineWidth=3;x.beginPath();for(let k=k0-1;k<=k1;k++){const t=k/a.fs,v=s(t),x0=Math.max(Lm,X(t)),x1=Math.min(w,X((k+1)/a.fs));if(x1<Lm)continue;k===k0-1?x.moveTo(x0,Y(v)):x.lineTo(x0,Y(v));x.lineTo(x1,Y(v))}x.stroke();
+ if(a.f>a.fs/2){const fa=a.f-a.k*a.fs;x.setLineDash([6,4]);x.strokeStyle=FO;x.lineWidth=2.5;x.beginPath();for(let i=0;i<=300;i++){const t=alT+i/300*W,v=Math.sin(2*Math.PI*fa*t);i?x.lineTo(X(t),Y(v)):x.moveTo(X(t),Y(v))}x.stroke();x.setLineDash([])}
+ for(let k=k0;k<=k1;k++){const t=k/a.fs;x.fillStyle=FR;x.beginPath();x.arc(X(t),Y(s(t)),5,0,7);x.fill()}
+ x.font='12px Inter,sans-serif';[[FB,T('isyarat','signal')],[FR,T('sampel','samples')],[FG,T('dipegang (ZOH)','held (ZOH)')],[FO,'alias']].forEach(([cl,t],i)=>{x.fillStyle=cl;x.fillText(t,Lm+4+i*100,14)})}
+['al_f','al_s'].forEach(i=>$(i).oninput=alUpd);
+$('al_p1').onclick=()=>{$('al_s').value=1000;$('al_f').value=1000;alUpd()};$('al_p2').onclick=()=>{$('al_s').value=1000;$('al_f').value=900;alUpd()};$('al_p3').onclick=()=>{$('al_s').value=Math.min(5000,5*+$('al_f').value);alUpd()};
+
+/* 4 DAC */
+const BW={y:{8:123,4:290,2:457,1:623},R:{8:2,4:4,2:8,1:16}},R2={x:{1:260,2:437,4:617,8:802}};
+let daM='bw',daB={8:true,4:true,2:true,1:false},daCnt=false,daHist=[],daTick=0;
+const daCode=()=>(daB[8]?8:0)+(daB[4]?4:0)+(daB[2]?2:0)+(daB[1]?1:0);
+const daI=k=>daB[k]?10/(daM==='bw'?BW.R[k]:16/k):0; /* mA; R-2R gives the same binary weights 5, 2.5, 1.25, 0.625 mA */
+const BITS=[8,4,2,1];
+const daD={bw:Dots('da_ov',BITS.map(k=>({d:`M82,420 V123 H290 V${BW.y[k]} H850 V290 H970 V123 H1188 V325`,n:12,c:FB,r:10}))),r2r:Dots('da_ov',BITS.map(k=>({d:`M72,668 V604 H${R2.x[k]} V288 H962 V117 H1186 V323`,n:12,c:FB,r:10})))};
+function daOv(){let s='';const ink2='#111';
+ if(daM==='bw')BITS.forEach(k=>{const y=BW.y[k],on=daB[k];s+=`<rect x="452" y="${y-16}" width="112" height="${k===1?66:62}" fill="#fff"/><line x1="290" y1="${y}" x2="468" y2="${y}" stroke="${ink2}" stroke-width="4"/><line x1="383" y1="${y+47}" x2="468" y2="${y+47}" stroke="${ink2}" stroke-width="4"/><line x1="552" y1="${y}" x2="564" y2="${y}" stroke="${ink2}" stroke-width="4"/><circle cx="475" cy="${y}" r="8" fill="#fff" stroke="${ink2}" stroke-width="3"/><circle cx="475" cy="${y+47}" r="8" fill="#fff" stroke="${ink2}" stroke-width="3"/><circle cx="545" cy="${y}" r="8" fill="#fff" stroke="${ink2}" stroke-width="3"/><line x1="545" y1="${y}" x2="482" y2="${on?y:y+44}" stroke="${on?FG:FR}" stroke-width="7" stroke-linecap="round"/><text x="590" y="${y-12}" font-size="34" font-weight="700" fill="${on?FG:FR}">${on?'1':'0'}</text>`});
+ else BITS.forEach(k=>{const X=R2.x[k],on=daB[k];s+=`<rect x="${X-16}" y="456" width="${k===8?74:82}" height="94" fill="#fff"/><line x1="${X}" y1="456" x2="${X}" y2="467" stroke="${ink2}" stroke-width="4"/><circle cx="${X}" cy="467" r="8" fill="#fff" stroke="${ink2}" stroke-width="3"/><circle cx="${X}" cy="542" r="8" fill="#fff" stroke="${ink2}" stroke-width="3"/><circle cx="${X+50}" cy="542" r="8" fill="#fff" stroke="${ink2}" stroke-width="3"/><line x1="${X}" y1="467" x2="${on?X:X+46}" y2="535" stroke="${on?FG:FR}" stroke-width="7" stroke-linecap="round"/><text x="${X+14}" y="500" font-size="34" font-weight="700" fill="${on?FG:FR}">${on?'1':'0'}</text>`});
+ const I=BITS.reduce((a,k)=>a+daI(k),0);s+=`<rect x="${daM==='bw'?1090:1100}" y="${daM==='bw'?660:640}" width="240" height="64" rx="10" fill="${FG}"/><text x="${daM==='bw'?1210:1220}" y="${daM==='bw'?706:686}" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">${fmt(-I,3)} V</text>`;
+ const D=daD[daM];$('da_ov').innerHTML=`<g>${s}</g>`+D.paths();BITS.forEach((k,i)=>{D.sp[i]=daI(k)/5*0.22;D.on[i]=daB[k]})}
+function daUpd(){$('da_tabs').innerHTML=[['bw',['Perintang berpemberat binari','Binary weighted resistors']],['r2r',['Tangga R-2R','R-2R ladder']]].map(t=>`<button aria-pressed="${t[0]===daM}" data-m="${t[0]}">${T(...t[1])}</button>`).join('');
+ document.querySelectorAll('#da_tabs button').forEach(b=>b.onclick=()=>{daM=b.dataset.m;$('da_img').src='img/'+(daM==='bw'?'s16a':'s16b')+'.webp';$('da_ov').setAttribute('viewBox',daM==='bw'?'0 0 1400 887':'0 0 1400 876');daUpd()});
+ $('da_bits').innerHTML=BITS.map(k=>`<button aria-pressed="${daB[k]}" data-k="${k}">[${k}] ${daB[k]?'1':'0'}</button>`).join('');document.querySelectorAll('#da_bits button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;daB[k]=!daB[k];daCnt=false;$('da_cnt').setAttribute('aria-pressed',false);daUpd()});
+ const I=BITS.reduce((a,k)=>a+daI(k),0),c=daCode();daHist.push(c);if(daHist.length>24)daHist.shift();
+ outRows($('da_out'),[[T('Kod','Code'),bin(c,4)+' = '+c],...BITS.map(k=>['I<sub>'+k+'</sub>',fmt(daI(k),3)+' mA']),['I<sub>total</sub>',fmt(I,3)+' mA'],['V<sub>out</sub> = −I × 1 kΩ',fmt(-I,3)+' V']]);
+ $('da_msg').innerHTML=T('Penguat ini menyongsang, jadi voltan keluaran adalah negatif: kod 1110 memberi −8.75 V dan kod 1111 memberi −9.375 V. ','The amplifier is inverting, so the output voltage is negative: code 1110 gives −8.75 V and 1111 gives −9.375 V. ')+(daM==='bw'?T('Kelemahan: setiap bit tambahan menggandakan nilai perintang (12 bit perlukan 2 kΩ hingga 4 MΩ), sukar untuk dipadankan dengan tepat.','Weakness: every extra bit doubles the resistor value (12 bits would need 2 kΩ up to 4 MΩ), which is hard to match accurately.'):T('Tangga R-2R hanya memerlukan dua nilai (1 kΩ dan 2 kΩ). Setiap peringkat membahagi arus kepada separuh, jadi bit [8] memberi 5 mA dan bit [1] hanya 0.625 mA ke nod hasil tambah.','The R-2R ladder needs only two values (1 kΩ and 2 kΩ). Each stage halves the current, so bit [8] gives 5 mA and bit [1] only 0.625 mA into the summing node.'));daOv();daS.reset();daDraw()}
+function daDraw(){const c=$('cv_da');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const Lm=56,B=h-24,Y=v=>B-v/10*(B-10);axes(x,Lm,w,10,B);x.font='11px Inter,sans-serif';x.fillStyle=ink();[0,5,10].forEach(v=>x.fillText((v?'−':'')+v+' V',2,Y(v)+4));x.fillText('|V_out|',Lm+4,20);
+ const n=daHist.length,sw=(w-Lm)/24;x.strokeStyle=FG;x.lineWidth=3;x.beginPath();daHist.forEach((cd,i)=>{const v=cd*0.625,x0=Lm+(24-n+i)*sw;i?x.lineTo(x0,Y(v)):x.moveTo(x0,Y(v));x.lineTo(x0+sw,Y(v))});x.stroke();
+ x.fillStyle=ink();daHist.forEach((cd,i)=>{if(sw>22)x.fillText(cd,Lm+(24-n+i)*sw+sw/2-5,B+15)})}
+const daS=stepper($('da_steps'),$('da_next'),()=>{const on=BITS.filter(k=>daB[k]);const I=on.reduce((a,k)=>a+daI(k),0);const Rs=daM==='bw'?on.map(k=>`10 V/${BW.R[k]} kΩ = ${fmt(daI(k),3)} mA`):on.map(k=>`[${k}]: 5 mA × ${k}/8 = ${fmt(daI(k),3)} mA`);
+ return[[on.length?Rs.join('<br>'):T('Tiada bit hidup: I = 0','No bit on: I = 0'),daM==='bw'?T('Setiap bit yang hidup: I = V<sub>ref</sub>/R bit itu.','Each bit that is on: I = V<sub>ref</sub>/R of that bit.'):T('Tangga membahagi dua arus pada setiap peringkat; MSB memberi V<sub>ref</sub>/2R = 5 mA.','The ladder halves the current at each stage; the MSB gives V<sub>ref</sub>/2R = 5 mA.')],[`I<sub>total</sub> = <span class="rv">${fmt(I,3)} mA</span>`,T('Arus bertemu di nod hasil tambah (bumi maya).','The currents meet at the summing node (virtual ground).')],[`V<sub>out</sub> = −I<sub>total</sub> × R<sub>f</sub> = −${fmt(I,3)} mA × 1 kΩ = <span class="rv">${fmt(-I,3)} V</span>`,T('Penguat songsang menukar arus kepada voltan.','The inverting amplifier converts the current to voltage.')],[`${T('Semak','Check')}: V<sub>out</sub> = −10 V × ${daCode()}/16 = ${fmt(-10*daCode()/16,3)} V`,T('Keluaran sentiasa V<sub>ref</sub> × kod/2<sup>n</sup>.','The output is always V<sub>ref</sub> × code/2<sup>n</sup>.')]]});
+$('da_cnt').onclick=()=>{daCnt=!daCnt;$('da_cnt').setAttribute('aria-pressed',daCnt)};
+
+/* 5 ramp ADC */
+const RL=10/256;let rp={run:false,cnt:0,hist:[],trk:false,t:0,vin:6.2};
+function rpVin(){return rp.trk?5+3.5*Math.sin(rp.t*0.6):+$('rp_v').value}
+function rpUpd(){$('rp_vv').textContent=fmt(+$('rp_v').value,2)+' V';const vin=rpVin(),code=Math.ceil(vin/RL);
+ outRows($('rp_out'),[[T('Kiraan','Count'),rp.cnt+' ('+bin(rp.cnt,8)+')'],['V<sub>DAC</sub> = '+T('kiraan','count')+' × 39.06 mV',fmt(rp.cnt*RL,3)+' V'],[T('Pembanding','Comparator'),rp.cnt*RL>=vin?T('henti','stop'):T('teruskan','keep counting')],[T('Masa (jam 1 kHz)','Time (1 kHz clock)'),rp.cnt+' ms']]);
+ $('rp_msg').innerHTML=rp.trk?T('Mod penjejak: pembilang naik apabila DAC di bawah V<sub>in</sub> dan turun apabila di atas, jadi kod sentiasa mengikut isyarat. Jika isyarat berubah terlalu cepat, pembilang tertinggal.','Tracking mode: the counter counts up when the DAC is below V<sub>in</sub> and down when it is above, so the code always follows the signal. If the signal changes too fast, the counter lags behind.'):rp.run?T('Pembilang sedang mengira…','The counter is counting…'):rp.cnt?T(`Selesai: kod = ${rp.cnt}, ambil ${rp.cnt} denyut jam (${rp.cnt} ms pada 1 kHz). V<sub>in</sub> yang lebih tinggi memerlukan masa lebih lama; skala penuh perlukan 255 ms.`,`Done: code = ${rp.cnt}, taking ${rp.cnt} clock pulses (${rp.cnt} ms at 1 kHz). A higher V<sub>in</sub> takes longer; full scale needs 255 ms.`):T('Tekan Denyut mula.','Press Start pulse.');rpDraw()}
+function rpDraw(){const c=$('cv_rp');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const Lm=44,B=h-22,Y=v=>B-v/10*(B-8);axes(x,Lm,w,8,B);x.font='11px Inter,sans-serif';x.fillStyle=ink();[0,5,10].forEach(v=>x.fillText(v+' V',4,Y(v)+4));
+ const N=rp.trk?300:256,X=i=>Lm+i/N*(w-Lm);x.strokeStyle=FB;x.lineWidth=2;x.beginPath();if(rp.trk)rp.hist.forEach((p,i)=>{i?x.lineTo(X(i),Y(p[1])):x.moveTo(X(i),Y(p[1]))});else{x.moveTo(Lm,Y(rpVin()));x.lineTo(w,Y(rpVin()))}x.stroke();
+ x.strokeStyle=FG;x.lineWidth=2.5;x.beginPath();rp.hist.forEach((p,i)=>{i?x.lineTo(X(i),Y(p[0])):x.moveTo(X(i),Y(p[0]));x.lineTo(X(i+1),Y(p[0]))});x.stroke();
+ x.fillStyle=FB;x.fillText('V_in',w-34,Y(rpVin())-6);x.fillStyle=FG;x.fillText('V_DAC',Lm+6,18)}
+$('rp_go').onclick=()=>{rp.trk=false;$('rp_trk').setAttribute('aria-pressed',false);rp.run=true;rp.cnt=0;rp.hist=[];rpUpd()};
+$('rp_trk').onclick=()=>{rp.trk=!rp.trk;$('rp_trk').setAttribute('aria-pressed',rp.trk);rp.run=false;rp.hist=[];rpUpd()};$('rp_v').oninput=()=>{if(!rp.trk&&!rp.run){rp.cnt=0;rp.hist=[]}rpUpd()};
+function rpStep(){if(rp.trk){rp.t+=0.04;const v=rpVin();for(let k=0;k<2;k++){if(rp.cnt*RL<v)rp.cnt=Math.min(255,rp.cnt+1);else rp.cnt=Math.max(0,rp.cnt-1)}rp.hist.push([rp.cnt*RL,v]);if(rp.hist.length>300)rp.hist.shift();rpUpd()}
+ else if(rp.run){for(let k=0;k<3&&rp.run;k++){rp.hist.push([rp.cnt*RL]);if(rp.cnt*RL>=rpVin()||rp.cnt>=255)rp.run=false;else rp.cnt++}rpUpd()}}
+
+/* 6 SAR */
+const SL=10/256;let sa={k:7,code:0,rows:[],auto:false,tk:0,flash:''};
+function saReset(){sa.k=7;sa.code=0;sa.rows=[];sa.flash='';saUpd()}
+function saStep(){if(sa.k<0)return;const vin=+$('sa_v').value,trial=sa.code|(1<<sa.k),vd=trial*SL,keep=vd<=vin;sa.rows.push([sa.k,trial,vd,keep]);if(keep)sa.code=trial;sa.k--;sa.flash=sa.k<0?'latch':'sar';saUpd()}
+function saUpd(){const vin=+$('sa_v').value;$('sa_vv').textContent=fmt(vin,2)+' V';
+ $('sa_tab').innerHTML=`<tr><th>${T('Jam','Clock')}</th><th>${T('Bit diuji','Bit tested')}</th><th>${T('Kod cubaan','Trial code')}</th><th>V<sub>DAC</sub></th><th>${T('Keputusan','Decision')}</th></tr>`+sa.rows.map((r,i)=>`<tr><td>${i+1}</td><td>D${r[0]}</td><td style="font-family:JetBrains Mono,monospace">${bin(r[1],8)}</td><td>${fmt(r[2],3)} V</td><td style="color:${r[3]?FG:FR}">${r[3]?T('≤ V<sub>in</sub>: kekal 1','≤ V<sub>in</sub>: keep 1'):T('> V<sub>in</sub>: kosongkan','> V<sub>in</sub>: clear to 0')}</td></tr>`).join('');
+ $('sa_msg').innerHTML=sa.k<0?T(`Selesai selepas tepat 8 jam: kod = ${bin(sa.code,8)} = ${sa.code}, iaitu ${fmt(sa.code*SL,3)} V (dalam 1 LSB = 39 mV daripada V<sub>in</sub>). ADC tanjakan memerlukan sehingga ${sa.code} jam untuk nilai yang sama.`,`Done after exactly 8 clocks: code = ${bin(sa.code,8)} = ${sa.code}, which is ${fmt(sa.code*SL,3)} V (within 1 LSB = 39 mV of V<sub>in</sub>). A ramp ADC would need ${sa.code} clocks for the same value.`):sa.rows.length?T(`Seterusnya: cuba D${sa.k} (separuh daripada langkah sebelumnya).`,`Next: try D${sa.k} (half the previous step).`):T('Jam pertama menguji MSB (D7): adakah V<sub>in</sub> melebihi separuh skala, 5 V?','The first clock tests the MSB (D7): is V<sub>in</sub> above half scale, 5 V?');
+ const last=sa.rows[sa.rows.length-1];let s='';const box=(x,y,w,h,on)=>on?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="rgba(11,122,59,.14)" stroke="${FG}" stroke-width="7"/>`:'';
+ s+=box(425,186,375,142,!!last&&sa.k>=0)+box(255,348,136,145,!!last&&sa.k>=0)+box(462,509,338,179,sa.k>=0)+box(916,282,180,281,sa.k<0)+box(333,803,274,173,sa.rows.length===0||sa.k<0);
+ if(last)s+=`<rect x="440" y="120" width="330" height="56" rx="10" fill="${FB}"/><text x="605" y="160" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">${bin(last[1],8)} → ${fmt(last[2],2)} V</text><rect x="20" y="520" width="300" height="56" rx="10" fill="${last[3]?FG:FR}"/><text x="170" y="560" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">${last[3]?T('DAC ≤ Vin','DAC ≤ Vin'):T('DAC > Vin','DAC > Vin')}</text>`;
+ s+=`<rect x="20" y="430" width="250" height="52" rx="10" fill="#fff" stroke="${FB}" stroke-width="4"/><text x="145" y="468" font-size="34" font-weight="700" fill="${FB}" text-anchor="middle">${fmt(vin,2)} V</text>`;
+ if(sa.k<0)s+=`<rect x="930" y="590" width="300" height="56" rx="10" fill="${FG}"/><text x="1080" y="630" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">${bin(sa.code,8)}</text>`;
+ $('sa_ov').innerHTML=s;$('sa_step').disabled=sa.k<0;saDraw()}
+function saDraw(){const c=$('cv_sa');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const vin=+$('sa_v').value,Lm=44,B=h-24,Y=v=>B-v/10*(B-8),X=i=>Lm+i/8*(w-Lm-8);axes(x,Lm,w,8,B);x.font='11px Inter,sans-serif';x.fillStyle=ink();[0,5,10].forEach(v=>x.fillText(v+' V',4,Y(v)+4));for(let i=1;i<=8;i++)x.fillText(i,X(i-0.5)-3,B+15);
+ x.strokeStyle=FB;x.lineWidth=2;x.setLineDash([6,4]);x.beginPath();x.moveTo(Lm,Y(vin));x.lineTo(w,Y(vin));x.stroke();x.setLineDash([]);x.fillStyle=FB;x.fillText('V_in',w-34,Y(vin)-6);
+ sa.rows.forEach((r,i)=>{x.strokeStyle=r[3]?FG:FR;x.lineWidth=3;x.beginPath();x.moveTo(X(i)+4,Y(r[2]));x.lineTo(X(i+1)-4,Y(r[2]));x.stroke();x.fillStyle=r[3]?FG:FR;x.beginPath();x.arc(X(i+0.5),Y(r[2]),5,0,7);x.fill()});
+ let code=0;x.strokeStyle=FP;x.lineWidth=1.5;x.beginPath();x.moveTo(Lm,Y(0));sa.rows.forEach((r,i)=>{if(r[3])code=r[1];x.lineTo(X(i),Y(code*SL));x.lineTo(X(i+1),Y(code*SL))});x.stroke()}
+$('sa_step').onclick=()=>{sa.auto=false;$('sa_auto').setAttribute('aria-pressed',false);saStep()};$('sa_rst').onclick=saReset;$('sa_auto').onclick=()=>{if(sa.k<0)saReset();sa.auto=!sa.auto;$('sa_auto').setAttribute('aria-pressed',sa.auto)};$('sa_v').oninput=saReset;
+
+/* 7 flash */
+const FLY={7:377,6:606,5:836,4:1072,3:1317,2:1551,1:1786},FLT=k=>10*(2*k-1)/14;let flSw=false,flT=0;
+function flUpd(){if(flSw)$('fl_v').value=(5+5*(2*Math.abs(((flT/8)%1+1)%1-0.5)*2-1)).toFixed(2);const v=+$('fl_v').value;$('fl_vv').textContent=fmt(v,2)+' V';let code=0,s='';
+ for(let k=1;k<=7;k++){const on=v>FLT(k);if(on)code=k;s+=`<line x1="485" y1="${FLY[k]}" x2="680" y2="${FLY[k]}" stroke="${on?FG:'#bbb'}" stroke-width="${on?16:8}" stroke-linecap="round"/><rect x="712" y="${FLY[k]-58}" width="200" height="50" rx="8" fill="${on?FG:'#fff'}" stroke="${on?FG:'#999'}" stroke-width="3"/><text x="812" y="${FLY[k]-20}" font-size="38" font-weight="700" fill="${on?'#fff':'#555'}" text-anchor="middle">${fmt(FLT(k),2)} V</text>`}
+ const bits=bin(code,3);[['C',957,bits[0]],['B',1199,bits[1]],['A',1434,bits[2]]].forEach(([n,y,b])=>{s+=`<rect x="1040" y="${y-40}" width="90" height="70" rx="10" fill="${b==='1'?FB:'#fff'}" stroke="${FB}" stroke-width="4"/><text x="1085" y="${y+12}" font-size="50" font-weight="700" fill="${b==='1'?'#fff':FB}" text-anchor="middle">${b}</text>`});
+ s+=`<rect x="20" y="2080" width="290" height="70" rx="10" fill="${FB}"/><text x="165" y="2128" font-size="44" font-weight="700" fill="#fff" text-anchor="middle">Vin ${fmt(v,2)} V</text>`;$('fl_ov').innerHTML=s;
+ outRows($('fl_out'),[[T('Pembanding aktif','Comparators active'),code+' / 7'],[T('Kod termometer','Thermometer code'),'<span style="font-family:JetBrains Mono,monospace">'+'1'.repeat(code)+'0'.repeat(7-code)+'</span>'],[T('Keluaran CBA','Output CBA'),bits+' = '+code],[T('Langkah tangga (10 V/7 kΩ × 1 kΩ)','Ladder step (10 V/7 kΩ × 1 kΩ)'),'1.43 V']]);
+ $('fl_msg').innerHTML=T('Semua tujuh pembanding membandingkan V<sub>in</sub> serentak, jadi kod muncul dalam satu langkah, tanpa mengira. Perintang 0.5 kΩ di hujung meletakkan ambang di tengah setiap langkah, jadi ralat maksimum ialah ±½ LSB. IC 74F148 sebenar memberi keluaran aktif rendah (tersongsang); di sini kod ditunjukkan dalam binari biasa.','All seven comparators compare V<sub>in</sub> at once, so the code appears in one step, with no counting. The 0.5 kΩ resistors at each end place the thresholds in the middle of each step, so the maximum error is ±½ LSB. The real 74F148 gives active-low (inverted) outputs; here the code is shown in plain binary.')}
+function flCost(){const n=+$('fl_n').value;$('fl_nv').textContent=n;outRows($('fl_cost'),[[T('Pembanding kilat 2<sup>n</sup> − 1','Flash comparators 2<sup>n</sup> − 1'),(2**n-1).toLocaleString('en')],[T('Perintang tangga','Ladder resistors'),(2**n).toLocaleString('en')],[T('Separuh kilat 2(2<sup>n/2</sup> − 1)','Half-flash 2(2<sup>n/2</sup> − 1)'),n%2?'—':String(2*(2**(n/2)-1))],[T('Jam SAR','SAR clocks'),n]])}
+$('fl_v').oninput=()=>{flSw=false;$('fl_sw').setAttribute('aria-pressed',false);flUpd()};$('fl_sw').onclick=()=>{flSw=!flSw;$('fl_sw').setAttribute('aria-pressed',flSw)};$('fl_n').oninput=flCost;
+
+/* 8 sample and hold */
+let sh={t:0,vc:0,s:false,hist:[]};const shD=Dots('sh_ov',[{d:'M425,275 H735 H843 V555',n:9,c:FB,r:11}]);
+function shLbl(){$('sh_rv').textContent=$('sh_r').value;$('sh_dv').textContent=$('sh_d').value;$('sh_av').textContent=$('sh_a').value}
+function shSim(dt){const P=1/+$('sh_r').value,tau=+$('sh_a').value*0.004,dr=+$('sh_d').value*0.03;const N=Math.max(8,Math.ceil(dt/0.0004));for(let i=0;i<N;i++){const h=dt/N;sh.t+=h;const vin=Math.sin(2*Math.PI*sh.t),ph=(sh.t%P)/P,s=ph<0.35;if(sh.s&&!s)sh.vc-=0.05;sh.s=s;if(s)sh.vc+=(vin-sh.vc)*(1-Math.exp(-h/tau));else sh.vc-=dr*h*Math.sign(sh.vc)*Math.min(1,Math.abs(sh.vc)*4);sh.hist.push([sh.t,vin,sh.vc,s])}while(sh.hist.length&&sh.hist[0][0]<sh.t-2)sh.hist.shift()}
+function shDraw(){const c=$('cv_sh');if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const Lm=70,X=t=>Lm+(t-(sh.t-2))/2*(w-Lm-4),r1=[8,h-80],r2=[h-64,h-10],Y=v=>(r1[0]+r1[1])/2-v*((r1[1]-r1[0])/2-6);
+ x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,Y(0));x.lineTo(w,Y(0));x.moveTo(Lm,r2[1]);x.lineTo(w,r2[1]);x.stroke();
+ x.fillStyle='rgba(11,122,59,.12)';let x0=null;sh.hist.forEach((p,i)=>{if(p[3]&&x0===null)x0=X(p[0]);if((!p[3]||i===sh.hist.length-1)&&x0!==null){x.fillRect(x0,r1[0],X(p[0])-x0,r1[1]-r1[0]);x0=null}});
+ x.strokeStyle=FB;x.lineWidth=2;x.beginPath();sh.hist.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.stroke();
+ x.strokeStyle=FG;x.lineWidth=3;x.beginPath();sh.hist.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[2])):x.moveTo(X(p[0]),Y(p[2])));x.stroke();
+ x.strokeStyle=FO;x.lineWidth=2;x.beginPath();sh.hist.forEach((p,i)=>{const yy=p[3]?r2[0]+6:r2[1]-4;i?x.lineTo(X(p[0]),yy):x.moveTo(X(p[0]),yy)});x.stroke();
+ x.font='bold 12px Inter,sans-serif';x.fillStyle=FB;x.fillText('v_in',4,20);x.fillStyle=FG;x.fillText('v_C',4,36);x.fillStyle=FO;x.fillText('S/H',4,r2[0]+16);x.font='11px Inter,sans-serif';x.fillStyle=ink();x.fillText(T('1 = sampel','1 = sample'),4,r2[0]+32)}
+function shOv(){const s=sh.s,dv=Math.sin(2*Math.PI*sh.t)-sh.vc;let g=`<rect x="648" y="200" width="115" height="92" fill="#fff"/><line x1="640" y1="275" x2="662" y2="275" stroke="#111" stroke-width="4"/><line x1="735" y1="275" x2="765" y2="275" stroke="#111" stroke-width="4"/><circle cx="662" cy="275" r="6" fill="#111"/><circle cx="735" cy="275" r="6" fill="#111"/><line x1="662" y1="275" x2="${s?735:742}" y2="${s?275:222}" stroke="${s?FG:FR}" stroke-width="7" stroke-linecap="round"/>`;
+ g+=`<polyline points="370,528 545,528" fill="none" stroke="${FO}" stroke-width="${s?9:4}" opacity=".85"/><polyline points="615,528 690,528 690,292" fill="none" stroke="${FO}" stroke-width="${s?9:4}" stroke-dasharray="${s?'0':'14 10'}" opacity=".85"/>`;
+ g+=`<rect x="430" y="610" width="300" height="60" rx="10" fill="${s?FG:FR}"/><text x="580" y="652" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">${s?T('SAMPEL','SAMPLE'):T('PEGANG','HOLD')}</text><rect x="880" y="410" width="250" height="56" rx="10" fill="#fff" stroke="${FG}" stroke-width="4"/><text x="1005" y="450" font-size="34" font-weight="700" fill="${FG}" text-anchor="middle">v_C ${fmt(sh.vc,2)}</text>`;
+ if(!$('sh_ov_g'))$('sh_ov').innerHTML='<g id="sh_ov_g"></g>'+shD.paths();$('sh_ov_g').innerHTML=g;shD.sp[0]=s?Math.max(-1,Math.min(1,dv*6))*0.5:0;shD.on[0]=s&&Math.abs(dv)>0.01}
+function shMsg(){const r=+$('sh_r').value,d=+$('sh_d').value,a=+$('sh_a').value;$('sh_msg').innerHTML=(a>6?T('Masa perolehan panjang: kapasitor tidak sempat mengecas kepada v<sub>in</sub> semasa tetingkap sampel, jadi nilai dipegang adalah salah. ','Long acquisition time: the capacitor cannot charge up to v<sub>in</sub> within the sample window, so the held value is wrong. '):'')+(d>5?T('Susutan besar: voltan kapasitor jatuh semasa pegang kerana kebocoran. ADC akan membaca nilai yang semakin kecil. ','Large droop: the capacitor voltage falls during hold because of leakage. The ADC would read a shrinking value. '):'')+(r<5?T('Kadar sampel rendah: keluaran yang dipegang hanya anggaran kasar isyarat.','Low sample rate: the held output is only a rough copy of the signal.'):T('Kawasan hijau ialah tetingkap sampel. Perhatikan langkah kecil (suntikan cas) setiap kali suis membuka.','The green areas are the sample windows. Notice the small step (charge injection) each time the switch opens.'))}
+['sh_r','sh_d','sh_a'].forEach(i=>$(i).oninput=()=>{shLbl();shMsg()});
+
+/* 9 picker */
+const PK=[[['Audio digital 24 bit','24-bit digital audio'],T('Sigma-delta (pensampelan lebih): resolusi sangat tinggi pada kelajuan audio. Pensampelan lebih juga memudahkan penapis anti-alias.','Sigma-delta (over-sampling): very high resolution at audio speed. Over-sampling also eases the anti-alias filter.')],[['Osiloskop digital 1 GS/s','1 GS/s digital oscilloscope'],T('Kilat (flash): satu-satunya kaedah yang cukup pantas. Resolusi 8 bit memadai untuk paparan.','Flash: the only method fast enough. 8-bit resolution is enough for a display.')],[['Sistem DAQ 12 bit, 100 kHz','12-bit DAQ at 100 kHz'],T('SAR dengan sampel dan pegang: tepat n = 12 jam bagi setiap penukaran, kos rendah, digunakan secara meluas.','SAR with sample and hold: exactly n = 12 clocks per conversion, low cost, widely used.')],[['Meter voltan digital (DVM)','Digital voltmeter (DVM)'],T('Kamiran (dwi cerun): perlahan tetapi sangat tepat dan menolak hingar 50 Hz.','Integrating (dual slope): slow but very accurate, and it rejects 50 Hz noise.')]];let pkI=0;
+function pkUpd(){$('pk_tabs').innerHTML=PK.map((p,i)=>`<button aria-pressed="${i===pkI}" data-i="${i}">${T(...p[0])}</button>`).join('');document.querySelectorAll('#pk_tabs button').forEach(b=>b.onclick=()=>{pkI=+b.dataset.i;pkUpd()});$('pk_msg').innerHTML=PK[pkI][1]}
+
+/* animation loop */
+let last=0;function loop(t){const dt=Math.min(0.1,(t-last)/1000);if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');
+ if(on(0)){ppT+=0.006;ppDraw()}if(on(2)){alT+=0.02/+$('al_s').value;alDraw()}
+ if(on(3)){daD[daM].step(dt);if(daCnt&&++daTick>=12){daTick=0;const c=(daCode()+1)%16;BITS.forEach(k=>daB[k]=!!(c&k));daUpd()}}
+ if(on(4))rpStep();if(on(5)&&sa.auto&&++sa.tk>=14){sa.tk=0;if(sa.k>=0)saStep();else{sa.auto=false;$('sa_auto').setAttribute('aria-pressed',false)}}
+ if(on(6)&&flSw){flT+=0.04;flUpd()}if(on(7)){shSim(0.006);shOv();shD.step(dt);shDraw()}}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){ppUpd();rcUpd();alUpd();daUpd();rpUpd();saUpd();flUpd();flCost();shLbl();shMsg();shSim(0.5);shOv();shDraw();pkUpd()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 9, kemudian cuba lagi.','Keep going. Reread sections 1 to 9, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+let linksActive=false;
+$('mapJump').onclick=()=>show(9);
+$('nightJump').onclick=()=>show(10);
+function openSection(){show(location.hash==='#mapping'?9:location.hash==='#arduino'?10:0)}
+setLang(true);openSection();linksActive=true;
+window.addEventListener('hashchange',openSection);
+
+}
+</script>
+<script src="../lab.js" data-chapter="9"></script><script src="night.js"></script><script src="mapping.js"></script></body>
+</html>

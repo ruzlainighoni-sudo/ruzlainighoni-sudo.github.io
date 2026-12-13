@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BET 2143 Chapter 1: Basic Concepts of Mechanics</title>
+<meta name="claude:search" content="Interactive phone lesson for Static and Dynamic, Chapter 1: basic concepts of mechanics. Students move sliders to see F = ma, mass and weight on different planets, SI unit conversion and the balance of forces on a crane hook, solve crane, lift and lorry-brake missions, drill exam-style questions with step marks and take a 30-mark mock test. Bilingual Malay and English with a language toggle, laid out like a step-by-step mobile course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1726);--ink:light-dark(#13233a,#e8eef6);--soft:light-dark(#eef3f9,#16233a);--line:light-dark(#cdd8e6,#2b3c58);--blue:light-dark(#1f5fa8,#7ab3ff);--green:light-dark(#11804a,#4fd18b);--red:light-dark(#d23b26,#ff7461);--navy:light-dark(#13233a,#0a1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:.2em 0 .4em}
+h1{font-size:clamp(32px,8vw,48px)}h2{font-size:clamp(26px,6.5vw,36px)}h3{font-size:20px}
+body.en .ms,body:not(.en) .en{display:none}
+.in{color:var(--blue);font-weight:600}.out{color:var(--green);font-weight:600}.f{color:var(--red);font-weight:600}
+button{font:600 16px Inter,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);padding:8px 16px;cursor:pointer}
+button.pri{background:var(--blue);color:var(--bg)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{font:16px Inter,sans-serif;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--blue);border:0;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+#p0>svg,#cart,#hk,#sc,#crSvg,#lfSvg,#lrSvg,#bgSvg,#trkSvg,#cpSvg,#ssSvg,#bmSvg,#vtSvg,#elSvg,#dpSvg,#pjSvg,#pbSvg,#puSvg,#wkSvg,#m1Svg,#m2Svg,#m3Svg{border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 6%,var(--bg)),var(--soft));box-shadow:inset 0 0 0 1px var(--line)}
+.pg{scroll-margin-top:88px}svg text{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.pg.on .meIn{animation:meIn .65s ease both}.pg.on .meLater{animation:meIn .6s .6s ease both}.pg.on .meRise{animation:meRise 1.6s cubic-bezier(.45,0,.55,1) both}.pg.on .meTurn{transform-origin:90px 130px;animation:meTurn 1.25s ease both}.pg.on .meStream{animation:meStream 4s linear infinite}}
+@keyframes meIn{from{opacity:0}to{opacity:1}}@keyframes meRise{from{transform:translateY(24px)}to{transform:translateY(0)}}@keyframes meTurn{from{transform:rotate(-16deg)}to{transform:rotate(0)}}@keyframes meStream{to{stroke-dashoffset:80}}
+</style><style>
+.scene{margin:0 0 12px}.scene img,.field>div img{display:block;width:100%;border-radius:14px;max-height:380px;object-fit:cover}.scene img{height:clamp(195px,50vw,352px)}
+.scene figcaption{padding:11px 0 0;line-height:1.45;font-size:1rem}
+.mode{display:flex;gap:3px;padding:4px;margin:0 0 12px;background:var(--soft);border-radius:13px}
+.mode button{flex:1;background:transparent;border:none;color:var(--ink);font-size:.94rem;padding:7px 4px}.mode button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.sources,.field{margin:8px 0 14px}.sources{font-size:.82rem;color:var(--ink);overflow-wrap:anywhere}.sources a{color:var(--blue)}.sources summary{color:var(--blue);padding:4px 0;cursor:pointer}
+.field{border:1px solid var(--line);border-radius:12px;overflow:hidden}.field>summary{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:.96rem;line-height:1.25;padding:7px;background:var(--soft)}
+.field>summary img{width:72px;height:48px;object-fit:cover;border-radius:7px;flex:none}.field>summary:after{content:'+';margin-left:auto;color:var(--blue);padding:0 8px;font-size:1.35rem}.field[open]>summary:after{content:'−'}.field>div img{border-radius:0;object-fit:contain;background:var(--soft)}.field p,.field .sources{margin:10px 14px}
+#pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+#pl button{display:grid;justify-items:center;gap:4px;padding:10px 0;font-size:clamp(.88rem,3.6vw,1rem);border:1px solid var(--line);border-radius:14px}
+#pl button[aria-pressed=true]{background:#153762;color:#fff;border-color:#497ac1}
+#pl img{display:block;width:65%;max-width:90px;aspect-ratio:1;object-fit:cover;border-radius:50%;background:black}
+#pl small{font-weight:400;font-size:.82rem}
+</style></head>
+<body class="en">
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px}
+header b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;color:#fff;min-width:52px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.bar{height:5px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.pg{display:none;max-width:760px;margin:0 auto;padding:18px 16px}.pg.on{display:block}
+.card{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.eg{border-left:5px solid var(--blue)}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.formula{font:600 18px "Space Grotesk",sans-serif;background:var(--bg);border:2px dashed var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+svg{width:100%;height:auto;display:block}
+.steps li{margin:6px 0}.steps li.h{display:none}.steps li small{display:block;opacity:.8}
+nav.bot{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:2px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 14px;z-index:5}
+nav.bot button{flex:1;min-height:52px}nav.bot span{font-weight:600;min-width:52px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.wide{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.ok{color:var(--green)}.no{color:var(--red)}
+</style>
+<header>
+  <button id="menuB" style="border-color:#fff;color:#fff;background:transparent;padding:6px 12px">Menu</button><b>BET 2143 · <span class="ms">Bab 1</span><span class="en">Chapter 1</span></b>
+  <div class="lang" role="group" aria-label="Bahasa / Language">
+    <button id="bEN" aria-pressed="true">EN</button><button id="bBM" aria-pressed="false">BM</button>
+  </div>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<div id="menu" hidden style="position:fixed;inset:56px 0 auto 0;z-index:6;background:var(--bg);border-bottom:3px solid var(--navy);max-height:75vh;overflow:auto;padding:10px 14px"><div id="menuL" style="display:grid;gap:6px"></div></div>
+
+<!-- P0 intro -->
+<section class="pg on" id="p0"><div class="mode"><button type="button" aria-pressed="true"><span class="ms">Foto sebenar</span><span class="en">Photograph</span></button><button type="button" aria-pressed="false"><span class="ms">Rajah mekanik</span><span class="en">Mechanics diagram</span></button></div><figure class="scene"><img src="photos/port.webp" alt="Kren kontena di pelabuhan / Container crane at a port"><figcaption><span class="ms">Apakah yang berlaku kepada kontena jika daya angkat melebihi beratnya?</span><span class="en">What happens to the container if the lifting force exceeds its weight?</span></figcaption><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Kren kontena di pelabuhan</span><span class="en">Container crane at a port</span> · <a href="https://commons.wikimedia.org/wiki/File:Container_ship_loading-700px.jpg" target="_blank" rel="noopener">Stan Shebs</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></details></figure>
+  <svg viewBox="0 0 360 230" role="img" aria-label="Cangkuk kren memegang beban: tegangan ke atas, berat ke bawah">
+    <rect x="0" y="0" width="360" height="230" fill="var(--soft)"/><g opacity=".22"><path d="M16 202V25H36V202M14 24H346V10H14Z" stroke="#587591" stroke-width="3" fill="none"/><path d="M16 25l20 19" stroke="#49647d" stroke-width="2"/><path d="M16 44l20 19" stroke="#49647d" stroke-width="2"/><path d="M16 63l20 19" stroke="#49647d" stroke-width="2"/><path d="M16 82l20 19" stroke="#49647d" stroke-width="2"/><path d="M16 101l20 19" stroke="#49647d" stroke-width="2"/><path d="M16 120l20 19" stroke="#49647d" stroke-width="2"/><path d="M16 139l20 19" stroke="#49647d" stroke-width="2"/><path d="M16 158l20 19" stroke="#49647d" stroke-width="2"/><path d="M16 177l20 19" stroke="#49647d" stroke-width="2"/></g><g transform="translate(0 0)"><rect width="360" height="10" rx="1" fill="url(#megold)" stroke="#243849" stroke-width=".8"/><path d="M0 2h360M0 8h360" stroke="#172d44" opacity=".56"/><path d="M0 3h360" stroke="#fff" opacity=".53"/><path d="M5 5h352" stroke="#102637" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 17" opacity=".65"/></g><g class="meRise"><path d="M180 -25V70M120 130L180 70 240 130" fill="none" stroke="#23394c" stroke-width="4"/><path d="M120 129L180 69 240 129" stroke="#96a8b2" stroke-width="1" fill="none"/><use href="#mehoist" transform="translate(180 70) scale(1.5) rotate(0)"/><g transform="translate(105 130)"><rect width="150" height="70" rx="2" stroke="#21364d" stroke-width="1" fill="url(#meblue)"/><path d="M3 3H147V67H3Z" stroke="#fff" opacity=".32" fill="none"/><path d="M6 2v66M144 2v66" stroke="#11273b" opacity=".65" stroke-width="3"/><path d="M7 2v66M145 2v66" stroke="#e4f4ff" opacity=".7"/><path d="M9 5h132M9 65h132" stroke="#0c2540" opacity=".5" stroke-width="4" stroke-dasharray="2 4"/><path d="M0 69h150" stroke="#152b41" stroke-width="2"/></g>    <text x="180" y="172" text-anchor="middle" fill="#fff" font-family="Space Grotesk" font-size="20">m = 3000 kg</text></g><g class="meLater">    <g class="pulse"><line x1="215" y1="64" x2="215" y2="18" stroke="var(--green)" stroke-width="5"/><path d="M205 26 215 10 225 26Z" fill="var(--green)"/>    <text x="230" y="40" fill="var(--green)" font-family="Space Grotesk" font-size="18">T</text></g>    <line x1="180" y1="200" x2="180" y2="222" stroke="var(--red)" stroke-width="5"/><path d="M170 212 180 228 190 212Z" fill="var(--red)"/>    <text x="196" y="222" fill="var(--red)" font-family="Space Grotesk" font-size="18">W = mg</text></g>
+  </svg>
+  <h1><span class="ms">Konsep Asas Mekanik</span><span class="en">Basic Concepts of Mechanics</span></h1>
+  <p><span class="ms">Dunia fizikal hanya ada dua keadaan: <b>diam</b> atau <b>bergerak</b>. Mekanik menerangkan bagaimana jasad berkelakuan dalam kedua-dua keadaan ini apabila daya luar bertindak ke atasnya.</span><span class="en">The physical world exists in two states: <b>at rest</b> or <b>in motion</b>. Mechanics explains how bodies behave in either state when external forces act on them.</span></p>
+  <div class="card">
+    <h3><span class="ms">Dalam pelajaran ini anda akan</span><span class="en">In this lesson you will</span></h3>
+    <ul>
+      <li><span class="ms">Kenal empat tiang mekanik: ruang, masa, jisim dan daya</span><span class="en">Meet the four pillars: space, time, mass and force</span></li>
+      <li><span class="ms">Main dengan F = ma dan W = mg menggunakan gelangsar</span><span class="en">Play with F = ma and W = mg using sliders</span></li>
+      <li><span class="ms">Tukar unit kepada SI tanpa silap</span><span class="en">Convert units to SI without mistakes</span></li>
+      <li><span class="ms">Lihat bila sesuatu jasad berada dalam keseimbangan</span><span class="en">See when a body is in equilibrium</span></li>
+      <li><span class="ms">Selesaikan 3 misi kerja sebenar: kren pelabuhan, lif bangunan dan brek lori</span><span class="en">Solve 3 real work missions: a port crane, a building lift and lorry brakes</span></li>
+      <li><span class="ms">Jawab 10 soalan konsep yang disemak serta-merta</span><span class="en">Answer 10 concept questions checked instantly</span></li>
+      <li><span class="ms">Latih tubi soalan gaya peperiksaan dengan nombor baharu setiap kali</span><span class="en">Drill exam-style questions with new numbers every time</span></li>
+      <li><span class="ms">Ambil ujian simulasi 30 markah dan dapatkan laporan ulang kaji</span><span class="en">Take a 30-mark mock test and get a revision report</span></li>
+    </ul>
+  </div>
+  <p class="ms"><small>Warna dalam pelajaran ini: <span class="in">biru = nilai yang anda ubah</span>, <span class="out">hijau = jawapan</span>, <span class="f">merah = daya</span>.</small></p>
+  <p class="en"><small>Colours in this lesson: <span class="in">blue = values you change</span>, <span class="out">green = results</span>, <span class="f">red = forces</span>.</small></p>
+</section>
+
+<!-- P1 pillars -->
+<style>.pil button{display:block;width:100%;text-align:left;border-color:var(--line);color:var(--ink)}.pil button[aria-expanded=true]{border-color:var(--blue);background:var(--soft)}.pil p{margin:6px 2px 0;display:none}.pil button[aria-expanded=true] p{display:block;font-weight:400}</style>
+<section class="pg" id="p1">
+  <h2><span class="ms">Empat tiang analisis mekanik</span><span class="en">The four pillars of mechanical analysis</span></h2>
+  <p><span class="ms">Untuk memahami sistem yang rumit, kita pecahkan dunia sebenar kepada bahagian paling kecil yang boleh dikira. Ketik setiap kad.</span><span class="en">To understand complex systems, we break reality into its smallest computable parts. Tap each card.</span></p>
+  <div class="pil grid2" id="pil"></div>
+  <div class="card">
+    <h3><span class="ms">Cuba: ruang dan masa bersama</span><span class="en">Try it: space and time together</span></h3>
+    <p><span class="ms">Seekor dron bergerak dari asalan O. Gerakkan gelangsar masa dan lihat tiga koordinat titik P berubah.</span><span class="en">A drone moves away from origin O. Move the time slider and watch the three coordinates of point P change.</span></p>
+    <svg id="sp" viewBox="0 0 340 220" role="img" aria-label="Paksi x, y, z dengan titik P"></svg>
+    <div class="ctl"><label for="tS"><span><span class="ms">Masa</span><span class="en">Time</span> t</span><span class="in" id="tV">0 s</span></label><input type="range" id="tS" min="0" max="10" step="0.5" value="0"></div>
+    <div class="formula" id="pV"></div>
+  </div>
+</section>
+
+<!-- P2 F=ma -->
+<section class="pg" id="p2">
+  <h2><span class="ms">Hukum Newton Kedua: F = ma</span><span class="en">Newton's Second Law: F = ma</span></h2>
+  <p><span class="ms">Daya paduan <span class="f">F</span> yang bertindak pada zarah sama dengan jisim <span class="in">m</span> darab pecutan <span class="out">a</span>. Tolak motosikal yang rosak: makin kuat anda tolak, makin cepat ia memecut. Makin berat motosikal, makin perlahan ia memecut.</span><span class="en">The resultant force <span class="f">F</span> on a particle equals mass <span class="in">m</span> times acceleration <span class="out">a</span>. Push a broken-down motorcycle: the harder you push, the faster it speeds up. The heavier it is, the slower it speeds up.</span></p>
+  <div class="card">
+    <svg id="cart" viewBox="0 0 340 130" role="img" aria-label="Troli ditolak oleh daya F"></svg>
+    <div class="ctl"><label for="fS"><span><span class="ms">Daya</span><span class="en">Force</span> F</span><span class="in" id="fV"></span></label><input type="range" id="fS" min="0" max="1000" step="10" value="300"></div>
+    <div class="ctl"><label for="mS"><span><span class="ms">Jisim</span><span class="en">Mass</span> m</span><span class="in" id="mV"></span></label><input type="range" id="mS" min="50" max="500" step="10" value="150"></div>
+    <div class="formula" id="aV"></div>
+    <p><button id="rst"><span class="ms">Mula semula gerakan</span><span class="en">Restart motion</span></button></p>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh: menolak motosikal</span><span class="en">Example: pushing a motorcycle</span></h3>
+    <p><span class="ms">Motosikal dan penunggang berjisim 150 kg memecut pada 2 m/s². Berapakah daya paduan?</span><span class="en">A motorcycle and rider of mass 150 kg accelerate at 2 m/s². What is the resultant force?</span></p>
+    <ol class="steps" data-s>
+      <li><b>F = ma</b><small class="ms">Pilih hukum yang menghubungkan daya, jisim dan pecutan.</small><small class="en">Choose the law that links force, mass and acceleration.</small></li>
+      <li class="h">F = (<span class="in">150 kg</span>)(<span class="in">2 m/s²</span>)<small class="ms">Gantikan nilai bersama unit. Jisim sudah dalam kg, jadi tiada penukaran.</small><small class="en">Substitute the values with units. Mass is already in kg, so no conversion is needed.</small></li>
+      <li class="h">F = 150 × 2 = 300 kg·m/s²<small class="ms">Darab nombor, darab unit.</small><small class="en">Multiply the numbers, multiply the units.</small></li>
+      <li class="h"><span class="out">F = 300 N</span><small class="ms">1 kg·m/s² ialah 1 newton (N).</small><small class="en">1 kg·m/s² is one newton (N).</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<!-- P3 weight -->
+<section class="pg" id="p3">
+  <h2><span class="ms">Graviti: dari tarikan sejagat ke berat</span><span class="en">Gravitation: from universal pull to weight</span></h2>
+  <div class="grid2 wide">
+    <div class="card"><h3><span class="ms">Skala sejagat</span><span class="en">Universal scale</span></h3><div class="formula">F = G·Mm / r²</div><p><small class="ms">G ialah pemalar graviti sejagat dan r ialah jarak antara dua jisim.</small><small class="en">G is the universal gravitational constant and r is the distance between the two masses.</small></p></div>
+    <div class="card"><h3><span class="ms">Di permukaan Bumi</span><span class="en">At Earth's surface</span></h3><div class="formula">W = mg</div><p><small class="ms">Tarikan graviti menjadi berat W, dan g = 9.81 m/s².</small><small class="en">The pull becomes weight W, and g = 9.81 m/s².</small></p></div>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Bandingkan berat kotak alat di Bumi, Bulan dan Marikh</span><span class="en">Compare the weight of a toolbox on Earth, the Moon and Mars</span></h3>
+    <div class="chips" id="pl"></div>
+    <svg id="sc" viewBox="0 0 340 230" role="img" aria-label="Neraca spring memegang kotak"></svg>
+    <div class="ctl"><label for="m2"><span><span class="ms">Jisim</span><span class="en">Mass</span> m</span><span class="in" id="m2V"></span></label><input type="range" id="m2" min="1" max="100" step="1" value="12"></div>
+    <div class="formula" id="wV"></div>
+    <p id="wNote"></p><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Bumi</span><span class="en">Earth</span> · <a href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg" target="_blank" rel="noopener">NASA / Apollo 17</a> · Public domain</div><div><span class="ms">Bulan</span><span class="en">Moon</span> · <a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg" target="_blank" rel="noopener">Gregory H. Revera (Grevera)</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div><div><span class="ms">Marikh</span><span class="en">Mars</span> · <a href="https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg" target="_blank" rel="noopener">ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></div></details>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh: kotak alat 12 kg di Bulan</span><span class="en">Example: a 12 kg toolbox on the Moon</span></h3>
+    <ol class="steps" data-s>
+      <li><b>W = mg</b><small class="ms">Berat ialah daya, jadi gunakan W = mg dengan g tempatan.</small><small class="en">Weight is a force, so use W = mg with the local g.</small></li>
+      <li class="h">W = (<span class="in">12 kg</span>)(<span class="in">1.62 m/s²</span>)<small class="ms">Di Bulan, g = 1.62 m/s², bukan 9.81.</small><small class="en">On the Moon g = 1.62 m/s², not 9.81.</small></li>
+      <li class="h">W = 12 × 1.62 = 19.44<small class="ms">Darab terus. Jangan bundarkan nilai g lebih awal.</small><small class="en">Multiply directly. Do not round g early.</small></li>
+      <li class="h"><span class="out">W = 19.4 N</span>, <span class="ms">jisim kekal</span><span class="en">mass stays</span> <span class="out">12 kg</span><small class="ms">Jisim ialah jumlah jirim, jadi ia tidak berubah walau di mana pun.</small><small class="en">Mass is the amount of matter, so it never changes with location.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<!-- P4 mass vs weight -->
+<section class="pg" id="p4">
+  <h2><span class="ms">Jisim tetap, berat ialah daya</span><span class="en">Mass is constant, weight is a force</span></h2>
+  <table>
+    <thead><tr><th></th><th class="in"><span class="ms">Jisim</span><span class="en">Mass</span></th><th class="f"><span class="ms">Berat</span><span class="en">Weight</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ms">Maksud</span><span class="en">Meaning</span></td><td><span class="ms">Jumlah jirim</span><span class="en">Amount of matter</span></td><td><span class="ms">Tarikan graviti</span><span class="en">Gravitational pull</span></td></tr>
+      <tr><td><span class="ms">Simbol</span><span class="en">Symbol</span></td><td>m</td><td>W</td></tr>
+      <tr><td><span class="ms">Unit</span><span class="en">Unit</span></td><td>kg</td><td>N</td></tr>
+      <tr><td><span class="ms">Formula</span><span class="en">Formula</span></td><td><span class="ms">Sifat asas</span><span class="en">Base property</span></td><td>W = mg</td></tr>
+      <tr><td><span class="ms">Arah</span><span class="en">Direction</span></td><td><span class="ms">Skalar, tiada arah</span><span class="en">Scalar, no direction</span></td><td><span class="ms">Vektor, menghala ke pusat Bumi</span><span class="en">Vector, pointing to Earth's centre</span></td></tr>
+    </tbody>
+  </table>
+  <div class="card" style="border-left:5px solid var(--red)">
+    <h3><span class="ms">Perangkap biasa</span><span class="en">Common trap</span></h3>
+    <p><span class="ms">Pelajar menulis “W = 9.81 kg” untuk bongkah 1 kg. Ada dua kesilapan: kuantiti berat ditulis dengan unit jisim, dan berat ialah daya, jadi unitnya newton. Betulnya: W = (1 kg)(9.81 m/s²) = <span class="out">9.81 N</span>.</span><span class="en">A student writes “W = 9.81 kg” for a 1 kg block. There are two errors: weight is written with a mass unit, and weight is a force, so its unit is the newton. Correct: W = (1 kg)(9.81 m/s²) = <span class="out">9.81 N</span>.</span></p>
+    <p><span class="ms">Di kedai runcit, penimbang memaparkan “kg” kerana ia menganggap g = 9.81 m/s². Sebenarnya penimbang mengukur daya, kemudian membahagi dengan g.</span><span class="en">At a kedai runcit, the scale shows “kg” because it assumes g = 9.81 m/s². It actually senses force, then divides by g.</span></p>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Semak pantas</span><span class="en">Quick check</span></h3>
+    <div id="qc"></div>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Apakah maksud satu newton?</span><span class="en">What does one newton mean?</span></h3>
+    <p><span class="ms">Objek berjisim 1 kg memerlukan daya paduan mengufuk 1 N untuk memecut secara mengufuk pada 1 m/s². Di Bumi, beratnya ialah 9.81 N ke bawah. Tindak balas meja yang rata mengimbangi berat itu, jadi hanya daya mengufuk menyumbang kepada pecutan.</span><span class="en">A 1 kg object needs a net horizontal force of 1 N to accelerate horizontally at 1 m/s². On Earth, its weight is 9.81 N downwards. A level table balances that weight with an upward reaction, so only the horizontal force contributes to the acceleration.</span></p>
+  </div>
+</section>
+
+<!-- P5 SI -->
+<section class="pg" id="p5">
+  <h2><span class="ms">Unit SI: bahasa sejagat mekanik</span><span class="en">SI units: the universal language of mechanics</span></h2>
+  <table>
+    <thead><tr><th><span class="ms">Kuantiti</span><span class="en">Quantity</span></th><th>Unit</th><th><span class="ms">Simbol</span><span class="en">Symbol</span></th><th><span class="ms">Jenis</span><span class="en">Type</span></th></tr></thead>
+    <tbody id="siT"></tbody>
+  </table>
+  <div class="card eg">
+    <h3><span class="ms">Buktikan 1 N = 1 kg·m/s²</span><span class="en">Show that 1 N = 1 kg·m/s²</span></h3>
+    <ol class="steps" data-s>
+      <li><b>F = ma</b><small class="ms">Newton ditakrifkan melalui hukum kedua.</small><small class="en">The newton is defined through the second law.</small></li>
+      <li class="h">1 N = (1 kg)(1 m/s²)<small class="ms">Daya 1 N memberi jisim 1 kg pecutan 1 m/s².</small><small class="en">A 1 N force gives a 1 kg mass an acceleration of 1 m/s².</small></li>
+      <li class="h"><span class="out">1 N = 1 kg·m/s²</span><small class="ms">Newton dibina daripada kg, m dan s, jadi ia unit terbitan, bukan unit asas.</small><small class="en">The newton is built from kg, m and s, so it is a derived unit, not a base unit.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Penukar unit ke SI</span><span class="en">Converter to SI units</span></h3>
+    <p><span class="ms">Sentiasa tukar ke kg, m, s dan N <b>sebelum</b> menggantikan ke dalam formula.</span><span class="en">Always convert to kg, m, s and N <b>before</b> substituting into a formula.</span></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="cvI" inputmode="decimal" value="5" aria-label="nilai / value" style="flex:1 1 90px"><select id="cvU" aria-label="unit"></select></div>
+    <div class="formula" id="cvO" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- P6 taxonomy -->
+<style>.tree{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.tree div{border-radius:10px;padding:10px 6px;color:#fff;font-weight:600;font-size:15px;overflow-wrap:anywhere}.tree .top{grid-column:1/3;background:var(--navy)}.st{background:#1f5fa8}.dy{background:#c0392b}.tl{display:flex;justify-content:space-between;gap:8px;border-top:3px solid var(--line);padding-top:8px;font-size:14px}.sorter .row{border-bottom:1px solid var(--line);padding:10px 0}.sorter .chips button{flex:1 1 auto;padding:8px 10px}</style>
+<section class="pg" id="p6">
+  <h2><span class="ms">Cabang mekanik</span><span class="en">The branches of mechanics</span></h2>
+  <div class="tree">
+    <div class="top"><span class="ms">Mekanik</span><span class="en">Mechanics</span></div>
+    <div class="st"><span class="ms">Statik</span><span class="en">Statics</span><br><small style="font-weight:400"><span class="ms">jasad diam, a = 0</span><span class="en">bodies at rest, a = 0</span></small></div>
+    <div class="dy"><span class="ms">Dinamik</span><span class="en">Dynamics</span><br><small style="font-weight:400"><span class="ms">jasad bergerak</span><span class="en">bodies in motion</span></small></div>
+    <div style="grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0"><div class="dy" style="opacity:.85"><span class="ms">Dinamik: Kinematik</span><span class="en">Dynamics: Kinematics</span></div><div class="dy" style="opacity:.85"><span class="ms">Dinamik: Kinetik</span><span class="en">Dynamics: Kinetics</span></div></div>
+  </div>
+  <div class="grid2 wide" style="margin-top:12px">
+    <div class="card"><h3><span class="ms">Kinematik</span><span class="en">Kinematics</span></h3><p><span class="ms">Geometri gerakan: <b>bagaimana</b> jasad bergerak. Pemboleh ubah: sesaran, halaju, pecutan, masa.</span><span class="en">Geometry of motion: <b>how</b> things move. Variables: displacement, velocity, acceleration, time.</span></p></div>
+    <div class="card"><h3><span class="ms">Kinetik</span><span class="en">Kinetics</span></h3><p><span class="ms">Punca gerakan: daya yang diperlukan untuk gerakan. Pemboleh ubah: daya, jisim, pecutan.</span><span class="en">Cause of motion: the forces required for motion. Variables: force, mass, acceleration.</span></p></div>
+  </div>
+  <div class="tl"><span><span class="ms">Ahli falsafah Yunani: statik</span><span class="en">Greek philosophers: statics</span></span><span>Galileo (1564–1642): <span class="ms">pecutan seragam</span><span class="en">uniform acceleration</span></span><span>Newton (1642–1727): <span class="ms">hukum asas</span><span class="en">fundamental laws</span></span></div>
+  <div class="card sorter">
+    <h3><span class="ms">Cuba: kelaskan setiap tugas</span><span class="en">Try it: classify each task</span></h3>
+    <div id="sorter"></div>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Daripada gerakan kepada daya</span><span class="en">From observed motion to force</span></h3>
+    <p><span class="ms">Galileo mengkaji perubahan laju mengikut masa bagi pecutan seragam. Hukum Newton mengaitkan perubahan itu dengan daya yang bertindak pada jasad.</span><span class="en">Galileo studied how speed changes with time under uniform acceleration. Newton’s laws connect those changes to the forces acting on a body.</span></p>
+    <p><span class="ms">Dalam kinetik, kita boleh menyelesaikan masalah dalam dua arah. Bagi lif bermuatan, gunakan tegangan kabel dan berat untuk meramal pecutan. Untuk memilih saiz kabel, mulakan dengan pecutan ke atas yang diperlukan dan hitung tegangan daripada T − mg = ma.</span><span class="en">Kinetics works in both directions. For a loaded lift, use the cable tension and weight to predict acceleration. To size the cable, start with the required upward acceleration and calculate the tension from T − mg = ma.</span></p>
+  </div>
+</section>
+
+<!-- P7 equilibrium -->
+<section class="pg" id="p7">
+  <h2><span class="ms">Keseimbangan zarah: cangkuk kren</span><span class="en">Particle equilibrium: the crane hook</span></h2>
+  <p><span class="ms">Di pelabuhan Kemaman, jurutera menganggap cangkuk kren sebagai satu zarah. Jika tegangan ke atas sama dengan berat ke bawah, daya paduan sifar dan beban kekal diam. Itulah <b>keseimbangan</b>: ΣF = 0.</span><span class="en">At Kemaman port, engineers treat the crane hook as a single particle. If the upward tension equals the downward weight, the resultant force is zero and the load stays at rest. That is <b>equilibrium</b>: ΣF = 0.</span></p>
+  <div class="card">
+    <svg id="hk" viewBox="0 0 340 260" role="img" aria-label="Cangkuk, kabel dan beban dengan anak panah daya"></svg>
+    <div class="ctl"><label for="tT"><span><span class="ms">Tegangan kabel</span><span class="en">Cable tension</span> T</span><span class="in" id="tTV"></span></label><input type="range" id="tT" min="0" max="1200" step="5" value="500"></div>
+    <div class="ctl"><label for="mH"><span><span class="ms">Jisim beban</span><span class="en">Load mass</span> m</span><span class="in" id="mHV"></span></label><input type="range" id="mH" min="20" max="100" step="0.1" value="61.2"></div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap"><button id="eqB"><span class="ms">Jadikan T = W</span><span class="en">Set T = W</span></button><button id="twoB" aria-pressed="false"><span class="ms">Guna 2 kabel</span><span class="en">Use 2 cables</span></button></p>
+    <div class="formula" id="hkV"></div>
+    <p id="hkN"></p>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh: “keseimbangan” yang salah</span><span class="en">Example: a wrong “equilibrium”</span></h3>
+    <p><span class="ms">Tegangan 500 N ke atas, berat 600 N ke bawah, m = 61.2 kg. Seorang pelajar menulis “keseimbangan”. Semak.</span><span class="en">Tension 500 N up, weight 600 N down, m = 61.2 kg. A student writes “equilibrium”. Check it.</span></p>
+    <ol class="steps" data-s>
+      <li><b>ΣF = T − W</b><small class="ms">Ambil arah ke atas sebagai positif.</small><small class="en">Take upward as positive.</small></li>
+      <li class="h">ΣF = 500 − 600 = <span class="f">−100 N</span><small class="ms">ΣF bukan sifar, jadi ini bukan keseimbangan.</small><small class="en">ΣF is not zero, so this is not equilibrium.</small></li>
+      <li class="h">a = ΣF / m = −100 / 61.2<small class="ms">Susun semula F = ma untuk mencari a.</small><small class="en">Rearrange F = ma to find a.</small></li>
+      <li class="h"><span class="out">a = −1.63 m/s²</span><small class="ms">Tanda negatif bermaksud beban memecut ke bawah.</small><small class="en">The negative sign means the load accelerates downward.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Memuatkan jengkaut ke atas kapal</span><span class="en">Loading an excavator onto a ship</span></h3>
+    <p><span class="ms">Asingkan cangkuk tempat tali pengangkat bertemu. Setiap tali menarik cangkuk mengikut arah tali masing-masing. Jika beban pegun dan berat cangkuk diabaikan, kabel utama mesti mengimbangi jumlah vektor tegangan tali. Untuk menentukan sama ada jengkaut akan condong, analisis jengkaut sebagai jasad tegar.</span><span class="en">Isolate the hook where the lifting slings meet. Each sling pulls away from the hook along its own line. If the load hangs still and the hook’s weight is negligible, the hoist cable must balance the vector sum of the sling tensions. To check whether the excavator will tilt, analyse the excavator as a rigid body.</span></p>
+  </div>
+</section>
+
+<!-- PM missions -->
+<style>.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tabs button{flex:1 1 30%}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--bg)}.mp{display:none}.mp.on{display:block}#ctr{transition:transform 1.4s ease-in-out}#ctr.snap{transition:transform .5s ease-in}.sling{transition:stroke .2s}.lamp{display:inline-block;padding:4px 10px;border-radius:8px;font-weight:700}.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--green)}.meter i.hot{background:var(--red)}.dec{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.dec button[aria-pressed=true]{background:var(--blue);color:var(--bg)}</style>
+<section class="pg" id="pm">
+  <h2><span class="ms">Misi kerja sebenar</span><span class="en">Real work missions</span></h2>
+  <p><span class="ms">Jurutera tidak mengira untuk markah sahaja. Mereka mengira untuk membuat keputusan yang selamat. Selesaikan setiap misi, kemudian lihat akibat keputusan anda.</span><span class="en">Engineers do not calculate only for marks. They calculate to make safe decisions. Solve each mission, then watch what your decision leads to.</span></p>
+  <div class="tabs" id="mTabs">
+    <button aria-pressed="true" data-t="0"><span class="ms">Kren pelabuhan</span><span class="en">Port crane</span></button>
+    <button aria-pressed="false" data-t="1"><span class="ms">Lif bangunan</span><span class="en">Building lift</span></button>
+    <button aria-pressed="false" data-t="2"><span class="ms">Brek lori</span><span class="en">Lorry brakes</span></button>
+  </div>
+
+  <div class="mp on" id="mp0">
+    <div class="card">
+      <h3><span class="ms">Misi 1: Pilih anduh kren yang selamat</span><span class="en">Mission 1: Choose a safe crane sling</span></h3>
+      <p><span class="ms">Di Pelabuhan Kemaman, sebuah kontena diangkat dengan 2 anduh yang berkongsi beban sama rata. Anduh yang terlalu lemah akan putus. Anduh yang terlalu besar membazir kos.</span><span class="en">At Kemaman Port, a container is lifted by 2 slings that share the load equally. A sling that is too weak will snap. A sling that is too large wastes money.</span></p>
+      <details class="field"><summary><img src="photos/port.webp" loading="lazy" alt=""><span><span class="ms">Kren kontena di pelabuhan</span><span class="en">Container crane at a port</span></span></summary><div><img src="photos/port.webp" alt="Kren kontena di pelabuhan / Container crane at a port" loading="lazy"><p><span class="ms">Apakah yang berlaku kepada kontena jika daya angkat melebihi beratnya?</span><span class="en">What happens to the container if the lifting force exceeds its weight?</span></p></div><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Kren kontena di pelabuhan</span><span class="en">Container crane at a port</span> · <a href="https://commons.wikimedia.org/wiki/File:Container_ship_loading-700px.jpg" target="_blank" rel="noopener">Stan Shebs</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></details></details><svg id="crSvg" viewBox="0 0 340 250" role="img" aria-label="Kren mengangkat kontena dengan dua anduh"></svg>
+    </div>
+    <div class="q" id="maQ"></div>
+    <div class="card">
+      <h3><span class="ms">Keputusan: had beban selamat (SWL) setiap anduh</span><span class="en">Decision: safe working load (SWL) of each sling</span></h3>
+      <div class="dec" id="maC"></div>
+      <div class="ans"><button class="pri" id="maGo"><span class="ms">Angkat kontena</span><span class="en">Lift the container</span></button><button id="maNew"><span class="ms">Kontena lain</span><span class="en">Another container</span></button></div>
+      <div class="fb" id="maR"></div>
+    </div>
+  </div>
+
+  <div class="mp" id="mp1">
+    <div class="card">
+      <h3><span class="ms">Misi 2: Tegangan kabel lif</span><span class="en">Mission 2: Lift cable tension</span></h3>
+      <p><span class="ms">Kabel lif mesti memikul berat kereta lif dan penumpang, DAN memberi pecutan. Kabel ini berkadar 18 kN.</span><span class="en">A lift cable must hold the weight of the car and passengers AND provide the acceleration. This cable is rated 18 kN.</span></p>
+    </div>
+    <div class="q" id="mbQ"></div>
+    <div class="card">
+      <h3><span class="ms">Teroka: tambah penumpang dan ubah pecutan</span><span class="en">Explore: add passengers and change the acceleration</span></h3>
+      <svg id="lfSvg" viewBox="0 0 340 230" role="img" aria-label="Lif dalam aci dengan penumpang"></svg>
+      <div class="ctl"><label for="lfN"><span><span class="ms">Penumpang (70 kg seorang)</span><span class="en">Passengers (70 kg each)</span></span><span class="in" id="lfNV"></span></label><input type="range" id="lfN" min="0" max="15" step="1" value="8"></div>
+      <div class="ctl"><label for="lfA"><span><span class="ms">Pecutan</span><span class="en">Acceleration</span> a (<span class="ms">ke atas +</span><span class="en">up +</span>)</span><span class="in" id="lfAV"></span></label><input type="range" id="lfA" min="-1.5" max="1.5" step="0.1" value="1.0"></div>
+      <div class="formula" id="lfF"></div>
+      <div class="meter"><i id="lfM"></i></div>
+      <p id="lfNote"></p>
+    </div>
+  </div>
+
+  <div class="mp" id="mp2">
+    <div class="card">
+      <h3><span class="ms">Misi 3: Cukupkah brek lori?</span><span class="en">Mission 3: Are the lorry's brakes enough?</span></h3>
+      <p><span class="ms">Sebuah lori bergerak pada 54 km/j (15 m/s) di jalan Kuantan ke Kemaman. Lintasan pejalan kaki berada 40 m di hadapan. Untuk berhenti dalam 37.5 m, lori perlu nyahpecutan 3 m/s².</span><span class="en">A lorry travels at 54 km/h (15 m/s) on the Kuantan to Kemaman road. A pedestrian crossing is 40 m ahead. To stop within 37.5 m, the lorry needs a deceleration of 3 m/s².</span></p>
+      <svg id="lrSvg" viewBox="0 0 340 140" role="img" aria-label="Lori membrek sebelum lintasan pejalan kaki"></svg>
+    </div>
+    <div class="q" id="mcQ"></div>
+    <div class="card">
+      <h3 id="mcCap"></h3>
+      <div class="dec" id="mcD">
+        <button data-v="1"><span class="ms">Brek cukup</span><span class="en">Brakes are enough</span></button>
+        <button data-v="0"><span class="ms">Brek tidak cukup</span><span class="en">Brakes are not enough</span></button>
+      </div>
+      <div class="ans"><button class="pri" id="mcGo"><span class="ms">Uji brek</span><span class="en">Test the brakes</span></button><button id="mcNew"><span class="ms">Lori lain</span><span class="en">Another lorry</span></button></div>
+      <div class="fb" id="mcR"></div>
+    </div>
+  </div>
+</section>
+<!-- P8 exercises -->
+<style>.q{background:var(--soft);border-radius:14px;padding:14px 16px;margin:16px 0;border-left:6px solid var(--line)}.q.right{border-left-color:var(--green)}.q.shown{border-left-color:#d9a400}.q .num{font:700 14px "Space Grotesk",system-ui,sans-serif;opacity:.75}.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ans input{flex:1 1 110px}.fb{margin-top:10px}.fb:empty{display:none}.fb .box{border-radius:10px;padding:10px 12px;background:var(--bg);border:2px solid var(--line)}.gs label{display:block;font-weight:600;margin-top:8px}.opt{display:grid;gap:8px}.opt button{text-align:left;border-color:var(--line);color:var(--ink)}.opt button[aria-pressed=true]{border-color:var(--blue);background:var(--bg)}.score{position:sticky;bottom:84px;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.score b{font:700 22px "Space Grotesk",system-ui,sans-serif;flex:1}.score button{border-color:#fff;color:#fff;background:transparent}</style>
+<section class="pg" id="p8">
+  <h2><span class="ms">Latihan konsep</span><span class="en">Concept practice</span></h2>
+  <p><span class="ms">Taip jawapan dan pilih unit, kemudian ketik <b>Semak</b>. Gunakan g = 9.81 m/s² di Bumi dan 1.62 m/s² di Bulan. Jawapan dalam lingkungan 1% diterima.</span><span class="en">Type your answer and choose the unit, then tap <b>Check</b>. Use g = 9.81 m/s² on Earth and 1.62 m/s² on the Moon. Answers within 1% are accepted.</span></p>
+  <div id="qs"></div>
+  <div class="score"><b id="sc0">0 / 10</b><button id="retry"><span class="ms">Cuba semula yang salah</span><span class="en">Retry wrong ones</span></button></div>
+</section>
+
+
+<!-- PD drill -->
+<section class="pg" id="pd">
+  <h2><span class="ms">Latih tubi gaya peperiksaan</span><span class="en">Exam-style drill</span></h2>
+  <p><span class="ms">Setiap kali anda tekan <b>Soalan baharu</b>, nombornya berubah. Markah diberi langkah demi langkah seperti skema pemarkahan ujian dan peperiksaan akhir.</span><span class="en">Each time you tap <b>New question</b>, the numbers change. Marks are given step by step like the marking scheme in the test and final exam.</span></p>
+  <div class="card" style="border-left:5px solid var(--green)">
+    <h3><span class="ms">Cara mendapat markah penuh</span><span class="en">How to get full marks</span></h3>
+    <ol>
+      <li><span class="ms">Tulis formula dahulu (W = mg, F = ma, ΣF = 0). Formula sahaja sudah membawa markah kaedah.</span><span class="en">Write the formula first (W = mg, F = ma, ΣF = 0). The formula alone earns a method mark.</span></li>
+      <li><span class="ms">Tukar unit ke SI sebelum menggantikan nilai: t ke kg, kN ke N, g ke kg.</span><span class="en">Convert to SI before substituting: t to kg, kN to N, g to kg.</span></li>
+      <li><span class="ms">Tunjukkan penggantian dengan unit, contohnya (12 kg)(9.81 m/s²).</span><span class="en">Show the substitution with units, for example (12 kg)(9.81 m/s²).</span></li>
+      <li><span class="ms">Simpan 3 hingga 4 angka bererti sehingga jawapan akhir.</span><span class="en">Keep 3 to 4 significant figures until the final answer.</span></li>
+      <li><span class="ms">Jawapan akhir mesti ada unit. Tanpa unit, markah jawapan hilang.</span><span class="en">The final answer must have a unit. Without it, the answer mark is lost.</span></li>
+    </ol>
+  </div>
+  <p><b><span class="ms">Pilih topik:</span><span class="en">Choose a topic:</span></b></p>
+  <div class="chips" id="dTop"></div>
+  <div class="q" id="dQ" style="margin-top:14px"></div>
+  <div class="ans"><button class="pri" id="dNew"><span class="ms">Soalan baharu</span><span class="en">New question</span></button></div>
+  <div class="score" style="margin-top:14px"><b id="dSc">0 / 0</b><span><span class="ms">markah percubaan pertama</span><span class="en">first-attempt marks</span></span></div>
+</section>
+
+<!-- PT mock test -->
+<style>.tbar{position:sticky;top:52px;z-index:4;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin:10px 0}.tbar b{font:700 20px "Space Grotesk",system-ui,sans-serif;flex:1}.tbar button{border-color:#fff;color:#fff;background:transparent}textarea{width:100%;font:16px Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);min-height:80px}.sec{font:700 18px "Space Grotesk",system-ui,sans-serif;margin:22px 0 4px;border-bottom:3px solid var(--red);padding-bottom:4px}.big{font:700 clamp(40px,12vw,64px)/1 "Space Grotesk",system-ui,sans-serif}.rev button{margin:4px 6px 4px 0}</style>
+<section class="pg" id="pt">
+  <h2><span class="ms">Ujian simulasi 30 markah</span><span class="en">30-mark mock test</span></h2>
+  <p><span class="ms">Format seperti ujian sebenar: <b>Bahagian A</b> konsep (6 markah), <b>Bahagian B</b> takrif (4 markah), <b>Bahagian C</b> pengiraan (20 markah). Masa dicadangkan: 30 minit. Lulus: 15 markah (50%). Jawapan hanya disemak selepas anda hantar.</span><span class="en">Same format as a real test: <b>Section A</b> concepts (6 marks), <b>Section B</b> definitions (4 marks), <b>Section C</b> calculations (20 marks). Suggested time: 30 minutes. Pass: 15 marks (50%). Answers are only checked after you submit.</span></p>
+  <button class="pri" id="tStart"><span class="ms">Mula ujian baharu</span><span class="en">Start a new test</span></button>
+  <div id="tWrap" hidden>
+    <div class="tbar"><b id="tClock">00:00</b><button id="tSub"><span class="ms">Hantar</span><span class="en">Submit</span></button></div>
+    <div id="tBody"></div>
+    <p><button class="pri" id="tSub2"><span class="ms">Hantar jawapan</span><span class="en">Submit answers</span></button></p>
+  </div>
+  <div id="tRes"></div>
+</section>
+<nav class="bot">
+  <button id="back"><span class="ms">Kembali</span><span class="en">Back</span></button>
+  <span id="pn">1/9</span>
+  <button id="next" class="pri"><span class="ms">Seterusnya</span><span class="en">Next</span></button>
+</nav>
+
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="mechrome" x2="0" y2="1"><stop offset="0.000" stop-color="#35465a"/><stop offset="0.167" stop-color="#a9bcc9"/><stop offset="0.333" stop-color="#f8fcff"/><stop offset="0.500" stop-color="#95adbf"/><stop offset="0.667" stop-color="#526982"/><stop offset="0.833" stop-color="#263e56"/><stop offset="1.000" stop-color="#8396a3"/></linearGradient><linearGradient id="merod" x2="1" y2="0"><stop offset="0.000" stop-color="#35465a"/><stop offset="0.167" stop-color="#a9bcc9"/><stop offset="0.333" stop-color="#f8fcff"/><stop offset="0.500" stop-color="#95adbf"/><stop offset="0.667" stop-color="#526982"/><stop offset="0.833" stop-color="#263e56"/><stop offset="1.000" stop-color="#8396a3"/></linearGradient><linearGradient id="meblue" x2="0" y2="1"><stop offset="0.000" stop-color="#94d6f9"/><stop offset="0.250" stop-color="#348ac4"/><stop offset="0.500" stop-color="#1162a2"/><stop offset="0.750" stop-color="#0d4681"/><stop offset="1.000" stop-color="#10345a"/></linearGradient><linearGradient id="merust" x2="0" y2="1"><stop offset="0.000" stop-color="#ffb282"/><stop offset="0.250" stop-color="#e65729"/><stop offset="0.500" stop-color="#b63513"/><stop offset="0.750" stop-color="#852713"/><stop offset="1.000" stop-color="#491b14"/></linearGradient><linearGradient id="megold" x2="0" y2="1"><stop offset="0.000" stop-color="#ffe7a0"/><stop offset="0.250" stop-color="#ffc443"/><stop offset="0.500" stop-color="#f49913"/><stop offset="0.750" stop-color="#d86d0a"/><stop offset="1.000" stop-color="#96450a"/></linearGradient><linearGradient id="megreen" x2="0" y2="1"><stop offset="0.000" stop-color="#80e3c7"/><stop offset="0.333" stop-color="#11947d"/><stop offset="0.667" stop-color="#106251"/><stop offset="1.000" stop-color="#103e40"/></linearGradient><linearGradient id="meglass" x2="0" y2="1"><stop offset="0.000" stop-color="#0d273b"/><stop offset="0.333" stop-color="#2b5670"/><stop offset="0.667" stop-color="#6399b3"/><stop offset="1.000" stop-color="#b4e0f2"/></linearGradient><linearGradient id="medark" x2="0" y2="1"><stop offset="0.000" stop-color="#627385"/><stop offset="0.333" stop-color="#273447"/><stop offset="0.667" stop-color="#101b29"/><stop offset="1.000" stop-color="#38485a"/></linearGradient><linearGradient id="meroad" x2="0" y2="1"><stop offset="0.000" stop-color="#a5b2be"/><stop offset="0.333" stop-color="#626f7e"/><stop offset="0.667" stop-color="#505961"/><stop offset="1.000" stop-color="#8b99a5"/></linearGradient><linearGradient id="mewater" x2="0" y2="1"><stop offset="0.000" stop-color="#b3def0"/><stop offset="0.333" stop-color="#80cada"/><stop offset="0.667" stop-color="#4a9fb5"/><stop offset="1.000" stop-color="#8dcadd"/></linearGradient><linearGradient id="mesky" x2="0" y2="1"><stop offset="0.000" stop-color="#b4dafa"/><stop offset="0.500" stop-color="#e8f6ff"/><stop offset="1.000" stop-color="#ffffff"/></linearGradient><linearGradient id="megrass" x2="0" y2="1"><stop offset="0.000" stop-color="#83a468"/><stop offset="0.500" stop-color="#577e54"/><stop offset="1.000" stop-color="#365941"/></linearGradient><radialGradient id="meball" cx=".3" cy=".25" r=".76"><stop stop-color="#fff4cc"/><stop offset=".22" stop-color="#ffab46"/><stop offset=".62" stop-color="#ec4f18"/><stop offset="1" stop-color="#7c210e"/></radialGradient><pattern id="mestripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="12" height="12" fill="#ffbf21"/><rect width="6" height="12" fill="#23303a"/></pattern><g id="metyre"><circle r="10" fill="url(#medark)" stroke="#121b28" stroke-width=".8"/><circle r="9" fill="none" stroke="#75899a" stroke-dasharray="1 2" stroke-width=".6"/><circle r="6.6" fill="url(#mechrome)" stroke="#111c28"/><circle r="4.5" fill="#172537"/><path transform="rotate(0)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(60)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(120)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(180)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(240)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(300)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><circle r="2.2" fill="#23364d" stroke="#cbdae3"/></g><g id="mehub"><circle r="12" fill="url(#medark)" stroke="#1e3346" stroke-width="1.3"/><circle r="9" fill="url(#mechrome)" stroke="#a0bbce"/><circle r="7" fill="#36485b"/><path transform="rotate(0)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(72)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(144)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(216)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(288)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><circle r="3.4" fill="url(#megold)" stroke="#442909"/></g><g id="mehoist"><path d="M0-18V-8" stroke="#283442" stroke-width="5"/><path d="M-11-23H11V-12L5-5H-5L-11-12Z" fill="url(#megold)" stroke="#473923"/><path d="M-10-20H10V-14H-10Z" fill="url(#mestripe)"/><path d="M0-6C0-2-6-3-5 2S5 8 6-1" fill="none" stroke="#172a42" stroke-width="4.4" stroke-linecap="round"/><path d="M0-6C0-2-6-3-5 2S5 8 6-1" fill="none" stroke="url(#mechrome)" stroke-width="2.5"/></g><g id="melorry"><rect x="-14" y="-40" width="72" height="35" rx="2" fill="url(#meblue)" stroke="#214464"/><path d="M-11.0 -37v28" stroke="#183d64" stroke-width="2"/><path d="M-10.0 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M-4.7 -37v28" stroke="#183d64" stroke-width="2"/><path d="M-3.7 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M1.5999999999999996 -37v28" stroke="#183d64" stroke-width="2"/><path d="M2.5999999999999996 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M7.899999999999999 -37v28" stroke="#183d64" stroke-width="2"/><path d="M8.899999999999999 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M14.2 -37v28" stroke="#183d64" stroke-width="2"/><path d="M15.2 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M20.5 -37v28" stroke="#183d64" stroke-width="2"/><path d="M21.5 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M26.799999999999997 -37v28" stroke="#183d64" stroke-width="2"/><path d="M27.799999999999997 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M33.1 -37v28" stroke="#183d64" stroke-width="2"/><path d="M34.1 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M39.4 -37v28" stroke="#183d64" stroke-width="2"/><path d="M40.4 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M45.699999999999996 -37v28" stroke="#183d64" stroke-width="2"/><path d="M46.699999999999996 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M52.0 -37v28" stroke="#183d64" stroke-width="2"/><path d="M53.0 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M-14-40H58M-14-6H58" stroke="#bfced8" stroke-width="2"/><path d="M59-6V-30Q60-34 63-34H76Q83-32 85-14V-5Z" fill="url(#megold)" stroke="#674314"/><path d="M64-30H77L82-18H64Z" fill="url(#meglass)" stroke="#1d2b36"/><path d="M76-30L79-18M62-14H83M61-32V-9" stroke="#534631"/><path d="M-15-5H86V0H-15Z" fill="url(#medark)"/><path d="M-16-7h4v4h-4" fill="#ed433d"/><path d="M81-10h4v4h-4" fill="#ffffc9"/><rect x="16" y="-3" width="35" height="7" rx="2" fill="url(#mechrome)"/><path d="M-9-5H56" stroke="#fae6ab" stroke-dasharray="7 4" stroke-width="1.6"/></g><g id="meworker"><path d="M-5-18L-6-3H-11V0H-2L0-14 4-1H12V-4H8L6-19Z" fill="#243b53"/><path d="M-8-27L-5-32H5L8-25 6-14H-6Z" fill="url(#megold)" stroke="#824420"/><path d="M-4-31L-2-17M4-31L2-17M-6-21H6" stroke="#f8ffdc" stroke-width="2"/><path d="M-7-28L-10-15M7-28L10-15" stroke="#145481" stroke-width="4" stroke-linecap="round"/><ellipse cy="-36" rx="5" ry="6" fill="#ac6842"/><path d="M-6-38Q-5-49 5-42L6-38H9V-36H-6Z" fill="#ffc233" stroke="#a96c0d"/></g><g id="medrone"><path d="M-20 -7L0 -2 20 -7M-10-4L-14 4M10-4L14 4" fill="none" stroke="#213146" stroke-width="2.4"/><rect x="-12" y="-8" width="24" height="9" rx="4" fill="url(#mechrome)" stroke="#183047"/><rect x="-4" y="-6" width="8" height="5" rx="2" fill="#102536"/><circle cy="-4" r="1.4" fill="#69dfff"/><g transform="translate(-20 -10)"><rect x="-3" width="6" height="6" fill="url(#merod)"/><ellipse rx="15" ry="1.8" fill="#3a566d" opacity=".5"/><path d="M-12 0H12" stroke="#11283f"/><circle r="1.6" fill="#f66b29"/></g><g transform="translate(20 -10)"><rect x="-3" width="6" height="6" fill="url(#merod)"/><ellipse rx="15" ry="1.8" fill="#3a566d" opacity=".5"/><path d="M-12 0H12" stroke="#11283f"/><circle r="1.6" fill="#f66b29"/></g></g></defs></svg>
+<script>
+function prop(name,x,y,w,h){
+ return `<image href="objects/${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+}
+
+const views=document.querySelectorAll('#p0 .mode button');
+function swapScene(index){
+ document.querySelector('#p0 .scene').hidden=index!==0;
+ document.querySelector('#p0 > svg').toggleAttribute('hidden',index===0);
+ views.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+views.forEach((b,i)=>b.addEventListener('click',()=>swapScene(i)));
+swapScene(0);
+
+const ME=(()=>{
+const use=(name,x,y,s=1,a=0)=>'<use href="#me'+name+'" transform="translate('+x+' '+y+') scale('+s+') rotate('+a+')"/>'
+const wheel=(x,y,r,travel=0,p=false)=>use(p?'hub':'tyre',x,y,r/(p?12:10),travel/r*180/Math.PI)
+const truck=(x,y,span,travel=0)=>{
+ const z=span/70;
+ return `<g transform="translate(${x} ${y}) scale(${z})">
+ <ellipse cx="34" cy="9" rx="58" ry="2.1" fill="#0e2135" opacity=".18"/>
+ ${prop('freight',-28,-48,120.6,58)}
+ ${wheel(0,0,8.95,travel/z)}${wheel(70,0,8.95,travel/z)}</g>`
+}
+function beam(x,y,w,h=12,c="chrome"){return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="1" fill="url(#me${c})" stroke="#243849" stroke-width=".8"/><path d="M0 2h${w}M0 ${h-2}h${w}" stroke="#172d44" opacity=".56"/><path d="M0 3h${w}" stroke="#fff" opacity=".53"/><path d="M5 ${h/2}h${w-8}" stroke="#102637" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 17" opacity=".65"/></g>`}
+function box(x,y,w,h,c="blue"){return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="2" stroke="#21364d" stroke-width="1" fill="url(#me${c})"/><path d="M3 3H${w-3}V${h-3}H3Z" stroke="#fff" opacity=".32" fill="none"/><path d="M6 2v${h-4}M${w-6} 2v${h-4}" stroke="#11273b" opacity=".65" stroke-width="3"/><path d="M7 2v${h-4}M${w-5} 2v${h-4}" stroke="#e4f4ff" opacity=".7"/><path d="M9 5h${w-18}M9 ${h-5}h${w-18}" stroke="#0c2540" opacity=".5" stroke-width="4" stroke-dasharray="2 4"/><path d="M0 ${h-1}h${w}" stroke="#152b41" stroke-width="2"/></g>`}
+function spring(x,y,len,angle=0){let pitch=(len-12)/11,d='M0 0H6';for(let i=0;i<=220;i++){let t=i/20,a=t*2*Math.PI;d+='L'+(6+pitch*t+3*(1-Math.cos(a))).toFixed(2)+' '+(11*Math.sin(a)).toFixed(2)}d+='H'+len;return `<g transform="translate(${x} ${y}) rotate(${angle})" fill="none"><path d="${d}" stroke="#213244" stroke-width="3.4"/><path d="${d}" stroke="#aec6d6" stroke-width="1.35" transform="translate(0 -.55)"/></g>`}
+function shaft(y,h){return `<rect x="120" y="${y}" width="100" height="${h}" fill="url(#medark)"/><path d="M125 ${y}v${h}M215 ${y}v${h}" stroke="url(#mechrome)" stroke-width="5"/><path d="M130 ${y}v${h}M210 ${y}v${h}" stroke="#91a3b4" stroke-dasharray="2 14" stroke-width="4"/>`}
+function rim(x,y,r,a,n){return `<g transform="translate(${x} ${y})"><circle r="${r}" stroke="#273445" stroke-width="13" fill="none"/><circle r="${r}" stroke="url(#me${n===4?'rust':'chrome'})" stroke-width="10" fill="none"/><g transform="rotate(${a*180/Math.PI})">${Array.from({length:n},(_,i)=>`<g transform="rotate(${360*i/n})"><rect y="-4" width="${r}" height="8" rx="3" fill="url(#me${n===4?'rust':'chrome'})"/><circle cx="${r}" r="3.3" fill="#182b39" stroke="#abc2cc"/></g>`).join('')}<circle r="14" fill="url(#mechrome)" stroke="#17283f"/><path d="M-8 0L-4 -7H4L8 0 4 7H-4Z" fill="url(#medark)"/><circle r="4" fill="url(#mechrome)"/></g></g>`}
+function wrench(x,y,len,r){return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#medark)" stroke="#1a2c39"/><circle r="${r*.85}" fill="url(#mechrome)"/><circle r="${r*.73}" fill="#314352"/>${Array.from({length:8},(_,i)=>`<circle transform="rotate(${i*45})" cx="${r*.61}" r="3" fill="#0c1d2b" stroke="#8497a6"/>`).join('')}<path d="M10-11L30-6H${len}a6 6 0 0 1 0 12H30L10 11Z" fill="url(#mechrome)" stroke="#243544"/><rect x="${len*.55}" y="-8" width="${len*.45+5}" height="16" rx="5" fill="url(#meblue)" stroke="#1f3446"/><path d="M${len*.55+6} 0H${len}" stroke="#163350" stroke-dasharray="2 4" stroke-width="11"/><circle r="17" fill="url(#mechrome)" stroke="#23364a"/><path d="M-13 0L-7-11H7L13 0 7 11H-7Z" fill="url(#megold)" stroke="#664723"/><circle r="7" fill="url(#medark)" stroke="#ffeb8c"/></g>`}
+return {use,wheel,truck,beam,box,spring,shaft,rim,wrench}
+})();
+
+
+{
+const L=(m,e)=>`<span class="ms">${m}</span><span class="en">${e}</span>`;
+const $=id=>document.getElementById(id);
+const fx=(v,d=2)=>Number(v).toFixed(d);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* language */
+function setLang(en){document.body.classList.toggle('en',en);$('bBM').setAttribute('aria-pressed',!en);$('bEN').setAttribute('aria-pressed',en);document.documentElement.lang=en?'en':'ms';}
+$('bBM').onclick=()=>setLang(false);$('bEN').onclick=()=>setLang(true);
+
+
+/* paging */
+const pages=[...document.querySelectorAll('.pg')];let cur=0;
+function go(i){cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,k)=>p.classList.toggle('on',k===cur));$('pn').textContent=(cur+1)+'/'+pages.length;$('prog').style.width=(100*cur/(pages.length-1))+'%';$('back').disabled=cur===0;$('next').style.visibility=cur===pages.length-1?'hidden':'visible';scrollTo(0,0);location.hash='p'+cur;}
+$('back').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+const h=parseInt((location.hash||'').replace('#p',''));go(isNaN(h)?0:h);
+
+/* step reveal */
+document.querySelectorAll('.ns').forEach(b=>{b.onclick=()=>{const ol=b.previousElementSibling;const n=ol.querySelector('li.h');if(n)n.classList.remove('h');if(!ol.querySelector('li.h')){b.disabled=true;}}});
+
+/* P1 pillars */
+const P=[['Ruang','Space','Menentukan kedudukan tepat titik P menggunakan tiga panjang koordinat (x, y, z) dari asalan tetap.','Defines the exact position of a point P using three coordinate lengths (x, y, z) from a fixed origin.'],
+['Masa','Time','Ukuran untuk menentukan dan menyusun urutan sesuatu peristiwa.','The measure used to define and sequence an event.'],
+['Jisim','Mass','Jumlah jirim dalam jasad. Ia sifat semula jadi yang tidak berubah.','The inherent, unchanging quantity of matter in a body.'],
+['Daya','Force','Tindakan atau pengaruh luar yang dikenakan pada jasad. Ia ada magnitud dan arah.','The external action or influence exerted on a body. It has magnitude and direction.']];
+$('pil').innerHTML=P.map((p,i)=>`<button aria-expanded="false"><b>0${i+1} ${L(p[0],p[1])}</b><p>${L(p[2],p[3])}</p></button>`).join('');
+$('pil').querySelectorAll('button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+function iso(x,y,z){return [150+x*20-y*14,160-z*18+y*7];}
+function drawSp(){const t=+$('tS').value,x=1+0.6*t,y=1+0.3*t,z=0.06*t*t;$('tV').textContent=t+' s';
+ const o=iso(0,0,0),X=iso(8,0,0),Y=iso(0,5,0),Z=iso(0,0,7),p=iso(x,y,z),g=iso(x,y,0);
+ let path='';for(let k=0;k<=t;k+=0.5){const q=iso(1+0.6*k,1+0.3*k,0.06*k*k);path+=(k?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}
+ $('sp').innerHTML=`<g stroke="var(--ink)" stroke-width="2"><line x1="${o[0]}" y1="${o[1]}" x2="${X[0]}" y2="${X[1]}"/><line x1="${o[0]}" y1="${o[1]}" x2="${Y[0]}" y2="${Y[1]}"/><line x1="${o[0]}" y1="${o[1]}" x2="${Z[0]}" y2="${Z[1]}"/></g>
+ <text x="${X[0]+4}" y="${X[1]+4}" fill="var(--ink)">x</text><text x="${Y[0]-14}" y="${Y[1]+12}" fill="var(--ink)">y</text><text x="${Z[0]-4}" y="${Z[1]-6}" fill="var(--ink)">z</text><text x="${o[0]-16}" y="${o[1]+16}" fill="var(--ink)">O</text>
+ <path d="${path}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 4"/>
+ <line x1="${g[0]}" y1="${g[1]}" x2="${p[0]}" y2="${p[1]}" stroke="var(--line)" stroke-dasharray="3 3"/>
+ <circle cx="${p[0]}" cy="${p[1]}" r="7" fill="var(--blue)"/><text x="${p[0]+10}" y="${p[1]-8}" fill="var(--blue)" font-weight="600">P</text>`;
+ $('pV').innerHTML=`t = <span class="in">${t} s</span> → P(<span class="out">${fx(x,1)}</span>, <span class="out">${fx(y,1)}</span>, <span class="out">${fx(z,1)}</span>) m`;}
+$('tS').oninput=drawSp;drawSp();
+
+/* P2 cart */
+let cx=0,cv=0,last=0;
+function fma(){const F=+$('fS').value,m=+$('mS').value;$('fV').textContent=F+' N';$('mV').textContent=m+' kg';
+ $('aV').innerHTML=`a = F / m = <span class="in">${F} N</span> / <span class="in">${m} kg</span> = <span class="out">${fx(F/m)} m/s²</span>`;}
+$('fS').oninput=fma;$('mS').oninput=fma;fma();$('rst').onclick=()=>{cx=0;cv=0;};
+function drawCart(){const F=+$('fS').value,m=+$('mS').value,len=8+F/14,bw=56+m/6,x=94+cx%(233-bw),bh=40,top=96-bh;
+  $('cart').innerHTML=`${ME.beam(0,110,340,9)}
+ ${prop('crate',x,top,bw,bh-4)}${ME.beam(x-3,92,bw+6,5)}<text style="paint-order:stroke;stroke:#202535;stroke-width:3;stroke-linejoin:round" x="${x+bw/2}" y="${top+bh/2+5}" fill="#fff" text-anchor="middle" font-size="13">${m} kg</text>
+ ${ME.wheel(x+10,102,8,cx)}${ME.wheel(x+bw-10,102,8,cx)}
+ ${F>0?`<line x1="${x-len-4}" y1="${top+bh/2}" x2="${x-10}" y2="${top+bh/2}" stroke="var(--red)" stroke-width="5"/><path d="M${x-12} ${top+bh/2-8} ${x-2} ${top+bh/2} ${x-12} ${top+bh/2+8}Z" fill="var(--red)"/><text x="${x-len-4}" y="${top+bh/2-10}" fill="var(--red)" font-size="14">F</text>`:''}
+ <text x="330" y="24" text-anchor="end" fill="var(--green)" font-size="14">v = ${fx(cv,1)} m/s</text>`;}
+
+/* P3 planets */
+const PL=[['Bumi','Earth',9.81],['Bulan','Moon',1.62],['Marikh','Mars',3.71]];let pg=0;
+$('pl').innerHTML=PL.map((p,i)=>`<button aria-pressed="${i===0}" data-i="${i}"><img src="photos/${p[1].toLowerCase()}.webp" alt="">${L(p[0],p[1])}<small>g = ${p[2]}</small></button>`).join('');
+$('pl').querySelectorAll('button').forEach(b=>b.onclick=()=>{pg=+b.dataset.i;$('pl').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));wt();});
+function wt(){const m=+$('m2').value,g=PL[pg][2],W=m*g;$('m2V').textContent=m+' kg';
+ $('wV').innerHTML=`W = m g = <span class="in">${m} kg</span> × <span class="in">${g} m/s²</span> = <span class="out">${fx(W,1)} N</span>`;
+ $('wNote').innerHTML=L(`Di ${PL[pg][0]}, jisim kekal <b class="in">${m} kg</b> tetapi berat menjadi <b class="out">${fx(W,1)} N</b>.`,`On the ${PL[pg][1]==='Earth'?'Earth':PL[pg][1]}, mass stays <b class="in">${m} kg</b> but weight becomes <b class="out">${fx(W,1)} N</b>.`);
+ const st=36+W/981*58,by=36+st,bs=32+m*.32;
+ const body=PL[pg][document.body.classList.contains('en')?1:0];
+ $('sc').setAttribute('aria-label',body+' · '+m+' kg · '+fx(W,1)+' N');
+ $('sc').innerHTML=`<rect x="0" width="151" height="230" fill="#000"/>
+ <image href="photos/${PL[pg][1].toLowerCase()}.webp" x="8" y="24" height="135" width="135" preserveAspectRatio="xMidYMid meet"/>
+ <text x="75.5" y="181" text-anchor="middle" fill="white" font-size="17" font-weight="600">${body}</text>
+ <text x="75.5" y="204" text-anchor="middle" fill="#b9d9ff" font-size="13">g = ${g} m/s²</text>
+ <g transform="translate(57 0)">${ME.beam(120,8,100,16)}
+ <path d="M170 24V30" stroke="#496381" stroke-width="3"/>${ME.spring(170,30,st+6,90)}
+ ${prop('tools',170-bs/2,by,bs,bs*.8)}<text style="paint-order:stroke;stroke:#202535;stroke-width:3;stroke-linejoin:round" x="170" y="${by+bs*.56+4}" text-anchor="middle" fill="#fff" font-size="10">${m} kg</text>
+ <g transform="translate(224 ${by+bs*.4})"><path d="M0 0v${10+W/981*51}" stroke="var(--red)" stroke-width="4"/><path d="M-7 ${8+W/981*51}h14l-7 12Z" fill="var(--red)"/><text x="11" y="12" fill="var(--red)" font-size="14">W</text></g></g>`;}
+$('m2').oninput=wt;wt();$('bBM').addEventListener('click',wt);$('bEN').addEventListener('click',wt);
+
+/* P4 quick check */
+const QC=[['Jisim seorang angkasawan di Bulan lebih kecil berbanding di Bumi.','An astronaut has less mass on the Moon than on Earth.',false,'Salah. Jisim tidak berubah. Beratnya yang berkurang kerana g lebih kecil.','False. Mass does not change. Only weight drops because g is smaller.'],
+['Berat ialah vektor yang menghala ke pusat Bumi.','Weight is a vector pointing to the centre of the Earth.',true,'Betul. Berat ialah daya, jadi ia ada magnitud dan arah.','True. Weight is a force, so it has magnitude and direction.'],
+['Unit berat yang betul ialah kg.','The correct unit of weight is kg.',false,'Salah. Berat ialah daya, unitnya newton (N).','False. Weight is a force, its unit is the newton (N).']];
+$('qc').innerHTML=QC.map((q,i)=>`<div style="border-bottom:1px solid var(--line);padding:8px 0"><p style="margin:4px 0">${L(q[0],q[1])}</p><div class="chips"><button data-i="${i}" data-v="1">${L('Betul','True')}</button><button data-i="${i}" data-v="0">${L('Salah','False')}</button></div><p class="fbq" style="margin:6px 0"></p></div>`).join('');
+$('qc').querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=QC[b.dataset.i],ok=(b.dataset.v==='1')===q[2];b.closest('div').parentNode.querySelector('.fbq').innerHTML=`<b class="${ok?'ok':'no'}">${ok?L('Tepat! ','Correct! '):L('Belum tepat. ','Not quite. ')}</b>`+L(q[3],q[4]);});
+
+/* P5 SI */
+const SI=[['Panjang','Length','meter','m','Asas','Base'],['Jisim','Mass','kilogram','kg','Asas','Base'],['Masa','Time','saat / second','s','Asas','Base'],['Pecutan','Acceleration','m/s²','m/s²','Terbitan','Derived'],['Daya','Force','newton','N = kg·m/s²','Terbitan','Derived'],['Kerja / Tenaga','Work / Energy','joule','J = N·m','Terbitan','Derived']];
+$('siT').innerHTML=SI.map(r=>`<tr><td>${L(r[0],r[1])}</td><td>${r[2]}</td><td>${r[3]}</td><td class="${r[4]==='Asas'?'in':'out'}">${L(r[4],r[5])}</td></tr>`).join('');
+const CV=[['t','kg',1000,'darab 1000','multiply by 1000','1 tan = 1000 kg','1 tonne = 1000 kg'],['g','kg',0.001,'bahagi 1000','divide by 1000','1000 g = 1 kg','1000 g = 1 kg'],['kN','N',1000,'darab 1000','multiply by 1000','1 kN = 1000 N','1 kN = 1000 N'],['mm','m',0.001,'bahagi 1000','divide by 1000','1000 mm = 1 m','1000 mm = 1 m'],['cm','m',0.01,'bahagi 100','divide by 100','100 cm = 1 m','100 cm = 1 m'],['km/h','m/s',1/3.6,'bahagi 3.6','divide by 3.6','1 km/h = 1000 m / 3600 s','1 km/h = 1000 m / 3600 s']];
+$('cvU').innerHTML=CV.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+function conv(){const v=parseFloat(($('cvI').value||'').replace(',','.')),c=CV[$('cvU').value];
+ if(isNaN(v)){$('cvO').innerHTML=L('Masukkan nombor.','Enter a number.');return;}
+ const r=v*c[2];$('cvO').innerHTML=`<span class="in">${v} ${c[0]}</span> → <span class="out">${+r.toPrecision(6)} ${c[1]}</span><br><small>${L(c[3]+', kerana '+c[5],c[4]+', because '+c[6])}</small>`;}
+$('cvI').oninput=conv;$('cvU').onchange=conv;conv();
+
+/* P6 sorter */
+const SO=[['Menentukan saiz anggota kekuda bumbung rumah','Sizing a member of a house roof truss',0,'Kekuda diam, a = 0, jadi ini statik.','The truss is at rest, a = 0, so this is statics.'],
+['Memplot laluan bola yang ditendang','Plotting the path of a kicked ball',1,'Kita hanya huraikan bentuk gerakan, tanpa daya, jadi ini kinematik.','We only describe the shape of the motion, without forces, so this is kinematics.'],
+['Mencari daya untuk memecut lif pada 1.5 m/s²','Finding the force to accelerate a lift at 1.5 m/s²',2,'Kita cari daya yang menyebabkan gerakan, jadi ini kinetik.','We find the force that causes the motion, so this is kinetics.'],
+['Cangkuk kren memegang jengkaut tanpa bergerak','A crane hook holding an excavator still',0,'Beban diam dan ΣF = 0, jadi ini statik.','The load is still and ΣF = 0, so this is statics.']];
+const CAT=[['Statik','Statics'],['Kinematik','Kinematics'],['Kinetik','Kinetics']];
+$('sorter').innerHTML=SO.map((s,i)=>`<div class="row"><p style="margin:4px 0"><b>${i+1}.</b> ${L(s[0],s[1])}</p><div class="chips">${CAT.map((c,j)=>`<button data-i="${i}" data-j="${j}">${L(c[0],c[1])}</button>`).join('')}</div><p class="fbq" style="margin:6px 0"></p></div>`).join('');
+$('sorter').querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=SO[b.dataset.i],ok=+b.dataset.j===s[2];const row=b.closest('.row');row.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));row.querySelector('.fbq').innerHTML=`<b class="${ok?'ok':'no'}">${ok?L('Tepat! ','Correct! '):L('Belum tepat. ','Not quite. ')}</b>`+(ok?L(s[3],s[4]):L('Tanya diri: adakah jasad diam? Adakah kita perlukan daya, atau hanya bentuk gerakan?','Ask yourself: is the body at rest? Do we need forces, or only the shape of the motion?'));});
+
+/* P7 hook */
+let two=false,hy=0,hv=0;
+$('twoB').onclick=()=>{two=!two;$('twoB').setAttribute('aria-pressed',two);hook();};
+$('eqB').onclick=()=>{const W=+$('mH').value*9.81;$('tT').value=Math.round(W/5)*5;hook();};
+function hookCalc(){const T=+$('tT').value,m=+$('mH').value,W=m*9.81,S=T-W,eq=Math.abs(S)<=3,a=eq?0:S/m;return{T,m,W,S,eq,a};}
+function hook(){const c=hookCalc();$('tTV').textContent=c.T+' N';$('mHV').textContent=fx(c.m,1)+' kg';
+ $('hkV').innerHTML=`W = mg = <span class="in">${fx(c.m,1)}</span> × 9.81 = <span class="f">${fx(c.W,1)} N</span><br>ΣF = T − W = <span class="in">${c.T}</span> − ${fx(c.W,1)} = <span class="out">${fx(c.S,1)} N</span><br>a = ΣF / m = <span class="out">${fx(c.a)} m/s²</span>`+(two?`<br>${L('Setiap kabel','Each cable')} = T / 2 = <span class="out">${fx(c.T/2,1)} N</span>`:'');
+ $('hkN').innerHTML=c.eq?`<b class="ok">${L('Keseimbangan: ΣF ≈ 0, beban kekal diam.','Equilibrium: ΣF ≈ 0, the load stays at rest.')}</b>`:`<b class="no">${c.S>0?L('ΣF ke atas: beban memecut ke atas.','ΣF upward: the load accelerates upward.'):L('ΣF ke bawah: beban memecut ke bawah.','ΣF downward: the load accelerates downward.')}</b>`;
+ hy=0;hv=0;drawHook();}
+function drawHook(){const c=hookCalc(),oy=hy,bx=120,by=104+oy,tl=10+c.T/1200*55,wl=10+c.W/1200*55;
+ const cables=two?`<line x1="130" y1="10" x2="${bx+15}" y2="${by}" stroke="var(--ink)" stroke-width="3"/><line x1="210" y1="10" x2="${bx+85}" y2="${by}" stroke="var(--ink)" stroke-width="3"/>`:`<line x1="170" y1="0" x2="170" y2="${by-30}" stroke="var(--ink)" stroke-width="4"/><line x1="170" y1="${by-30}" x2="${bx+10}" y2="${by}" stroke="var(--ink)" stroke-width="2"/><line x1="170" y1="${by-30}" x2="${bx+90}" y2="${by}" stroke="var(--ink)" stroke-width="2"/>${ME.use("hoist",170,by-30)}`;
+ $('hk').innerHTML=`${ME.beam(0,0,340,10)}${cables}
+ ${prop('crate',bx,by,100,50)}<text style="paint-order:stroke;stroke:#202535;stroke-width:3;stroke-linejoin:round" x="170" y="${by+30}" text-anchor="middle" fill="#fff" font-size="14">${fx(c.m,1)} kg</text>
+ <line x1="250" y1="${by+25}" x2="250" y2="${by+25-tl}" stroke="var(--green)" stroke-width="5"/><path d="M242 ${by+33-tl} 250 ${by+19-tl} 258 ${by+33-tl}Z" fill="var(--green)"/><text x="262" y="${by+20-tl/2}" fill="var(--green)" font-size="14">T ${c.T} N</text>
+ <line x1="80" y1="${by+25}" x2="80" y2="${by+25+wl}" stroke="var(--red)" stroke-width="5"/><path d="M72 ${by+17+wl} 80 ${by+31+wl} 88 ${by+17+wl}Z" fill="var(--red)"/><text x="8" y="${by+30+wl/2}" fill="var(--red)" font-size="14">W ${fx(c.W,0)} N</text>`;}
+$('tT').oninput=hook;$('mH').oninput=hook;hook();
+
+/* animation loop */
+function tick(ts){const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
+ if(cur===2){const a=+$('fS').value/+$('mS').value;if(!reduce){cv+=a*dt;cx+=cv*dt*12;if(cx>2400){cx=0;cv=0;}}drawCart();}
+ if(cur===8&&mTab===1){const a=+$('lfA').value;if(!reduce&&Math.abs(a)>0.05){lfY-=Math.sign(a)*dt*40;if(lfY<-30)lfY=125;if(lfY>125)lfY=-30;}drawLift();}
+ if(cur===7){const c=hookCalc();if(!reduce&&!c.eq){hv+=c.a*dt*6;hy-=hv*dt*6;if(Math.abs(hy)>34){hy=Math.sign(hy)*34;hv=0;}}drawHook();}
+ requestAnimationFrame(tick);}
+drawCart();drawHook();requestAnimationFrame(tick);
+
+/* ===== exercises ===== */
+const g=9.81,gm=1.62;
+const U={N:['N',1],kN:['kN',1000],kg:['kg',1],t:['t',1000],ms2:['m/s²',1]};
+const UMIS={N:L('Unit salah: berat dan daya diukur dalam newton (N), bukan kg.','Wrong unit: weight and force are measured in newtons (N), not kg.'),kg:L('Unit salah: jisim diukur dalam kg, bukan N.','Wrong unit: mass is measured in kg, not N.'),ms2:L('Unit salah: pecutan diukur dalam m/s².','Wrong unit: acceleration is measured in m/s².')};
+const Q=[
+{t:'mc',q:L('Kotak alat 12 kg dibawa dari Bumi ke Bulan. Apakah yang berubah?','A 12 kg toolbox is taken from Earth to the Moon. What changes?'),
+ o:[[L('Berat sahaja','Weight only'),1,L('Betul. g di Bulan lebih kecil, jadi W = mg berkurang. Jisim ialah jumlah jirim dan tidak berubah.','Right. g on the Moon is smaller, so W = mg drops. Mass is the amount of matter and does not change.')],
+    [L('Jisim sahaja','Mass only'),0,L('Jisim ialah jumlah jirim dalam kotak itu. Membawanya ke Bulan tidak menambah atau membuang jirim.','Mass is the amount of matter in the box. Taking it to the Moon does not add or remove matter.')],
+    [L('Jisim dan berat','Both mass and weight'),0,L('Hanya satu yang bergantung pada g. Lihat formula W = mg: yang mana ada g?','Only one depends on g. Look at W = mg: which one contains g?')],
+    [L('Tiada yang berubah','Neither changes'),0,L('Berat ialah tarikan graviti. Graviti Bulan lebih lemah, jadi ada sesuatu yang berubah.','Weight is the gravitational pull. The Moon pulls more weakly, so something does change.')]]},
+{t:'num',q:L('Berapakah berat kotak alat 12 kg di Bumi?','What is the weight of a 12 kg toolbox on Earth?'),ans:12*g,dim:'N',units:['N','kN','kg'],
+ mis:[[12,L('Itu jisim, bukan berat. Berat ialah daya: darabkan jisim dengan g.','That is the mass, not the weight. Weight is a force: multiply the mass by g.')],[12/g,L('Anda membahagi dengan g. Untuk berat, kita darab: W = mg.','You divided by g. For weight we multiply: W = mg.')],[12*gm,L('Anda guna g Bulan (1.62). Di Bumi, g = 9.81 m/s².','You used the Moon\'s g (1.62). On Earth g = 9.81 m/s².')]],
+ hint:L('W = m × g, dengan g = 9.81 m/s².','W = m × g, with g = 9.81 m/s².'),
+ sol:['W = mg','W = (12 kg)(9.81 m/s²)','W = 117.72 → <span class="out">117.7 N</span>']},
+{t:'num',q:L('Berapakah berat kotak alat yang sama di Bulan?','What is the weight of the same toolbox on the Moon?'),ans:12*gm,dim:'N',units:['N','kN','kg'],
+ mis:[[12*g,L('Itu berat di Bumi. Di Bulan gunakan g = 1.62 m/s².','That is the weight on Earth. On the Moon use g = 1.62 m/s².')],[12,L('Itu jisim. Berat = jisim × g Bulan.','That is the mass. Weight = mass × the Moon\'s g.')],[12/gm,L('Anda membahagi. Gunakan W = mg, iaitu darab.','You divided. Use W = mg, which is a multiplication.')]],
+ hint:L('Jisim tetap 12 kg. Tukar hanya nilai g.','Mass stays 12 kg. Only g changes.'),
+ sol:['W = mg','W = (12 kg)(1.62 m/s²)','W = <span class="out">19.44 N</span>']},
+{t:'num',q:L('Sebuah bongkah mempunyai berat 200 N di Bumi. Berapakah jisimnya?','A block weighs 200 N on Earth. What is its mass?'),ans:200/g,dim:'kg',units:['kg','N','t'],
+ mis:[[200*g,L('Anda mendarab dengan g. Susun semula W = mg: m = W / g.','You multiplied by g. Rearrange W = mg: m = W / g.')],[200,L('Nombor 200 ialah berat dalam newton. Jisim mesti dikira daripada W / g.','200 is the weight in newtons. The mass must be worked out from W / g.')]],
+ hint:L('Mulakan dengan W = mg, kemudian bahagi kedua-dua belah dengan g.','Start from W = mg, then divide both sides by g.'),
+ sol:['W = mg → m = W / g','m = 200 N / 9.81 m/s²','m = <span class="out">20.4 kg</span>']},
+{t:'mc',q:L('Dalam unit asas SI, 1 newton bersamaan dengan:','In SI base units, 1 newton equals:'),
+ o:[['kg·m/s²',1,L('Betul. Daripada F = ma: (1 kg)(1 m/s²). Newton ialah unit terbitan.','Right. From F = ma: (1 kg)(1 m/s²). The newton is a derived unit.')],
+    ['kg·m/s',0,L('Itu unit momentum (jisim × halaju). Pecutan ialah m/s², bukan m/s.','That is the unit of momentum (mass × velocity). Acceleration is m/s², not m/s.')],
+    ['kg/s²',0,L('Unit panjang (m) tertinggal. Pecutan ialah m/s².','The length unit (m) is missing. Acceleration is m/s².')],
+    ['g·cm/s²',0,L('Unit ini bukan SI. SI menggunakan kg dan m, bukan g dan cm.','These are not SI units. SI uses kg and m, not g and cm.')]]},
+{t:'match',q:L('Kelaskan setiap tugas sebagai statik, kinematik atau kinetik.','Classify each task as statics, kinematics or kinetics.'),
+ items:[[L('(a) Menentukan saiz anggota kekuda bumbung','(a) Sizing a roof truss member'),0,L('Kekuda diam, a = 0, jadi statik.','The truss is at rest, a = 0, so statics.')],[L('(b) Memplot laluan peluru','(b) Plotting a projectile\'s path'),1,L('Hanya bentuk gerakan, tanpa daya, jadi kinematik.','Only the shape of the motion, no forces, so kinematics.')],[L('(c) Mencari daya untuk memecut lif pada 1.5 m/s²','(c) Finding the force to accelerate a lift at 1.5 m/s²'),2,L('Daya yang menyebabkan gerakan, jadi kinetik.','The force that causes the motion, so kinetics.')]]},
+{t:'num',q:L('Sebuah jengkaut berjisim 5 t perlu memecut pada 0.8 m/s². Berapakah daya paduan yang diperlukan?','A 5 t excavator must accelerate at 0.8 m/s². What resultant force is needed?'),ans:4000,dim:'N',units:['N','kN','kg'],
+ mis:[[4,L('Anda terlupa menukar tan kepada kg. 5 t = 5000 kg, jadi jawapan anda 1000 kali terlalu kecil.','You forgot to convert tonnes to kg. 5 t = 5000 kg, so your answer is 1000 times too small.')],[6250,L('Anda membahagi m dengan a. Hukum Newton ialah F = m × a.','You divided m by a. Newton\'s law is F = m × a.')],[6.25,L('Anda membahagi, dan terlupa menukar tan kepada kg.','You divided, and forgot to convert tonnes to kg.')]],
+ hint:L('Tukar 5 t kepada kg dahulu, kemudian F = ma.','Convert 5 t to kg first, then F = ma.'),
+ sol:['m = 5 t = 5000 kg','F = ma = (5000 kg)(0.8 m/s²)','F = <span class="out">4000 N = 4 kN</span>']},
+{t:'num',q:L('Beban 61.2 kg tergantung pada kabel dengan tegangan 450 N ke atas. Ambil ke atas sebagai positif. Berapakah pecutan beban?','A 61.2 kg load hangs from a cable with 450 N tension upward. Take upward as positive. What is the load\'s acceleration?'),ans:(450-61.2*g)/61.2,dim:'ms2',units:['ms2'],
+ mis:[[-(450-61.2*g)/61.2,L('Magnitud betul tetapi tanda salah. T lebih kecil daripada W, jadi ΣF ke bawah dan a negatif.','The magnitude is right but the sign is wrong. T is less than W, so ΣF points down and a is negative.')],[0,L('Ini bukan keseimbangan. Kira W = mg dan bandingkan dengan T: ΣF tidak sifar.','This is not equilibrium. Work out W = mg and compare it with T: ΣF is not zero.')],[450/61.2,L('Anda guna T sahaja. Daya paduan ialah ΣF = T − W.','You used T alone. The resultant force is ΣF = T − W.')],[(450+61.2*g)/61.2,L('Anda menambah T dan W. Kedua-duanya berlawanan arah, jadi tolak: ΣF = T − W.','You added T and W. They act in opposite directions, so subtract: ΣF = T − W.')],[g,L('Anda guna W sahaja. Daya paduan ialah ΣF = T − W.','You used W alone. The resultant force is ΣF = T − W.')]],
+ hint:L('W = mg dahulu. Kemudian ΣF = T − W, dan a = ΣF / m.','Find W = mg first. Then ΣF = T − W, and a = ΣF / m.'),
+ sol:['W = (61.2)(9.81) = 600.4 N','ΣF = 450 − 600.4 = −150.4 N','a = −150.4 / 61.2 = <span class="out">−2.46 m/s²</span> ('+L('ke bawah','downward')+')']},
+{t:'num',q:L('Dua kabel menegak berkongsi sama rata beban 2 kN. Berapakah tegangan dalam setiap kabel?','Two vertical cables share a 2 kN load equally. What is the tension in each cable?'),ans:1000,dim:'N',units:['N','kN','kg'],
+ mis:[[2000,L('Itu beban penuh. Andaian “satu kabel memikul semua” membuat kabel terlebih saiz. Dua kabel berkongsi: setiap satu = W / 2.','That is the full load. Assuming “one cable carries it all” oversizes the cable. Two cables share it: each = W / 2.')],[4000,L('Anda mendarab dengan 2. Bila berkongsi sama rata, bahagi dengan 2.','You multiplied by 2. When shared equally, divide by 2.')]],
+ hint:L('ΣFy = 0: T + T − 2000 = 0.','ΣFy = 0: T + T − 2000 = 0.'),
+ sol:['ΣFy = 0: 2T − 2000 N = 0','2T = 2000 N','T = <span class="out">1000 N = 1 kN</span>']},
+{t:'steps',q:L('Sebuah lif berjisim 800 kg memecut ke atas pada 1.5 m/s². Cari tegangan kabel T, langkah demi langkah.','An 800 kg lift accelerates upward at 1.5 m/s². Find the cable tension T, step by step.'),
+ parts:[{lab:L('Langkah 1: berat W = mg','Step 1: weight W = mg'),ans:800*g,dim:'N',mis:[[800,L('Itu jisim. Darab dengan g.','That is the mass. Multiply by g.')],[800/g,L('Darab dengan g, jangan bahagi.','Multiply by g, do not divide.')]]},
+        {lab:L('Langkah 2: ma','Step 2: ma'),ans:1200,dim:'N',mis:[[800/1.5,L('Darab m dengan a, jangan bahagi.','Multiply m by a, do not divide.')]]},
+        {lab:L('Langkah 3: T = W + ma','Step 3: T = W + ma'),ans:800*g+1200,dim:'N',mis:[[1200,L('Anda terlupa berat. Kabel mesti memikul berat DAN memberi pecutan.','You forgot the weight. The cable must hold the weight AND provide the acceleration.')],[800*g,L('Itu hanya berat. Lif memecut, jadi tambah ma.','That is only the weight. The lift accelerates, so add ma.')],[800*g-1200,L('Anda menolak ma. Lif memecut ke ATAS, jadi T − W = ma, maka T = W + ma.','You subtracted ma. The lift accelerates UP, so T − W = ma, giving T = W + ma.')]]}],
+ hint:L('Ke atas positif: ΣF = T − W = ma.','Upward positive: ΣF = T − W = ma.'),
+ sol:['W = (800)(9.81) = 7848 N','ma = (800)(1.5) = 1200 N','T = 7848 + 1200 = <span class="out">9048 N</span>']}
+];
+const near=(v,a)=>Math.abs(v-a)<=Math.max(0.01*Math.abs(a),0.02);
+const st=Q.map(()=>({s:'',tries:0}));
+function solHTML(q){return `<ol>${q.sol.map(s=>`<li>${s}</li>`).join('')}</ol>`;}
+function unitSel(q,i){return `<select id="u${i}" aria-label="unit">${q.units.map(u=>`<option value="${u}">${U[u][0]}</option>`).join('')}</select>`;}
+function render(){
+ $('qs').innerHTML=Q.map((q,i)=>{let body='';
+  if(q.t==='mc')body=`<div class="opt">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o[0]}</button>`).join('')}</div>`;
+  if(q.t==='num')body=`<div class="ans"><input id="v${i}" inputmode="decimal" autocomplete="off" aria-label="${'jawapan / answer'}" placeholder="?">${unitSel(q,i)}</div>`;
+  if(q.t==='match')body=q.items.map((it,j)=>`<p style="margin:8px 0 4px">${it[0]}</p><select id="m${i}_${j}" aria-label="kategori"><option value="">—</option>${CAT.map((c,k)=>`<option value="${k}">${c[0]} / ${c[1]}</option>`).join('')}</select>`).join('');
+  if(q.t==='steps')body=`<div class="gs">${q.parts.map((p,j)=>`<label for="s${i}_${j}">${p.lab}</label><div class="ans"><input id="s${i}_${j}" inputmode="decimal" autocomplete="off" placeholder="?"><span>N</span></div>`).join('')}</div>`;
+  const chk=q.t==='mc'?'':`<button class="pri" data-chk="${i}">${L('Semak','Check')}</button>`;
+  return `<div class="q" id="q${i}"><div class="num">${L('Soalan','Question')} ${i+1}</div><p>${q.q}</p>${body}<div class="ans" style="margin-top:10px">${chk}<button data-show="${i}" hidden>${L('Tunjuk jawapan','Show answer')}</button></div><div class="fb" id="f${i}"></div></div>`;}).join('');
+ document.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>check(+b.dataset.chk));
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>checkMC(+b.dataset.q,+b.dataset.o,b));
+ document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>show(+b.dataset.show));
+}
+const praise=[L('Hebat!','Great!'),L('Tepat sekali!','Spot on!'),L('Bagus!','Well done!')];
+function fb(i,html){$('f'+i).innerHTML=`<div class="box">${html}</div>`;}
+function mark(i,s){st[i].s=s;$('q'+i).classList.toggle('right',s==='right');$('q'+i).classList.toggle('shown',s==='shown');score();}
+function wrong(i,msg,q){st[i].tries++;let h=`<b class="no">${L('Belum tepat.','Not quite.')}</b> ${msg}`;if(q&&q.hint)h+=`<p><b>${L('Petunjuk:','Hint:')}</b> ${q.hint}</p>`;fb(i,h);if(st[i].tries>=2)document.querySelector(`[data-show="${i}"]`).hidden=false;}
+function right(i,q,extra=''){mark(i,'right');fb(i,`<b class="ok">${praise[i%3]}</b> ${extra}${q.sol?solHTML(q):''}`);document.querySelector(`[data-show="${i}"]`).hidden=true;}
+function parse(s){s=(s||'').trim().replace(',','.').replace('−','-');if(s==='')return null;const v=Number(s);return isNaN(v)?NaN:v;}
+function checkMC(i,j,b){const q=Q[i],o=q.o[j];b.parentNode.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));
+ if(o[1])right(i,q,o[2]);else wrong(i,o[2]);}
+function numDiag(v,unit,q){
+ if(v===null)return{e:L('Sila masukkan jawapan dahulu.','Please enter an answer first.')};
+ if(isNaN(v))return{e:L('Taip nombor sahaja, contohnya 117.7 (unit dipilih dalam kotak sebelah).','Type a number only, for example 117.7 (choose the unit in the box beside it).')};
+ const base=v*U[unit][1],okDim=(q.dim==='N'&&(unit==='N'||unit==='kN'))||(q.dim==='kg'&&(unit==='kg'||unit==='t'))||q.dim===unit;
+ if(near(base,q.ans)&&okDim)return{ok:1};
+ if(near(v,q.ans)&&!okDim)return{e:UMIS[q.dim]};
+ if(!near(base,q.ans)&&okDim&&U[unit][1]!==1&&near(v,q.ans))return{e:L(`Nombor betul, tetapi unitnya ${U[unit][0]}. Semak semula unit yang dipilih.`,`The number is right, but the unit is ${U[unit][0]}. Check the unit you chose.`)};
+ for(const m of q.mis){if(near(v,m[0])||near(base,m[0]))return{e:m[1]};}
+ if(near(base*1000,q.ans)||near(base/1000,q.ans))return{e:L('Jawapan anda berbeza sebanyak faktor 1000. Semak penukaran unit (t ke kg, kN ke N).','Your answer is off by a factor of 1000. Check the unit conversion (t to kg, kN to N).')};
+ if(Math.abs(base-q.ans)<=0.05*Math.abs(q.ans))return{e:L('Hampir! Mungkin anda membundarkan terlalu awal. Kekalkan sekurang-kurangnya 3 angka bererti sehingga langkah akhir.','Close! You may have rounded too early. Keep at least 3 significant figures until the last step.')};
+ return{e:L('Semak semula formula yang anda pilih dan nilai yang digantikan.','Check the formula you chose and the values you substituted.')};}
+function check(i){const q=Q[i];
+ if(q.t==='num'){const d=numDiag(parse($('v'+i).value),$('u'+i).value,q);if(d.ok)right(i,q);else if(parse($('v'+i).value)===null||isNaN(parse($('v'+i).value)))fb(i,d.e);else wrong(i,d.e,q);}
+ if(q.t==='match'){const sel=q.items.map((it,j)=>$(`m${i}_${j}`).value);if(sel.some(s=>s===''))return fb(i,L('Pilih kategori untuk setiap tugas.','Choose a category for every task.'));
+  const res=q.items.map((it,j)=>+sel[j]===it[1]);const msg=q.items.map((it,j)=>`<li class="${res[j]?'ok':'no'}">${res[j]?'✓':'✗'} ${it[0]}: ${res[j]?it[2]:L('Fikir semula: jasad diam, bentuk gerakan, atau daya penyebab?','Think again: body at rest, shape of motion, or the force causing it?')}</li>`).join('');
+  if(res.every(Boolean)){mark(i,'right');fb(i,`<b class="ok">${praise[i%3]}</b><ul>${q.items.map(it=>`<li>${it[0]}: ${it[2]}</li>`).join('')}</ul>`);document.querySelector(`[data-show="${i}"]`).hidden=true;}else wrong(i,`<ul>${msg}</ul>`);}
+ if(q.t==='steps'){const out=[];let all=true,empty=false;q.parts.forEach((p,j)=>{const v=parse($(`s${i}_${j}`).value);let ok=v!==null&&!isNaN(v)&&near(v,p.ans);if(v===null)empty=true;all=all&&ok;
+  let m='';if(!ok&&v!==null&&!isNaN(v)){const hit=p.mis.find(x=>near(v,x[0]));m=hit?hit[1]:L('Semak semula pengiraan langkah ini.','Recheck the arithmetic in this step.');}
+  out.push(`<li class="${ok?'ok':'no'}">${ok?'✓':'✗'} ${p.lab}${m?': '+m:''}</li>`);$(`s${i}_${j}`).style.borderColor=v===null?'':ok?'var(--green)':'var(--red)';});
+  if(empty)return fb(i,L('Isi ketiga-tiga langkah dahulu.','Fill in all three steps first.'));
+  if(all)right(i,q);else wrong(i,`<ul>${out.join('')}</ul>`,q);}}
+function show(i){const q=Q[i];mark(i,'shown');
+ let h=`<b>${L('Jawapan:','Answer:')}</b>`;if(q.sol)h+=solHTML(q);else if(q.o)h+=' '+q.o.find(o=>o[1])[0]+'<p>'+q.o.find(o=>o[1])[2]+'</p>';else if(q.items)h+=`<ul>${q.items.map(it=>`<li>${it[0]}: ${CAT[it[1]][0]} / ${CAT[it[1]][1]}</li>`).join('')}</ul>`;fb(i,h);}
+function score(){const n=st.filter(s=>s.s==='right').length;$('sc0').textContent=n+' / '+Q.length;}
+$('retry').onclick=()=>{let first=-1;Q.forEach((q,i)=>{if(st[i].s!=='right'){st[i]={s:'',tries:0};if(first<0)first=i;}});const keep=st.map(s=>s.s);
+ const saved=Q.map((q,i)=>keep[i]==='right'?$('q'+i).outerHTML:null);render();
+ saved.forEach((h,i)=>{if(h){$('q'+i).outerHTML=h;}});
+ document.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>check(+b.dataset.chk));document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>checkMC(+b.dataset.q,+b.dataset.o,b));document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>show(+b.dataset.show));
+ score();if(first>=0)$('q'+first).scrollIntoView({behavior:reduce?'auto':'smooth'});};
+render();score();
+/* ===== shared step-marked question widget ===== */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const UD={N:[['N',1],['kN',1000],['kg',NaN]],kg:[['kg',1],['t',1000],['N',NaN]],ms2:[['m/s²',1],['m/s',NaN],['N',NaN]]};
+const MK=n=>L(n+' markah',n+(n>1?' marks':' mark'));
+function stepDiag(v,base,s){
+ for(const m of (s.mis||[])){if(near(v,m[0])||near(base,m[0]))return m[1];}
+ if(near(-base,s.ans)&&Math.abs(s.ans)>0.01)return L('Magnitud betul tetapi tanda salah. Semak arah positif yang anda pilih.','The magnitude is right but the sign is wrong. Check which direction you took as positive.');
+ if(near(base*1000,s.ans)||near(base/1000,s.ans))return L('Berbeza faktor 1000. Semak penukaran unit (t ke kg, kN ke N).','Off by a factor of 1000. Check the unit conversion (t to kg, kN to N).');
+ if(Math.abs(base-s.ans)<=0.05*Math.abs(s.ans))return L('Hampir. Mungkin anda membundarkan terlalu awal.','Close. You may have rounded too early.');
+ return L('Semak formula dan nilai yang digantikan.','Check the formula and the values you substituted.');}
+let SQn=0;
+function SQ(host,spec,mode,onScore){
+ host.__spec=spec;const id='w'+(++SQn),last=spec.steps.length-1;
+ host.innerHTML=`<p>${spec.q}</p><div class="gs">${spec.steps.map((s,j)=>{const isU=j===last&&spec.unit;const mk=s.marks+(isU?spec.unit.marks:0);
+  return `<label for="${id}_${j}">${s.lab} <small>[${MK(mk)}]</small></label><div class="ans"><input id="${id}_${j}" inputmode="decimal" autocomplete="off" placeholder="?">${isU?`<select id="${id}_u" aria-label="unit">${UD[spec.unit.dim].map(u=>`<option>${u[0]}</option>`).join('')}</select>`:`<span>${s.u||''}</span>`}</div>`;}).join('')}</div>
+  ${mode==='practice'?`<div class="ans" style="margin-top:10px"><button class="pri" id="${id}_c">${L('Semak','Check')}</button><button id="${id}_s" hidden>${L('Tunjuk jawapan','Show answer')}</button></div>`:''}<div class="fb" id="${id}_f"></div>`;
+ let tries=0,scored=false;
+ const sol=()=>`<p><b>${L('Jalan kerja:','Working:')}</b></p><ol>${spec.sol.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ function grade(){let got=0,total=0,empty=false,lines=[];
+  spec.steps.forEach((s,j)=>{const el=$(id+'_'+j),v=parse(el.value),isU=j===last&&spec.unit;let f=1,uok=true,stT=s.marks,stG=0;
+   if(isU){f=UD[spec.unit.dim][$(id+'_u').selectedIndex][1];uok=!isNaN(f);stT+=spec.unit.marks;}
+   total+=stT;
+   if(v===null||isNaN(v)){empty=true;el.style.borderColor='var(--red)';lines.push(`<li class="no">✗ ${s.lab}: ${L('tiada jawapan','no answer')} <b>0/${stT}</b></li>`);return;}
+   const base=uok?v*f:v,ok=near(base,s.ans);let msg='';
+   if(ok){stG+=s.marks;if(isU){if(uok)stG+=spec.unit.marks;else msg=UMIS[spec.unit.dim]+' '+L('(markah unit hilang)','(unit mark lost)');}}
+   else msg=stepDiag(v,base,s);
+   got+=stG;el.style.borderColor=ok?'var(--green)':'var(--red)';
+   lines.push(`<li class="${stG===stT?'ok':'no'}">${stG===stT?'✓':'✗'} ${s.lab}${msg?': '+msg:''} <b>${stG}/${stT}</b></li>`);});
+  return{got,total,empty,html:`<ul>${lines.join('')}</ul><p><b>${L('Markah','Marks')}: ${got} / ${total}</b></p>`};}
+ function lock(){host.querySelectorAll('input,select').forEach(e=>e.disabled=true);}
+ if(mode==='practice'){
+  $(id+'_c').onclick=()=>{const r=grade();const fb=$(id+'_f');
+   if(r.empty&&r.got===0){fb.innerHTML=`<div class="box">${L('Isi jawapan untuk setiap langkah dahulu.','Fill in an answer for every step first.')}</div>`;return;}
+   if(!scored){scored=true;onScore&&onScore(r.got,r.total);}
+   tries++;
+   if(r.got===r.total){fb.innerHTML=`<div class="box"><b class="ok">${L('Markah penuh!','Full marks!')}</b>${r.html}${sol()}</div>`;$(id+'_s').hidden=true;spec.onRight&&spec.onRight();}
+   else{fb.innerHTML=`<div class="box"><b class="no">${L('Belum penuh.','Not full marks yet.')}</b>${r.html}${spec.hint?`<p><b>${L('Petunjuk:','Hint:')}</b> ${spec.hint}</p>`:''}</div>`;if(tries>=2)$(id+'_s').hidden=false;}};
+  $(id+'_s').onclick=()=>{$(id+'_f').innerHTML=`<div class="box">${sol()}</div>`;spec.onRight&&spec.onRight();};
+ }
+ return{grade,lock,show:()=>{$(id+'_f').innerHTML=`<div class="box">${grade().html}${sol()}</div>`;}};}
+
+/* ===== calculation templates (5 marks each) ===== */
+const TPL=[
+{p:3,n:L('Berat di Bumi dan Bulan','Weight on Earth and Moon'),f(){const m=pick([8,12,15,20,25,36,45,60]);return{q:L(`Sebuah kotak peralatan penyelenggaraan berjisim ${m} kg dihantar ke stesen kajian di Bulan (g = 1.62 m/s²). Kira (a) beratnya di Bumi, (b) jisimnya di Bulan, dan (c) beratnya di Bulan.`,`A maintenance toolbox of mass ${m} kg is sent to a research station on the Moon (g = 1.62 m/s²). Find (a) its weight on Earth, (b) its mass on the Moon, and (c) its weight on the Moon.`),
+ steps:[{lab:L('(a) W di Bumi','(a) W on Earth'),u:'N',ans:m*g,marks:2,mis:[[m,L('Itu jisim. W = mg.','That is the mass. W = mg.')],[m/g,L('Darab dengan g, jangan bahagi.','Multiply by g, do not divide.')],[m*gm,L('Itu g Bulan. Di Bumi g = 9.81.','That is the Moon\'s g. On Earth g = 9.81.')]]},
+ {lab:L('(b) Jisim di Bulan','(b) Mass on the Moon'),u:'kg',ans:m,marks:1,mis:[[m*gm,L('Itu berat di Bulan. Jisim tidak berubah.','That is the weight on the Moon. Mass does not change.')],[m*gm/g,L('Jisim tidak bergantung pada g, ia kekal sama.','Mass does not depend on g, it stays the same.')]]},
+ {lab:L('(c) W di Bulan','(c) W on the Moon'),ans:m*gm,marks:1,mis:[[m*g,L('Itu berat di Bumi.','That is the weight on Earth.')],[m,L('Itu jisim.','That is the mass.')]]}],unit:{dim:'N',marks:1},
+ hint:L('W = mg. Hanya g yang berubah antara Bumi dan Bulan.','W = mg. Only g changes between Earth and the Moon.'),
+ sol:[`W<sub>E</sub> = (${m} kg)(9.81 m/s²) = ${fx(m*g)} N`,L(`Jisim kekal ${m} kg`,`Mass stays ${m} kg`),`W<sub>M</sub> = (${m} kg)(1.62 m/s²) = <span class="out">${fx(m*gm)} N</span>`]};}},
+{p:3,n:L('Jisim daripada berat','Mass from weight'),f(){const W=pick([294,441,510,667,736,883]),m=W/g;return{q:L(`Satu komponen rover menimbang ${W} N di Bumi. Kira (a) jisimnya, dan (b) beratnya di Marikh (g = 3.71 m/s²).`,`A rover component weighs ${W} N on Earth. Find (a) its mass, and (b) its weight on Mars (g = 3.71 m/s²).`),
+ steps:[{lab:L('(a) Jisim m','(a) Mass m'),u:'kg',ans:m,marks:2,mis:[[W*g,L('Anda mendarab. m = W / g.','You multiplied. m = W / g.')],[W,L('Itu berat. Bahagi dengan g.','That is the weight. Divide by g.')]]},
+ {lab:L('(b) W di Marikh','(b) W on Mars'),ans:m*3.71,marks:2,mis:[[W*3.71,L('Guna jisim, bukan berat Bumi: W = m × 3.71.','Use the mass, not the Earth weight: W = m × 3.71.')],[W/3.71,L('Guna jisim dari (a), kemudian darab dengan 3.71.','Use the mass from (a), then multiply by 3.71.')],[W,L('Berat berubah di Marikh kerana g berbeza.','Weight changes on Mars because g is different.')]]}],unit:{dim:'N',marks:1},
+ hint:L('Cari jisim dahulu: m = W / 9.81. Jisim sama di semua tempat.','Find the mass first: m = W / 9.81. Mass is the same everywhere.'),
+ sol:[`m = ${W} / 9.81 = ${fx(m)} kg`,`W<sub>Mars</sub> = (${fx(m)} kg)(3.71 m/s²) = <span class="out">${fx(m*3.71)} N</span>`]};}},
+{p:2,n:L('F = ma dengan tan','F = ma with tonnes'),f(){const m=pick([2.5,4,5,6.5,8,12]),a=pick([0.4,0.5,0.8,1.2,1.5]);return{q:L(`Sebuah jentera pengorek berjisim ${m} t di tapak projek perlu memecut pada ${a} m/s². Kira daya paduan yang diperlukan.`,`An excavator of mass ${m} t on a project site must accelerate at ${a} m/s². Find the resultant force needed.`),
+ steps:[{lab:L('Jisim dalam kg','Mass in kg'),u:'kg',ans:m*1000,marks:1,mis:[[m,L('Belum ditukar. 1 t = 1000 kg.','Not converted yet. 1 t = 1000 kg.')]]},
+ {lab:L('Daya paduan F','Resultant force F'),ans:m*1000*a,marks:3,mis:[[m*a,L('Anda guna jisim dalam tan. Tukar ke kg dahulu.','You used the mass in tonnes. Convert to kg first.')],[m*1000/a,L('F = m × a, bukan m / a.','F = m × a, not m / a.')],[m*1000*g,L('Itu berat jentera. Soalan minta daya untuk memecut: F = ma.','That is the excavator\'s weight. The question asks for the force to accelerate: F = ma.')]]}],unit:{dim:'N',marks:1},
+ hint:L('Tukar tan ke kg, kemudian F = ma.','Convert tonnes to kg, then F = ma.'),
+ sol:[`m = ${m} t = ${m*1000} kg`,`F = ma = (${m*1000} kg)(${a} m/s²) = <span class="out">${fx(m*1000*a,0)} N</span>`]};}},
+{p:7,n:L('Pecutan daripada tegangan','Acceleration from tension'),f(){const m=pick([40,55,61.2,75,82]),T=Math.round(m*g*pick([0.7,0.8,1.15,1.25])/10)*10,W=m*g,S=T-W,a=S/m;return{q:L(`Satu beban ${m} kg tergantung pada kabel kren dengan tegangan ${T} N ke atas. Ambil arah ke atas positif. Kira (a) berat, (b) daya paduan, dan (c) pecutan beban.`,`A ${m} kg load hangs from a crane cable with ${T} N tension upward. Take upward as positive. Find (a) the weight, (b) the resultant force, and (c) the acceleration of the load.`),
+ steps:[{lab:L('(a) W = mg','(a) W = mg'),u:'N',ans:W,marks:1,mis:[[m,L('Itu jisim. W = mg.','That is the mass. W = mg.')]]},
+ {lab:L('(b) ΣF = T − W','(b) ΣF = T − W'),u:'N',ans:S,marks:1,mis:[[T+W,L('T dan W berlawanan arah. Tolak, jangan tambah.','T and W act in opposite directions. Subtract, do not add.')],[0,L('ΣF tidak sifar di sini. T ≠ W.','ΣF is not zero here. T ≠ W.')]]},
+ {lab:L('(c) a = ΣF / m','(c) a = ΣF / m'),ans:a,marks:2,mis:[[T/m,L('Guna ΣF, bukan T sahaja.','Use ΣF, not T alone.')],[g,L('Guna ΣF, bukan W sahaja.','Use ΣF, not W alone.')]]}],unit:{dim:'ms2',marks:1},
+ hint:L('Ke atas positif: ΣF = T − W, kemudian a = ΣF / m.','Upward positive: ΣF = T − W, then a = ΣF / m.'),
+ sol:[`W = (${m})(9.81) = ${fx(W)} N`,`ΣF = ${T} − ${fx(W)} = ${fx(S)} N`,`a = ${fx(S)} / ${m} = <span class="out">${fx(a)} m/s²</span> (${a<0?L('ke bawah','downward'):L('ke atas','upward')})`]};}},
+{p:7,n:L('Tegangan kabel lif','Lift cable tension'),f(){const c=pick([500,600,650]),n=pick([4,5,6,8,10]),a=pick([0.6,0.8,1.2,1.5]),m=c+70*n,W=m*g;return{q:L(`Kereta lif ${c} kg membawa ${n} penumpang (70 kg seorang) dan memecut ke atas pada ${a} m/s². Kira (a) jumlah jisim, (b) berat, dan (c) tegangan kabel.`,`A ${c} kg lift car carries ${n} passengers (70 kg each) and accelerates upward at ${a} m/s². Find (a) the total mass, (b) the weight, and (c) the cable tension.`),
+ steps:[{lab:L('(a) Jumlah jisim','(a) Total mass'),u:'kg',ans:m,marks:1,mis:[[c,L('Tambah jisim penumpang juga.','Add the passengers\' mass too.')],[70*n,L('Tambah jisim kereta lif juga.','Add the car\'s mass too.')]]},
+ {lab:L('(b) W = mg','(b) W = mg'),u:'N',ans:W,marks:1,mis:[[c*g,L('Guna jumlah jisim, bukan jisim kereta sahaja.','Use the total mass, not the car alone.')]]},
+ {lab:L('(c) T = W + ma','(c) T = W + ma'),ans:W+m*a,marks:2,mis:[[W,L('Lif memecut, jadi tambah ma.','The lift accelerates, so add ma.')],[m*a,L('Kabel juga memikul berat: tambah W.','The cable also holds the weight: add W.')],[W-m*a,L('Pecutan ke ATAS: T − W = ma, maka T = W + ma.','Acceleration is UP: T − W = ma, so T = W + ma.')]]}],unit:{dim:'N',marks:1},
+ hint:L('Ke atas positif: T − W = ma.','Upward positive: T − W = ma.'),
+ sol:[`m = ${c} + 70(${n}) = ${m} kg`,`W = (${m})(9.81) = ${fx(W)} N`,`T = ${fx(W)} + (${m})(${a}) = <span class="out">${fx(W+m*a)} N</span>`]};}},
+{p:7,n:L('Dua kabel berkongsi beban','Two cables sharing a load'),f(){const m=pick([450,800,1200,1500,2040]),W=m*g;return{q:L(`Sebuah jentera ${m} kg digantung dalam keseimbangan oleh dua kabel menegak yang berkongsi beban sama rata. Kira (a) berat jentera dan (b) tegangan setiap kabel.`,`A ${m} kg machine hangs in equilibrium from two vertical cables that share the load equally. Find (a) the machine's weight and (b) the tension in each cable.`),
+ steps:[{lab:L('(a) W = mg','(a) W = mg'),u:'N',ans:W,marks:2,mis:[[m,L('Itu jisim. W = mg.','That is the mass. W = mg.')]]},
+ {lab:L('(b) T setiap kabel','(b) T in each cable'),ans:W/2,marks:2,mis:[[W,L('Itu beban penuh untuk satu kabel. Dua kabel: T = W / 2.','That is the full load on one cable. Two cables: T = W / 2.')],[2*W,L('Bahagi dengan 2, jangan darab.','Divide by 2, do not multiply.')],[m/2,L('Tukar jisim kepada berat dahulu (darab g).','Convert mass to weight first (multiply by g).')]]}],unit:{dim:'N',marks:1},
+ hint:L('ΣFy = 0: 2T − W = 0.','ΣFy = 0: 2T − W = 0.'),
+ sol:[`W = (${m})(9.81) = ${fx(W)} N`,`ΣFy = 0: 2T = ${fx(W)} N`,`T = <span class="out">${fx(W/2)} N</span>`]};}},
+{p:5,n:L('Pecutan daripada daya kN','Acceleration from a kN force'),f(){const F=pick([1.5,2.4,3.6,4.8]),m=pick([300,400,600,800]);return{q:L(`Sebuah win menarik troli ${m} kg di atas landasan licin dengan daya ${F} kN. Kira pecutan troli.`,`A winch pulls a ${m} kg trolley along a smooth rail with a force of ${F} kN. Find the trolley's acceleration.`),
+ steps:[{lab:L('Daya dalam N','Force in N'),u:'N',ans:F*1000,marks:1,mis:[[F,L('Belum ditukar. 1 kN = 1000 N.','Not converted yet. 1 kN = 1000 N.')]]},
+ {lab:L('Pecutan a = F / m','Acceleration a = F / m'),ans:F*1000/m,marks:3,mis:[[F/m,L('Anda guna kN. Tukar ke N dahulu.','You used kN. Convert to N first.')],[m/(F*1000),L('Terbalik. a = F / m.','Upside down. a = F / m.')],[F*1000*m,L('Bahagi, jangan darab: a = F / m.','Divide, do not multiply: a = F / m.')]]}],unit:{dim:'ms2',marks:1},
+ hint:L('Tukar kN ke N, kemudian susun semula F = ma.','Convert kN to N, then rearrange F = ma.'),
+ sol:[`F = ${F} kN = ${F*1000} N`,`a = F / m = ${F*1000} / ${m} = <span class="out">${fx(F*1000/m)} m/s²</span>`]};}}
+];
+
+/* ===== missions ===== */
+document.querySelectorAll('#mTabs button').forEach(b=>b.onclick=()=>{mTab=+b.dataset.t;document.querySelectorAll('#mTabs button').forEach(c=>c.setAttribute('aria-pressed',c===b));document.querySelectorAll('.mp').forEach((p,k)=>p.classList.toggle('on',k===mTab));});
+let mTab=0,MA={};
+const SWL=[10,20,30,40];
+function crane(state){const m=MA.m;const sl=state==='snap'?'var(--red)':'var(--ink)';const dash=state==='snap'?'stroke-dasharray="6 6"':'';
+  $('crSvg').innerHTML=`${ME.beam(0,232,340,14)}<path d="M246 232V36H270V232" stroke="#9e6214" stroke-width="5" fill="none"/><path d="M246 40l24 24m0-24l-24 24" stroke="#ed9c14" stroke-width="3"/><path d="M246 64l24 24m0-24l-24 24" stroke="#ed9c14" stroke-width="3"/><path d="M246 88l24 24m0-24l-24 24" stroke="#ed9c14" stroke-width="3"/><path d="M246 112l24 24m0-24l-24 24" stroke="#ed9c14" stroke-width="3"/><path d="M246 136l24 24m0-24l-24 24" stroke="#ed9c14" stroke-width="3"/><path d="M246 160l24 24m0-24l-24 24" stroke="#ed9c14" stroke-width="3"/><path d="M246 184l24 24m0-24l-24 24" stroke="#ed9c14" stroke-width="3"/><path d="M246 208l24 24m0-24l-24 24" stroke="#ed9c14" stroke-width="3"/><path d="M40 32L258 6 290 30M258 6V30" fill="none" stroke="#415467" stroke-width="2"/>${ME.beam(40,30,250,14,'gold')}<rect x="220" y="44" width="27" height="27" rx="3" fill="url(#meglass)" stroke="#de9325" stroke-width="4"/><rect x="106" y="33" width="28" height="13" fill="url(#mestripe)"/>
+ <clipPath id="cabLimit"><rect y="44" width="340" height="220"/></clipPath><g clip-path="url(#cabLimit)"><g id="ctr" style="transform:translateY(0px)"><line x1="120" y1="44" id="hoistCable" x2="120" y2="120" stroke="var(--ink)" stroke-width="3"/>${ME.use("hoist",120,126)}
+ <line class="sling" x1="120" y1="128" x2="70" y2="170" stroke="${sl}" stroke-width="3" ${dash}/><line class="sling" x1="120" y1="128" x2="170" y2="170" stroke="${sl}" stroke-width="3" ${dash}/>
+ ${prop("container",55,170,130,60)}<text stroke="#491612" stroke-width="3" paint-order="stroke" x="120" y="206" text-anchor="middle" fill="#fff" font-family="Space Grotesk" font-size="18">${m} t</text></g></g>`;}
+function newMA(){const m=pick([1.8,2.4,3.2,4.5,5.6,6.8]),W=m*1000*g;MA={m,W,need:W/2000,pick:null};MA.best=SWL.find(r=>r>=MA.need);crane('rest');$('maR').innerHTML='';
+ $('maC').innerHTML=SWL.map(r=>`<button data-r="${r}" aria-pressed="false">SWL ${r} kN</button>`).join('');
+ $('maC').querySelectorAll('button').forEach(b=>b.onclick=()=>{MA.pick=+b.dataset.r;$('maC').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));});
+ SQ($('maQ'),{q:L(`Kontena ${m} t diangkat menggunakan 2 anduh yang berkongsi beban sama rata. Kira berat kontena dan daya dalam setiap anduh.`,`A ${m} t container is lifted with 2 slings sharing the load equally. Find the container's weight and the force in each sling.`),
+  steps:[{lab:L('Jisim dalam kg','Mass in kg'),u:'kg',ans:m*1000,marks:1,mis:[[m,L('Tukar tan ke kg: darab 1000.','Convert tonnes to kg: multiply by 1000.')]]},{lab:L('Berat W = mg','Weight W = mg'),u:'N',ans:W,marks:1,mis:[[m*g,L('Guna jisim dalam kg.','Use the mass in kg.')]]},{lab:L('Daya setiap anduh','Force in each sling'),ans:W/2,marks:2,mis:[[W,L('Itu beban penuh. Dua anduh berkongsi: W / 2.','That is the full load. Two slings share it: W / 2.')]]}],unit:{dim:'N',marks:1},
+  hint:L('m dalam kg → W = mg → setiap anduh = W / 2.','m in kg → W = mg → each sling = W / 2.'),
+  sol:[`m = ${m*1000} kg`,`W = (${m*1000})(9.81) = ${fx(W,0)} N`,`${L('Setiap anduh','Each sling')} = ${fx(W/2,0)} N = <span class="out">${fx(W/2000)} kN</span>`]},'practice');}
+$('maNew').onclick=newMA;
+$('maGo').onclick=()=>{if(MA.pick===null){$('maR').innerHTML=`<div class="box">${L('Pilih SWL anduh dahulu.','Choose a sling SWL first.')}</div>`;return;}
+ crane('rest');const c=$('ctr');void c.getBoundingClientRect();
+ if(MA.pick<MA.need){c.style.transform='translateY(-30px)';setTimeout(()=>{crane('snap');const d=$('ctr');d.classList.add('snap');d.style.transform='translateY(-30px)';void d.getBoundingClientRect();d.style.transform='translateY(2px)';},reduce?0:900);
+  $('maR').innerHTML=`<div class="box"><b class="no">${L('Anduh putus!','The sling snapped!')}</b> ${L(`Setiap anduh perlu memikul ${fx(MA.need)} kN, tetapi SWL hanya ${MA.pick} kN. Di tapak sebenar, ini boleh membunuh pekerja di bawah beban.`,`Each sling must carry ${fx(MA.need)} kN, but the SWL is only ${MA.pick} kN. On a real site, this could kill workers under the load.`)}</div>`;}
+ else{c.style.transform='translateY(-70px)';
+  $('maR').innerHTML=MA.pick===MA.best?`<div class="box"><b class="ok">${L('Angkatan selamat dan jimat!','Safe and economical lift!')}</b> ${L(`Setiap anduh memikul ${fx(MA.need)} kN. SWL ${MA.pick} kN ialah pilihan paling kecil yang selamat.`,`Each sling carries ${fx(MA.need)} kN. SWL ${MA.pick} kN is the smallest safe choice.`)}</div>`:`<div class="box"><b class="ok">${L('Selamat,','Safe,')}</b> ${L(`tetapi SWL ${MA.pick} kN lebih besar daripada perlu. Anduh ${MA.best} kN sudah cukup untuk ${fx(MA.need)} kN, dan lebih murah serta ringan.`,`but SWL ${MA.pick} kN is bigger than needed. A ${MA.best} kN sling is enough for ${fx(MA.need)} kN, and is cheaper and lighter.`)}</div>`;}};
+
+/* lift */
+let lfY=0;
+function newMB(){SQ($('mbQ'),TPL[4].f(),'practice');}
+function lift(){const n=+$('lfN').value,a=+$('lfA').value,m=600+70*n,W=m*g,T=m*(g+a),hot=T>18000;
+ $('lfNV').textContent=n;$('lfAV').textContent=fx(a,1)+' m/s²';
+ $('lfF').innerHTML=`m = 600 + 70(<span class="in">${n}</span>) = ${m} kg<br>T = m(g + a) = ${m}(9.81 + <span class="in">${fx(a,1)}</span>) = <span class="out">${fx(T/1000)} kN</span>`;
+ $('lfM').style.width=Math.min(100,T/18000*100)+'%';$('lfM').classList.toggle('hot',hot);
+ $('lfNote').innerHTML=(hot?`<span class="lamp" style="background:var(--red);color:#fff">${L('LEBIH MUATAN','OVERLOAD')}</span> `:'')+(a>0.05?L('Pecutan ke atas: T > W. Penumpang rasa lebih berat.','Accelerating up: T > W. Passengers feel heavier.'):a<-0.05?L('Pecutan ke bawah: T < W. Penumpang rasa lebih ringan.','Accelerating down: T < W. Passengers feel lighter.'):L('a = 0 (diam atau laju malar): T = W, keseimbangan.','a = 0 (at rest or constant speed): T = W, equilibrium.'));}
+function drawLift(){const n=+$('lfN').value,a=+$('lfA').value,hot=600+70*n>0&&(600+70*n)*(g+a)>18000;const y=40+lfY;
+ let dots='';for(let k=0;k<n;k++){dots+=`<g transform="translate(${147+(k%5)*11.5} ${y+9+Math.floor(k/5)*16})"><circle r="2.5" fill="#f4c496"/><path d="M-3.8 10V6Q-3.8 3 0 3T3.8 6V10Z" fill="${['#66d0e6','#fbba4a','#b5dae7'][k%3]}"/><path d="M-2 10v3m4-3v3" stroke="#edf5fc" stroke-width="2"/></g>`;}
+ $('lfSvg').innerHTML=`${ME.shaft(0,230)}<line x1="170" y1="0" x2="170" y2="${y}" stroke="${hot?'var(--red)':'var(--ink)'}" stroke-width="${hot?4:3}"/>
+ <rect x="135" y="${y}" width="70" height="62" fill="url(#meglass)" stroke="#9fb1bf" stroke-width="3"/>${dots}${ME.beam(133,y+56,74,6)}
+ ${Math.abs(a)>0.05?`<line x1="245" y1="${y+28}" x2="245" y2="${y+28-a*30}" stroke="var(--green)" stroke-width="4"/><text x="252" y="${y+30-a*15}" fill="var(--green)" font-size="13">a</text>`:''}
+ <text x="20" y="30" fill="var(--ink)" font-size="13">${L('Kabel','Cable')}: 18 kN</text>`;}
+$('lfN').oninput=lift;$('lfA').oninput=lift;lift();
+
+/* lorry */
+let MC={},lrAnim=null;
+function road(x,stopTxt){$('lrSvg').innerHTML=`<rect x="0" y="70" width="340" height="50" fill="url(#meroad)"/><line x1="0" y1="95" x2="340" y2="95" stroke="var(--line)" stroke-dasharray="12 10" stroke-width="2"/>
+ <g>${[0,1,2,3,4].map(k=>`<rect x="${px(40)}" y="${72+k*10}" width="12" height="6" fill="#fff" opacity=".7"/>`).join('')}</g>
+ <text x="${px(40)-14}" y="64" fill="var(--red)" font-size="12">40 m</text>
+ ${ME.truck(x-55.56,95,42,x)}
+ ${stopTxt?`<text x="10" y="135" fill="var(--ink)" font-size="13">${stopTxt}</text>`:''}`;}
+const px=d=>64+260*Math.min(d,60)/60;
+function newMC(){const m=pick([8,10,12,15]),C=pick([30,40,50]);MC={m,C,need:m*3,pick:null};$('mcR').innerHTML='';if(lrAnim)cancelAnimationFrame(lrAnim);road(px(0));
+ $('mcCap').innerHTML=L(`Keputusan: kapasiti brek lori ini ialah ${C} kN.`,`Decision: this lorry's brake capacity is ${C} kN.`);
+ $('mcD').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{MC.pick=+b.dataset.v;$('mcD').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));};});
+ SQ($('mcQ'),{q:L(`Lori berjisim ${m} t. Kira daya brek yang diperlukan untuk nyahpecutan 3 m/s².`,`The lorry has a mass of ${m} t. Find the braking force needed for a deceleration of 3 m/s².`),
+  steps:[{lab:L('Jisim dalam kg','Mass in kg'),u:'kg',ans:m*1000,marks:1,mis:[[m,L('Tukar tan ke kg.','Convert tonnes to kg.')]]},{lab:L('Daya brek F = ma','Braking force F = ma'),ans:m*3000,marks:3,mis:[[m*3,L('Guna jisim dalam kg.','Use the mass in kg.')],[m*1000*g,L('Itu berat lori, bukan daya brek.','That is the lorry\'s weight, not the braking force.')],[m*1000/3,L('F = m × a.','F = m × a.')]]}],unit:{dim:'N',marks:1},
+  sol:[`m = ${m*1000} kg`,`F = (${m*1000})(3) = ${m*3000} N = <span class="out">${m*3} kN</span>`]},'practice');}
+$('mcNew').onclick=newMC;
+$('mcGo').onclick=()=>{if(MC.pick===null){$('mcR').innerHTML=`<div class="box">${L('Pilih keputusan anda dahulu.','Choose your decision first.')}</div>`;return;}
+ const enough=MC.C>=MC.need,aAct=enough?3:MC.C/MC.m,dStop=225/(2*aAct),ok=(MC.pick===1)===enough;
+ $('mcR').innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?L('Keputusan tepat.','Correct decision.'):L('Keputusan salah.','Wrong decision.')}</b> ${L(`Daya diperlukan ${MC.need} kN, kapasiti ${MC.C} kN. `,`Force needed ${MC.need} kN, capacity ${MC.C} kN. `)}${enough?L('Brek cukup: lori berhenti dalam 37.5 m, sebelum lintasan.','Brakes are enough: the lorry stops within 37.5 m, before the crossing.'):L(`Brek hanya beri a = ${MC.C}/${MC.m} = ${fx(aAct)} m/s², jadi lori perlu ${fx(dStop,1)} m untuk berhenti dan melepasi lintasan pejalan kaki.`,`The brakes only give a = ${MC.C}/${MC.m} = ${fx(aAct)} m/s², so the lorry needs ${fx(dStop,1)} m to stop and passes the pedestrian crossing.`)}</div>`;
+ if(lrAnim)cancelAnimationFrame(lrAnim);const tEnd=15/aAct;let t0=null;
+ const step=ts=>{if(t0===null)t0=ts;let t=Math.min(tEnd,(ts-t0)/1000*1.5);if(reduce)t=tEnd;const d=15*t-0.5*aAct*t*t;road(px(d),t>=tEnd?L(`Berhenti selepas ${fx(dStop,1)} m`,`Stopped after ${fx(dStop,1)} m`):`v = ${fx(15-aAct*t,1)} m/s`);if(t<tEnd)lrAnim=requestAnimationFrame(step);};lrAnim=requestAnimationFrame(step);};
+newMA();newMB();newMC();
+
+/* ===== drill ===== */
+let dT=-1,dG=0,dTot=0;
+$('dTop').innerHTML=`<button aria-pressed="true" data-k="-1">${L('Rawak','Random')}</button>`+TPL.map((t,k)=>`<button aria-pressed="false" data-k="${k}">${t.n}</button>`).join('');
+$('dTop').querySelectorAll('button').forEach(b=>b.onclick=()=>{dT=+b.dataset.k;$('dTop').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));newD();});
+function newD(){const t=dT<0?pick(TPL):TPL[dT];SQ($('dQ'),t.f(),'practice',(g2,t2)=>{dG+=g2;dTot+=t2;$('dSc').textContent=dG+' / '+dTot;});}
+$('dNew').onclick=newD;newD();
+
+/* ===== mock test ===== */
+const MCB=[
+[1,L('Yang manakah unit asas SI?','Which is an SI base unit?'),['kg','N','J','m/s²'],L('kg ialah unit asas. N, J dan m/s² ialah unit terbitan.','kg is a base unit. N, J and m/s² are derived units.')],
+[6,L('Statik mengkaji jasad yang:','Statics studies bodies that are:'),[L('diam','at rest'),L('memecut','accelerating'),L('berlanggar','colliding'),L('berputar laju','spinning fast')],L('Statik ialah analisis jasad dalam keadaan diam, a = 0.','Statics is the analysis of bodies at rest, a = 0.')],
+[6,L('Kinematik mengkaji:','Kinematics studies:'),[L('geometri gerakan tanpa merujuk daya','the geometry of motion without referring to forces'),L('daya yang menyebabkan gerakan','the forces that cause motion'),L('jasad yang diam sahaja','bodies at rest only'),L('tenaga haba','heat energy')],L('Kinematik menghuraikan bagaimana jasad bergerak, bukan mengapa.','Kinematics describes how bodies move, not why.')],
+[3,L('Berat sebuah jasad di Bulan berbanding di Bumi adalah:','A body\'s weight on the Moon compared with Earth is:'),[L('lebih kecil','smaller'),L('lebih besar','larger'),L('sama','the same'),L('sifar','zero')],L('g Bulan (1.62) lebih kecil daripada g Bumi (9.81), jadi W = mg lebih kecil.','The Moon\'s g (1.62) is smaller than Earth\'s (9.81), so W = mg is smaller.')],
+[4,L('Unit SI bagi berat ialah:','The SI unit of weight is:'),['N','kg','kg·m','m/s²'],L('Berat ialah daya, jadi unitnya newton.','Weight is a force, so its unit is the newton.')],
+[4,L('Jisim ialah kuantiti:','Mass is a:'),[L('skalar','scalar'),L('vektor ke bawah','downward vector'),L('daya','force'),L('yang bergantung pada g','quantity that depends on g')],L('Jisim hanya ada magnitud, tiada arah, dan tidak bergantung pada g.','Mass has magnitude only, no direction, and does not depend on g.')],
+[7,L('Satu zarah berada dalam keseimbangan apabila:','A particle is in equilibrium when:'),[L('daya paduan sifar','the resultant force is zero'),L('halajunya bertambah','its velocity increases'),L('hanya satu daya bertindak','only one force acts'),L('beratnya sifar','its weight is zero')],L('Keseimbangan bermaksud ΣF = 0.','Equilibrium means ΣF = 0.')],
+[2,L('Daya yang sama dikenakan pada jisim dua kali ganda. Pecutannya:','The same force acts on double the mass. The acceleration:'),[L('menjadi separuh','halves'),L('menjadi dua kali','doubles'),L('tidak berubah','stays the same'),L('menjadi empat kali','quadruples')],L('a = F / m. Jika m digandakan, a menjadi separuh.','a = F / m. If m doubles, a halves.')],
+[5,'1 kN =',['1000 N','100 N','10 N','0.001 N'],L('k bermaksud kilo, iaitu 1000.','k means kilo, which is 1000.')],
+[3,L('Nilai g di permukaan Bumi ialah:','The value of g at Earth\'s surface is:'),['9.81 m/s²','9.81 N','1.62 m/s²','9.81 kg'],L('g ialah pecutan, unitnya m/s².','g is an acceleration, its unit is m/s².')],
+[5,L('1 joule bersamaan dengan:','1 joule equals:'),['N·m','N/m','kg·m/s','kg/m²'],L('Kerja = daya × jarak, jadi J = N·m.','Work = force × distance, so J = N·m.')],
+[1,L('Yang manakah BUKAN salah satu empat tiang mekanik?','Which is NOT one of the four pillars of mechanics?'),[L('tenaga','energy'),L('ruang','space'),L('masa','time'),L('daya','force')],L('Empat tiang ialah ruang, masa, jisim dan daya.','The four pillars are space, time, mass and force.')],
+[7,L('Sebuah jasad bergerak dengan halaju malar dalam garis lurus. ΣF ialah:','A body moves at constant velocity in a straight line. ΣF is:'),[L('sifar','zero'),L('positif','positive'),L('sama dengan beratnya','equal to its weight'),L('sentiasa negatif','always negative')],L('Halaju malar bermaksud a = 0, jadi ΣF = ma = 0.','Constant velocity means a = 0, so ΣF = ma = 0.')],
+[6,L('Siapakah yang merumuskan hukum asas gerakan?','Who formulated the fundamental laws of motion?'),['Newton','Galileo','Archimedes','Pascal'],L('Newton (1642–1727) merumuskan hukum asas gerakan.','Newton (1642–1727) formulated the fundamental laws of motion.')],
+[3,L('Dalam F = GMm / r², r ialah:','In F = GMm / r², r is:'),[L('jarak antara dua jisim','the distance between the two masses'),L('jejari Bumi sahaja','the Earth\'s radius only'),L('nisbah jisim','the mass ratio'),L('masa','time')],L('r ialah jarak antara pusat dua jisim.','r is the distance between the centres of the two masses.')]];
+const DEF=[
+[4,L('Takrifkan jisim.','Define mass.'),[['jirim','matter'],['jumlah','kuantiti','amount','quantity']],L('Jisim ialah jumlah jirim dalam sesuatu jasad.','Mass is the quantity of matter in a body.')],
+[4,L('Takrifkan berat.','Define weight.'),[['tarikan','pull','daya','force'],['graviti','gravit']],L('Berat ialah daya tarikan graviti ke atas sesuatu jasad, W = mg.','Weight is the gravitational pull (force) on a body, W = mg.')],
+[6,L('Takrifkan statik.','Define statics.'),[['diam','rest','pegun','rehat'],['jasad','body','bodies','objek','object']],L('Statik ialah analisis jasad yang berada dalam keadaan diam.','Statics is the analysis of bodies at rest.')],
+[1,L('Takrifkan daya.','Define force.'),[['tindakan','action','pengaruh','influence','tolakan','tarikan','push','pull'],['luar','external']],L('Daya ialah tindakan atau pengaruh luar yang dikenakan pada sesuatu jasad.','Force is the external action or influence exerted on a body.')],
+[2,L('Nyatakan Hukum Newton Kedua.','State Newton\'s Second Law.'),[['jisim','mass'],['pecutan','acceleration']],L('Daya paduan ke atas zarah sama dengan hasil darab jisim dan pecutannya, F = ma.','The resultant force on a particle equals its mass times its acceleration, F = ma.')],
+[7,L('Takrifkan keseimbangan zarah.','Define the equilibrium of a particle.'),[['sifar','zero','0','kosong'],['paduan','resultant','jumlah','sum','net']],L('Zarah berada dalam keseimbangan apabila daya paduan yang bertindak ke atasnya ialah sifar.','A particle is in equilibrium when the resultant force acting on it is zero.')]];
+const PT=['','Empat tiang|Four pillars','F = ma|F = ma','Graviti dan berat|Gravity and weight','Jisim dan berat|Mass and weight','Unit SI|SI units','Cabang mekanik|Branches','Keseimbangan|Equilibrium'];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let TS=null,tTimer=null,t0=0;
+$('tStart').onclick=()=>{
+ const mc=shuf(MCB).slice(0,6).map(it=>({it,ord:shuf([0,1,2,3]),sel:null})),df=shuf(DEF).slice(0,2),cs=shuf(TPL).slice(0,4).map(t=>({t,spec:t.f()}));
+ TS={mc,df,cs,wid:[]};$('tRes').innerHTML='';$('tWrap').hidden=false;$('tStart').hidden=true;
+ let h=`<div class="sec">${L('Bahagian A: Konsep (6 markah)','Section A: Concepts (6 marks)')}</div>`;
+ h+=mc.map((m,i)=>`<div class="q" id="ta${i}"><div class="num">A${i+1} [1]</div><p>${m.it[1]}</p><div class="opt">${m.ord.map(o=>`<button data-a="${i}" data-o="${o}">${m.it[2][o]}</button>`).join('')}</div><div class="fb" id="taf${i}"></div></div>`).join('');
+ h+=`<div class="sec">${L('Bahagian B: Takrif (4 markah)','Section B: Definitions (4 marks)')}</div>`;
+ h+=df.map((d,i)=>`<div class="q" id="tb${i}"><div class="num">B${i+1} [2]</div><p>${d[1]}</p><textarea id="tbt${i}" aria-label="jawapan / answer"></textarea><div class="fb" id="tbf${i}"></div></div>`).join('');
+ h+=`<div class="sec">${L('Bahagian C: Pengiraan (20 markah)','Section C: Calculations (20 marks)')}</div>`;
+ h+=cs.map((c,i)=>`<div class="q"><div class="num">C${i+1} [5]</div><div id="tc${i}"></div></div>`).join('');
+ $('tBody').innerHTML=h;
+ $('tBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(TS.done)return;const m=TS.mc[+b.dataset.a];m.sel=+b.dataset.o;b.parentNode.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));});
+ TS.wid=cs.map((c,i)=>SQ($('tc'+i),c.spec,'test'));
+ t0=Date.now();clearInterval(tTimer);tTimer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('tClock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+(s>1800?' ⚠':'');},1000);
+ $('tWrap').scrollIntoView();};
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+function submitTest(){if(!TS||TS.done)return;TS.done=true;clearInterval(tTimer);
+ let A=0,B=0,C=0;const weak={};
+ TS.mc.forEach((m,i)=>{const ok=m.sel===0;if(ok)A++;else weak[m.it[0]]=1;
+  $('ta'+i).classList.add(ok?'right':'shown');$('taf'+i).innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?'1/1':'0/1'}</b> ${m.sel===null?L('Tiada jawapan. ','No answer. '):''}${ok?'':L('Jawapan: ','Answer: ')+m.it[2][0]+'. '}${m.it[3]}</div>`;});
+ TS.df.forEach((d,i)=>{const t=$('tbt'+i).value,n=norm(t);let got=d[2].map(gp=>gp.some(k=>n.includes(norm(k))));if(d[0]===2&&n.includes('f=ma'))got=[true,true];const s=got.filter(Boolean).length;B+=s;if(s<2)weak[d[0]]=1;
+  $('tb'+i).classList.add(s===2?'right':'shown');$('tbt'+i).disabled=true;
+  $('tbf'+i).innerHTML=`<div class="box"><b class="${s===2?'ok':'no'}">${s}/2</b> ${s<2?L('Kata kunci yang tiada: ','Missing key words: ')+d[2].filter((gp,k)=>!got[k]).map(gp=>gp.slice(0,2).join(' / ')).join(', ')+'. ':''}<br><b>${L('Jawapan model:','Model answer:')}</b> ${d[3]}<br><small>${L('Semakan automatik mencari kata kunci. Pensyarah mungkin menilai secara berbeza.','The automatic check looks for key words. Your lecturer may mark differently.')}</small></div>`;});
+ TS.cs.forEach((c,i)=>{const w=TS.wid[i],r=w.grade();C+=r.got;if(r.got<r.total)weak[c.t.p]=1;w.lock();w.show();});
+ const tot=A+B+C,pass=tot>=15;
+ const rv=Object.keys(weak).map(Number).sort((a,b)=>a-b);
+ $('tRes').innerHTML=`<div class="card" style="border-left:6px solid ${pass?'var(--green)':'var(--red)'}"><div class="big ${pass?'ok':'no'}">${tot} / 30</div><p><b>${fx(tot/30*100,0)}% · ${pass?L('LULUS','PASS'):L('BELUM LULUS','NOT YET A PASS')}</b></p>
+  <table><tbody><tr><td>${L('A: Konsep','A: Concepts')}</td><td>${A} / 6</td></tr><tr><td>${L('B: Takrif','B: Definitions')}</td><td>${B} / 4</td></tr><tr><td>${L('C: Pengiraan','C: Calculations')}</td><td>${C} / 20</td></tr></tbody></table>
+  ${rv.length?`<p><b>${L('Ulang kaji topik ini:','Revise these topics:')}</b></p><div class="rev">${rv.map(p=>`<button data-go="${p}">${L(PT[p].split('|')[0],PT[p].split('|')[1])}</button>`).join('')}</div>`:`<p>${L('Semua topik dikuasai. Cuba ujian baharu untuk nombor lain.','All topics mastered. Try a new test with different numbers.')}</p>`}
+  <p>${L('Semak setiap soalan di atas untuk jalan kerja penuh.','Scroll up to see the full working for every question.')}</p></div>`;
+ $('tRes').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+ $('tWrap').querySelector('.tbar').hidden=true;$('tSub2').hidden=true;$('tStart').hidden=false;$('tRes').scrollIntoView({behavior:reduce?'auto':'smooth'});}
+$('tSub').onclick=submitTest;$('tSub2').onclick=submitTest;
+$('tStart').addEventListener('click',()=>{$('tWrap').querySelector('.tbar').hidden=false;$('tSub2').hidden=false;});
+
+/* menu */
+const TITLES=['Pengenalan|Introduction','Empat tiang|Four pillars','F = ma|F = ma','Graviti dan berat|Gravity and weight','Jisim dan berat|Mass and weight','Unit SI|SI units','Cabang mekanik|Branches of mechanics','Keseimbangan|Equilibrium','Misi kerja sebenar|Real work missions','Latihan konsep|Concept practice','Latih tubi peperiksaan|Exam drill','Ujian simulasi 30 markah|30-mark mock test'];
+$('menuL').innerHTML=TITLES.map((t,i)=>`<button data-p="${i}">${i+1}. ${L(t.split('|')[0],t.split('|')[1])}</button>`).join('');
+$('menuL').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('menu').hidden=true;go(+b.dataset.p);});
+$('menuB').onclick=()=>{$('menu').hidden=!$('menu').hidden;};
+
+window.__T={Q,numDiag,near,U,check,st,TPL,MCB,DEF,SQ,MA,MC};
+}
+</script>
+</body>
+</html>

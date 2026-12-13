@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BET 2143 Chapter 2: Statics of Particles</title>
+<meta name="claude:search" content="Interactive phone lesson for Static and Dynamic, Chapter 2: statics of particles. Students drag forces to see the parallelogram law, resolve forces into components, add several forces, balance a particle with free-body diagrams and work with forces in space, then solve sling, signboard and tugboat missions, an exam-style drill and a 30-mark mock test. Bilingual Malay and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1726);--ink:light-dark(#13233a,#e8eef6);--soft:light-dark(#eef3f9,#16233a);--line:light-dark(#cdd8e6,#2b3c58);--blue:light-dark(#1f5fa8,#7ab3ff);--green:light-dark(#11804a,#4fd18b);--red:light-dark(#d23b26,#ff7461);--navy:light-dark(#13233a,#0a1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:.2em 0 .4em}
+h1{font-size:clamp(32px,8vw,48px)}h2{font-size:clamp(26px,6.5vw,36px)}h3{font-size:20px}
+body.en .ms,body:not(.en) .en{display:none}
+.in{color:var(--blue);font-weight:600}.out{color:var(--green);font-weight:600}.f{color:var(--red);font-weight:600}
+button{font:600 16px Inter,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);padding:8px 16px;cursor:pointer}
+button.pri{background:var(--blue);color:var(--bg)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{font:16px Inter,sans-serif;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--blue);border:0;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px}
+header b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;color:#fff;min-width:52px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.bar{height:5px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.pg{display:none;max-width:760px;margin:0 auto;padding:18px 16px}.pg.on{display:block}
+.card{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.eg{border-left:5px solid var(--blue)}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.formula{font:600 18px "Space Grotesk",sans-serif;background:var(--bg);border:2px dashed var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+svg{width:100%;height:auto;display:block}
+.steps li{margin:6px 0}.steps li.h{display:none}.steps li small{display:block;opacity:.8}
+nav.bot{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:2px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 14px;z-index:5}
+nav.bot button{flex:1;min-height:52px}nav.bot span{font-weight:600;min-width:52px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.wide{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.ok{color:var(--green)}.no{color:var(--red)}
+
+.pil button{display:block;width:100%;text-align:left;border-color:var(--line);color:var(--ink)}.pil button[aria-expanded=true]{border-color:var(--blue);background:var(--soft)}.pil p{margin:6px 2px 0;display:none}.pil button[aria-expanded=true] p{display:block;font-weight:400}
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.tree div{border-radius:10px;padding:10px 6px;color:#fff;font-weight:600;font-size:15px;overflow-wrap:anywhere}.tree .top{grid-column:1/3;background:var(--navy)}.st{background:#1f5fa8}.dy{background:#c0392b}.tl{display:flex;justify-content:space-between;gap:8px;border-top:3px solid var(--line);padding-top:8px;font-size:14px}.sorter .row{border-bottom:1px solid var(--line);padding:10px 0}.sorter .chips button{flex:1 1 auto;padding:8px 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tabs button{flex:1 1 30%}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--bg)}.mp{display:none}.mp.on{display:block}#ctr{transition:transform 1.4s ease-in-out}#ctr.snap{transition:transform .5s ease-in}.sling{transition:stroke .2s}.lamp{display:inline-block;padding:4px 10px;border-radius:8px;font-weight:700}.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--green)}.meter i.hot{background:var(--red)}.dec{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.dec button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.q{background:var(--soft);border-radius:14px;padding:14px 16px;margin:16px 0;border-left:6px solid var(--line)}.q.right{border-left-color:var(--green)}.q.shown{border-left-color:#d9a400}.q .num{font:700 14px "Space Grotesk",system-ui,sans-serif;opacity:.75}.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ans input{flex:1 1 110px}.fb{margin-top:10px}.fb:empty{display:none}.fb .box{border-radius:10px;padding:10px 12px;background:var(--bg);border:2px solid var(--line)}.gs label{display:block;font-weight:600;margin-top:8px}.opt{display:grid;gap:8px}.opt button{text-align:left;border-color:var(--line);color:var(--ink)}.opt button[aria-pressed=true]{border-color:var(--blue);background:var(--bg)}.score{position:sticky;bottom:84px;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.score b{font:700 22px "Space Grotesk",system-ui,sans-serif;flex:1}.score button{border-color:#fff;color:#fff;background:transparent}
+.tbar{position:sticky;top:52px;z-index:4;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin:10px 0}.tbar b{font:700 20px "Space Grotesk",system-ui,sans-serif;flex:1}.tbar button{border-color:#fff;color:#fff;background:transparent}textarea{width:100%;font:16px Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);min-height:80px}.sec{font:700 18px "Space Grotesk",system-ui,sans-serif;margin:22px 0 4px;border-bottom:3px solid var(--red);padding-bottom:4px}.big{font:700 clamp(40px,12vw,64px)/1 "Space Grotesk",system-ui,sans-serif}.rev button{margin:4px 6px 4px 0}
+.ft{width:100%}.ft input,.ft select{width:100%;min-height:40px;padding:4px 6px}.ft td{padding:4px}
+</style>
+<style>
+#p0>svg,#cart,#hk,#sc,#crSvg,#lfSvg,#lrSvg,#bgSvg,#trkSvg,#cpSvg,#ssSvg,#bmSvg,#vtSvg,#elSvg,#dpSvg,#pjSvg,#pbSvg,#puSvg,#wkSvg,#m1Svg,#m2Svg,#m3Svg{border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 6%,var(--bg)),var(--soft));box-shadow:inset 0 0 0 1px var(--line)}
+.pg{scroll-margin-top:88px}svg text{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.pg.on .meIn{animation:meIn .65s ease both}.pg.on .meLater{animation:meIn .6s .6s ease both}.pg.on .meRise{animation:meRise 1.6s cubic-bezier(.45,0,.55,1) both}.pg.on .meTurn{transform-origin:90px 130px;animation:meTurn 1.25s ease both}.pg.on .meStream{animation:meStream 4s linear infinite}}
+@keyframes meIn{from{opacity:0}to{opacity:1}}@keyframes meRise{from{transform:translateY(24px)}to{transform:translateY(0)}}@keyframes meTurn{from{transform:rotate(-16deg)}to{transform:rotate(0)}}@keyframes meStream{to{stroke-dashoffset:80}}
+</style><style>
+.scene{margin:0 0 12px}.scene img,.field>div img{display:block;width:100%;border-radius:14px;max-height:380px;object-fit:cover}.scene img{height:clamp(195px,50vw,352px)}
+.scene figcaption{padding:11px 0 0;line-height:1.45;font-size:1rem}
+.mode{display:flex;gap:3px;padding:4px;margin:0 0 12px;background:var(--soft);border-radius:13px}
+.mode button{flex:1;background:transparent;border:none;color:var(--ink);font-size:.94rem;padding:7px 4px}.mode button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.sources,.field{margin:8px 0 14px}.sources{font-size:.82rem;color:var(--ink);overflow-wrap:anywhere}.sources a{color:var(--blue)}.sources summary{color:var(--blue);padding:4px 0;cursor:pointer}
+.field{border:1px solid var(--line);border-radius:12px;overflow:hidden}.field>summary{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:.96rem;line-height:1.25;padding:7px;background:var(--soft)}
+.field>summary img{width:72px;height:48px;object-fit:cover;border-radius:7px;flex:none}.field>summary:after{content:'+';margin-left:auto;color:var(--blue);padding:0 8px;font-size:1.35rem}.field[open]>summary:after{content:'−'}.field>div img{border-radius:0;object-fit:contain;background:var(--soft)}.field p,.field .sources{margin:10px 14px}
+#pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+#pl button{display:grid;justify-items:center;gap:4px;padding:10px 0;font-size:clamp(.88rem,3.6vw,1rem);border:1px solid var(--line);border-radius:14px}
+#pl button[aria-pressed=true]{background:#153762;color:#fff;border-color:#497ac1}
+#pl img{display:block;width:65%;max-width:90px;aspect-ratio:1;object-fit:cover;border-radius:50%;background:black}
+#pl small{font-weight:400;font-size:.82rem}
+</style></head>
+<body class="en">
+<header>
+  <button id="menuB" style="border-color:#fff;color:#fff;background:transparent;padding:6px 12px">Menu</button><b>BET 2143 · <span class="ms">Bab 2</span><span class="en">Chapter 2</span></b>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><button id="bEN" aria-pressed="true">EN</button><button id="bBM" aria-pressed="false">BM</button></div>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<div id="menu" hidden style="position:fixed;inset:56px 0 auto 0;z-index:6;background:var(--bg);border-bottom:3px solid var(--navy);max-height:75vh;overflow:auto;padding:10px 14px"><div id="menuL" style="display:grid;gap:6px"></div></div>
+<!-- P0 intro -->
+<section class="pg on" id="p0"><div class="mode"><button type="button" aria-pressed="true"><span class="ms">Foto sebenar</span><span class="en">Photograph</span></button><button type="button" aria-pressed="false"><span class="ms">Rajah mekanik</span><span class="en">Mechanics diagram</span></button></div><figure class="scene"><img src="photos/tug.webp" alt="Bot tunda / Harbour tug"><figcaption><span class="ms">Bagaimanakah arah tarikan setiap bot mempengaruhi daya paduan?</span><span class="en">How does the direction of each tug’s pull affect the resultant force?</span></figcaption><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Bot tunda</span><span class="en">Harbour tug</span> · <a href="https://commons.wikimedia.org/wiki/File:Tug_Boat_NY_1.jpg" target="_blank" rel="noopener">Fcb981</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></details></figure>
+  <svg viewBox="0 0 360 230" role="img" aria-label="Bolt A dengan dua daya P dan Q serta daya paduan R">
+    <rect width="360" height="230" fill="var(--soft)"/><g transform="translate(30 180)"><rect width="300" height="22" rx="1" fill="url(#mechrome)" stroke="#243849" stroke-width=".8"/><path d="M0 2h300M0 20h300" stroke="#172d44" opacity=".56"/><path d="M0 3h300" stroke="#fff" opacity=".53"/><path d="M5 11h292" stroke="#102637" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 17" opacity=".65"/></g><rect x="168" y="146" width="24" height="34" fill="url(#merod)" stroke="#273749"/><path d="M160 178H200L194 169H166Z" fill="url(#mechrome)" stroke="#334052"/><circle cx="180" cy="140" r="15" fill="url(#mechrome)" stroke="#334052"/><circle cx="180" cy="140" r="9" fill="url(#medark)"/> <g class="meIn">    <line x1="180" y1="140" x2="290" y2="100" stroke="var(--red)" stroke-width="5"/><path d="M284 92 300 96 290 108Z" fill="var(--red)"/><text x="296" y="88" fill="var(--red)" font-family="Space Grotesk" font-size="18">P</text>    <line x1="180" y1="140" x2="230" y2="40" stroke="var(--red)" stroke-width="5"/><path d="M220 46 234 32 238 50Z" fill="var(--red)"/><text x="240" y="40" fill="var(--red)" font-family="Space Grotesk" font-size="18">Q</text></g><g class="meLater">    <line x1="290" y1="100" x2="340" y2="0" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/><line x1="230" y1="40" x2="340" y2="0" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>    <line x1="180" y1="140" x2="332" y2="16" stroke="var(--green)" stroke-width="6"/><text x="300" y="56" fill="var(--green)" font-family="Space Grotesk" font-size="20">R</text></g><circle cx="180" cy="140" r="4" fill="#ffce47"/><text x="175" y="165" fill="#132b42" font-size="13">A</text>
+  </svg>
+  <h1><span class="ms">Statik Zarah</span><span class="en">Statics of Particles</span></h1>
+  <p><span class="ms">Daya bukan sekadar nombor. Ia ada magnitud, arah dan titik tindakan. Dalam bab ini anda belajar menggabungkan daya, memecahkannya kepada komponen, dan memastikan zarah kekal dalam keseimbangan.</span><span class="en">A force is not just a number. It has magnitude, direction and a point of application. In this chapter you learn to combine forces, break them into components, and keep a particle in equilibrium.</span></p>
+  <div class="card">
+    <h3><span class="ms">Dalam pelajaran ini anda akan</span><span class="en">In this lesson you will</span></h3>
+    <ul>
+      <li><span class="ms">Segarkan trigonometri: Pythagoras dan SOH CAH TOA</span><span class="en">Refresh trigonometry: Pythagoras and SOH CAH TOA</span></li>
+      <li><span class="ms">Lihat mengapa 3 N + 4 N boleh menjadi 5 N</span><span class="en">See why 3 N + 4 N can make 5 N</span></li>
+      <li><span class="ms">Guna hukum segi empat selari, hukum kosinus dan hukum sinus</span><span class="en">Use the parallelogram law, the law of cosines and the law of sines</span></li>
+      <li><span class="ms">Pecahkan daya kepada Fx dan Fy, kemudian jumlahkan</span><span class="en">Resolve forces into Fx and Fy, then add them</span></li>
+      <li><span class="ms">Selesaikan keseimbangan zarah dengan ΣFx = 0 dan ΣFy = 0</span><span class="en">Solve particle equilibrium with ΣFx = 0 and ΣFy = 0</span></li>
+      <li><span class="ms">Kira komponen daya dalam ruang tiga dimensi</span><span class="en">Find force components in three-dimensional space</span></li>
+      <li><span class="ms">Selesaikan 3 misi kerja sebenar, latih tubi dan ujian simulasi 30 markah</span><span class="en">Solve 3 real work missions, an exam drill and a 30-mark mock test</span></li>
+    </ul>
+  </div>
+  <p><small class="ms">Warna: <span class="in">biru = nilai yang anda ubah</span>, <span class="out">hijau = jawapan</span>, <span class="f">merah = daya</span>.</small><small class="en">Colours: <span class="in">blue = values you change</span>, <span class="out">green = results</span>, <span class="f">red = forces</span>.</small></p>
+</section>
+
+<!-- P1 trig -->
+<section class="pg" id="p1">
+  <h2><span class="ms">Kuasai segi tiga dahulu</span><span class="en">Master the triangle first</span></h2>
+  <p><span class="ms">Sebelum mengimbangkan struktur, anda mesti menguasai segi tiga. Empat formula ini menterjemah daya condong kepada ukuran yang boleh dikira.</span><span class="en">Before you can balance a structure, you must master the triangle. These four formulas translate diagonal forces into measurable dimensions.</span></p>
+  <div class="grid2 wide">
+    <div class="card"><h3>Pythagoras</h3><div class="formula">a² + b² = h²</div></div>
+    <div class="card"><h3>SOH CAH TOA</h3><div class="formula">sin θ = opp / hyp<br>cos θ = adj / hyp<br>tan θ = opp / adj</div></div>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Cuba: ubah sudut dan hipotenus</span><span class="en">Try it: change the angle and the hypotenuse</span></h3>
+    <svg id="trSvg" viewBox="0 0 340 220" role="img" aria-label="Segi tiga bersudut tegak"></svg>
+    <div class="ctl"><label for="trH"><span><span class="ms">Hipotenus</span><span class="en">Hypotenuse</span> h</span><span class="in" id="trHV"></span></label><input type="range" id="trH" min="1" max="10" step="0.5" value="5"></div>
+    <div class="ctl"><label for="trT"><span><span class="ms">Sudut</span><span class="en">Angle</span> θ</span><span class="in" id="trTV"></span></label><input type="range" id="trT" min="5" max="85" step="1" value="37"></div>
+    <div class="formula" id="trF"></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh: tangga pada dinding</span><span class="en">Example: a ladder against a wall</span></h3>
+    <p><span class="ms">Tangga 5 m bersandar pada dinding dan membuat sudut 60° dengan lantai. Berapakah ketinggian hujung tangga?</span><span class="en">A 5 m ladder leans on a wall at 60° to the floor. How high is the top of the ladder?</span></p>
+    <ol class="steps">
+      <li><b>sin θ = opp / hyp</b><small class="ms">Ketinggian bertentangan dengan sudut 60°, dan tangga ialah hipotenus.</small><small class="en">The height is opposite the 60° angle, and the ladder is the hypotenuse.</small></li>
+      <li class="h">opp = hyp × sin θ = (<span class="in">5 m</span>) sin <span class="in">60°</span><small class="ms">Susun semula untuk mencari sisi bertentangan.</small><small class="en">Rearrange to find the opposite side.</small></li>
+      <li class="h">= 5 × 0.866<small class="ms">Pastikan kalkulator dalam mod darjah (D), bukan radian.</small><small class="en">Make sure your calculator is in degree mode (D), not radians.</small></li>
+      <li class="h"><span class="out">opp = 4.33 m</span></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<!-- P2 vector -->
+<section class="pg" id="p2">
+  <h2><span class="ms">Daya ialah vektor</span><span class="en">Force is a vector</span></h2>
+  <p><span class="ms">Jisim ialah skalar: 3 kg + 4 kg = 7 kg. Daya ialah vektor: dua daya 3 N dan 4 N yang bersudut tegak hanya menghasilkan <b>5 N</b>, bukan 7 N. Arah menentukan matematik.</span><span class="en">Mass is a scalar: 3 kg + 4 kg = 7 kg. Force is a vector: 3 N and 4 N at right angles make only <b>5 N</b>, not 7 N. Direction decides the maths.</span></p>
+  <div class="card">
+    <h3><span class="ms">Cuba: hukum segi empat selari</span><span class="en">Try it: the parallelogram law</span></h3>
+    <svg id="vSvg" viewBox="0 0 340 240" role="img" aria-label="Dua daya P dan Q dengan segi empat selari dan daya paduan R"></svg>
+    <div class="ctl"><label for="vP"><span>P</span><span class="in" id="vPV"></span></label><input type="range" id="vP" min="1" max="10" step="0.5" value="3"></div>
+    <div class="ctl"><label for="vQ"><span>Q</span><span class="in" id="vQV"></span></label><input type="range" id="vQ" min="1" max="10" step="0.5" value="4"></div>
+    <div class="ctl"><label for="vA"><span><span class="ms">Sudut antara P dan Q</span><span class="en">Angle between P and Q</span></span><span class="in" id="vAV"></span></label><input type="range" id="vA" min="0" max="180" step="5" value="90"></div>
+    <p><button id="vTri" aria-pressed="false"><span class="ms">Tunjuk petua segi tiga</span><span class="en">Show the triangle rule</span></button></p>
+    <div class="formula" id="vF"></div>
+    <p id="vN"></p>
+  </div>
+  <div class="grid2 wide">
+    <div class="card"><h3><span class="ms">Hukum tukar tertib</span><span class="en">Commutative law</span></h3><div class="formula">P + Q = Q + P</div><p><small class="ms">Tertib menambah tidak mengubah daya paduan.</small><small class="en">The order of adding does not change the resultant.</small></p></div>
+    <div class="card"><h3><span class="ms">Hukum sekutuan</span><span class="en">Associative law</span></h3><div class="formula">P + Q + S = (P + Q) + S</div><p><small class="ms">Tiga daya atau lebih boleh ditambah dua demi dua.</small><small class="en">Three or more forces can be added two at a time.</small></p></div>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Membina dan menyongsangkan poligon daya</span><span class="en">Building and reversing a force polygon</span></h3>
+    <p><span class="ms">Letakkan pangkal setiap vektor daya pada hujung vektor sebelumnya. Lukis daya paduan dari pangkal pertama ke hujung terakhir. Poligon tertutup memberikan daya paduan sifar.</span><span class="en">Place the tail of each force at the head of the previous one. Draw the resultant from the first tail to the last head. A closed polygon gives zero resultant.</span></p>
+    <p><span class="ms">Untuk meleraikan daya mengikut dua tali yang tidak selari, jadikan daya itu pepenjuru segi empat selari. Lukis garisan melalui hujungnya selari dengan setiap tali. Dua sisi dari titik asal memberikan komponen daya. Sudut antaranya tidak semestinya 90°.</span><span class="en">To resolve a force along two non-parallel ropes, use the force as the diagonal of a parallelogram. Draw lines through its tip parallel to each rope. The two sides from the origin give the components. They need not meet at 90°.</span></p>
+  </div>
+</section>
+
+<!-- P3 trig method -->
+<section class="pg" id="p3">
+  <h2><span class="ms">Kaedah trigonometri untuk dua daya</span><span class="en">The trigonometric method for two forces</span></h2>
+  <p><span class="ms">Lukis daya hujung ke pangkal untuk membentuk segi tiga. Kemudian gunakan hukum kosinus untuk magnitud dan hukum sinus untuk arah.</span><span class="en">Draw the forces head to tail to form a triangle. Then use the law of cosines for the magnitude and the law of sines for the direction.</span></p>
+  <div class="grid2 wide">
+    <div class="card"><h3><span class="ms">Hukum kosinus</span><span class="en">Law of cosines</span></h3><div class="formula">R² = P² + Q² − 2PQ cos B</div><p><small class="ms">B ialah sudut dalam segi tiga daya yang bertentangan dengan R.</small><small class="en">B is the angle in the force triangle opposite R.</small></p></div>
+    <div class="card"><h3><span class="ms">Hukum sinus</span><span class="en">Law of sines</span></h3><div class="formula">sin A / Q = sin B / R</div><p><small class="ms">Gunakan untuk mencari sudut A selepas R diketahui.</small><small class="en">Use it to find angle A once R is known.</small></p></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh 1: dua daya pada bolt A</span><span class="en">Example 1: two forces on bolt A</span></h3>
+    <p><span class="ms">P = 40 N pada 20° dan Q = 60 N pada 45° dari ufuk. Cari daya paduan.</span><span class="en">P = 40 N at 20° and Q = 60 N at 45° from the horizontal. Find the resultant.</span></p>
+    <svg viewBox="0 0 340 170" role="img" aria-label="Segi tiga daya P, Q dan R">
+      <line x1="30" y1="150" x2="140" y2="110" stroke="var(--red)" stroke-width="4"/><text x="70" y="148" fill="var(--red)">P = 40 N</text>
+      <line x1="140" y1="110" x2="240" y2="10" stroke="var(--red)" stroke-width="4"/><text x="200" y="80" fill="var(--red)">Q = 60 N</text>
+      <line x1="30" y1="150" x2="240" y2="10" stroke="var(--green)" stroke-width="4"/><text x="104" y="70" fill="var(--green)">R</text>
+      <text x="146" y="128" fill="var(--blue)">B = 155°</text><text x="58" y="138" fill="var(--blue)">A</text>
+    </svg>
+    <ol class="steps">
+      <li><b>B = 180° − 25° = 155°</b><small class="ms">Beza arah P dan Q ialah 25°, jadi sudut dalam segi tiga ialah 180° − 25°.</small><small class="en">P and Q differ by 25°, so the angle inside the triangle is 180° − 25°.</small></li>
+      <li class="h">R² = 40² + 60² − 2(40)(60) cos 155°<small class="ms">Gantikan ke dalam hukum kosinus. cos 155° negatif, jadi sebutan terakhir menjadi tambah.</small><small class="en">Substitute into the law of cosines. cos 155° is negative, so the last term adds.</small></li>
+      <li class="h">R² = 1600 + 3600 + 4350 = 9550 → <span class="out">R = 97.73 N</span></li>
+      <li class="h">sin A = Q sin B / R = 60 sin 155° / 97.73 = 0.2595 → A = 15.04°<small class="ms">Hukum sinus memberi sudut antara P dan R.</small><small class="en">The law of sines gives the angle between P and R.</small></li>
+      <li class="h"><span class="out">α = 20° + 15.04° = 35.04°</span><small class="ms">Tambah arah P untuk mendapat arah R dari ufuk.</small><small class="en">Add P's direction to get R's direction from the horizontal.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Cuba: tongkang ditarik dua bot tunda</span><span class="en">Try it: a barge pulled by two tugboats</span></h3>
+    <p><span class="ms">Daya paduan mesti 5000 N di sepanjang paksi tongkang. Tali 1 pada 30°. Ubah sudut α tali 2 dan lihat tegangan berubah.</span><span class="en">The resultant must be 5000 N along the barge's axis. Rope 1 is at 30°. Change rope 2's angle α and watch the tensions change.</span></p>
+    <details class="field"><summary><img src="photos/barge.webp" loading="lazy" alt=""><span><span class="ms">Bot tunda dan tongkang</span><span class="en">Tug and barge</span></span></summary><div><img src="photos/barge.webp" alt="Bot tunda dan tongkang / Tug and barge" loading="lazy"><p><span class="ms">Dalam simulasi, dua bot menarik tongkang. Laraskan sudut tali supaya komponen daya melintang saling mengimbangi.</span><span class="en">In the simulation, two tugs pull a barge. Adjust the ropes so the transverse force components cancel.</span></p></div><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Bot tunda dan tongkang</span><span class="en">Tug and barge</span> · <a href="https://commons.wikimedia.org/wiki/File:Tug_and_Barge_--_New_York_Harbor_%28NY%29_April_2016_%2826621401834%29.jpg" target="_blank" rel="noopener">Ron Cogswell</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></div></details></details><svg id="bgSvg" viewBox="0 0 340 220" role="img" aria-label="Tongkang dengan dua tali tunda"></svg>
+    <div class="ctl"><label for="bgA"><span><span class="ms">Sudut</span><span class="en">Angle</span> α</span><span class="in" id="bgAV"></span></label><input type="range" id="bgA" min="15" max="85" step="1" value="45"></div>
+    <div class="formula" id="bgF"></div>
+    <p id="bgN"></p>
+  </div>
+</section>
+
+<!-- P4 components -->
+<section class="pg" id="p4">
+  <h2><span class="ms">Komponen segi empat tepat</span><span class="en">Rectangular components</span></h2>
+  <p><span class="ms">Satu daya condong boleh diganti sepenuhnya dengan “bayang” mendatar dan menegaknya. Bayangkan lampu suluh dari atas dan dari tepi.</span><span class="en">A single diagonal force can be fully replaced by its horizontal and vertical “shadows”. Picture a torch shining from above and from the side.</span></p>
+  <div class="formula">Fx = F cos θ &nbsp;&nbsp; Fy = F sin θ &nbsp;&nbsp; tan θ = Fy / Fx</div>
+  <div class="card">
+    <h3><span class="ms">Cuba: putar daya</span><span class="en">Try it: rotate the force</span></h3>
+    <svg id="cSvg" viewBox="0 0 340 260" role="img" aria-label="Daya F dengan komponen Fx dan Fy"></svg>
+    <div class="ctl"><label for="cF"><span><span class="ms">Magnitud</span><span class="en">Magnitude</span> F</span><span class="in" id="cFV"></span></label><input type="range" id="cF" min="100" max="1000" step="10" value="800"></div>
+    <div class="ctl"><label for="cT"><span><span class="ms">Sudut dari paksi +x (lawan jam)</span><span class="en">Angle from +x axis (anticlockwise)</span></span><span class="in" id="cTV"></span></label><input type="range" id="cT" min="0" max="360" step="5" value="145"></div>
+    <div class="formula" id="cFo"></div>
+    <p id="cN"></p>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh: 800 N pada bolt, 35° di atas paksi −x</span><span class="en">Example: 800 N on a bolt, 35° above the −x axis</span></h3>
+    <ol class="steps">
+      <li><b><span class="ms">Tentukan tanda dahulu</span><span class="en">Decide the signs first</span></b><small class="ms">Daya menghala ke kiri (Fx negatif) dan ke atas (Fy positif).</small><small class="en">The force points left (Fx negative) and up (Fy positive).</small></li>
+      <li class="h">Fx = −(800 N) cos 35° = <span class="out">−655 N</span><small class="ms">Sudut 35° diukur dari paksi x, jadi kosinus memberi Fx.</small><small class="en">The 35° angle is measured from the x axis, so cosine gives Fx.</small></li>
+      <li class="h">Fy = +(800 N) sin 35° = <span class="out">+459 N</span></li>
+      <li class="h"><span class="ms">Tarikan 800 N itu sama dengan seorang menarik 655 N ke kiri sementara seorang lagi menarik 459 N ke atas.</span><span class="en">The 800 N pull is the same as one person pulling 655 N left while another pulls 459 N up.</span></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh: tali 300 N pada bangunan (cerun 8 m : 6 m)</span><span class="en">Example: a 300 N rope on a building (slope 8 m : 6 m)</span></h3>
+    <p><span class="ms">Seorang lelaki menarik tali dengan 300 N. Tali AB turun 6 m sepanjang 8 m mendatar, jadi AB = 10 m. Daya pada A menghala ke B (ke kanan dan ke bawah).</span><span class="en">A man pulls a rope with 300 N. Rope AB drops 6 m over 8 m horizontally, so AB = 10 m. The force at A points towards B (right and down).</span></p>
+    <ol class="steps">
+      <li><b>AB = √(8² + 6²) = 10 m</b><small class="ms">Apabila sudut tidak diberi, gunakan nisbah sisi segi tiga.</small><small class="en">When no angle is given, use the side ratios of the triangle.</small></li>
+      <li class="h">Fx = +300 × (8 / 10) = <span class="out">+240 N</span></li>
+      <li class="h">Fy = −300 × (6 / 10) = <span class="out">−180 N</span><small class="ms">Negatif kerana menghala ke bawah.</small><small class="en">Negative because it points downward.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh: dari komponen ke daya (Fx = 700 N, Fy = 1500 N)</span><span class="en">Example: from components to force (Fx = 700 N, Fy = 1500 N)</span></h3>
+    <ol class="steps">
+      <li><b>tan θ = Fy / Fx = 1500 / 700</b></li>
+      <li class="h">θ = tan⁻¹(2.143) = <span class="out">65.0°</span><small class="ms">Sudut diukur dari paksi x.</small><small class="en">The angle is measured from the x axis.</small></li>
+      <li class="h">F = √(700² + 1500²) = <span class="out">1655 N</span><small class="ms">Pythagoras menggabungkan dua komponen yang serenjang.</small><small class="en">Pythagoras combines the two perpendicular components.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+</section>
+
+<!-- P5 adding -->
+<style>.ft{width:100%}.ft input{width:100%;min-height:40px;padding:4px 6px}.ft td{padding:4px}</style>
+<section class="pg" id="p5">
+  <h2><span class="ms">Menambah daya ikut komponen</span><span class="en">Adding forces by components</span></h2>
+  <p><span class="ms">Untuk 3 daya atau lebih, ikut empat langkah: <b>asingkan</b> setiap daya, <b>leraikan</b> kepada Fx dan Fy, <b>jumlahkan</b> (kanan dan atas positif), kemudian <b>gabungkan</b> dengan Pythagoras dan tan⁻¹.</span><span class="en">For 3 or more forces, follow four steps: <b>isolate</b> each force, <b>resolve</b> it into Fx and Fy, <b>sum</b> them (right and up positive), then <b>recombine</b> with Pythagoras and tan⁻¹.</span></p>
+  <div class="card">
+    <h3><span class="ms">Cuba: empat daya pada bolt A (ubah nilainya)</span><span class="en">Try it: four forces on bolt A (change the values)</span></h3>
+    <table class="ft"><thead><tr><th><span class="ms">Daya</span><span class="en">Force</span></th><th>F (N)</th><th>θ (°)</th><th>Fx</th><th>Fy</th></tr></thead><tbody id="adT"></tbody></table>
+    <svg id="adSvg" viewBox="0 0 340 240" role="img" aria-label="Poligon daya dan daya paduan"></svg>
+    <div class="formula" id="adF"></div>
+    <p><small class="ms">θ diukur lawan jam dari paksi +x. Nilai asal ialah contoh dalam slaid: 150 N, 80 N, 110 N dan 100 N.</small><small class="en">θ is measured anticlockwise from the +x axis. The starting values are the slide example: 150 N, 80 N, 110 N and 100 N.</small></p>
+    <p><button id="adR"><span class="ms">Kembali ke contoh slaid</span><span class="en">Back to the slide example</span></button></p>
+  </div>
+</section>
+
+<!-- P6 equilibrium -->
+<section class="pg" id="p6">
+  <h2><span class="ms">Keseimbangan: jumlah sifar</span><span class="en">Equilibrium: the zero sum</span></h2>
+  <div class="formula" style="text-align:center;font-size:22px">ΣFx = 0 &nbsp;&nbsp; ΣFy = 0</div>
+  <p><span class="ms"><b>Hukum Newton Pertama:</b> jika daya paduan ke atas zarah ialah sifar, zarah kekal diam atau bergerak dengan halaju malar dalam garis lurus. Matlamat statik ialah kepegunan.</span><span class="en"><b>Newton's First Law:</b> if the resultant force on a particle is zero, the particle stays at rest or moves at constant velocity in a straight line. The goal of statics is stillness.</span></p>
+  <div class="card">
+    <h3><span class="ms">Gambar rajah jasad bebas (FBD)</span><span class="en">The free-body diagram (FBD)</span></h3>
+    <p><span class="ms">Asingkan satu zarah, buang persekitaran, dan lukis setiap daya yang bertindak ke atasnya. Selepas FBD dilukis, fizik selesai. Selebihnya hanya geometri.</span><span class="en">Isolate one particle, remove the surroundings, and draw every force acting on it. Once the FBD is drawn, the physics ends. The rest is geometry.</span></p>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Cuba: memunggah kereta dari kapal (berat 3500 N)</span><span class="en">Try it: unloading a car from a ship (weight 3500 N)</span></h3>
+    <p><span class="ms">Kabel AB memegang kereta, dan tali AC ditarik untuk memusatkannya. Ubah sudut dan lihat segi tiga daya sentiasa tertutup.</span><span class="en">Cable AB holds the car, and rope AC is pulled to centre it. Change the angles and watch the force triangle always close.</span></p>
+    <svg id="eqSvg" viewBox="0 0 340 250" role="img" aria-label="Gambar rajah jasad bebas di titik A dan segi tiga daya"></svg>
+    <div class="ctl"><label for="eqD"><span><span class="ms">Kabel AB dari menegak</span><span class="en">Cable AB from vertical</span></span><span class="in" id="eqDV"></span></label><input type="range" id="eqD" min="0" max="15" step="1" value="2"></div>
+    <div class="ctl"><label for="eqB"><span><span class="ms">Tali AC dari ufuk</span><span class="en">Rope AC from horizontal</span></span><span class="in" id="eqBV"></span></label><input type="range" id="eqB" min="0" max="60" step="1" value="30"></div>
+    <div class="formula" id="eqF"></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh slaid: 2° dan 30°</span><span class="en">Slide example: 2° and 30°</span></h3>
+    <ol class="steps">
+      <li><b><span class="ms">FBD di A: T<sub>AB</sub>, T<sub>AC</sub> dan W = 3500 N</span><span class="en">FBD at A: T<sub>AB</sub>, T<sub>AC</sub> and W = 3500 N</span></b></li>
+      <li class="h"><span class="ms">Segi tiga daya: sudut 2°, 58° dan 120°</span><span class="en">Force triangle: angles 2°, 58° and 120°</span><small class="ms">Tiga daya dalam keseimbangan membentuk segi tiga tertutup.</small><small class="en">Three forces in equilibrium form a closed triangle.</small></li>
+      <li class="h">T<sub>AB</sub> / sin 120° = T<sub>AC</sub> / sin 2° = 3500 / sin 58°</li>
+      <li class="h"><span class="out">T<sub>AB</sub> = 3570 N</span>, <span class="out">T<sub>AC</sub> = 144 N</span><small class="ms">Tali kecil sahaja yang diperlukan untuk memusatkan kereta.</small><small class="en">Only a small rope force is needed to centre the car.</small></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Menahan bungkusan 30 kg di atas penggelek</span><span class="en">Holding a 30 kg package on rollers</span></h3>
+    <p><span class="ms">Penggelek di atas cerun 15° menghasilkan tindak balas serenjang dengan cerun. Berapakah daya minimum untuk menahan bungkusan? Hanya komponen ke atas cerun mengimbangi tarikan graviti sepanjang cerun.</span><span class="en">The rollers on a 15° slope exert a reaction perpendicular to the slope. What is the smallest force that holds the package still? Only the component up the slope balances the downhill pull of gravity.</span></p>
+    <p><span class="ms">Kenakan seluruh daya selari dengan cerun, 15° di atas ufuk ke arah hujung yang tinggi. Fₘᵢₙ = 30(9.81) sin 15° = <b>76.2 N</b>. Jika arah daya menyimpang, komponen sepanjang cerun berkurang.</span><span class="en">Apply the whole force parallel to the slope, 15° above the horizontal towards the higher end. Fₘᵢₙ = 30(9.81) sin 15° = <b>76.2 N</b>. Tilting the force away from that line reduces its useful component.</span></p>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Mengukur daya seretan pada model badan kapal</span><span class="en">Measuring drag on a model hull</span></h3>
+    <p><span class="ms">Dalam pandangan pelan, ambil arah aliran sebagai +x dan arah ke tebing bertentangan sebagai +y. Dari haluan A, titik tambatan kabel ialah B(−7, 4), C(1.5, 4) dan E(0, −4) dalam meter. Gunakan bacaan pada rajah daya, 40 N dalam AB dan 60 N dalam AE.</span><span class="en">In plan view, take the flow as +x and the far bank as +y. From the bow A, the cable anchors are B(−7, 4), C(1.5, 4) and E(0, −4) in metres. Use the readings in the force diagram, 40 N in AB and 60 N in AE.</span></p>
+    <p><span class="ms">Bahagikan setiap vektor kabel dengan panjangnya. Keseimbangan arah y memberikan 40(4/√65) + T<sub>AC</sub>(4/√18.25) = 60, maka <b>T<sub>AC</sub> ≈ 42.9 N</b>.</span><span class="en">Divide each cable vector by its length. The y balance gives 40(4/√65) + T<sub>AC</sub>(4/√18.25) = 60, so <b>T<sub>AC</sub> ≈ 42.9 N</b>.</span></p>
+    <p><span class="ms">Sepanjang x, aliran dan AC menarik ke hilir. Daya seretan = 40(7/√65) − T<sub>AC</sub>(1.5/√18.25) ≈ <b>19.7 N</b>.</span><span class="en">Along x, the flow and AC pull downstream. Drag = 40(7/√65) − T<sub>AC</sub>(1.5/√18.25) ≈ <b>19.7 N</b>.</span></p>
+  </div>
+</section>
+
+<!-- P7 space -->
+<section class="pg" id="p7">
+  <h2><span class="ms">Daya dalam ruang</span><span class="en">Forces in space</span></h2>
+  <p><span class="ms">Dalam 3D, daya F membuat sudut θx, θy dan θz dengan tiga paksi. Kosinus sudut ini dipanggil kosinus arah.</span><span class="en">In 3D, a force F makes angles θx, θy and θz with the three axes. The cosines of these angles are called direction cosines.</span></p>
+  <div class="formula">Fx = F cos θx &nbsp; Fy = F cos θy &nbsp; Fz = F cos θz<br>F = √(Fx² + Fy² + Fz²) &nbsp; cos²θx + cos²θy + cos²θz = 1</div>
+  <div class="card">
+    <h3><span class="ms">Cuba: arahkan daya dalam ruang</span><span class="en">Try it: point a force in space</span></h3>
+    <svg id="spSvg" viewBox="0 0 340 240" role="img" aria-label="Daya dalam ruang tiga dimensi"></svg>
+    <div class="ctl"><label for="spF"><span>F</span><span class="in" id="spFV"></span></label><input type="range" id="spF" min="100" max="1000" step="10" value="500"></div>
+    <div class="ctl"><label for="spX"><span>θx</span><span class="in" id="spXV"></span></label><input type="range" id="spX" min="0" max="180" step="5" value="60"></div>
+    <div class="ctl"><label for="spY"><span>θy</span><span class="in" id="spYV"></span></label><input type="range" id="spY" min="0" max="180" step="5" value="45"></div>
+    <p><button id="spZ" aria-pressed="true"><span class="ms">θz lebih besar daripada 90°</span><span class="en">θz greater than 90°</span></button></p>
+    <div class="formula" id="spFo"></div>
+  </div>
+  <div class="card eg">
+    <h3><span class="ms">Contoh: Fx = 20 N, Fy = −30 N, Fz = 60 N</span><span class="en">Example: Fx = 20 N, Fy = −30 N, Fz = 60 N</span></h3>
+    <ol class="steps">
+      <li><b>F = √(20² + 30² + 60²) = √4900 = <span class="out">70 N</span></b></li>
+      <li class="h">cos θx = 20 / 70 → <span class="out">θx = 73.4°</span></li>
+      <li class="h">cos θy = −30 / 70 → <span class="out">θy = 115.4°</span><small class="ms">Komponen negatif memberi sudut lebih besar daripada 90°.</small><small class="en">A negative component gives an angle greater than 90°.</small></li>
+      <li class="h">cos θz = 60 / 70 → <span class="out">θz = 31.0°</span></li>
+    </ol>
+    <button class="ns"><span class="ms">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Daripada sudut paksi kepada komponen</span><span class="en">From axis angles to components</span></h3>
+    <p><span class="ms">Daya 500 N membentuk sudut 60°, 45° dan 120° dengan paksi positif x, y dan z. Darabkan 500 dengan kosinus setiap sudut untuk memperoleh <b>(250, 353.6, −250) N</b>. Komponen z negatif kerana 120° melebihi 90°.</span><span class="en">A 500 N force makes angles of 60°, 45° and 120° with the positive x, y and z axes. Multiply 500 by the cosine of each angle to obtain <b>(250, 353.6, −250) N</b>. The z component is negative because 120° exceeds 90°.</span></p>
+  </div>
+  <div class="card">
+    <h3><span class="ms">Tarikan kabel menara pada tambatan</span><span class="en">A tower cable pulls on its anchor</span></h3>
+    <p><span class="ms">Kabel menarik bolt di A ke arah B dengan tegangan 2,500 N. Tolak koordinat A daripada koordinat B. Sesaran ialah (−40, 80, 30) m dan panjangnya √8900 = 94.34 m.</span><span class="en">The cable pulls the bolt at A towards B with a tension of 2,500 N. Subtract the coordinates of A from those of B. The displacement is (−40, 80, 30) m and its length is √8900 = 94.34 m.</span></p>
+    <p><span class="ms">Darabkan vektor unit dengan tegangan. F = 2500(−40, 80, 30)/√8900 ≈ <b>(−1060, 2120, 795) N</b>. Kosinus songsang bagi setiap komponen yang dibahagi dengan 2500 memberikan 115.1°, 32.0° dan 71.5°.</span><span class="en">Multiply the unit vector by the tension. F = 2500(−40, 80, 30)/√8900 ≈ <b>(−1060, 2120, 795) N</b>. Taking the inverse cosine of each component divided by 2500 gives 115.1°, 32.0° and 71.5°.</span></p>
+    <p><span class="ms">Bagi beberapa kabel yang bertemu di A, jumlahkan komponen x, y dan z secara berasingan sebelum mencari magnitud daya paduan.</span><span class="en">For several cables meeting at A, add their x, y and z components separately before finding the resultant magnitude.</span></p>
+  </div>
+</section>
+
+<!-- P8 missions -->
+<section class="pg" id="p8">
+  <h2><span class="ms">Misi kerja sebenar</span><span class="en">Real work missions</span></h2>
+  <p><span class="ms">Selesaikan setiap misi, buat keputusan kejuruteraan, kemudian lihat akibatnya.</span><span class="en">Solve each mission, make an engineering decision, then see what it leads to.</span></p>
+  <div class="tabs" data-g="m">
+    <button aria-pressed="true" data-t="0"><span class="ms">Sudut anduh</span><span class="en">Sling angle</span></button>
+    <button aria-pressed="false" data-t="1"><span class="ms">Papan tanda</span><span class="en">Signboard</span></button>
+    <button aria-pressed="false" data-t="2"><span class="ms">Bot tunda</span><span class="en">Tugboats</span></button>
+  </div>
+  <div class="mp on" data-g="m">
+    <div class="card">
+      <h3><span class="ms">Misi 1: Sudut anduh yang selamat</span><span class="en">Mission 1: A safe sling angle</span></h3>
+      <p><span class="ms">Peraturan kerja angkat menyatakan: makin landai anduh, makin besar tegangannya. Dua anduh simetri pada sudut θ dari ufuk: setiap anduh memikul T = W / (2 sin θ).</span><span class="en">Lifting rules say: the flatter the sling, the bigger its tension. Two symmetric slings at angle θ from the horizontal: each carries T = W / (2 sin θ).</span></p>
+    </div>
+    <div class="q" id="m1Q"></div>
+    <div class="card">
+      <h3><span class="ms">Teroka: ubah sudut anduh (SWL anduh = 30 kN)</span><span class="en">Explore: change the sling angle (sling SWL = 30 kN)</span></h3>
+      <svg id="m1Svg" viewBox="0 0 340 220" role="img" aria-label="Cangkuk dengan dua anduh dan beban"></svg>
+      <div class="ctl"><label for="m1A"><span>θ</span><span class="in" id="m1AV"></span></label><input type="range" id="m1A" min="10" max="90" step="1" value="60"></div>
+      <div class="formula" id="m1F"></div>
+      <div class="meter"><i id="m1M"></i></div>
+      <p id="m1N"></p>
+    </div>
+  </div>
+  <div class="mp" data-g="m">
+    <div class="card">
+      <h3><span class="ms">Misi 2: Kabel papan tanda kedai</span><span class="en">Mission 2: Shop signboard cables</span></h3>
+      <p><span class="ms">Papan tanda digantung oleh dua kabel pada sudut berbeza. Kabel mana yang perlu lebih kuat?</span><span class="en">A signboard hangs from two cables at different angles. Which cable needs to be stronger?</span></p>
+      <svg id="m2Svg" viewBox="0 0 340 200" role="img" aria-label="Papan tanda digantung dua kabel"></svg>
+    </div>
+    <div class="q" id="m2Q"></div>
+    <div class="card">
+      <h3><span class="ms">Keputusan: kabel mana perlu dinaik taraf?</span><span class="en">Decision: which cable needs upgrading?</span></h3>
+      <div class="dec" id="m2D"><button data-v="1"><span class="ms">Kabel 1 (kiri)</span><span class="en">Cable 1 (left)</span></button><button data-v="2"><span class="ms">Kabel 2 (kanan)</span><span class="en">Cable 2 (right)</span></button></div>
+      <div class="ans"><button class="pri" id="m2Go"><span class="ms">Semak keputusan</span><span class="en">Check decision</span></button><button id="m2New"><span class="ms">Papan tanda lain</span><span class="en">Another signboard</span></button></div>
+      <div class="fb" id="m2R"></div>
+    </div>
+  </div>
+  <div class="mp" data-g="m">
+    <div class="card">
+      <h3><span class="ms">Misi 3: Kurangkan beban bot tunda 2</span><span class="en">Mission 3: Reduce the load on tugboat 2</span></h3>
+      <p><span class="ms">Tongkang mesti ditarik dengan daya paduan 5000 N di sepanjang paksinya. Tali 1 pada 30°. Bot tunda 2 lebih kecil, jadi tegangannya mesti serendah mungkin.</span><span class="en">The barge must be pulled with a 5000 N resultant along its axis. Rope 1 is at 30°. Tugboat 2 is smaller, so its rope tension must be as low as possible.</span></p>
+    </div>
+    <div class="q" id="m3Q"></div>
+    <div class="card">
+      <h3><span class="ms">Keputusan: sudut α terbaik untuk tali 2</span><span class="en">Decision: the best angle α for rope 2</span></h3>
+      <div class="dec" id="m3D"></div>
+      <div class="ans"><button class="pri" id="m3Go"><span class="ms">Tarik tongkang</span><span class="en">Pull the barge</span></button></div>
+      <details class="field"><summary><img src="photos/tug.webp" loading="lazy" alt=""><span><span class="ms">Bot tunda</span><span class="en">Harbour tug</span></span></summary><div><img src="photos/tug.webp" alt="Bot tunda / Harbour tug" loading="lazy"><p><span class="ms">Bagaimanakah arah tarikan setiap bot mempengaruhi daya paduan?</span><span class="en">How does the direction of each tug’s pull affect the resultant force?</span></p></div><details class="sources"><summary><span class="ms">Kredit foto</span><span class="en">Photo credits</span></summary><small class="ms">Foto dikecilkan dan ditukar kepada format WebP.</small><small class="en">Photos resized and converted to WebP.</small><div><span class="ms">Bot tunda</span><span class="en">Harbour tug</span> · <a href="https://commons.wikimedia.org/wiki/File:Tug_Boat_NY_1.jpg" target="_blank" rel="noopener">Fcb981</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></details></details><svg id="m3Svg" viewBox="0 0 340 220" role="img" aria-label="Tongkang dan dua bot tunda"></svg>
+      <div class="fb" id="m3R"></div>
+    </div>
+  </div>
+</section>
+
+<!-- P9 concept practice -->
+<section class="pg" id="p9">
+  <h2><span class="ms">Latihan konsep</span><span class="en">Concept practice</span></h2>
+  <p><span class="ms">Soalan ini menggunakan contoh dalam slaid. Gunakan 3 hingga 4 angka bererti. Jawapan dalam lingkungan 1% (sudut dalam 0.5°) diterima.</span><span class="en">These questions use the slide examples. Use 3 to 4 significant figures. Answers within 1% (angles within 0.5°) are accepted.</span></p>
+  <div id="cp"></div>
+  <div class="score"><b id="cpSc">0 / 0</b><span><span class="ms">markah percubaan pertama</span><span class="en">first-attempt marks</span></span></div>
+</section>
+
+<!-- PD drill -->
+<section class="pg" id="pd">
+  <h2><span class="ms">Latih tubi gaya peperiksaan</span><span class="en">Exam-style drill</span></h2>
+  <p><span class="ms">Setiap kali anda tekan <b>Soalan baharu</b>, nombornya berubah. Markah diberi langkah demi langkah seperti skema pemarkahan ujian dan peperiksaan akhir.</span><span class="en">Each time you tap <b>New question</b>, the numbers change. Marks are given step by step like the marking scheme in the test and final exam.</span></p>
+  <div class="card" style="border-left:5px solid var(--green)">
+    <h3><span class="ms">Cara mendapat markah penuh</span><span class="en">How to get full marks</span></h3>
+    <ol>
+      <li><span class="ms">Tulis formula dahulu (W = mg, F = ma, ΣF = 0). Formula sahaja sudah membawa markah kaedah.</span><span class="en">Write the formula first (W = mg, F = ma, ΣF = 0). The formula alone earns a method mark.</span></li>
+      <li><span class="ms">Tukar unit ke SI sebelum menggantikan nilai: t ke kg, kN ke N, g ke kg.</span><span class="en">Convert to SI before substituting: t to kg, kN to N, g to kg.</span></li>
+      <li><span class="ms">Tunjukkan penggantian dengan unit, contohnya (12 kg)(9.81 m/s²).</span><span class="en">Show the substitution with units, for example (12 kg)(9.81 m/s²).</span></li>
+      <li><span class="ms">Simpan 3 hingga 4 angka bererti sehingga jawapan akhir.</span><span class="en">Keep 3 to 4 significant figures until the final answer.</span></li>
+      <li><span class="ms">Jawapan akhir mesti ada unit. Tanpa unit, markah jawapan hilang.</span><span class="en">The final answer must have a unit. Without it, the answer mark is lost.</span></li>
+    </ol>
+  </div>
+  <p><b><span class="ms">Pilih topik:</span><span class="en">Choose a topic:</span></b></p>
+  <div class="chips" id="dTop"></div>
+  <div class="q" id="dQ" style="margin-top:14px"></div>
+  <div class="ans"><button class="pri" id="dNew"><span class="ms">Soalan baharu</span><span class="en">New question</span></button></div>
+  <div class="score" style="margin-top:14px"><b id="dSc">0 / 0</b><span><span class="ms">markah percubaan pertama</span><span class="en">first-attempt marks</span></span></div>
+</section>
+
+<!-- PT mock test -->
+<style>.tbar{position:sticky;top:52px;z-index:4;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin:10px 0}.tbar b{font:700 20px "Space Grotesk",system-ui,sans-serif;flex:1}.tbar button{border-color:#fff;color:#fff;background:transparent}textarea{width:100%;font:16px Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);min-height:80px}.sec{font:700 18px "Space Grotesk",system-ui,sans-serif;margin:22px 0 4px;border-bottom:3px solid var(--red);padding-bottom:4px}.big{font:700 clamp(40px,12vw,64px)/1 "Space Grotesk",system-ui,sans-serif}.rev button{margin:4px 6px 4px 0}</style>
+<section class="pg" id="pt">
+  <h2><span class="ms">Ujian simulasi 30 markah</span><span class="en">30-mark mock test</span></h2>
+  <p><span class="ms">Format seperti ujian sebenar: <b>Bahagian A</b> konsep (6 markah), <b>Bahagian B</b> takrif (4 markah), <b>Bahagian C</b> pengiraan (20 markah). Masa dicadangkan: 30 minit. Lulus: 15 markah (50%). Jawapan hanya disemak selepas anda hantar.</span><span class="en">Same format as a real test: <b>Section A</b> concepts (6 marks), <b>Section B</b> definitions (4 marks), <b>Section C</b> calculations (20 marks). Suggested time: 30 minutes. Pass: 15 marks (50%). Answers are only checked after you submit.</span></p>
+  <button class="pri" id="tStart"><span class="ms">Mula ujian baharu</span><span class="en">Start a new test</span></button>
+  <div id="tWrap" hidden>
+    <div class="tbar"><b id="tClock">00:00</b><button id="tSub"><span class="ms">Hantar</span><span class="en">Submit</span></button></div>
+    <div id="tBody"></div>
+    <p><button class="pri" id="tSub2"><span class="ms">Hantar jawapan</span><span class="en">Submit answers</span></button></p>
+  </div>
+  <div id="tRes"></div>
+</section>
+
+<nav class="bot">
+  <button id="back"><span class="ms">Kembali</span><span class="en">Back</span></button>
+  <span id="pn">1/12</span>
+  <button id="next" class="pri"><span class="ms">Seterusnya</span><span class="en">Next</span></button>
+</nav>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="mechrome" x2="0" y2="1"><stop offset="0.000" stop-color="#35465a"/><stop offset="0.167" stop-color="#a9bcc9"/><stop offset="0.333" stop-color="#f8fcff"/><stop offset="0.500" stop-color="#95adbf"/><stop offset="0.667" stop-color="#526982"/><stop offset="0.833" stop-color="#263e56"/><stop offset="1.000" stop-color="#8396a3"/></linearGradient><linearGradient id="merod" x2="1" y2="0"><stop offset="0.000" stop-color="#35465a"/><stop offset="0.167" stop-color="#a9bcc9"/><stop offset="0.333" stop-color="#f8fcff"/><stop offset="0.500" stop-color="#95adbf"/><stop offset="0.667" stop-color="#526982"/><stop offset="0.833" stop-color="#263e56"/><stop offset="1.000" stop-color="#8396a3"/></linearGradient><linearGradient id="meblue" x2="0" y2="1"><stop offset="0.000" stop-color="#94d6f9"/><stop offset="0.250" stop-color="#348ac4"/><stop offset="0.500" stop-color="#1162a2"/><stop offset="0.750" stop-color="#0d4681"/><stop offset="1.000" stop-color="#10345a"/></linearGradient><linearGradient id="merust" x2="0" y2="1"><stop offset="0.000" stop-color="#ffb282"/><stop offset="0.250" stop-color="#e65729"/><stop offset="0.500" stop-color="#b63513"/><stop offset="0.750" stop-color="#852713"/><stop offset="1.000" stop-color="#491b14"/></linearGradient><linearGradient id="megold" x2="0" y2="1"><stop offset="0.000" stop-color="#ffe7a0"/><stop offset="0.250" stop-color="#ffc443"/><stop offset="0.500" stop-color="#f49913"/><stop offset="0.750" stop-color="#d86d0a"/><stop offset="1.000" stop-color="#96450a"/></linearGradient><linearGradient id="megreen" x2="0" y2="1"><stop offset="0.000" stop-color="#80e3c7"/><stop offset="0.333" stop-color="#11947d"/><stop offset="0.667" stop-color="#106251"/><stop offset="1.000" stop-color="#103e40"/></linearGradient><linearGradient id="meglass" x2="0" y2="1"><stop offset="0.000" stop-color="#0d273b"/><stop offset="0.333" stop-color="#2b5670"/><stop offset="0.667" stop-color="#6399b3"/><stop offset="1.000" stop-color="#b4e0f2"/></linearGradient><linearGradient id="medark" x2="0" y2="1"><stop offset="0.000" stop-color="#627385"/><stop offset="0.333" stop-color="#273447"/><stop offset="0.667" stop-color="#101b29"/><stop offset="1.000" stop-color="#38485a"/></linearGradient><linearGradient id="meroad" x2="0" y2="1"><stop offset="0.000" stop-color="#a5b2be"/><stop offset="0.333" stop-color="#626f7e"/><stop offset="0.667" stop-color="#505961"/><stop offset="1.000" stop-color="#8b99a5"/></linearGradient><linearGradient id="mewater" x2="0" y2="1"><stop offset="0.000" stop-color="#b3def0"/><stop offset="0.333" stop-color="#80cada"/><stop offset="0.667" stop-color="#4a9fb5"/><stop offset="1.000" stop-color="#8dcadd"/></linearGradient><linearGradient id="mesky" x2="0" y2="1"><stop offset="0.000" stop-color="#b4dafa"/><stop offset="0.500" stop-color="#e8f6ff"/><stop offset="1.000" stop-color="#ffffff"/></linearGradient><linearGradient id="megrass" x2="0" y2="1"><stop offset="0.000" stop-color="#83a468"/><stop offset="0.500" stop-color="#577e54"/><stop offset="1.000" stop-color="#365941"/></linearGradient><radialGradient id="meball" cx=".3" cy=".25" r=".76"><stop stop-color="#fff4cc"/><stop offset=".22" stop-color="#ffab46"/><stop offset=".62" stop-color="#ec4f18"/><stop offset="1" stop-color="#7c210e"/></radialGradient><pattern id="mestripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="12" height="12" fill="#ffbf21"/><rect width="6" height="12" fill="#23303a"/></pattern><g id="metyre"><circle r="10" fill="url(#medark)" stroke="#121b28" stroke-width=".8"/><circle r="9" fill="none" stroke="#75899a" stroke-dasharray="1 2" stroke-width=".6"/><circle r="6.6" fill="url(#mechrome)" stroke="#111c28"/><circle r="4.5" fill="#172537"/><path transform="rotate(0)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(60)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(120)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(180)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(240)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><path transform="rotate(300)" d="M-1 0L-1.4-5H1.4L1 0" fill="#aabcc9"/><circle r="2.2" fill="#23364d" stroke="#cbdae3"/></g><g id="mehub"><circle r="12" fill="url(#medark)" stroke="#1e3346" stroke-width="1.3"/><circle r="9" fill="url(#mechrome)" stroke="#a0bbce"/><circle r="7" fill="#36485b"/><path transform="rotate(0)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(72)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(144)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(216)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><path transform="rotate(288)" d="M0 0V-7" stroke="#d8e6ef" stroke-width="2.6"/><circle r="3.4" fill="url(#megold)" stroke="#442909"/></g><g id="mehoist"><path d="M0-18V-8" stroke="#283442" stroke-width="5"/><path d="M-11-23H11V-12L5-5H-5L-11-12Z" fill="url(#megold)" stroke="#473923"/><path d="M-10-20H10V-14H-10Z" fill="url(#mestripe)"/><path d="M0-6C0-2-6-3-5 2S5 8 6-1" fill="none" stroke="#172a42" stroke-width="4.4" stroke-linecap="round"/><path d="M0-6C0-2-6-3-5 2S5 8 6-1" fill="none" stroke="url(#mechrome)" stroke-width="2.5"/></g><g id="melorry"><rect x="-14" y="-40" width="72" height="35" rx="2" fill="url(#meblue)" stroke="#214464"/><path d="M-11.0 -37v28" stroke="#183d64" stroke-width="2"/><path d="M-10.0 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M-4.7 -37v28" stroke="#183d64" stroke-width="2"/><path d="M-3.7 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M1.5999999999999996 -37v28" stroke="#183d64" stroke-width="2"/><path d="M2.5999999999999996 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M7.899999999999999 -37v28" stroke="#183d64" stroke-width="2"/><path d="M8.899999999999999 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M14.2 -37v28" stroke="#183d64" stroke-width="2"/><path d="M15.2 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M20.5 -37v28" stroke="#183d64" stroke-width="2"/><path d="M21.5 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M26.799999999999997 -37v28" stroke="#183d64" stroke-width="2"/><path d="M27.799999999999997 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M33.1 -37v28" stroke="#183d64" stroke-width="2"/><path d="M34.1 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M39.4 -37v28" stroke="#183d64" stroke-width="2"/><path d="M40.4 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M45.699999999999996 -37v28" stroke="#183d64" stroke-width="2"/><path d="M46.699999999999996 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M52.0 -37v28" stroke="#183d64" stroke-width="2"/><path d="M53.0 -37v28" stroke="#73bae8" stroke-width=".9"/><path d="M-14-40H58M-14-6H58" stroke="#bfced8" stroke-width="2"/><path d="M59-6V-30Q60-34 63-34H76Q83-32 85-14V-5Z" fill="url(#megold)" stroke="#674314"/><path d="M64-30H77L82-18H64Z" fill="url(#meglass)" stroke="#1d2b36"/><path d="M76-30L79-18M62-14H83M61-32V-9" stroke="#534631"/><path d="M-15-5H86V0H-15Z" fill="url(#medark)"/><path d="M-16-7h4v4h-4" fill="#ed433d"/><path d="M81-10h4v4h-4" fill="#ffffc9"/><rect x="16" y="-3" width="35" height="7" rx="2" fill="url(#mechrome)"/><path d="M-9-5H56" stroke="#fae6ab" stroke-dasharray="7 4" stroke-width="1.6"/></g><g id="meworker"><path d="M-5-18L-6-3H-11V0H-2L0-14 4-1H12V-4H8L6-19Z" fill="#243b53"/><path d="M-8-27L-5-32H5L8-25 6-14H-6Z" fill="url(#megold)" stroke="#824420"/><path d="M-4-31L-2-17M4-31L2-17M-6-21H6" stroke="#f8ffdc" stroke-width="2"/><path d="M-7-28L-10-15M7-28L10-15" stroke="#145481" stroke-width="4" stroke-linecap="round"/><ellipse cy="-36" rx="5" ry="6" fill="#ac6842"/><path d="M-6-38Q-5-49 5-42L6-38H9V-36H-6Z" fill="#ffc233" stroke="#a96c0d"/></g><g id="medrone"><path d="M-20 -7L0 -2 20 -7M-10-4L-14 4M10-4L14 4" fill="none" stroke="#213146" stroke-width="2.4"/><rect x="-12" y="-8" width="24" height="9" rx="4" fill="url(#mechrome)" stroke="#183047"/><rect x="-4" y="-6" width="8" height="5" rx="2" fill="#102536"/><circle cy="-4" r="1.4" fill="#69dfff"/><g transform="translate(-20 -10)"><rect x="-3" width="6" height="6" fill="url(#merod)"/><ellipse rx="15" ry="1.8" fill="#3a566d" opacity=".5"/><path d="M-12 0H12" stroke="#11283f"/><circle r="1.6" fill="#f66b29"/></g><g transform="translate(20 -10)"><rect x="-3" width="6" height="6" fill="url(#merod)"/><ellipse rx="15" ry="1.8" fill="#3a566d" opacity=".5"/><path d="M-12 0H12" stroke="#11283f"/><circle r="1.6" fill="#f66b29"/></g></g></defs></svg>
+<script>
+
+const views=document.querySelectorAll('#p0 .mode button');
+function swapScene(index){
+ document.querySelector('#p0 .scene').hidden=index!==0;
+ document.querySelector('#p0 > svg').toggleAttribute('hidden',index===0);
+ views.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+views.forEach((b,i)=>b.addEventListener('click',()=>swapScene(i)));
+swapScene(0);
+
+const ME=(()=>{
+const use=(name,x,y,s=1,a=0)=>'<use href="#me'+name+'" transform="translate('+x+' '+y+') scale('+s+') rotate('+a+')"/>'
+const wheel=(x,y,r,travel=0,p=false)=>use(p?'hub':'tyre',x,y,r/(p?12:10),travel/r*180/Math.PI)
+const truck=(x,y,span,travel=0)=>{let z=span/70;return '<g transform="translate('+x+' '+y+') scale('+z+')"><ellipse cx="34" cy="9" rx="53" ry="2.4" fill="#091829" opacity=".2"/><use href="#melorry"/>'+wheel(0,0,10,travel/z)+wheel(70,0,10,travel/z)+'</g>'}
+function beam(x,y,w,h=12,c="chrome"){return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="1" fill="url(#me${c})" stroke="#243849" stroke-width=".8"/><path d="M0 2h${w}M0 ${h-2}h${w}" stroke="#172d44" opacity=".56"/><path d="M0 3h${w}" stroke="#fff" opacity=".53"/><path d="M5 ${h/2}h${w-8}" stroke="#102637" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 17" opacity=".65"/></g>`}
+function box(x,y,w,h,c="blue"){return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="2" stroke="#21364d" stroke-width="1" fill="url(#me${c})"/><path d="M3 3H${w-3}V${h-3}H3Z" stroke="#fff" opacity=".32" fill="none"/><path d="M6 2v${h-4}M${w-6} 2v${h-4}" stroke="#11273b" opacity=".65" stroke-width="3"/><path d="M7 2v${h-4}M${w-5} 2v${h-4}" stroke="#e4f4ff" opacity=".7"/><path d="M9 5h${w-18}M9 ${h-5}h${w-18}" stroke="#0c2540" opacity=".5" stroke-width="4" stroke-dasharray="2 4"/><path d="M0 ${h-1}h${w}" stroke="#152b41" stroke-width="2"/></g>`}
+function spring(x,y,len,angle=0){let pitch=(len-12)/11,d='M0 0H6';for(let i=0;i<=220;i++){let t=i/20,a=t*2*Math.PI;d+='L'+(6+pitch*t+3*(1-Math.cos(a))).toFixed(2)+' '+(11*Math.sin(a)).toFixed(2)}d+='H'+len;return `<g transform="translate(${x} ${y}) rotate(${angle})" fill="none"><path d="${d}" stroke="#213244" stroke-width="3.4"/><path d="${d}" stroke="#aec6d6" stroke-width="1.35" transform="translate(0 -.55)"/></g>`}
+function shaft(y,h){return `<rect x="120" y="${y}" width="100" height="${h}" fill="url(#medark)"/><path d="M125 ${y}v${h}M215 ${y}v${h}" stroke="url(#mechrome)" stroke-width="5"/><path d="M130 ${y}v${h}M210 ${y}v${h}" stroke="#91a3b4" stroke-dasharray="2 14" stroke-width="4"/>`}
+function rim(x,y,r,a,n){return `<g transform="translate(${x} ${y})"><circle r="${r}" stroke="#273445" stroke-width="13" fill="none"/><circle r="${r}" stroke="url(#me${n===4?'rust':'chrome'})" stroke-width="10" fill="none"/><g transform="rotate(${a*180/Math.PI})">${Array.from({length:n},(_,i)=>`<g transform="rotate(${360*i/n})"><rect y="-4" width="${r}" height="8" rx="3" fill="url(#me${n===4?'rust':'chrome'})"/><circle cx="${r}" r="3.3" fill="#182b39" stroke="#abc2cc"/></g>`).join('')}<circle r="14" fill="url(#mechrome)" stroke="#17283f"/><path d="M-8 0L-4 -7H4L8 0 4 7H-4Z" fill="url(#medark)"/><circle r="4" fill="url(#mechrome)"/></g></g>`}
+function wrench(x,y,len,r){return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#medark)" stroke="#1a2c39"/><circle r="${r*.85}" fill="url(#mechrome)"/><circle r="${r*.73}" fill="#314352"/>${Array.from({length:8},(_,i)=>`<circle transform="rotate(${i*45})" cx="${r*.61}" r="3" fill="#0c1d2b" stroke="#8497a6"/>`).join('')}<path d="M10-11L30-6H${len}a6 6 0 0 1 0 12H30L10 11Z" fill="url(#mechrome)" stroke="#243544"/><rect x="${len*.55}" y="-8" width="${len*.45+5}" height="16" rx="5" fill="url(#meblue)" stroke="#1f3446"/><path d="M${len*.55+6} 0H${len}" stroke="#163350" stroke-dasharray="2 4" stroke-width="11"/><circle r="17" fill="url(#mechrome)" stroke="#23364a"/><path d="M-13 0L-7-11H7L13 0 7 11H-7Z" fill="url(#megold)" stroke="#664723"/><circle r="7" fill="url(#medark)" stroke="#ffeb8c"/></g>`}
+return {use,wheel,truck,beam,box,spring,shaft,rim,wrench}
+})();
+
+
+{
+const L=(m,e)=>`<span class="ms">${m}</span><span class="en">${e}</span>`;
+const Ls=(m,e)=>`<tspan class="ms">${m}</tspan><tspan class="en">${e}</tspan>`;
+const $=id=>document.getElementById(id);
+const fx=(v,d=2)=>Number(v).toFixed(d);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const isEN=()=>document.body.classList.contains('en');
+
+/* language */
+function setLang(en){document.body.classList.toggle('en',en);$('bBM').setAttribute('aria-pressed',!en);$('bEN').setAttribute('aria-pressed',en);document.documentElement.lang=en?'en':'ms';document.dispatchEvent(new Event('langchange'));}
+$('bBM').onclick=()=>setLang(false);$('bEN').onclick=()=>setLang(true);
+
+
+/* paging */
+const pages=[...document.querySelectorAll('.pg')];let cur=0;
+function go(i){cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,k)=>p.classList.toggle('on',k===cur));$('pn').textContent=(cur+1)+'/'+pages.length;$('prog').style.width=(100*cur/(pages.length-1))+'%';$('back').disabled=cur===0;$('next').style.visibility=cur===pages.length-1?'hidden':'visible';scrollTo(0,0);location.hash='p'+cur;}
+$('back').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+
+/* step reveal */
+document.querySelectorAll('.ns').forEach(b=>{b.onclick=()=>{const ol=b.previousElementSibling;const n=ol.querySelector('li.h');if(n)n.classList.remove('h');if(!ol.querySelector('li.h'))b.disabled=true;}});
+
+/* numbers and units */
+function parse(s){s=(s||'').trim().replace(',','.').replace('−','-');if(s==='')return null;const v=Number(s);return isNaN(v)?NaN:v;}
+const near=(v,a,tol)=>Math.abs(v-a)<=(tol!=null?tol:Math.max(0.01*Math.abs(a),0.02));
+const UD={N:[['N',1],['kN',1000],['kg',NaN]],kg:[['kg',1],['t',1000],['N',NaN]],ms2:[['m/s²',1],['m/s',NaN],['N',NaN]],deg:[['°',1],['rad',180/Math.PI],['N',NaN]],m:[['m',1],['mm',0.001],['N',NaN]],ms:[['m/s',1],['km/h',1/3.6],['m/s²',NaN]],s:[['s',1],['min',60],['m',NaN]],Nm:[['N·m',1],['kN·m',1000],['N',NaN]],J:[['J',1],['kJ',1000],['N',NaN]],W:[['W',1],['kW',1000],['J',NaN]]};
+const UMIS={N:L('Unit salah: daya diukur dalam newton (N).','Wrong unit: force is measured in newtons (N).'),kg:L('Unit salah: jisim diukur dalam kg.','Wrong unit: mass is measured in kg.'),ms2:L('Unit salah: pecutan diukur dalam m/s².','Wrong unit: acceleration is measured in m/s².'),deg:L('Unit salah: sudut diberi dalam darjah (°).','Wrong unit: angles are given in degrees (°).'),m:L('Unit salah: jarak diukur dalam meter (m).','Wrong unit: distance is measured in metres (m).'),ms:L('Unit salah: halaju diukur dalam m/s.','Wrong unit: velocity is measured in m/s.'),s:L('Unit salah: masa diukur dalam saat (s).','Wrong unit: time is measured in seconds (s).'),Nm:L('Unit salah: momen diukur dalam N·m.','Wrong unit: moment is measured in N·m.'),J:L('Unit salah: kerja dan tenaga diukur dalam joule (J).','Wrong unit: work and energy are measured in joules (J).'),W:L('Unit salah: kuasa diukur dalam watt (W).','Wrong unit: power is measured in watts (W).')};
+const MK=n=>L(n+' markah',n+(n>1?' marks':' mark'));
+
+/* step-marked question widget */
+function stepDiag(v,base,s){
+ for(const m of (s.mis||[])){if(near(v,m[0],s.tol)||near(base,m[0],s.tol))return m[1];}
+ if(Math.abs(s.ans)>0.01&&near(-base,s.ans,s.tol))return L('Magnitud betul tetapi tanda salah. Semak arah positif yang anda pilih.','The magnitude is right but the sign is wrong. Check which direction you took as positive.');
+ if(near(base*1000,s.ans,s.tol)||near(base/1000,s.ans,s.tol))return L('Berbeza faktor 1000. Semak penukaran unit (t ke kg, kN ke N, mm ke m).','Off by a factor of 1000. Check the unit conversion (t to kg, kN to N, mm to m).');
+ if(Math.abs(base-s.ans)<=0.05*Math.abs(s.ans))return L('Hampir. Mungkin anda membundarkan terlalu awal.','Close. You may have rounded too early.');
+ return L('Semak formula dan nilai yang digantikan.','Check the formula and the values you substituted.');}
+let SQn=0;
+function SQ(host,spec,mode,onScore){
+ host.__spec=spec;const id='w'+(++SQn),last=spec.steps.length-1;
+ host.innerHTML=`<p>${spec.q}</p>${spec.fig||''}<div class="gs">${spec.steps.map((s,j)=>{const isU=j===last&&spec.unit;const mk=s.marks+(isU?spec.unit.marks:0);
+  return `<label for="${id}_${j}">${s.lab} <small>[${MK(mk)}]</small></label><div class="ans"><input id="${id}_${j}" inputmode="decimal" autocomplete="off" placeholder="?">${isU?`<select id="${id}_u" aria-label="unit">${UD[spec.unit.dim].map(u=>`<option>${u[0]}</option>`).join('')}</select>`:`<span>${s.u||''}</span>`}</div>`;}).join('')}</div>
+  ${mode==='practice'?`<div class="ans" style="margin-top:10px"><button class="pri" id="${id}_c">${L('Semak','Check')}</button><button id="${id}_s" hidden>${L('Tunjuk jawapan','Show answer')}</button></div>`:''}<div class="fb" id="${id}_f"></div>`;
+ let tries=0,scored=false;
+ const sol=()=>`<p><b>${L('Jalan kerja:','Working:')}</b></p><ol>${spec.sol.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ function grade(){let got=0,total=0,empty=false,lines=[];
+  spec.steps.forEach((s,j)=>{const el=$(id+'_'+j),v=parse(el.value),isU=j===last&&spec.unit;let f=1,uok=true,stT=s.marks,stG=0;
+   if(isU){f=UD[spec.unit.dim][$(id+'_u').selectedIndex][1];uok=!isNaN(f);stT+=spec.unit.marks;}
+   total+=stT;
+   if(v===null||isNaN(v)){empty=true;el.style.borderColor='var(--red)';lines.push(`<li class="no">✗ ${s.lab}: ${L('tiada jawapan','no answer')} <b>0/${stT}</b></li>`);return;}
+   const base=uok?v*f:v,ok=near(base,s.ans,s.tol);let msg='';
+   if(ok){stG+=s.marks;if(isU){if(uok)stG+=spec.unit.marks;else msg=UMIS[spec.unit.dim]+' '+L('(markah unit hilang)','(unit mark lost)');}}
+   else msg=stepDiag(v,base,s);
+   got+=stG;el.style.borderColor=ok?'var(--green)':'var(--red)';
+   lines.push(`<li class="${stG===stT?'ok':'no'}">${stG===stT?'✓':'✗'} ${s.lab}${msg?': '+msg:''} <b>${stG}/${stT}</b></li>`);});
+  return{got,total,empty,html:`<ul>${lines.join('')}</ul><p><b>${L('Markah','Marks')}: ${got} / ${total}</b></p>`};}
+ function lock(){host.querySelectorAll('input,select').forEach(e=>e.disabled=true);}
+ if(mode==='practice'){
+  $(id+'_c').onclick=()=>{const r=grade();const fb=$(id+'_f');
+   if(r.empty&&r.got===0){fb.innerHTML=`<div class="box">${L('Isi jawapan untuk setiap langkah dahulu.','Fill in an answer for every step first.')}</div>`;return;}
+   if(!scored){scored=true;onScore&&onScore(r.got,r.total);}
+   tries++;
+   if(r.got===r.total){fb.innerHTML=`<div class="box"><b class="ok">${L('Markah penuh!','Full marks!')}</b>${r.html}${sol()}</div>`;$(id+'_s').hidden=true;host.closest('.q')&&host.closest('.q').classList.add('right');spec.onRight&&spec.onRight();}
+   else{fb.innerHTML=`<div class="box"><b class="no">${L('Belum penuh.','Not full marks yet.')}</b>${r.html}${spec.hint?`<p><b>${L('Petunjuk:','Hint:')}</b> ${spec.hint}</p>`:''}</div>`;if(tries>=2)$(id+'_s').hidden=false;}};
+  $(id+'_s').onclick=()=>{$(id+'_f').innerHTML=`<div class="box">${sol()}</div>`;host.closest('.q')&&host.closest('.q').classList.add('shown');spec.onRight&&spec.onRight();};
+ }
+ return{grade,lock,show:()=>{$(id+'_f').innerHTML=`<div class="box">${grade().html}${sol()}</div>`;}};}
+
+/* multiple-choice practice widget: item = {q, o:[[html, correct?, why]]} */
+function MCW(host,item,onScore){let scored=false;
+ host.innerHTML=`<p>${item.q}</p>${item.fig||''}<div class="opt">${item.o.map((o,j)=>`<button data-j="${j}">${o[0]}</button>`).join('')}</div><div class="fb"></div>`;
+ host.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const o=item.o[+b.dataset.j];host.querySelectorAll('[data-j]').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  if(!scored){scored=true;onScore&&onScore(o[1]?1:0,1);}
+  host.querySelector('.fb').innerHTML=`<div class="box"><b class="${o[1]?'ok':'no'}">${o[1]?L('Tepat!','Correct!'):L('Belum tepat.','Not quite.')}</b> ${o[2]}</div>`;
+  if(o[1])host.closest('.q')&&host.closest('.q').classList.add('right');});}
+
+/* animation loop: chapters push {p:pageIndex, f:(dt)=>{}} */
+const TICK=[];let lastTs=0;
+function tickLoop(ts){const dt=Math.min(0.05,(ts-lastTs)/1000||0);lastTs=ts;for(const t of TICK){if(t.p===cur&&(!t.on||t.on()))t.f(dt);}requestAnimationFrame(tickLoop);}
+requestAnimationFrame(tickLoop);
+document.querySelectorAll('.tabs').forEach(tb=>{tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tb.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));const grp=tb.dataset.g;document.querySelectorAll(`.mp[data-g="${grp}"]`).forEach((p,k)=>p.classList.toggle('on',k===+b.dataset.t));tb.dataset.cur=b.dataset.t;});});
+
+/* drawing helpers */
+const arrow=(x1,y1,x2,y2,col,w=4,lab='',lx=0,ly=0)=>{const a=Math.atan2(y2-y1,x2-x1),h=10;const len=Math.hypot(x2-x1,y2-y1);if(len<2)return '';
+ return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x2-Math.cos(a)*h*0.8).toFixed(1)}" y2="${(y2-Math.sin(a)*h*0.8).toFixed(1)}" stroke="${col}" stroke-width="${w}"/><path d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${(x2-h*Math.cos(a-0.45)).toFixed(1)} ${(y2-h*Math.sin(a-0.45)).toFixed(1)} L${(x2-h*Math.cos(a+0.45)).toFixed(1)} ${(y2-h*Math.sin(a+0.45)).toFixed(1)}Z" fill="${col}"/>${lab?`<text x="${(x2+lx).toFixed(1)}" y="${(y2+ly).toFixed(1)}" fill="${col}" font-size="14" font-weight="600">${lab}</text>`:''}`;};
+
+const arcArrow=(cx,cy,r,ccw,col,w=4)=>{const P=a=>[cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a))];const a0=ccw?-30:210,a1=ccw?210:-30,s=P(a0),e=P(a1);
+ const u=ccw?[-Math.sin(rad(a1)),-Math.cos(rad(a1))]:[Math.sin(rad(a1)),Math.cos(rad(a1))],n=[-u[1],u[0]],t=[e[0]+u[0]*9,e[1]+u[1]*9];
+ return `<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 1 ${ccw?0:1} ${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}"/><path d="M${t[0].toFixed(1)} ${t[1].toFixed(1)} L${(e[0]+n[0]*7).toFixed(1)} ${(e[1]+n[1]*7).toFixed(1)} L${(e[0]-n[0]*7).toFixed(1)} ${(e[1]-n[1]*7).toFixed(1)}Z" fill="${col}"/>`;};
+
+const g=9.81;
+const TITLES=['Pengenalan|Introduction','Trigonometri|Trigonometry','Daya sebagai vektor|Force as a vector','Kaedah trigonometri|Trigonometric method','Komponen segi empat tepat|Rectangular components','Tambah ikut komponen|Adding by components','Keseimbangan zarah|Particle equilibrium','Daya dalam ruang|Forces in space','Misi kerja sebenar|Real work missions','Latihan konsep|Concept practice','Latih tubi peperiksaan|Exam drill','Ujian simulasi 30 markah|30-mark mock test'];
+/* P1 trig */
+function trig(){const h=+$('trH').value,t=+$('trT').value,o=h*Math.sin(rad(t)),a=h*Math.cos(rad(t)),s=18,O=[40,200],B=[O[0]+a*s,200],C=[O[0]+a*s,200-o*s];
+ $('trHV').textContent=h+' m';$('trTV').textContent=t+'°';
+ $('trSvg').innerHTML=`<polygon points="${O} ${B} ${C}" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/><rect x="${B[0]-12}" y="${B[1]-12}" width="12" height="12" fill="none" stroke="var(--ink)"/>
+ <path d="M${O[0]+30} 200 A30 30 0 0 0 ${O[0]+30*Math.cos(rad(t))} ${200-30*Math.sin(rad(t))}" fill="none" stroke="var(--blue)" stroke-width="2"/><text x="${O[0]+36}" y="192" fill="var(--blue)" font-size="14">θ</text>
+ <text x="${(O[0]+C[0])/2-24}" y="${(O[1]+C[1])/2-8}" fill="var(--blue)" font-size="14">hyp ${h}</text><text x="${(O[0]+B[0])/2-10}" y="216" fill="var(--green)" font-size="14">adj</text><text x="${B[0]+6}" y="${(B[1]+C[1])/2}" fill="var(--green)" font-size="14">opp</text>`;
+ $('trF').innerHTML=`opp = h sin θ = <span class="in">${h}</span> sin <span class="in">${t}°</span> = <span class="out">${fx(o)} m</span><br>adj = h cos θ = <span class="in">${h}</span> cos <span class="in">${t}°</span> = <span class="out">${fx(a)} m</span><br>${L('Semak','Check')}: ${fx(o)}² + ${fx(a)}² = ${fx(o*o+a*a,1)} = ${h}² ✓`;}
+$('trH').oninput=trig;$('trT').oninput=trig;trig();
+
+/* P2 vector */
+let triOn=false,triU=0;
+function vec(){const P=+$('vP').value,Q=+$('vQ').value,f=+$('vA').value,R=Math.sqrt(P*P+Q*Q+2*P*Q*Math.cos(rad(f))),al=deg(Math.atan2(Q*Math.sin(rad(f)),P+Q*Math.cos(rad(f))));
+ $('vPV').textContent=P+' N';$('vQV').textContent=Q+' N';$('vAV').textContent=f+'°';
+ const s=Math.min(28,230/(P+Q)),O=[60,200],Pt=[O[0]+P*s,O[1]],Qv=[Q*s*Math.cos(rad(f)),-Q*s*Math.sin(rad(f))],Rt=[O[0]+P*s+Qv[0],O[1]+Qv[1]];
+ const qs=[O[0]+triU*P*s,O[1]];
+ $('vSvg').innerHTML=`${triU<0.05?`<line x1="${Pt[0]}" y1="${Pt[1]}" x2="${Rt[0]}" y2="${Rt[1]}" stroke="var(--line)" stroke-dasharray="5 5" stroke-width="2"/><line x1="${O[0]+Qv[0]}" y1="${O[1]+Qv[1]}" x2="${Rt[0]}" y2="${Rt[1]}" stroke="var(--line)" stroke-dasharray="5 5" stroke-width="2"/>`:''}
+ ${arrow(O[0],O[1],Pt[0],Pt[1],'var(--red)',4,'P',4,16)}${arrow(qs[0],qs[1],qs[0]+Qv[0],qs[1]+Qv[1],'var(--red)',4,'Q',6,-4)}${arrow(O[0],O[1],Rt[0],Rt[1],'var(--green)',5,'R',-18,-4)}
+ <circle cx="${O[0]}" cy="${O[1]}" r="5" fill="var(--ink)"/>`;
+ $('vF').innerHTML=`R = √(P² + Q² + 2PQ cos φ) = √(<span class="in">${P}</span>² + <span class="in">${Q}</span>² + 2(${P})(${Q}) cos <span class="in">${f}°</span>) = <span class="out">${fx(R)} N</span><br>${L('Arah R dari P','Direction of R from P')}: <span class="out">${fx(al,1)}°</span><br>${L('Tambah biasa (salah)','Ordinary addition (wrong)')}: P + Q = ${fx(P+Q,1)} N`;
+ $('vN').innerHTML=f===0?L('Sama arah: R = P + Q, nilai paling besar.','Same direction: R = P + Q, the largest possible value.'):f===180?L('Berlawanan arah: R = |P − Q|, nilai paling kecil.','Opposite directions: R = |P − Q|, the smallest possible value.'):f===90?L('Bersudut tegak: R = √(P² + Q²), iaitu Pythagoras.','Right angle: R = √(P² + Q²), which is Pythagoras.'):L(`R sentiasa di antara ${fx(Math.abs(P-Q),1)} N dan ${fx(P+Q,1)} N.`,`R is always between ${fx(Math.abs(P-Q),1)} N and ${fx(P+Q,1)} N.`);}
+['vP','vQ','vA'].forEach(i=>$(i).oninput=vec);vec();
+$('vTri').onclick=()=>{triOn=!triOn;$('vTri').setAttribute('aria-pressed',triOn);if(reduce){triU=triOn?1:0;vec();}};
+TICK.push({p:2,f(dt){const t=triOn?1:0;if(Math.abs(triU-t)>0.001){triU+=Math.sign(t-triU)*Math.min(Math.abs(t-triU),dt*1.2);vec();}}});
+
+/* P3 barge */
+const bargeT=a=>({T1:5000*Math.sin(rad(a))/Math.sin(rad(150-a)),T2:5000*Math.sin(rad(30))/Math.sin(rad(150-a))});
+function bargeSvg(a,id,shift=0){const {T1,T2}=bargeT(a),B=[120+shift,110],k=0.024;
+ return `<rect width="340" height="220" fill="url(#mewater)" opacity=".22"/><path class="meStream" d="M0 52H340M0 155H340M0 65H340M0 173H340" stroke="#63afbb" stroke-width="1.5" stroke-dasharray="16 64" opacity=".52"/><g transform="translate(${shift} 0)"><path d="M14 89L-22 69M14 131L-22 151" stroke="#fff" stroke-width="4" opacity=".8"/><image href="objects/barge.webp" x="4" y="88" width="120" height="41" preserveAspectRatio="none"/><text x="65" y="144" text-anchor="middle" font-weight="600" fill="var(--ink)" font-size="12">${Ls('Tongkang','Barge')}</text></g>
+ <line x1="${B[0]}" y1="110" x2="${B[0]+170}" y2="110" stroke="var(--line)" stroke-dasharray="4 4"/>
+ ${arrow(B[0],B[1],B[0]+T1*k*Math.cos(rad(30)),B[1]-T1*k*Math.sin(rad(30)),'var(--red)',4,'T₁',4,-4)}
+ ${arrow(B[0],B[1],B[0]+T2*k*Math.cos(rad(a)),B[1]+T2*k*Math.sin(rad(a)),'var(--red)',4,'T₂',4,14)}
+ ${arrow(B[0],B[1],B[0]+5000*k,B[1],'var(--green)',4,'R',4,-6)}
+ <text x="${B[0]+40}" y="100" fill="var(--blue)" font-size="12">30°</text><text x="${B[0]+40}" y="128" fill="var(--blue)" font-size="12">α</text>`;}
+function barge(){const a=+$('bgA').value,{T1,T2}=bargeT(a);$('bgAV').textContent=a+'°';
+ $('bgSvg').innerHTML=bargeSvg(a);
+ $('bgF').innerHTML=`T₁ / sin α = T₂ / sin 30° = 5000 / sin(150° − α)<br>T₁ = <span class="out">${fx(T1,0)} N</span> &nbsp; T₂ = <span class="out">${fx(T2,0)} N</span>`;
+ $('bgN').innerHTML=a===60?`<b class="ok">${L('Minimum! Pada α = 60°, tali 2 serenjang dengan tali 1, jadi T₂ = 5000 sin 30° = 2500 N.','Minimum! At α = 60°, rope 2 is perpendicular to rope 1, so T₂ = 5000 sin 30° = 2500 N.')}</b>`:L('T₂ paling kecil apabila tali 2 serenjang dengan tali 1. Cari sudut itu.','T₂ is smallest when rope 2 is perpendicular to rope 1. Find that angle.');}
+$('bgA').oninput=barge;barge();
+
+/* P4 components */
+function comp(){const F=+$('cF').value,t=+$('cT').value,Fx=F*Math.cos(rad(t)),Fy=F*Math.sin(rad(t)),O=[170,130],k=0.11,E=[O[0]+Fx*k,O[1]-Fy*k];
+ $('cFV').textContent=F+' N';$('cTV').textContent=t+'°';
+ const ref=[t,180-t,t-180,360-t][Math.min(3,Math.floor((t%360)/90))],side=[L('di atas paksi +x','above the +x axis'),L('di atas paksi −x','above the −x axis'),L('di bawah paksi −x','below the −x axis'),L('di bawah paksi +x','below the +x axis')][Math.min(3,Math.floor((t%360)/90))];
+ $('cSvg').innerHTML=`<line x1="20" y1="130" x2="320" y2="130" stroke="var(--line)" stroke-width="2"/><line x1="170" y1="15" x2="170" y2="250" stroke="var(--line)" stroke-width="2"/><text x="310" y="124" fill="var(--ink)">x</text><text x="176" y="24" fill="var(--ink)">y</text>
+ <line x1="${E[0]}" y1="${E[1]}" x2="${E[0]}" y2="130" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="${E[0]}" y1="${E[1]}" x2="170" y2="${E[1]}" stroke="var(--line)" stroke-dasharray="4 4"/>
+ ${arrow(O[0],O[1],E[0],O[1],'var(--green)',4,'Fx',-8,18)}${arrow(O[0],O[1],O[0],E[1],'var(--green)',4,'Fy',6,4)}${arrow(O[0],O[1],E[0],E[1],'var(--red)',5,'F',6,-6)}`;
+ $('cFo').innerHTML=`Fx = F cos θ = <span class="in">${F}</span> cos <span class="in">${t}°</span> = <span class="out">${fx(Fx,0)} N</span><br>Fy = F sin θ = <span class="in">${F}</span> sin <span class="in">${t}°</span> = <span class="out">${fx(Fy,0)} N</span>`;
+ $('cN').innerHTML=L(`θ = ${t}° bermaksud ${fx(ref,0)}° ${side.split('</span>')[0].replace('<span class="ms">','')}. `,`θ = ${t}° means ${fx(ref,0)}° ${side.split('<span class="en">')[1].replace('</span>','')}. `)+L('Tanda: kanan dan atas positif, kiri dan bawah negatif.','Signs: right and up are positive, left and down are negative.');}
+$('cF').oninput=comp;$('cT').oninput=comp;comp();
+
+/* P5 adding */
+const AD0=[[150,30],[80,110],[110,270],[100,345]];
+function adRows(){ $('adT').innerHTML=AD0.map((r,i)=>`<tr><td>F<sub>${i+1}</sub></td><td><input id="adF${i}" inputmode="decimal" value="${r[0]}" aria-label="F${i+1}"></td><td><input id="adA${i}" inputmode="decimal" value="${r[1]}" aria-label="θ${i+1}"></td><td id="adX${i}"></td><td id="adY${i}"></td></tr>`).join('');
+ for(let i=0;i<4;i++){$('adF'+i).oninput=adding;$('adA'+i).oninput=adding;}}
+function adding(){let Rx=0,Ry=0,pts=[[0,0]];
+ for(let i=0;i<4;i++){const F=parse($('adF'+i).value)||0,a=parse($('adA'+i).value)||0,x=F*Math.cos(rad(a)),y=F*Math.sin(rad(a));$('adX'+i).textContent=fx(Math.abs(x)<0.05?0:x,1);$('adY'+i).textContent=fx(Math.abs(y)<0.05?0:y,1);Rx+=x;Ry+=y;pts.push([Rx,Ry]);}
+ const R=Math.hypot(Rx,Ry),al=deg(Math.atan2(Ry,Rx));
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys),k=Math.min(300/Math.max(1,mxx-mnx),200/Math.max(1,mxy-mny),1.2);
+ const P=p=>[20+(p[0]-mnx)*k+(300-(mxx-mnx)*k)/2,20+(mxy-p[1])*k+(200-(mxy-mny)*k)/2];
+ let h='';for(let i=0;i<4;i++){const a=P(pts[i]),b=P(pts[i+1]);h+=arrow(a[0],a[1],b[0],b[1],'var(--red)',3,'F'+(i+1),4,-4);}
+ const o=P(pts[0]),e=P(pts[4]);h+=arrow(o[0],o[1],e[0],e[1],'var(--green)',5,'R',4,14);
+ $('adSvg').innerHTML=h+`<circle cx="${o[0]}" cy="${o[1]}" r="5" fill="var(--ink)"/>`;
+ $('adF').innerHTML=`Rx = ΣFx = <span class="out">${fx(Rx,1)} N</span> &nbsp; Ry = ΣFy = <span class="out">${fx(Ry,1)} N</span><br>R = √(Rx² + Ry²) = <span class="out">${fx(R,1)} N</span><br>α = tan⁻¹(Ry / Rx) = <span class="out">${fx(al,1)}°</span>`;}
+$('adR').onclick=()=>{adRows();adding();};adRows();adding();
+
+/* P6 equilibrium */
+function eqm(){const d=+$('eqD').value,b=+$('eqB').value,W=3500,den=Math.cos(rad(d))-Math.sin(rad(d))*Math.tan(rad(b));$('eqDV').textContent=d+'°';$('eqBV').textContent=b+'°';
+ if(den<=0.05){$('eqF').innerHTML=L('Susunan ini tidak boleh seimbang.','This arrangement cannot be in equilibrium.');return;}
+ const TAB=W/den,TAC=TAB*Math.sin(rad(d))/Math.cos(rad(b)),A=[80,110];
+ let h=`<text x="20" y="20" fill="var(--ink)" font-size="13">FBD</text>${arrow(A[0],A[1],A[0]-70*Math.sin(rad(d)),A[1]-70*Math.cos(rad(d)),'var(--red)',4,'T_AB',-34,0)}${arrow(A[0],A[1],A[0]+65*Math.cos(rad(b)),A[1]+65*Math.sin(rad(b)),'var(--red)',4,'T_AC',4,12)}${arrow(A[0],A[1],A[0],A[1]+70,'var(--red)',4,'W',6,4)}<circle cx="${A[0]}" cy="${A[1]}" r="5" fill="var(--ink)"/><text x="${A[0]-16}" y="${A[1]+4}" fill="var(--ink)">A</text>`;
+ const k=170/Math.max(TAB,W),S=[230,40],p1=[S[0],S[1]+W*k],p2=[p1[0]+TAC*k*Math.cos(rad(b)),p1[1]+TAC*k*Math.sin(rad(b))];
+ h+=`<text x="200" y="20" fill="var(--ink)" font-size="13">${Ls('Segi tiga daya','Force triangle')}</text>${arrow(S[0],S[1],p1[0],p1[1],'var(--red)',3,'W',-20,-20)}${arrow(p1[0],p1[1],p2[0],p2[1],'var(--red)',3,'',0,0)}${arrow(p2[0],p2[1],S[0],S[1],'var(--green)',3,'',0,0)}`;
+ $('eqSvg').innerHTML=h;
+ $('eqF').innerHTML=`ΣFx = 0: T<sub>AC</sub> cos ${b}° = T<sub>AB</sub> sin ${d}°<br>ΣFy = 0: T<sub>AB</sub> cos ${d}° − T<sub>AC</sub> sin ${b}° − 3500 = 0<br>T<sub>AB</sub> = <span class="out">${fx(TAB,0)} N</span> &nbsp; T<sub>AC</sub> = <span class="out">${fx(TAC,0)} N</span>`;}
+$('eqD').oninput=eqm;$('eqB').oninput=eqm;eqm();
+
+/* P7 space */
+let zNeg=true;
+function space(){const F=+$('spF').value,ax=+$('spX').value,ay=+$('spY').value,cx=Math.cos(rad(ax)),cy=Math.cos(rad(ay)),r=1-cx*cx-cy*cy;
+ $('spFV').textContent=F+' N';$('spXV').textContent=ax+'°';$('spYV').textContent=ay+'°';
+ if(r<-1e-9){$('spFo').innerHTML=`<b class="no">${L('Mustahil: cos²θx + cos²θy sudah melebihi 1. Ubah salah satu sudut.','Impossible: cos²θx + cos²θy already exceeds 1. Change one of the angles.')}</b>`;$('spSvg').innerHTML='';return;}
+ const cz=(zNeg?-1:1)*Math.sqrt(Math.max(0,r)),az=deg(Math.acos(cz)),Fx=F*cx,Fy=F*cy,Fz=F*cz,k=120/F,O=[160,130];
+ const pr=(x,y,z)=>[O[0]-x*k*0.7+y*k,O[1]+x*k*0.5-z*k];const E=pr(Fx,Fy,Fz),Pxy=pr(Fx,Fy,0);
+ $('spSvg').innerHTML=`${arrow(O[0],O[1],...pr(170/k,0,0),'var(--line)',2,'x',-12,4)}${arrow(O[0],O[1],...pr(0,150/k,0),'var(--line)',2,'y',4,4)}${arrow(O[0],O[1],...pr(0,0,120/k),'var(--line)',2,'z',6,6)}${arrow(O[0],O[1],...pr(0,0,-100/k),'var(--line)',1)}
+ <line x1="${E[0]}" y1="${E[1]}" x2="${Pxy[0]}" y2="${Pxy[1]}" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="${Pxy[0]}" y1="${Pxy[1]}" x2="${pr(Fx,0,0)[0]}" y2="${pr(Fx,0,0)[1]}" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="${Pxy[0]}" y1="${Pxy[1]}" x2="${pr(0,Fy,0)[0]}" y2="${pr(0,Fy,0)[1]}" stroke="var(--line)" stroke-dasharray="4 4"/>
+ ${arrow(O[0],O[1],E[0],E[1],'var(--red)',5,'F',6,-4)}`;
+ $('spFo').innerHTML=`θz = cos⁻¹(${zNeg?'−':'+'}√(1 − cos²${ax}° − cos²${ay}°)) = <span class="out">${fx(az,1)}°</span><br>Fx = ${F} cos ${ax}° = <span class="out">${fx(Fx,1)} N</span><br>Fy = ${F} cos ${ay}° = <span class="out">${fx(Fy,1)} N</span><br>Fz = ${F} cos ${fx(az,1)}° = <span class="out">${fx(Fz,1)} N</span>`;}
+['spF','spX','spY'].forEach(i=>$(i).oninput=space);$('spZ').onclick=()=>{zNeg=!zNeg;$('spZ').setAttribute('aria-pressed',zNeg);space();};space();
+
+/* ===== templates (5 marks each) ===== */
+const tolA=0.5,tolN=a=>Math.max(0.01*Math.abs(a),1);
+const signT=(w)=>({T1:w.W*Math.cos(rad(w.b))/Math.sin(rad(w.a+w.b)),T2:w.W*Math.cos(rad(w.a))/Math.sin(rad(w.a+w.b))});
+const TPL=[
+{p:4,n:L('Komponen daya','Force components'),f(){const F=pick([250,400,500,650,800,1200]),t=pick([20,25,30,35,40,50,60,70]),q=pick([0,1,2,3]),sx=(q===1||q===2)?-1:1,sy=q>=2?-1:1,Fx=sx*F*Math.cos(rad(t)),Fy=sy*F*Math.sin(rad(t));
+ const side=[[`${t}° di atas paksi +x`,`${t}° above the +x axis`],[`${t}° di atas paksi −x`,`${t}° above the −x axis`],[`${t}° di bawah paksi −x`,`${t}° below the −x axis`],[`${t}° di bawah paksi +x`,`${t}° below the +x axis`]][q];
+ return{q:L(`Satu daya ${F} N bertindak pada sebuah bolt pada ${side[0]}. Tentukan komponen mendatar dan menegaknya (kanan dan atas positif).`,`A ${F} N force acts on a bolt at ${side[1]}. Find its horizontal and vertical components (right and up positive).`),
+ steps:[{lab:'Fx',u:'N',ans:Fx,marks:2,tol:tolN(Fx),mis:[[sx*F*Math.sin(rad(t)),L('Anda tertukar sin dan kos. θ diukur dari paksi x, jadi Fx = F kos θ.','You swapped sin and cos. θ is measured from the x axis, so Fx = F cos θ.')]]},
+ {lab:'Fy',ans:Fy,marks:2,tol:tolN(Fy),mis:[[sy*F*Math.cos(rad(t)),L('Tertukar sin dan kos. Fy = F sin θ.','Swapped sin and cos. Fy = F sin θ.')]]}],unit:{dim:'N',marks:1},
+ hint:L('Tentukan tanda dari arah daya dahulu, kemudian Fx = F kos θ, Fy = F sin θ.','Decide the signs from the force direction first, then Fx = F cos θ, Fy = F sin θ.'),
+ sol:[`Fx = ${sx<0?'−':''}${F} cos ${t}° = <span class="out">${fx(Fx,1)} N</span>`,`Fy = ${sy<0?'−':''}${F} sin ${t}° = <span class="out">${fx(Fy,1)} N</span>`]};}},
+{p:4,n:L('Daya daripada komponen','Force from components'),f(){const Fx=pick([300,450,600,700,900]),Fy=pick([250,400,800,1100,1500]),F=Math.hypot(Fx,Fy),t=deg(Math.atan(Fy/Fx));
+ return{q:L(`Komponen daya pada bolt A ialah Fx = ${Fx} N dan Fy = ${Fy} N. Tentukan magnitud daya dan sudut θ yang dibuatnya dengan ufuk.`,`The components of a force on bolt A are Fx = ${Fx} N and Fy = ${Fy} N. Find the magnitude of the force and the angle θ it makes with the horizontal.`),
+ steps:[{lab:'F',u:'N',ans:F,marks:2,mis:[[Fx+Fy,L('Komponen serenjang tidak ditambah terus. Guna Pythagoras: F = √(Fx² + Fy²).','Perpendicular components are not added directly. Use Pythagoras: F = √(Fx² + Fy²).')]]},
+ {lab:'θ',ans:t,marks:2,tol:tolA,mis:[[90-t,L('Terbalik. tan θ = Fy / Fx apabila θ diukur dari ufuk.','Upside down. tan θ = Fy / Fx when θ is measured from the horizontal.')]]}],unit:{dim:'deg',marks:1},
+ hint:L('F = √(Fx² + Fy²), θ = tan⁻¹(Fy / Fx).','F = √(Fx² + Fy²), θ = tan⁻¹(Fy / Fx).'),
+ sol:[`F = √(${Fx}² + ${Fy}²) = <span class="out">${fx(F,1)} N</span>`,`θ = tan⁻¹(${Fy} / ${Fx}) = <span class="out">${fx(t,1)}°</span>`]};}},
+{p:3,n:L('Hukum kosinus','Law of cosines'),f(){const P=pick([30,40,50,60,80]),Q=pick([45,60,75,100]),f=pick([30,45,60,75,120]),B=180-f,R=Math.sqrt(P*P+Q*Q-2*P*Q*Math.cos(rad(B)));
+ return{q:L(`Dua daya P = ${P} N dan Q = ${Q} N bertindak pada satu titik. Sudut antara garis tindakan keduanya ialah ${f}°. Dengan petua segi tiga, tentukan sudut B dalam segi tiga daya dan magnitud daya paduan R.`,`Two forces P = ${P} N and Q = ${Q} N act at a point. The angle between their lines of action is ${f}°. Using the triangle rule, find angle B in the force triangle and the magnitude of the resultant R.`),
+ steps:[{lab:L('Sudut B dalam segi tiga','Angle B in the triangle'),u:'°',ans:B,marks:1,tol:tolA,mis:[[f,L('Dalam segi tiga hujung ke pangkal, sudut dalam ialah 180° − sudut antara daya.','In the head-to-tail triangle, the inside angle is 180° minus the angle between the forces.')]]},
+ {lab:'R',ans:R,marks:3,mis:[[Math.sqrt(P*P+Q*Q-2*P*Q*Math.cos(rad(f))),L('Anda guna sudut antara daya dalam hukum kosinus. Guna B = 180° − φ.','You used the angle between the forces in the law of cosines. Use B = 180° − φ.')],[P+Q,L('Daya ialah vektor. Jangan tambah magnitud terus.','Forces are vectors. Do not add magnitudes directly.')]]}],unit:{dim:'N',marks:1},
+ hint:L('R² = P² + Q² − 2PQ cos B, dengan B = 180° − φ.','R² = P² + Q² − 2PQ cos B, with B = 180° − φ.'),
+ sol:[`B = 180° − ${f}° = ${B}°`,`R² = ${P}² + ${Q}² − 2(${P})(${Q}) cos ${B}° = ${fx(R*R,1)}`,`R = <span class="out">${fx(R,2)} N</span>`]};}},
+{p:5,n:L('Paduan tiga daya','Resultant of three forces'),f(){const mags=shuf([80,100,120,150,200,250]).slice(0,3),angs=shuf([0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330]).slice(0,3);
+ let Rx=0,Ry=0;mags.forEach((F,i)=>{Rx+=F*Math.cos(rad(angs[i]));Ry+=F*Math.sin(rad(angs[i]));});const R=Math.hypot(Rx,Ry);
+ const list=mags.map((F,i)=>`F<sub>${i+1}</sub> = ${F} N ${L('pada','at')} ${angs[i]}°`).join(', ');
+ return{q:L(`Tiga daya bertindak pada bolt A: ${list}. Sudut diukur lawan jam dari paksi +x. Tentukan Rx, Ry dan magnitud daya paduan.`,`Three forces act on bolt A: ${list}. Angles are measured anticlockwise from the +x axis. Find Rx, Ry and the magnitude of the resultant.`),
+ steps:[{lab:'Rx = ΣFx',u:'N',ans:Rx,marks:1,tol:tolN(Rx)},{lab:'Ry = ΣFy',u:'N',ans:Ry,marks:1,tol:tolN(Ry)},{lab:'R',ans:R,marks:2,tol:tolN(R),mis:[[mags[0]+mags[1]+mags[2],L('Jangan tambah magnitud. Guna R = √(Rx² + Ry²).','Do not add magnitudes. Use R = √(Rx² + Ry²).')],[Math.abs(Rx)+Math.abs(Ry),L('Guna Pythagoras, bukan Rx + Ry.','Use Pythagoras, not Rx + Ry.')]]}],unit:{dim:'N',marks:1},
+ hint:L('Fx = F kos θ dan Fy = F sin θ untuk setiap daya, jumlahkan, kemudian R = √(Rx² + Ry²).','Fx = F cos θ and Fy = F sin θ for each force, sum them, then R = √(Rx² + Ry²).'),
+ sol:[`Rx = ${mags.map((F,i)=>`${F} cos ${angs[i]}°`).join(' + ')} = ${fx(Rx,1)} N`,`Ry = ${mags.map((F,i)=>`${F} sin ${angs[i]}°`).join(' + ')} = ${fx(Ry,1)} N`,`R = √(${fx(Rx,1)}² + ${fx(Ry,1)}²) = <span class="out">${fx(R,1)} N</span>`]};}},
+{p:6,n:L('Keseimbangan dua kabel','Two-cable equilibrium'),f(){const w={W:pick([400,600,800,1000]),...pick([{a:30,b:60},{a:40,b:55},{a:25,b:50},{a:45,b:30},{a:60,b:35}])},{T1,T2}=signT(w);
+ return{q:L(`Sebuah papan tanda seberat ${w.W} N digantung dalam keseimbangan oleh kabel 1 pada ${w.a}° dari ufuk (kiri) dan kabel 2 pada ${w.b}° dari ufuk (kanan). Tentukan tegangan dalam setiap kabel.`,`A ${w.W} N signboard hangs in equilibrium from cable 1 at ${w.a}° to the horizontal (left) and cable 2 at ${w.b}° to the horizontal (right). Find the tension in each cable.`),
+ steps:[{lab:'T₁',u:'N',ans:T1,marks:2,mis:[[w.W/2,L('Kabel tidak berkongsi sama rata kerana sudutnya berbeza. Selesaikan ΣFx = 0 dan ΣFy = 0.','The cables do not share equally because the angles differ. Solve ΣFx = 0 and ΣFy = 0.')],[T2,L('Itu T₂. Kabel yang lebih curam memikul lebih banyak beban.','That is T₂. The steeper cable carries more of the load.')]]},
+ {lab:'T₂',ans:T2,marks:2,mis:[[w.W/2,L('Kabel tidak berkongsi sama rata.','The cables do not share equally.')],[T1,L('Itu T₁. Semak semula yang mana kiri dan kanan.','That is T₁. Check which is left and which is right.')]]}],unit:{dim:'N',marks:1},
+ hint:L('ΣFx = 0: T₁ kos α = T₂ kos β. ΣFy = 0: T₁ sin α + T₂ sin β = W.','ΣFx = 0: T₁ cos α = T₂ cos β. ΣFy = 0: T₁ sin α + T₂ sin β = W.'),
+ sol:[`ΣFx = 0: T₁ cos ${w.a}° = T₂ cos ${w.b}°`,`ΣFy = 0: T₁ sin ${w.a}° + T₂ sin ${w.b}° = ${w.W}`,`T₁ = W cos β / sin(α + β) = <span class="out">${fx(T1,1)} N</span>`,`T₂ = W cos α / sin(α + β) = <span class="out">${fx(T2,1)} N</span>`]};}},
+{p:6,n:L('Sudut anduh','Sling angle'),f(){const m=pick([2,3,4,5,6]),t=pick([30,40,45,60,70]),W=m*1000*g,T=W/(2*Math.sin(rad(t)));
+ return{q:L(`Sebuah kontena ${m} t diangkat oleh dua anduh simetri, setiap satu pada ${t}° dari ufuk. Tentukan berat kontena dan tegangan setiap anduh.`,`A ${m} t container is lifted by two symmetric slings, each at ${t}° to the horizontal. Find the container's weight and the tension in each sling.`),
+ steps:[{lab:'W = mg',u:'N',ans:W,marks:1,mis:[[m*g,L('Tukar tan ke kg dahulu.','Convert tonnes to kg first.')]]},{lab:L('T setiap anduh','T in each sling'),ans:T,marks:3,mis:[[W/2,L('Anda abaikan sudut. Hanya komponen menegak T sin θ yang memikul beban.','You ignored the angle. Only the vertical component T sin θ holds the load.')],[W/(2*Math.cos(rad(t))),L('θ diukur dari ufuk, jadi komponen menegak ialah T sin θ, bukan T kos θ.','θ is measured from the horizontal, so the vertical component is T sin θ, not T cos θ.')],[W/Math.sin(rad(t)),L('Dua anduh berkongsi beban: 2T sin θ = W.','Two slings share the load: 2T sin θ = W.')]]}],unit:{dim:'N',marks:1},
+ hint:L('ΣFy = 0: 2T sin θ − W = 0.','ΣFy = 0: 2T sin θ − W = 0.'),
+ sol:[`W = (${m*1000})(9.81) = ${fx(W,0)} N`,`2T sin ${t}° = ${fx(W,0)}`,`T = <span class="out">${fx(T,0)} N</span>`]};}},
+{p:7,n:L('Komponen daya 3D','3D force components'),f(){const F=pick([200,300,500,750,1000]),A=pick([[60,45,120],[45,60,60],[120,60,135],[60,135,60],[90,45,45],[45,90,135]]),c=A.map(a=>F*Math.cos(rad(a)));
+ return{q:L(`Satu daya ${F} N membuat sudut θx = ${A[0]}°, θy = ${A[1]}° dan θz = ${A[2]}° dengan paksi koordinat. Tentukan Fx, Fy dan Fz.`,`A ${F} N force makes angles θx = ${A[0]}°, θy = ${A[1]}° and θz = ${A[2]}° with the coordinate axes. Find Fx, Fy and Fz.`),
+ steps:[{lab:'Fx',u:'N',ans:c[0],marks:1,tol:tolN(c[0]),mis:[[F*Math.sin(rad(A[0])),L('Dalam 3D setiap komponen guna kos: Fx = F kos θx.','In 3D every component uses cos: Fx = F cos θx.')]]},{lab:'Fy',u:'N',ans:c[1],marks:1,tol:tolN(c[1]),mis:[[F*Math.sin(rad(A[1])),L('Guna kos: Fy = F kos θy.','Use cos: Fy = F cos θy.')]]},{lab:'Fz',ans:c[2],marks:2,tol:tolN(c[2]),mis:[[F*Math.sin(rad(A[2])),L('Guna kos: Fz = F kos θz.','Use cos: Fz = F cos θz.')]]}],unit:{dim:'N',marks:1},
+ hint:L('Fx = F kos θx, Fy = F kos θy, Fz = F kos θz. Sudut lebih 90° memberi komponen negatif.','Fx = F cos θx, Fy = F cos θy, Fz = F cos θz. Angles over 90° give negative components.'),
+ sol:A.map((a,i)=>`F${'xyz'[i]} = ${F} cos ${a}° = <span class="out">${fx(c[i],1)} N</span>`)};}},
+{p:7,n:L('Magnitud daya 3D','3D force magnitude'),f(){const c=[pick([20,-20,40,-30,50]),pick([-30,30,-60,45,25]),pick([60,-40,35,80,-25])],F=Math.hypot(...c),tx=deg(Math.acos(c[0]/F));
+ return{q:L(`Satu daya mempunyai komponen Fx = ${c[0]} N, Fy = ${c[1]} N dan Fz = ${c[2]} N. Tentukan magnitud F dan sudut θx.`,`A force has components Fx = ${c[0]} N, Fy = ${c[1]} N and Fz = ${c[2]} N. Find its magnitude F and the angle θx.`),
+ steps:[{lab:'F',u:'N',ans:F,marks:2,mis:[[c[0]+c[1]+c[2],L('Guna F = √(Fx² + Fy² + Fz²).','Use F = √(Fx² + Fy² + Fz²).')]]},{lab:'θx',ans:tx,marks:2,tol:tolA,mis:[[deg(Math.acos(Math.abs(c[0])/F)),L('Fx negatif, jadi θx mesti lebih besar daripada 90°. Kekalkan tanda negatif dalam kos⁻¹.','Fx is negative, so θx must be greater than 90°. Keep the negative sign inside cos⁻¹.')]]}],unit:{dim:'deg',marks:1},
+ hint:L('F = √(Fx² + Fy² + Fz²), θx = kos⁻¹(Fx / F).','F = √(Fx² + Fy² + Fz²), θx = cos⁻¹(Fx / F).'),
+ sol:[`F = √(${c[0]}² + ${c[1]}² + ${c[2]}²) = <span class="out">${fx(F,1)} N</span>`,`θx = cos⁻¹(${c[0]} / ${fx(F,1)}) = <span class="out">${fx(tx,1)}°</span>`]};}}
+];
+
+/* ===== missions ===== */
+let M1={};
+function m1Draw(){const t=+$('m1A').value,T=M1.W/(2*Math.sin(rad(t))),hot=T>30000,H=[170,30],Ls=120,a1=[H[0]-Ls*Math.cos(rad(t)),H[1]+Ls*Math.sin(rad(t))],a2=[H[0]+Ls*Math.cos(rad(t)),a1[1]];
+ $('m1AV').textContent=t+'°';
+ $('m1Svg').innerHTML=`<line x1="170" y1="0" x2="170" y2="30" stroke="var(--ink)" stroke-width="4"/>${ME.use("hoist",170,30)}
+ <line x1="170" y1="30" x2="${a1[0]}" y2="${a1[1]}" stroke="${hot?'var(--red)':'var(--ink)'}" stroke-width="${hot?5:3}"/><line x1="170" y1="30" x2="${a2[0]}" y2="${a2[1]}" stroke="${hot?'var(--red)':'var(--ink)'}" stroke-width="${hot?5:3}"/>
+ <image href="objects/container.webp" x="44" y="${a1[1]}" width="252" height="52" preserveAspectRatio="none"/>${[a1,a2].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="url(#mechrome)" stroke="#25313a"/>`).join('')}<text stroke="#461408" stroke-width="3" paint-order="stroke" x="170" y="${a1[1]+31}" text-anchor="middle" fill="#fff" font-size="14">${M1.m} t</text>
+ <path d="M${a1[0]+28} ${a1[1]} A28 28 0 0 0 ${a1[0]+28*Math.cos(rad(t))} ${a1[1]-28*Math.sin(rad(t))}" fill="none" stroke="var(--blue)" stroke-width="2"/><text x="${a1[0]+32}" y="${a1[1]-6}" fill="var(--blue)" font-size="13">θ</text>`;
+ $('m1F').innerHTML=`T = W / (2 sin θ) = ${fx(M1.W/1000)} kN / (2 sin <span class="in">${t}°</span>) = <span class="out">${fx(T/1000)} kN</span>`;
+ $('m1M').style.width=Math.min(100,T/30000*100)+'%';$('m1M').classList.toggle('hot',hot);
+ $('m1N').innerHTML=(hot?`<span class="lamp" style="background:var(--red);color:#fff">${L('MELEBIHI SWL','OVER SWL')}</span> `:'')+(t<30?L('Di bawah 30°, tegangan melonjak. Kebanyakan panduan kerja angkat mengelakkan sudut ini.','Below 30°, the tension shoots up. Most lifting guidelines avoid this angle.'):t===90?L('Anduh menegak: setiap satu memikul tepat W / 2.','Vertical slings: each carries exactly W / 2.'):L(`Pada ${t}°, setiap anduh memikul ${fx(T/M1.W*100,0)}% daripada berat kontena.`,`At ${t}°, each sling carries ${fx(T/M1.W*100,0)}% of the container's weight.`));}
+function newM1(){const spec=TPL[5].f();const m=+spec.sol[0].match(/\((\d+)\)/)[1]/1000;M1={m,W:m*1000*g};SQ($('m1Q'),spec,'practice');m1Draw();}
+$('m1A').oninput=m1Draw;
+let M2={};
+function m2Draw(state){const w=M2,J=[170,110],r=120,A1=[J[0]-r,J[1]-r*Math.tan(rad(w.a))],A2=[J[0]+r,J[1]-r*Math.tan(rad(w.b))],{T1,T2}=signT(w);
+ const c1=state&&T1>=T2?'var(--red)':'var(--ink)',c2=state&&T2>T1?'var(--red)':'var(--ink)';
+ $('m2Svg').innerHTML=`<line x1="${A1[0]}" y1="${Math.max(4,A1[1])}" x2="${J[0]}" y2="${J[1]}" stroke="${c1}" stroke-width="3"/><line x1="${A2[0]}" y1="${Math.max(4,A2[1])}" x2="${J[0]}" y2="${J[1]}" stroke="${c2}" stroke-width="3"/>
+ <rect x="${A1[0]-8}" y="${Math.max(0,A1[1]-4)}" width="10" height="10" fill="var(--ink)"/><rect x="${A2[0]-2}" y="${Math.max(0,A2[1]-4)}" width="10" height="10" fill="var(--ink)"/>
+ <line x1="170" y1="110" x2="170" y2="130" stroke="var(--ink)" stroke-width="2"/><circle cx="170" cy="110" r="4" fill="url(#mechrome)" stroke="#445"/><rect x="110" y="130" width="120" height="50" rx="5" fill="#103351" stroke="#a47837" stroke-width="3"/><rect x="114" y="134" width="112" height="42" rx="2" fill="none" stroke="#f9daa1"/><path d="M120 140H220L217 146H123Z" fill="#dd7152"/><path d="M130 140v6m15-6v6m15-6v6m15-6v6m15-6v6m15-6v6" stroke="#fffde8" stroke-width="7"/><text x="170" y="165" text-anchor="middle" fill="#fff" font-size="14">${Ls("KEDAI","SHOP")} · ${w.W} N</text>
+ <text x="${A1[0]+6}" y="${J[1]-10}" fill="var(--blue)" font-size="13">${w.a}°</text><text x="${A2[0]-34}" y="${J[1]-10}" fill="var(--blue)" font-size="13">${w.b}°</text>
+ <text x="${(A1[0]+J[0])/2-20}" y="${(A1[1]+J[1])/2-8}" fill="${c1}" font-size="13">1</text><text x="${(A2[0]+J[0])/2+10}" y="${(A2[1]+J[1])/2-8}" fill="${c2}" font-size="13">2</text>`;}
+function newM2(){let spec;do{spec=TPL[4].f();}while(false);const mm=spec.sol[0].match(/cos (\d+)° = T₂ cos (\d+)°/),W=+spec.sol[1].match(/= (\d+)$/)[1];M2={W,a:+mm[1],b:+mm[2],pick:null};SQ($('m2Q'),spec,'practice');m2Draw(false);$('m2R').innerHTML='';
+ $('m2D').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{M2.pick=+b.dataset.v;$('m2D').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));};});}
+$('m2New').onclick=newM2;
+$('m2Go').onclick=()=>{if(!M2.pick){$('m2R').innerHTML=`<div class="box">${L('Pilih kabel dahulu.','Choose a cable first.')}</div>`;return;}const {T1,T2}=signT(M2),ans=T1>=T2?1:2,ok=M2.pick===ans;m2Draw(true);
+ $('m2R').innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?L('Keputusan tepat.','Correct decision.'):L('Keputusan salah.','Wrong decision.')}</b> T₁ = ${fx(T1,0)} N, T₂ = ${fx(T2,0)} N. ${L(`Kabel ${ans} lebih curam (${ans===1?M2.a:M2.b}°), jadi komponen menegaknya memikul lebih banyak berat. Kabel itu perlu kadaran lebih tinggi.`,`Cable ${ans} is steeper (${ans===1?M2.a:M2.b}°), so its vertical component carries more of the weight. That cable needs a higher rating.`)}</div>`;};
+let M3={pick:null},m3x=0,m3run=false;
+function newM3(){const a=pick([35,45,50,70]),{T1,T2}=bargeT(a);
+ SQ($('m3Q'),{q:L(`Jika tali 2 berada pada α = ${a}°, tentukan tegangan dalam kedua-dua tali.`,`If rope 2 is at α = ${a}°, find the tension in both ropes.`),steps:[{lab:'T₁',u:'N',ans:T1,marks:2,mis:[[T2,L('Itu T₂. T₁ bertentangan dengan sudut α dalam segi tiga.','That is T₂. T₁ is opposite angle α in the triangle.')]]},{lab:'T₂',ans:T2,marks:2,mis:[[T1,L('Itu T₁. T₂ bertentangan dengan sudut 30°.','That is T₁. T₂ is opposite the 30° angle.')],[2500,L('2500 N hanya betul apabila α = 60°.','2500 N is only correct when α = 60°.')]]}],unit:{dim:'N',marks:1},
+  hint:L('Hukum sinus: T₁ / sin α = T₂ / sin 30° = 5000 / sin(150° − α).','Law of sines: T₁ / sin α = T₂ / sin 30° = 5000 / sin(150° − α).'),
+  sol:[`${L('Sudut bertentangan R','Angle opposite R')} = 180° − 30° − ${a}° = ${150-a}°`,`T₁ = 5000 sin ${a}° / sin ${150-a}° = <span class="out">${fx(T1,0)} N</span>`,`T₂ = 5000 sin 30° / sin ${150-a}° = <span class="out">${fx(T2,0)} N</span>`]},'practice');
+ $('m3D').innerHTML=[45,60,75].map(v=>`<button data-v="${v}" aria-pressed="false">α = ${v}°</button>`).join('');
+ $('m3D').querySelectorAll('button').forEach(b=>b.onclick=()=>{M3.pick=+b.dataset.v;$('m3D').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));});
+ $('m3Svg').innerHTML=bargeSvg(45,'',0);}
+$('m3Go').onclick=()=>{if(!M3.pick){$('m3R').innerHTML=`<div class="box">${L('Pilih sudut dahulu.','Choose an angle first.')}</div>`;return;}const {T1,T2}=bargeT(M3.pick),ok=M3.pick===60;m3x=0;m3run=true;
+ $('m3R').innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?L('Pilihan terbaik!','Best choice!'):L('Boleh, tetapi bukan yang terbaik.','It works, but it is not the best.')}</b> α = ${M3.pick}°: T₁ = ${fx(T1,0)} N, T₂ = ${fx(T2,0)} N. ${ok?L('Pada 60°, tali 2 serenjang dengan tali 1, jadi T₂ minimum = 5000 sin 30° = 2500 N.','At 60°, rope 2 is perpendicular to rope 1, so the minimum T₂ = 5000 sin 30° = 2500 N.'):L('T₂ minimum ialah 2500 N pada α = 60°, apabila kedua-dua tali serenjang.','The minimum T₂ is 2500 N at α = 60°, when the two ropes are perpendicular.')}</div>`;};
+TICK.push({p:8,on:()=>m3run,f(dt){m3x+=dt*30;if(m3x>60||reduce){m3x=reduce?0:60;m3run=false;}$('m3Svg').innerHTML=bargeSvg(M3.pick,'',(m3x-30)*.3);}});
+newM1();newM2();newM3();
+
+/* ===== concept practice ===== */
+const pv=(()=>{const A=[[150,30],[80,110],[110,270],[100,345]];let x=0,y=0;A.forEach(r=>{x+=r[0]*Math.cos(rad(r[1]));y+=r[0]*Math.sin(rad(r[1]));});return{Rx:x,Ry:y,R:Math.hypot(x,y),al:deg(Math.atan2(y,x))};})();
+const RB=Math.sqrt(1600+3600-4800*Math.cos(rad(155))),AB=deg(Math.asin(60*Math.sin(rad(155))/RB));
+const TAB0=3500/(Math.cos(rad(2))-Math.sin(rad(2))*Math.tan(rad(30))),TAC0=TAB0*Math.sin(rad(2))/Math.cos(rad(30));
+const CP=[
+{mc:1,q:L('Dua daya 3 N dan 4 N bertindak pada satu titik dan bersudut tegak. Daya paduannya ialah:','Forces of 3 N and 4 N act at a point at right angles. Their resultant is:'),o:[['5 N',1,L('Betul. R = √(3² + 4²) = 5 N.','Right. R = √(3² + 4²) = 5 N.')],['7 N',0,L('7 N hanya jika kedua-duanya sama arah. Daya ialah vektor.','7 N only if both act in the same direction. Forces are vectors.')],['1 N',0,L('1 N hanya jika berlawanan arah.','1 N only if they act in opposite directions.')],['12 N',0,L('Daya tidak didarab. Guna Pythagoras.','Forces are not multiplied. Use Pythagoras.')]]},
+{q:L('Contoh slaid: P = 40 N pada 20° dan Q = 60 N pada 45° pada bolt A. Cari sudut B dalam segi tiga daya, R, dan arah α daripada ufuk.','Slide example: P = 40 N at 20° and Q = 60 N at 45° on bolt A. Find angle B in the force triangle, R, and the direction α from the horizontal.'),steps:[{lab:'B',u:'°',ans:155,marks:1,tol:tolA,mis:[[25,L('25° ialah beza arah. Sudut dalam segi tiga ialah 180° − 25°.','25° is the difference in direction. The angle in the triangle is 180° − 25°.')]]},{lab:'R',u:'N',ans:RB,marks:2,mis:[[100,L('Jangan tambah magnitud terus.','Do not add magnitudes directly.')],[Math.sqrt(5200-4800*Math.cos(rad(25))),L('Guna B = 155° dalam hukum kosinus, bukan 25°.','Use B = 155° in the law of cosines, not 25°.')]]},{lab:'α',ans:20+AB,marks:1,tol:tolA,mis:[[AB,L('Itu sudut antara P dan R. Tambah 20° untuk arah dari ufuk.','That is the angle between P and R. Add 20° for the direction from the horizontal.')]]}],unit:{dim:'deg',marks:1},sol:['B = 180° − 25° = 155°',`R = √(40² + 60² − 2(40)(60) cos 155°) = ${fx(RB)} N`,`sin A = 60 sin 155° / ${fx(RB)} → A = ${fx(AB)}°`,`α = 20° + ${fx(AB)}° = <span class="out">${fx(20+AB)}°</span>`]},
+{q:L('Tongkang: daya paduan 5000 N di sepanjang paksi, tali 1 pada 30° dan tali 2 pada α = 45°. Cari T₁ dan T₂.','Barge: 5000 N resultant along the axis, rope 1 at 30° and rope 2 at α = 45°. Find T₁ and T₂.'),steps:[{lab:'T₁',u:'N',ans:bargeT(45).T1,marks:2},{lab:'T₂',ans:bargeT(45).T2,marks:2}],unit:{dim:'N',marks:1},sol:['T₁ / sin 45° = T₂ / sin 30° = 5000 / sin 105°',`T₁ = <span class="out">${fx(bargeT(45).T1,0)} N</span>`,`T₂ = <span class="out">${fx(bargeT(45).T2,0)} N</span>`]},
+{q:L('Daya 800 N pada bolt A bertindak 35° di atas paksi −x. Cari Fx dan Fy.','An 800 N force on bolt A acts 35° above the −x axis. Find Fx and Fy.'),steps:[{lab:'Fx',u:'N',ans:-800*Math.cos(rad(35)),marks:2,mis:[[-800*Math.sin(rad(35)),L('Tertukar sin dan kos.','Swapped sin and cos.')]]},{lab:'Fy',ans:800*Math.sin(rad(35)),marks:2,mis:[[800*Math.cos(rad(35)),L('Tertukar sin dan kos.','Swapped sin and cos.')]]}],unit:{dim:'N',marks:1},sol:['Fx = −800 cos 35° = <span class="out">−655 N</span>','Fy = +800 sin 35° = <span class="out">+459 N</span>']},
+{q:L('Lelaki menarik tali dengan 300 N. Tali dari A ke B turun 6 m sepanjang 8 m mendatar (ke kanan). Cari Fx dan Fy pada A.','A man pulls a rope with 300 N. The rope from A to B drops 6 m over 8 m horizontally (to the right). Find Fx and Fy at A.'),steps:[{lab:'Fx',u:'N',ans:240,marks:2,mis:[[180,L('Fx guna sisi mendatar: 300 × 8/10.','Fx uses the horizontal side: 300 × 8/10.')]]},{lab:'Fy',ans:-180,marks:2,mis:[[-240,L('Fy guna sisi menegak: 300 × 6/10.','Fy uses the vertical side: 300 × 6/10.')]]}],unit:{dim:'N',marks:1},sol:['AB = √(8² + 6²) = 10 m','Fx = +300(8/10) = <span class="out">+240 N</span>','Fy = −300(6/10) = <span class="out">−180 N</span>']},
+{q:L('Fx = 700 N dan Fy = 1500 N. Cari magnitud F dan sudut θ dengan ufuk.','Fx = 700 N and Fy = 1500 N. Find the magnitude F and the angle θ with the horizontal.'),steps:[{lab:'F',u:'N',ans:Math.hypot(700,1500),marks:2,mis:[[2200,L('Guna Pythagoras, bukan tambah.','Use Pythagoras, not addition.')]]},{lab:'θ',ans:deg(Math.atan(1500/700)),marks:2,tol:tolA,mis:[[deg(Math.atan(700/1500)),L('Terbalik: tan θ = Fy / Fx.','Upside down: tan θ = Fy / Fx.')]]}],unit:{dim:'deg',marks:1},sol:['F = √(700² + 1500²) = <span class="out">1655 N</span>','θ = tan⁻¹(1500/700) = <span class="out">65.0°</span>']},
+{mc:1,q:L('Kaedah terbaik untuk mencari paduan empat daya serentak ialah:','The best method to find the resultant of four concurrent forces is:'),o:[[L('Kaedah komponen segi empat tepat','The rectangular components method'),1,L('Betul. Jumlahkan Fx dan Fy, kemudian gabungkan.','Right. Sum Fx and Fy, then recombine.')],[L('Hukum sinus sahaja','The law of sines alone'),0,L('Hukum sinus sesuai untuk segi tiga dua daya sahaja.','The law of sines suits a two-force triangle only.')],[L('Tambah magnitud','Adding magnitudes'),0,L('Daya ialah vektor, magnitud tidak boleh ditambah terus.','Forces are vectors, so magnitudes cannot be added directly.')],[L('Teka arah','Guessing the direction'),0,L('Kejuruteraan memerlukan pengiraan, bukan tekaan.','Engineering needs calculation, not guessing.')]]},
+{q:L('Contoh slaid: empat daya pada bolt A (150 N pada 30°, 80 N pada 110°, 110 N pada 270°, 100 N pada 345°). Cari Rx, Ry, R dan α.','Slide example: four forces on bolt A (150 N at 30°, 80 N at 110°, 110 N at 270°, 100 N at 345°). Find Rx, Ry, R and α.'),steps:[{lab:'Rx',u:'N',ans:pv.Rx,marks:1,tol:1},{lab:'Ry',u:'N',ans:pv.Ry,marks:1,tol:0.4},{lab:'R',u:'N',ans:pv.R,marks:1,tol:1},{lab:'α',ans:pv.al,marks:1,tol:0.3}],unit:{dim:'deg',marks:1},sol:[`Rx = ${fx(pv.Rx,1)} N`,`Ry = ${fx(pv.Ry,1)} N`,`R = <span class="out">${fx(pv.R,1)} N</span>`,`α = tan⁻¹(${fx(pv.Ry,1)} / ${fx(pv.Rx,1)}) = <span class="out">${fx(pv.al,1)}°</span>`]},
+{mc:1,q:L('Satu daya menghala ke kiri dan ke bawah. Tanda komponennya ialah:','A force points left and down. The signs of its components are:'),o:[['Fx < 0, Fy < 0',1,L('Betul. Kiri dan bawah adalah negatif.','Right. Left and down are negative.')],['Fx > 0, Fy < 0',0,L('Fx positif bermaksud ke kanan.','A positive Fx means to the right.')],['Fx < 0, Fy > 0',0,L('Fy positif bermaksud ke atas.','A positive Fy means upward.')],['Fx > 0, Fy > 0',0,L('Itu ke kanan dan ke atas.','That is right and up.')]]},
+{q:L('Memunggah kereta 3500 N: kabel AB 2° dari menegak, tali AC 30° dari ufuk. Cari T_AB dan T_AC.','Unloading a 3500 N car: cable AB at 2° from vertical, rope AC at 30° from horizontal. Find T_AB and T_AC.'),steps:[{lab:'T_AB',u:'N',ans:TAB0,marks:2,mis:[[3500,L('T_AB lebih sedikit daripada W kerana tali AC juga menarik ke bawah.','T_AB is slightly more than W because rope AC also pulls down.')]]},{lab:'T_AC',ans:TAC0,marks:2}],unit:{dim:'N',marks:1},sol:['T_AB / sin 120° = T_AC / sin 2° = 3500 / sin 58°',`T_AB = <span class="out">${fx(TAB0,0)} N</span>`,`T_AC = <span class="out">${fx(TAC0,0)} N</span>`]},
+{q:L('Daya 500 N membuat sudut 60°, 45° dan 120° dengan paksi x, y dan z. Cari Fx, Fy dan Fz.','A 500 N force makes angles of 60°, 45° and 120° with the x, y and z axes. Find Fx, Fy and Fz.'),steps:[{lab:'Fx',u:'N',ans:250,marks:1},{lab:'Fy',u:'N',ans:500*Math.cos(rad(45)),marks:1},{lab:'Fz',ans:-250,marks:2,mis:[[250,L('θz = 120° lebih besar daripada 90°, jadi Fz negatif.','θz = 120° is greater than 90°, so Fz is negative.')]]}],unit:{dim:'N',marks:1},sol:['Fx = 500 cos 60° = <span class="out">250 N</span>','Fy = 500 cos 45° = <span class="out">354 N</span>','Fz = 500 cos 120° = <span class="out">−250 N</span>']}
+];
+$('cp').innerHTML=CP.map((c,i)=>`<div class="q"><div class="num">${L('Soalan','Question')} ${i+1}</div><div id="cpq${i}"></div></div>`).join('');
+CP.forEach((c,i)=>{if(c.mc)MCW($('cpq'+i),c,(a,b)=>cpScore(a,b));else SQ($('cpq'+i),c,'practice',(a,b)=>cpScore(a,b));});
+
+/* ===== mock test banks ===== */
+const MCB=[
+[2,L('Satu daya ditakrifkan sepenuhnya oleh:','A force is fully defined by:'),[L('magnitud, arah dan titik tindakan','magnitude, direction and point of application'),L('magnitud sahaja','magnitude only'),L('arah sahaja','direction only'),L('jisim jasad','the mass of the body')],L('Daya ialah vektor dengan titik tindakan.','A force is a vector with a point of application.')],
+[2,L('Daya 3 N dan 4 N bersudut tegak menghasilkan paduan:','Forces of 3 N and 4 N at right angles give a resultant of:'),['5 N','7 N','1 N','12 N'],L('R = √(3² + 4²) = 5 N.','R = √(3² + 4²) = 5 N.')],
+[2,L('Hukum segi empat selari menyatakan bahawa daya digabungkan secara:','The parallelogram law states that forces combine:'),[L('geometri','geometrically'),L('algebra biasa','by ordinary algebra'),L('darab','by multiplication'),L('tidak boleh digabung','they cannot be combined')],L('Paduan ialah pepenjuru segi empat selari.','The resultant is the diagonal of the parallelogram.')],
+[2,L('P + Q = Q + P ialah:','P + Q = Q + P is the:'),[L('hukum tukar tertib','commutative law'),L('hukum sekutuan','associative law'),L('hukum sinus','law of sines'),L('hukum Newton ketiga','Newton\'s third law')],L('Tertib penambahan tidak mengubah paduan.','The order of addition does not change the resultant.')],
+[4,L('Fx = F kos θ apabila θ diukur dari:','Fx = F cos θ when θ is measured from the:'),[L('paksi x','x axis'),L('paksi y','y axis'),L('daya paduan','resultant'),L('garis menegak','vertical line')],L('Kosinus memberi sisi bersebelahan dengan sudut.','Cosine gives the side adjacent to the angle.')],
+[4,L('tan θ bagi daya dengan komponen Fx dan Fy ialah:','tan θ for a force with components Fx and Fy is:'),['Fy / Fx','Fx / Fy','F / Fx','Fx × Fy'],L('tan = bertentangan / bersebelahan = Fy / Fx.','tan = opposite / adjacent = Fy / Fx.')],
+[5,L('Kaedah terbaik untuk 3 atau lebih daya serentak ialah:','The best method for 3 or more concurrent forces is:'),[L('komponen segi empat tepat','rectangular components'),L('hukum sinus sahaja','the law of sines only'),L('lukisan berskala sahaja','a scale drawing only'),L('tambah magnitud','adding magnitudes')],L('Jumlahkan ΣFx dan ΣFy, kemudian gabungkan.','Sum ΣFx and ΣFy, then recombine.')],
+[6,L('Keseimbangan zarah dalam 2D memerlukan:','Particle equilibrium in 2D requires:'),['ΣFx = 0, ΣFy = 0','ΣF = W','ΣFx = 0 '+L('sahaja','only'),'ΣM = 0 '+L('sahaja','only')],L('Kedua-dua jumlah komponen mesti sifar.','Both component sums must be zero.')],
+[6,L('Gambar rajah jasad bebas menunjukkan:','A free-body diagram shows:'),[L('semua daya pada zarah yang diasingkan','all forces on the isolated particle'),L('berat sahaja','the weight only'),L('persekitaran','the surroundings'),L('halaju zarah','the particle\'s velocity')],L('Asingkan zarah dan lukis setiap daya ke atasnya.','Isolate the particle and draw every force on it.')],
+[4,L('Daya ke kiri dan ke bawah mempunyai:','A force pointing left and down has:'),['Fx < 0, Fy < 0','Fx > 0, Fy < 0','Fx < 0, Fy > 0','Fx > 0, Fy > 0'],L('Kiri dan bawah adalah negatif.','Left and down are negative.')],
+[2,L('Dua daya sama magnitud F, berlawanan arah, segaris. Paduannya:','Two collinear forces of equal magnitude F in opposite directions. Their resultant is:'),['0','2F','F','F√2'],L('Ia membatalkan satu sama lain.','They cancel each other.')],
+[2,L('Paduan maksimum bagi 40 N dan 60 N ialah:','The maximum resultant of 40 N and 60 N is:'),['100 N','20 N','72.1 N','2400 N'],L('Maksimum apabila kedua-duanya sama arah.','Maximum when both act in the same direction.')],
+[7,L('Bagi daya dalam ruang, cos²θx + cos²θy + cos²θz =','For a force in space, cos²θx + cos²θy + cos²θz ='),['1','0','3','F'],L('Kosinus arah memenuhi hubungan ini.','Direction cosines satisfy this relationship.')],
+[3,L('Tegangan T₂ paling kecil apabila tali 2:','Tension T₂ is smallest when rope 2 is:'),[L('serenjang dengan tali 1','perpendicular to rope 1'),L('selari dengan tali 1','parallel to rope 1'),L('pada 45° dari paksi','at 45° from the axis'),L('sama panjang dengan tali 1','the same length as rope 1')],L('Jarak terpendek ke garis ialah garis serenjang.','The shortest distance to a line is the perpendicular.')],
+[3,L('Dalam R² = P² + Q² − 2PQ kos B, sudut B ialah:','In R² = P² + Q² − 2PQ cos B, angle B is:'),[L('sudut segi tiga daya yang bertentangan dengan R','the angle in the force triangle opposite R'),L('sudut P dengan paksi x','the angle of P with the x axis'),L('sebarang sudut','any angle'),L('sentiasa 90°','always 90°')],L('B mesti bertentangan dengan sisi R.','B must be opposite side R.')]];
+const DEF=[
+[2,L('Takrifkan daya paduan.','Define resultant force.'),[['tunggal','satu','single','one'],['ganti','menggantikan','replace','kesan sama','same effect','setara','equivalent']],L('Daya paduan ialah satu daya tunggal yang memberi kesan sama seperti semua daya asal yang digantikannya.','The resultant is a single force that has the same effect as all the original forces it replaces.')],
+[2,L('Nyatakan hukum segi empat selari.','State the parallelogram law.'),[['segi empat selari','selari','parallelogram'],['pepenjuru','diagonal']],L('Dua daya pada satu titik boleh diganti dengan paduan yang diwakili oleh pepenjuru segi empat selari yang sisinya ialah kedua-dua daya itu.','Two forces at a point can be replaced by a resultant given by the diagonal of the parallelogram whose sides are the two forces.')],
+[6,L('Takrifkan keseimbangan zarah.','Define the equilibrium of a particle.'),[['sifar','zero','0'],['paduan','resultant','jumlah','sum','net']],L('Zarah berada dalam keseimbangan apabila daya paduan ke atasnya ialah sifar.','A particle is in equilibrium when the resultant force on it is zero.')],
+[6,L('Nyatakan Hukum Newton Pertama.','State Newton\'s First Law.'),[['diam','rest','pegun'],['halaju malar','halaju seragam','constant velocity','garis lurus','straight line','uniform']],L('Jika daya paduan sifar, zarah kekal diam atau bergerak dengan halaju malar dalam garis lurus.','If the resultant force is zero, a particle stays at rest or moves at constant velocity in a straight line.')],
+[6,L('Apakah gambar rajah jasad bebas?','What is a free-body diagram?'),[['asing','diasingkan','isolat','isolate','isolated'],['semua daya','all forces','daya','forces']],L('Lakaran zarah yang diasingkan daripada persekitarannya, menunjukkan semua daya yang bertindak ke atasnya.','A sketch of the particle isolated from its surroundings, showing all the forces acting on it.')],
+[4,L('Apakah komponen segi empat tepat bagi daya?','What are the rectangular components of a force?'),[['serenjang','tegak lurus','perpendicular','paksi x','x axis','fx'],['ganti','menggantikan','replace','setara','equivalent','kesan sama','same effect']],L('Dua daya serenjang (Fx dan Fy) di sepanjang paksi x dan y yang bersama-sama menggantikan daya asal.','Two perpendicular forces (Fx and Fy) along the x and y axes that together replace the original force.')]];
+
+/* ===== concept practice score ===== */
+let cpG=0,cpT=0;const cpScore=(g,t)=>{cpG+=g;cpT+=t;if($('cpSc'))$('cpSc').textContent=cpG+' / '+cpT;};
+
+/* ===== drill ===== */
+let dT=-1,dG=0,dTot=0;
+$('dTop').innerHTML=`<button aria-pressed="true" data-k="-1">${L('Rawak','Random')}</button>`+TPL.map((t,k)=>`<button aria-pressed="false" data-k="${k}">${t.n}</button>`).join('');
+$('dTop').querySelectorAll('button').forEach(b=>b.onclick=()=>{dT=+b.dataset.k;$('dTop').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));newD();});
+function newD(){const t=dT<0?pick(TPL):TPL[dT];SQ($('dQ'),t.f(),'practice',(a,b)=>{dG+=a;dTot+=b;$('dSc').textContent=dG+' / '+dTot;});}
+$('dNew').onclick=newD;newD();
+
+/* ===== mock test ===== */
+let TS=null,tTimer=null,tStartMs=0;
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+const tName=p=>{const t=TITLES[p].split('|');return L(t[0],t[1]);};
+$('tStart').onclick=()=>{
+ const mc=shuf(MCB).slice(0,6).map(it=>({it,ord:shuf([0,1,2,3]),sel:null})),df=shuf(DEF).slice(0,2),cs=shuf(TPL).slice(0,4).map(t=>({t,spec:t.f()}));
+ TS={mc,df,cs,wid:[],done:false};$('tRes').innerHTML='';$('tWrap').hidden=false;$('tStart').hidden=true;$('tWrap').querySelector('.tbar').hidden=false;$('tSub2').hidden=false;
+ let h=`<div class="sec">${L('Bahagian A: Konsep (6 markah)','Section A: Concepts (6 marks)')}</div>`;
+ h+=mc.map((m,i)=>`<div class="q" id="ta${i}"><div class="num">A${i+1} [1]</div><p>${m.it[1]}</p><div class="opt">${m.ord.map(o=>`<button data-a="${i}" data-o="${o}">${m.it[2][o]}</button>`).join('')}</div><div class="fb" id="taf${i}"></div></div>`).join('');
+ h+=`<div class="sec">${L('Bahagian B: Takrif (4 markah)','Section B: Definitions (4 marks)')}</div>`;
+ h+=df.map((d,i)=>`<div class="q" id="tb${i}"><div class="num">B${i+1} [2]</div><p>${d[1]}</p><textarea id="tbt${i}" aria-label="jawapan / answer"></textarea><div class="fb" id="tbf${i}"></div></div>`).join('');
+ h+=`<div class="sec">${L('Bahagian C: Pengiraan (20 markah)','Section C: Calculations (20 marks)')}</div>`;
+ h+=cs.map((c,i)=>`<div class="q"><div class="num">C${i+1} [5]</div><div id="tc${i}"></div></div>`).join('');
+ $('tBody').innerHTML=h;
+ $('tBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(TS.done)return;TS.mc[+b.dataset.a].sel=+b.dataset.o;b.parentNode.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));});
+ TS.wid=cs.map((c,i)=>SQ($('tc'+i),c.spec,'test'));
+ tStartMs=Date.now();clearInterval(tTimer);tTimer=setInterval(()=>{const s=Math.floor((Date.now()-tStartMs)/1000);$('tClock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+(s>1800?' ⚠':'');},1000);
+ $('tWrap').scrollIntoView();};
+function submitTest(){if(!TS||TS.done)return;TS.done=true;clearInterval(tTimer);
+ let A=0,B=0,C=0;const weak={};
+ TS.mc.forEach((m,i)=>{const ok=m.sel===0;if(ok)A++;else weak[m.it[0]]=1;
+  $('ta'+i).classList.add(ok?'right':'shown');$('taf'+i).innerHTML=`<div class="box"><b class="${ok?'ok':'no'}">${ok?'1/1':'0/1'}</b> ${m.sel===null?L('Tiada jawapan. ','No answer. '):''}${ok?'':L('Jawapan: ','Answer: ')+m.it[2][0]+'. '}${m.it[3]}</div>`;});
+ TS.df.forEach((d,i)=>{const n=norm($('tbt'+i).value);let got=d[2].map(gp=>gp.some(k=>n.includes(norm(k))));if(d[4]&&d[4].some(k=>n.includes(norm(k))))got=got.map(()=>true);const s=got.filter(Boolean).length;B+=s;if(s<2)weak[d[0]]=1;
+  $('tb'+i).classList.add(s===2?'right':'shown');$('tbt'+i).disabled=true;
+  $('tbf'+i).innerHTML=`<div class="box"><b class="${s===2?'ok':'no'}">${s}/2</b> ${s<2?L('Kata kunci yang tiada: ','Missing key words: ')+d[2].filter((gp,k)=>!got[k]).map(gp=>gp.slice(0,2).join(' / ')).join(', ')+'. ':''}<br><b>${L('Jawapan model:','Model answer:')}</b> ${d[3]}<br><small>${L('Semakan automatik mencari kata kunci. Pensyarah mungkin menilai secara berbeza.','The automatic check looks for key words. Your lecturer may mark differently.')}</small></div>`;});
+ TS.cs.forEach((c,i)=>{const w=TS.wid[i],r=w.grade();C+=r.got;if(r.got<r.total)weak[c.t.p]=1;w.lock();w.show();});
+ const tot=A+B+C,pass=tot>=15,rv=Object.keys(weak).map(Number).sort((a,b)=>a-b);
+ $('tRes').innerHTML=`<div class="card" style="border-left:6px solid ${pass?'var(--green)':'var(--red)'}"><div class="big ${pass?'ok':'no'}">${tot} / 30</div><p><b>${fx(tot/30*100,0)}% · ${pass?L('LULUS','PASS'):L('BELUM LULUS','NOT YET A PASS')}</b></p>
+  <table><tbody><tr><td>${L('A: Konsep','A: Concepts')}</td><td>${A} / 6</td></tr><tr><td>${L('B: Takrif','B: Definitions')}</td><td>${B} / 4</td></tr><tr><td>${L('C: Pengiraan','C: Calculations')}</td><td>${C} / 20</td></tr></tbody></table>
+  ${rv.length?`<p><b>${L('Ulang kaji topik ini:','Revise these topics:')}</b></p><div class="rev">${rv.map(p=>`<button data-go="${p}">${tName(p)}</button>`).join('')}</div>`:`<p>${L('Semua topik dikuasai. Cuba ujian baharu untuk nombor lain.','All topics mastered. Try a new test with different numbers.')}</p>`}
+  <p>${L('Semak setiap soalan di atas untuk jalan kerja penuh.','Scroll up to see the full working for every question.')}</p></div>`;
+ $('tRes').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+ $('tWrap').querySelector('.tbar').hidden=true;$('tSub2').hidden=true;$('tStart').hidden=false;$('tRes').scrollIntoView({behavior:reduce?'auto':'smooth'});}
+$('tSub').onclick=submitTest;$('tSub2').onclick=submitTest;
+
+/* ===== menu ===== */
+$('menuL').innerHTML=TITLES.map((t,i)=>`<button data-p="${i}">${i+1}. ${tName(i)}</button>`).join('');
+$('menuL').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('menu').hidden=true;go(+b.dataset.p);});
+$('menuB').onclick=()=>{$('menu').hidden=!$('menu').hidden;};
+
+const h0=parseInt((location.hash||'').replace('#p',''));go(isNaN(h0)?0:h0);
+
+window.__T={TPL,MCB,DEF,SQ,near};
+}
+</script>
+</body>
+</html>
