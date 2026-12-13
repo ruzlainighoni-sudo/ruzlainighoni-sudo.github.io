@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html lang="ms">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BET 3013 · DC-DC Converters | Ruzlaini Ghoni</title>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.fbox svg{position:relative!important;display:block;width:100%;height:auto;pointer-events:none;background:white;border:1px solid var(--line);border-radius:12px}
+.course-back{font-size:13px;font-weight:700;display:inline-block;color:#fff;margin-bottom:10px;text-decoration:underline}
+#extra_lab{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f6f9fc}#extra_lab h3{margin:4px 0 12px}#extra_lab svg{display:block;width:100%;height:auto;background:white;border-radius:10px;margin:12px 0}
+#extra_lab input[type=range]{width:100%;margin:8px 0}.extra-options{display:flex;flex-wrap:wrap;gap:7px}.extra-options button{font-size:14px}.chain{display:flex;align-items:center;gap:6px;margin:16px 0;flex-wrap:wrap}.chain div{border:1px solid #c5d6e4;border-radius:8px;padding:12px;flex:1;min-width:90px;background:white;font-weight:600;text-align:center}.chain span{color:#dc6b21;font-weight:700;font-size:20px}.active-flow{stroke-dasharray:9 8;animation:currentflow .85s linear infinite;pointer-events:none}
+@keyframes currentflow{to{stroke-dashoffset:-34}}@media(prefers-reduced-motion:reduce){.active-flow{animation:none}}
+.chapter-menu{display:block;margin:12px 0;color:inherit;font-size:15px;width:100%;max-width:440px;padding:10px;border-radius:8px;border:1px solid #bbcce2;background:white}
+.hero .cr{font-size:14px}footer a{color:var(--co);font-weight:600}
+</style></head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BET 3013 · Chapter 5</b>
+<button aria-label="Back" class="tnav" id="tback">‹</button><button aria-label="Next" class="tnav" id="tnext">›</button>
+<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="lbm">BM</button><button aria-pressed="false" id="len">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero"><a class="course-back" href="/teaching.html#bet3013">← BET 3013 Power Electronics</a>
+<h1><span class="bm">Penukar AT-AT</span><span class="en">DC-DC Converters</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg aria-hidden="true" viewbox="0 0 360 120">
+<polyline fill="none" id="hin" points="" stroke="#9fb6ff" stroke-width="3"></polyline>
+<rect fill="#fff" height="50" rx="8" width="90" x="130" y="35"></rect><text fill="#1240e0" font-family="Space Grotesk" font-size="13" font-weight="700" text-anchor="middle" x="175" y="66">DC–DC</text>
+<polyline fill="none" id="hout" points="" stroke="#b8f5d0" stroke-width="3"></polyline>
+</svg>
+<p class="en">Interactive models use stated ideal or simplified assumptions for learning. They are not hardware design or safety validation.</p><p class="bm">Model interaktif menggunakan andaian unggul atau ringkas untuk pembelajaran. Model ini bukan pengesahan reka bentuk perkakasan atau keselamatan.</p><select aria-label="Select section" class="chapter-menu" id="section-picker"><option data-bm="1. Perangkap haba: mengapa tidak guna perintang?" data-en="1. The heat trap: why not just use a resistor?" value="0">1. The heat trap: why not just use a resistor?</option><option data-bm="2. Kitar tugas dan tangki tenaga" data-en="2. Duty cycle and the energy tanks" value="1">2. Duty cycle and the energy tanks</option><option data-bm="3. Penukar buck (turun langkah)" data-en="3. The buck converter (step-down)" value="2">3. The buck converter (step-down)</option><option data-bm="4. Penukar boost (naik langkah)" data-en="4. The boost converter (step-up)" value="3">4. The boost converter (step-up)</option><option data-bm="5. Buck-boost dan Cuk" data-en="5. Buck-boost and Cuk" value="4">5. Buck-boost and Cuk</option><option data-bm="6. Matriks topologi tidak terpencil" data-en="6. The non-isolated topology matrix" value="5">6. The non-isolated topology matrix</option><option data-bm="7. Tukar ganti kecekapan: frekuensi pensuisan" data-en="7. The efficiency trade-off: switching frequency" value="6">7. The efficiency trade-off: switching frequency</option><option data-bm="8. Penukar terpencil dan SMPS" data-en="8. Isolated converters and the SMPS" value="7">8. Isolated converters and the SMPS</option><option data-bm="9. Diagnostik dan penyelesaian masalah" data-en="9. Diagnostics and troubleshooting" value="8">9. Diagnostics and troubleshooting</option><option data-bm="10. Ringkasan" data-en="10. Summary" value="9">10. Summary</option><option data-bm="11. Latihan" data-en="11. Exercises" value="10">11. Exercises</option></select></header>
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Perangkap haba: mengapa tidak guna perintang?</span><span class="en">1. The heat trap: why not just use a resistor?</span></h2>
+<p class="bm">Perintang menurunkan voltan dengan membakar lebihan kuasa sebagai haba, jadi ia sangat tidak cekap. Penukar DC-DC (pencincang) memindahkan tenaga menggunakan pensuisan frekuensi tinggi dan komponen reaktif, dengan pembaziran kuasa hampir sifar.</p>
+<p class="en">A series resistor drops voltage and dissipates power as heat; its output voltage also depends on load current. DC-DC converters (choppers) transfer energy using high-frequency switching and reactive components, with lower losses in a well-designed converter.</p>
+
+<div class="zone">
+<h3><span class="bm">12 V kepada 5 V</span><span class="en">12 V to 5 V</span></h3>
+<div class="ctl"><label for="ht_i"><span>I<sub>beban</sub> / I<sub>load</sub></span><span class="iv" id="ht_iv"></span></label><input id="ht_i" max="10" min="0.1" step="0.1" type="range" value="2"/></div>
+<canvas aria-label="Heat in resistor dropper compared with a buck converter" height="200" id="cv_ht"></canvas>
+<div class="out" id="ht_out"></div>
+<div class="msg" id="ht_msg"></div>
+</div>
+</section>
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Kitar tugas dan tangki tenaga</span><span class="en">2. Duty cycle and the energy tanks</span></h2>
+<p class="bm">Kitar tugas D = T<sub>on</sub>/T ialah pemboleh ubah kawalan asas: dengan mencincang input DC secara tepat, kita menetapkan voltan keluaran. Induktor menyimpan tenaga secara magnet dan bertindak seperti roda tenaga yang melicinkan <b>arus</b>. Kapasitor menyimpan tenaga secara elektrik dan bertindak seperti takungan yang melicinkan <b>voltan</b>.</p>
+<p class="en">The duty cycle D = T<sub>on</sub>/T is the fundamental control variable: by chopping the DC input precisely, we set the output voltage. The inductor stores energy magnetically and acts like a flywheel that smooths <b>current</b>. The capacitor stores energy electrically and acts like a reservoir that smooths <b>voltage</b>.</p>
+<div class="row"><div class="f">D = T<sub>on</sub>/T</div><div class="f">E<sub>L</sub> = ½ L I<sup>2</sup></div><div class="f">E<sub>C</sub> = ½ C V<sup>2</sup></div></div>
+
+<div class="zone">
+<div class="ctl"><label for="et_l"><span>L</span><span class="iv" id="et_lv"></span></label><input id="et_l" max="1000" min="10" step="10" type="range" value="100"/></div>
+<div class="ctl"><label for="et_i"><span>I</span><span class="iv" id="et_iv"></span></label><input id="et_i" max="20" min="0" step="0.5" type="range" value="5"/></div>
+<div class="ctl"><label for="et_c"><span>C</span><span class="iv" id="et_cv"></span></label><input id="et_c" max="2200" min="10" step="10" type="range" value="470"/></div>
+<div class="ctl"><label for="et_v"><span>V</span><span class="iv" id="et_vv"></span></label><input id="et_v" max="50" min="0" step="1" type="range" value="24"/></div>
+<div class="out" id="et_out"></div>
+<div class="msg" id="et_msg"></div>
+</div>
+
+</section>
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Penukar buck (turun langkah)</span><span class="en">3. The buck converter (step-down)</span></h2><p class="en note">Voltage conversion ratios shown in the formulas assume ideal continuous-conduction operation (CCM), unless the simulator explicitly identifies DCM.</p><p class="bm note">Nisbah voltan dalam formula mengandaikan operasi unggul mod arus berterusan (CCM), kecuali simulator menyatakan DCM.</p>
+<p class="bm">Semasa HIDUP, punca membekalkan beban melalui induktor dan induktor menyimpan tenaga. Semasa MATI, induktor mengekalkan arus beban melalui diod. Purata voltan keluaran ialah D × V<sub>in</sub>.</p>
+<p class="en">During ON, the source feeds the load through the inductor and the inductor stores energy. During OFF, the inductor sustains the load current through the diode. The average output voltage is D × V<sub>in</sub>.</p>
+<div class="row"><div class="f">V<sub>out</sub> = D × V<sub>in</sub></div><div class="f">ΔI<sub>L</sub> = (V<sub>in</sub> − V<sub>out</sub>) D/(L f<sub>s</sub>)</div></div>
+<div class="zone">
+<div class="fbox" id="bk_box"><svg aria-hidden="true" id="bk_ov" preserveaspectratio="none" viewbox="0 0 1400 786"></svg></div>
+<div class="ctl"><label for="bk_vin"><span>V<sub>in</sub></span><span class="iv" id="bk_vinv"></span></label><input id="bk_vin" max="48" min="5" step="1" type="range" value="24"/></div>
+<div class="ctl"><label for="bk_d"><span>D</span><span class="iv" id="bk_dv"></span></label><input id="bk_d" max="0.95" min="0.05" step="0.01" type="range" value="0.5"/></div>
+<div class="ctl"><label for="bk_l"><span>L (f<sub>s</sub> = 100 kHz)</span><span class="iv" id="bk_lv"></span></label><input id="bk_l" max="200" min="5" step="1" type="range" value="40"/></div>
+<div class="ctl"><label for="bk_r"><span>R<sub>beban</sub> / R<sub>load</sub></span><span class="iv" id="bk_rv"></span></label><input id="bk_r" max="50" min="1" step="0.5" type="range" value="2.4"/></div>
+<canvas aria-label="Switch-node voltage, inductor current and output voltage" height="240" id="cv_bk"></canvas>
+<div class="out" id="bk_out"></div>
+<div class="msg" id="bk_msg"></div>
+<ol class="steps" id="bk_steps"></ol><button id="bk_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+</section>
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Penukar boost (naik langkah)</span><span class="en">4. The boost converter (step-up)</span></h2><p class="en note">Voltage conversion ratios shown in the formulas assume ideal continuous-conduction operation (CCM), unless the simulator explicitly identifies DCM.</p><p class="bm note">Nisbah voltan dalam formula mengandaikan operasi unggul mod arus berterusan (CCM), kecuali simulator menyatakan DCM.</p>
+<p class="bm">Semasa HIDUP, suis memintaskan induktor ke bumi dan induktor mengecas tenaga daripada punca. Semasa MATI, induktor melepaskan tenaga tersimpan secara <b>bersiri</b> dengan input melalui diod, jadi keluaran lebih tinggi daripada input.</p>
+<p class="en">During ON, the switch shorts the inductor to ground and the inductor charges with energy from the source. During OFF, the inductor releases its stored energy <b>in series</b> with the input through the diode, so the output is higher than the input.</p>
+<div class="row"><div class="f">V<sub>out</sub> = V<sub>in</sub>/(1 − D)</div><div class="f">ΔI<sub>L</sub> = V<sub>in</sub> D/(L f<sub>s</sub>)</div></div>
+<div class="zone">
+<div class="fbox"><svg aria-hidden="true" id="bs_ov" preserveaspectratio="none" viewbox="0 0 1400 715"></svg></div>
+<div class="ctl"><label for="bs_vin"><span>V<sub>in</sub></span><span class="iv" id="bs_vinv"></span></label><input id="bs_vin" max="48" min="3" step="1" type="range" value="12"/></div>
+<div class="ctl"><label for="bs_d"><span>D</span><span class="iv" id="bs_dv"></span></label><input id="bs_d" max="0.9" min="0" step="0.01" type="range" value="0.5"/></div>
+<div class="ctl"><label for="bs_r"><span>R<sub>beban</sub> / R<sub>load</sub></span><span class="iv" id="bs_rv"></span></label><input id="bs_r" max="200" min="5" step="1" type="range" value="48"/></div>
+<canvas aria-label="Switch voltage, inductor current and output voltage" height="240" id="cv_bs"></canvas>
+<div class="out" id="bs_out"></div>
+<div class="msg" id="bs_msg"></div>
+</div>
+</section>
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Buck-boost dan Cuk</span><span class="en">5. Buck-boost and Cuk</span></h2><p class="en note">Voltage conversion ratios shown in the formulas assume ideal continuous-conduction operation (CCM), unless the simulator explicitly identifies DCM.</p><p class="bm note">Nisbah voltan dalam formula mengandaikan operasi unggul mod arus berterusan (CCM), kecuali simulator menyatakan DCM.</p>
+<p class="bm"><b>Buck-boost</b> boleh menurunkan atau menaikkan voltan, tetapi keluarannya <b>negatif</b> (kekutuban terbalik). <b>Cuk</b> menggunakan kapasitor untuk pemindahan tenaga utama, memberi arus input dan keluaran yang berterusan dan riak lebih rendah, tetapi memerlukan lebih banyak komponen. Kedua-duanya mempunyai nisbah voltan yang sama.</p>
+<p class="en">The <b>buck-boost</b> can step voltage down or up, but its output is <b>negative</b> (reversed polarity). The <b>Cuk</b> uses a capacitor for the main energy transfer, giving continuous input and output current and lower ripple, but needs more components. Both have the same voltage ratio.</p>
+<div class="row"><div class="f">V<sub>out</sub> = −[D/(1 − D)] × V<sub>in</sub></div></div>
+<div class="zone">
+<svg aria-label="Corrected buck-boost converter with current flow" id="bb_svg" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px" viewbox="0 0 620 340"></svg>
+<div class="ctl"><label for="bb_d"><span>D (V<sub>in</sub> = 12 V)</span><span class="iv" id="bb_dv"></span></label><input id="bb_d" max="0.9" min="0.05" step="0.01" type="range" value="0.6"/></div>
+<canvas aria-label="Voltage gain against duty cycle for buck, boost and buck-boost" height="230" id="cv_bb"></canvas>
+<div class="out" id="bb_out"></div>
+<div class="msg" id="bb_msg"></div>
+</div>
+
+
+<div data-chapter="5" id="extra_lab"></div></section>
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Matriks topologi tidak terpencil</span><span class="en">6. The non-isolated topology matrix</span></h2><p class="en note">Voltage conversion ratios shown in the formulas assume ideal continuous-conduction operation (CCM), unless the simulator explicitly identifies DCM.</p><p class="bm note">Nisbah voltan dalam formula mengandaikan operasi unggul mod arus berterusan (CCM), kecuali simulator menyatakan DCM.</p>
+<table><thead><tr><th><span class="bm">Topologi</span><span class="en">Topology</span></th><th><span class="bm">Formula</span><span class="en">Formula</span></th><th><span class="bm">Ciri</span><span class="en">Characteristic</span></th><th><span class="bm">Aplikasi</span><span class="en">Application</span></th></tr></thead><tbody>
+<tr><td>Buck</td><td>D × V<sub>in</sub></td><td><span class="bm">Turun langkah</span><span class="en">Step-down</span></td><td><span class="bm">Kuasa komputer riba, pemacu LED</span><span class="en">Laptop power, LED driver</span></td></tr>
+<tr><td>Boost</td><td>V<sub>in</sub>/(1 − D)</td><td><span class="bm">Naik langkah</span><span class="en">Step-up</span></td><td><span class="bm">Sistem solar</span><span class="en">Solar systems</span></td></tr>
+<tr><td>Buck-Boost</td><td>−[D/(1 − D)] V<sub>in</sub></td><td><span class="bm">Songsang, turun atau naik</span><span class="en">Inverting, step down or up</span></td><td><span class="bm">Rel negatif, sistem EV</span><span class="en">Negative rails, EV systems</span></td></tr>
+<tr><td>Cuk</td><td>−[D/(1 − D)] V<sub>in</sub></td><td><span class="bm">Arus licin</span><span class="en">Smooth current</span></td><td><span class="bm">Audio berprestasi tinggi</span><span class="en">High-performance audio</span></td></tr></tbody></table>
+<div class="zone">
+<h3><span class="bm">Pilih topologi</span><span class="en">Choose the topology</span></h3>
+<div class="msg w" id="tq_case"></div>
+<div class="opts" id="tq_opts"></div>
+<div class="msg" id="tq_msg"></div>
+<div class="row"><button class="ghost" id="tq_next"><span class="bm">Keperluan seterusnya</span><span class="en">Next requirement</span></button></div>
+</div>
+</section>
+<!-- 7 -->
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Tukar ganti kecekapan: frekuensi pensuisan</span><span class="en">7. The efficiency trade-off: switching frequency</span></h2>
+<p class="bm">Frekuensi pensuisan yang lebih tinggi membolehkan induktor dan kapasitor yang lebih kecil dan murah. Tetapi setiap perubahan keadaan suis membakar sedikit haba, jadi kehilangan naik dengan frekuensi.</p>
+<p class="en">A higher switching frequency allows smaller, cheaper inductors and capacitors. But every switch state change burns a little heat, so losses rise with frequency.</p>
+<div class="row"><div class="f"><span class="bm">Jumlah kehilangan</span><span class="en">Total loss</span> = P<sub>cond</sub> + P<sub>sw</sub></div><div class="f">η = P<sub>out</sub>/P<sub>in</sub> × 100%</div></div>
+<div class="zone">
+<div class="ctl"><label for="fq_f"><span>f<sub>s</sub> (buck 24 V → 12 V, 5 A)</span><span class="iv" id="fq_fv"></span></label><input id="fq_f" max="3" min="1" step="0.01" type="range" value="2"/></div>
+<canvas aria-label="Inductor size and losses against switching frequency" height="230" id="cv_fq"></canvas>
+<div class="out" id="fq_out"></div>
+<div class="msg" id="fq_msg"></div>
+</div>
+
+</section>
+<!-- 8 -->
+<section class="sec" data-t="8">
+<h2><span class="bm">8. Penukar terpencil dan SMPS</span><span class="en">8. Isolated converters and the SMPS</span></h2><p class="en note">Voltage conversion ratios shown in the formulas assume ideal continuous-conduction operation (CCM), unless the simulator explicitly identifies DCM.</p><p class="bm note">Nisbah voltan dalam formula mengandaikan operasi unggul mod arus berterusan (CCM), kecuali simulator menyatakan DCM.</p>
+<p class="bm">Pemencilan dengan pengubah memberi <b>keselamatan</b> (melindungi pengguna daripada sesalur AC voltan tinggi), <b>penskalaan</b> (nisbah voltan yang sangat besar) dan <b>kawalan hingar</b>. Flyback (kuasa rendah, pengecas USB) menyimpan tenaga dalam pengubah lalu memindahkannya; forward (kuasa sederhana, bekalan PC) memindahkan tenaga terus semasa suis tertutup; full-bridge (kuasa tinggi) menggunakan empat suis. SMPS ialah sistem lengkap: sesalur AC → penerus → penukar DC-DC frekuensi tinggi → keluaran bersih, dengan gelung suap balik.</p>
+<p class="en">Transformer isolation gives <b>safety</b> (protecting users from high-voltage AC mains), <b>scaling</b> (very large voltage ratios) and <b>noise control</b>. The flyback (low power, USB chargers) stores energy in the transformer then transfers it; the forward (medium power, PC supplies) transfers energy directly while the switch is closed; the full-bridge (high power) uses four switches. The SMPS is the complete system: AC mains → rectifier → high-frequency DC-DC converter → clean output, with a feedback loop.</p>
+
+<div class="row"><div class="f">Flyback: V<sub>out</sub> = V<sub>in</sub> × (N<sub>s</sub>/N<sub>p</sub>) × D/(1 − D)</div></div>
+<div class="zone">
+<h3><span class="bm">Pengecas USB flyback (V<sub>in</sub> = 325 V DC daripada sesalur)</span><span class="en">Flyback USB charger (V<sub>in</sub> = 325 V DC from mains)</span></h3>
+<div class="ctl"><label for="fb_n"><span>N<sub>p</sub> : N<sub>s</sub></span><span class="iv" id="fb_nv"></span></label><input id="fb_n" max="60" min="5" step="1" type="range" value="20"/></div>
+<div class="ctl"><label for="fb_d"><span>D</span><span class="iv" id="fb_dv"></span></label><input id="fb_d" max="0.6" min="0.05" step="0.005" type="range" value="0.235"/></div>
+<div class="out" id="fb_out"></div>
+<div class="msg" id="fb_msg"></div>
+</div>
+
+
+</section>
+<!-- 9 -->
+<section class="sec" data-t="9">
+<h2><span class="bm">9. Diagnostik dan penyelesaian masalah</span><span class="en">9. Diagnostics and troubleshooting</span></h2>
+<p class="bm">Tiada keluaran: kegagalan suis, kegagalan litar kawalan atau tiada bekalan input. Keluaran tidak stabil: kapasitor rosak, kawalan suap balik lemah atau kitar tugas salah. Riak berlebihan: kapasitor merosot atau frekuensi pensuisan terlalu rendah. Terlalu panas: kehilangan pensuisan berlebihan, penyejukan tidak cukup atau peranti salah. Keluaran di luar julat: kitar tugas salah atau kegagalan gelung suap balik.</p>
+<p class="en">No output: switch failure, control-circuit failure or missing input supply. Unstable output: faulty capacitor, poor feedback control or incorrect duty cycle. Excessive ripple: degraded capacitor or switching frequency too low. Overheating: excessive switching loss, insufficient cooling or wrong device. Output out of range: incorrect duty cycle or feedback-loop failure.</p>
+<div class="zone">
+<div class="msg w" id="tr_case"></div>
+<div class="opts" id="tr_opts"></div>
+<div class="msg" id="tr_msg"></div>
+<div class="row"><button class="ghost" id="tr_next"><span class="bm">Kes seterusnya</span><span class="en">Next case</span></button></div>
+</div>
+</section>
+<!-- 10 -->
+<section class="sec" data-t="10">
+<h2><span class="bm">10. Ringkasan</span><span class="en">10. Summary</span></h2>
+
+<ul>
+<li class="bm">Penukar DC-DC menggunakan suis, induktor dan kapasitor untuk mengubah voltan dengan cekap.</li><li class="en">DC-DC converters use switches, inductors and capacitors to change voltage efficiently.</li>
+<li class="bm">Buck: DV<sub>in</sub>; boost: V<sub>in</sub>/(1 − D); buck-boost dan Cuk: −[D/(1 − D)]V<sub>in</sub>.</li><li class="en">Buck: DV<sub>in</sub>; boost: V<sub>in</sub>/(1 − D); buck-boost and Cuk: −[D/(1 − D)]V<sub>in</sub>.</li>
+<li class="bm">Frekuensi tinggi = komponen kecil tetapi kehilangan pensuisan lebih tinggi.</li><li class="en">High frequency = smaller components but higher switching loss.</li>
+<li class="bm">Penukar terpencil (flyback, forward, full-bridge) memberi keselamatan, nisbah besar dan kawalan hingar.</li><li class="en">Isolated converters (flyback, forward, full-bridge) give safety, large ratios and noise control.</li>
+</ul>
+</section>
+<!-- 11 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="11">
+<h2><span class="bm">11. Latihan</span><span class="en">11. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BET 3013 · Chapter 5 · DC-DC Converters<br/>© 2026 Ruzlaini Ghoni · Developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni<br/><a href="/">ruzlainighoni-sudo.github.io</a></footer>
+</main>
+<script>
+function lessonCircuit(id,kind,on,di=true,conduct=true){
+ const el=document.getElementById(id);if(!el)return;
+ el.setAttribute('viewBox','0 0 640 350');
+ const ink='#24334b',hot='#dc6b21',cold='#c4cedb',green='#168366';
+ const wire=d=>`<path d="${d}" stroke="${ink}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+ const flow=d=>`<path d="${d}" class="active-flow" stroke="${hot}" stroke-width="5" fill="none" stroke-linejoin="round"/>`;
+ const txt=(x,y,s)=>`<text x="${x}" y="${y}" font-size="17" fill="${ink}" text-anchor="middle">${s}</text>`;
+ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="${ink}"/>`;
+ const sw=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><circle cx="${x+60}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><path d="M${x},${y} L${on?x+60:x+52},${on?y:y-30}" stroke="${on?green:ink}" stroke-width="4"/>`;
+ const sv=(x,y,on)=>`<g transform="translate(${x},${y}) rotate(90)">${sw(0,0,on)}</g>`;
+ const diode=(x,y,a,active)=>`<g transform="translate(${x},${y}) rotate(${a})" stroke="${active?hot:ink}" stroke-width="3" fill="white"><path d="M-15,-12 L15,0 L-15,12 Z"/><path d="M15,-14 V14" fill="none"/></g>`;
+ const coil=(x,y)=>`<path d="M${x},${y} ${Array.from({length:4},()=>`q12,-25 24,0`).join(' ')}" stroke="${ink}" stroke-width="3" fill="none"/>`;
+ const res=(x,y)=>`<rect x="${x-12}" y="${y}" width="24" height="65" stroke="${ink}" stroke-width="3" fill="white"/>`;
+ const cap=(x,y)=>`<path d="M${x-20},${y}h40 M${x-20},${y+12}h40" stroke="${ink}" stroke-width="3"/>`;
+ const source=(ac=false)=>`<circle cx="65" cy="165" r="27" stroke="${ink}" stroke-width="3" fill="white"/>${ac?'<path d="M47 165q9 -18 18 0t18 0" fill="none" stroke="'+ink+'" stroke-width="2"/>':txt(65,157,'+')+txt(65,180,'−')}${txt(30,212,ac?'AC':'DC')}`;
+ let a='',p='',label='';
+ if(kind==='simple'||kind==='half'||kind==='free'){
+  a=wire('M65 138V65H185 M245 65H510V138 M510 203V270H65V192')+source(kind==='half')+res(510,138)+txt(545,172,'R')+txt(510,302,'Load');
+  if(kind==='half'){a+=wire('M185 65H200 M230 65H245')+diode(215,65,0,on)+txt(215,40,'D');label=on?'D ON':'D OFF'}
+  else {a+=sw(185,65,on)+txt(215,26,'S');label=on?'S ON':'S OFF'}
+  if(kind==='free'){
+    // Load includes a series inductance. A diode is placed antiparallel to the entire load.
+    a=wire('M65 138V65H185 M245 65H370V95 M370 191V203 M370 250V270H65V192')+source()+sw(185,65,on)+txt(215,26,'S')+`<g transform="translate(370 95) rotate(90)">${coil(0,0)}</g>`+`<rect x="358" y="203" width="24" height="47" fill="white" stroke="${ink}" stroke-width="3"/>`+txt(405,145,'L')+txt(405,230,'R');
+    if(di)a+=wire('M370 65H525V150 M525 180V270H370')+diode(525,165,-90,!on&&conduct)+txt(555,170,'D')+dot(370,65)+dot(370,270);
+    p=on?'M65 138V65H370V95 M370 191V270H65V192':di&&conduct?'M370 65V270H525V65H370':'';
+    label=on?'S ON':di&&conduct?'S OFF · D ON':'S OFF';
+  } else p=on?'M65 138V65H510V270H65V192':'';
+ }
+ if(kind==='buck'){
+  a=wire('M65 138V65H145 M205 65H270 M366 65H525V138 M525 203V270H65V192 M235 65V150 M235 180V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+coil(270,65)+diode(235,165,-90,!on&&conduct)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(318,30,'L')+txt(266,170,'D')+txt(473,170,'C')+txt(555,174,'R')+dot(235,65)+dot(235,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H525V270H65V192':conduct?'M235 65H525V270H235V65':'';
+  label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='boost'){
+  a=wire('M65 138V65H140 M236 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V135 M270 195V270 M445 65V159 M445 171V270')+source()+coil(140,65)+sv(270,135,on)+diode(335,65,0,!on&&conduct)+res(525,138)+cap(445,159)+txt(188,30,'L')+txt(335,40,'D')+txt(300,170,'S')+txt(474,172,'C')+txt(555,175,'R')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192':conduct?'M65 138V65H525V270H65V192':'';
+  if(on)p+=' M445 171V270H525V65H445V159';label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='inverting'){
+  a=wire('M65 138V65H145 M205 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V95 M270 191V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+`<g transform="translate(270 95) rotate(90)">${coil(0,0)}</g>`+diode(335,65,180,!on)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(300,145,'L')+txt(335,40,'D')+txt(475,172,'C')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192 M445 159V65H525V270H445V171':'M270 65V270H525V65H270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ if(kind==='cuk'){
+  a=wire('M65 138V65H120 M216 65H275 M287 65H350 M446 65H525V138 M525 203V270H65V192 M245 65V135 M245 195V270 M315 65V150 M315 180V270 M480 65V159 M480 171V270')+source()+coil(120,65)+coil(350,65)+`<path d="M275 45v40 M287 45v40" stroke="${ink}" stroke-width="3"/>`+sv(245,135,on)+diode(315,165,90,!on)+res(525,138)+cap(480,159)+txt(168,30,'L1')+txt(281,26,'C1')+txt(398,30,'L2')+txt(220,175,'S')+txt(341,175,'D')+txt(465,195,'C2')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(245,65)+dot(245,270)+dot(315,65)+dot(315,270)+dot(480,65)+dot(480,270);
+  p=on?'M65 138V65H245V270H65V192 M245 270H525V65H287 M275 65H245V270':'M65 138V65H275 M287 65H315V270H65V192 M315 270H525V65H315V270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ el.innerHTML=a+(p?flow(p):'')+txt(320,335,label);
+}
+</script><script id="exlogic">
+var EX=[
+{bm:'Buck: V<sub>in</sub> = 24 V, D = 0.5. Kira V<sub>out</sub>.',en:'Buck: V<sub>in</sub> = 24 V, D = 0.5. Calculate V<sub>out</sub>.',
+ parts:[{l:'V<sub>out</sub>',u:'V',a:12,t:0.02,d:[[v=>near(v,48,0.1),'Itu formula boost. Buck: V<sub>out</sub> = D V<sub>in</sub>.','That is the boost formula. Buck: V<sub>out</sub> = D V<sub>in</sub>.']]}],
+ sol:['V<sub>out</sub> = 0.5 × 24 = <b>12 V</b>','V<sub>out</sub> = 0.5 × 24 = <b>12 V</b>'],h:['V<sub>out</sub> = D V<sub>in</sub>.','V<sub>out</sub> = D V<sub>in</sub>.']},
+{bm:'Buck 12 V ke 5 V. Kira D.',en:'A 12 V to 5 V buck. Calculate D.',
+ parts:[{l:'D',u:'',a:0.417,t:0.003,d:[[v=>near(v,2.4,0.01),'Terbalik: D = V<sub>out</sub>/V<sub>in</sub>.','Flipped: D = V<sub>out</sub>/V<sub>in</sub>.']]}],
+ sol:['D = 5/12 = <b>0.417</b>','D = 5/12 = <b>0.417</b>'],h:['Susun semula V<sub>out</sub> = D V<sub>in</sub>.','Rearrange V<sub>out</sub> = D V<sub>in</sub>.']},
+{bm:'Boost: V<sub>in</sub> = 12 V, D = 0.5. Kira V<sub>out</sub>.',en:'Boost: V<sub>in</sub> = 12 V, D = 0.5. Calculate V<sub>out</sub>.',
+ parts:[{l:'V<sub>out</sub>',u:'V',a:24,t:0.05,d:[[v=>near(v,6,0.05),'Itu buck. Boost bahagi dengan (1 − D).','That is buck. Boost divides by (1 − D).']]}],
+ sol:['V<sub>out</sub> = 12/(1 − 0.5) = <b>24 V</b>','V<sub>out</sub> = 12/(1 − 0.5) = <b>24 V</b>'],h:['V<sub>out</sub> = V<sub>in</sub>/(1 − D).','V<sub>out</sub> = V<sub>in</sub>/(1 − D).']},
+{bm:'Boost 12 V ke 48 V. Kira D.',en:'A 12 V to 48 V boost. Calculate D.',
+ parts:[{l:'D',u:'',a:0.75,t:0.003,d:[[v=>near(v,0.25,0.003),'Itu (1 − D). D = 1 − V<sub>in</sub>/V<sub>out</sub>.','That is (1 − D). D = 1 − V<sub>in</sub>/V<sub>out</sub>.']]}],
+ sol:['1 − D = 12/48 = 0.25 → D = <b>0.75</b>','1 − D = 12/48 = 0.25 → D = <b>0.75</b>'],h:['1 − D = V<sub>in</sub>/V<sub>out</sub>.','1 − D = V<sub>in</sub>/V<sub>out</sub>.']},
+{bm:'Buck-boost: V<sub>in</sub> = 12 V, D = 0.6. Kira V<sub>out</sub> (dengan tanda).',en:'Buck-boost: V<sub>in</sub> = 12 V, D = 0.6. Calculate V<sub>out</sub> (with sign).',
+ parts:[{l:'V<sub>out</sub>',u:'V',a:-18,t:0.05,d:[[v=>near(v,18,0.05),'Keluaran buck-boost negatif.','The buck-boost output is negative.']]}],
+ sol:['V<sub>out</sub> = −(0.6/0.4) × 12 = <b>−18 V</b>','V<sub>out</sub> = −(0.6/0.4) × 12 = <b>−18 V</b>'],h:['V<sub>out</sub> = −[D/(1 − D)] V<sub>in</sub>.','V<sub>out</sub> = −[D/(1 − D)] V<sub>in</sub>.']},
+{bm:'Litar memerlukan −15 V daripada +12 V dengan buck-boost. Kira D.',en:'A circuit needs −15 V from +12 V with a buck-boost. Calculate D.',
+ parts:[{l:'D',u:'',a:0.556,t:0.003,d:[[v=>near(v,0.444,0.003),'D/(1 − D) = 15/12 = 1.25, jadi D = 1.25/2.25.','D/(1 − D) = 15/12 = 1.25, so D = 1.25/2.25.']]}],
+ sol:['D/(1 − D) = 1.25 → D = 1.25/2.25 = <b>0.556</b>','D/(1 − D) = 1.25 → D = 1.25/2.25 = <b>0.556</b>'],h:['Selesaikan D/(1 − D) = |V<sub>out</sub>|/V<sub>in</sub>.','Solve D/(1 − D) = |V<sub>out</sub>|/V<sub>in</sub>.']},
+{bm:'Induktor 100 µH membawa 5 A. Kira tenaga tersimpan.',en:'A 100 µH inductor carries 5 A. Calculate the stored energy.',
+ parts:[{l:'E',u:'mJ',a:1.25,t:0.01,d:[[v=>near(v,2.5,0.01),'Jangan lupa ½.','Do not forget ½.'],[v=>near(v,0.25,0.01),'Kuasa duakan arus.','Square the current.']]}],
+ sol:['E = ½ × 100×10⁻⁶ × 5² = 1.25×10⁻³ J = <b>1.25 mJ</b>','E = ½ × 100×10⁻⁶ × 5² = 1.25×10⁻³ J = <b>1.25 mJ</b>'],h:['E = ½LI².','E = ½LI².']},
+{bm:'Buck: V<sub>in</sub> = 24 V, V<sub>out</sub> = 12 V, L = 40 µH, f<sub>s</sub> = 100 kHz. Kira ΔI<sub>L</sub>.',en:'Buck: V<sub>in</sub> = 24 V, V<sub>out</sub> = 12 V, L = 40 µH, f<sub>s</sub> = 100 kHz. Calculate ΔI<sub>L</sub>.',
+ parts:[{l:'ΔI<sub>L</sub>',u:'A',a:1.5,t:0.02,d:[[v=>near(v,3,0.02),'Gunakan voltan merentasi L (24 − 12 = 12 V), bukan 24 V.','Use the voltage across L (24 − 12 = 12 V), not 24 V.']]}],
+ sol:['ΔI = (24 − 12) × 0.5/(40×10⁻⁶ × 100 000) = <b>1.5 A</b>','ΔI = (24 − 12) × 0.5/(40×10⁻⁶ × 100 000) = <b>1.5 A</b>'],h:['ΔI<sub>L</sub> = (V<sub>in</sub> − V<sub>out</sub>)D/(L f<sub>s</sub>).','ΔI<sub>L</sub> = (V<sub>in</sub> − V<sub>out</sub>)D/(L f<sub>s</sub>).']},
+{bm:'P<sub>out</sub> = 60 W, P<sub>cond</sub> = 1.5 W, P<sub>sw</sub> = 1.5 W. Kira kecekapan.',en:'P<sub>out</sub> = 60 W, P<sub>cond</sub> = 1.5 W, P<sub>sw</sub> = 1.5 W. Calculate the efficiency.',
+ parts:[{l:'η',u:'%',a:95.2,t:0.1,d:[[v=>near(v,95,0.05),'P<sub>in</sub> = P<sub>out</sub> + kehilangan = 63 W; η = 60/63.','P<sub>in</sub> = P<sub>out</sub> + losses = 63 W; η = 60/63.']]}],
+ sol:['η = 60/(60 + 3) × 100% = <b>95.2%</b>','η = 60/(60 + 3) × 100% = <b>95.2%</b>'],h:['η = P<sub>out</sub>/P<sub>in</sub>.','η = P<sub>out</sub>/P<sub>in</sub>.']},
+{bm:'Flyback: V<sub>in</sub> = 325 V, N<sub>p</sub>:N<sub>s</sub> = 20:1, D = 0.235. Kira V<sub>out</sub>.',en:'Flyback: V<sub>in</sub> = 325 V, N<sub>p</sub>:N<sub>s</sub> = 20:1, D = 0.235. Calculate V<sub>out</sub>.',
+ parts:[{l:'V<sub>out</sub>',u:'V',a:4.99,t:0.05,d:[[v=>near(v,3.82,0.05),'Formula flyback menggunakan D/(1 − D), bukan D.','The flyback formula uses D/(1 − D), not D.'],[v=>near(v,1997,5),'Darab dengan N<sub>s</sub>/N<sub>p</sub> = 1/20, bukan 20.','Multiply by N<sub>s</sub>/N<sub>p</sub> = 1/20, not 20.']]}],
+ sol:['V<sub>out</sub> = 325 × (1/20) × 0.235/0.765 = <b>5.0 V</b>','V<sub>out</sub> = 325 × (1/20) × 0.235/0.765 = <b>5.0 V</b>'],h:['V<sub>out</sub> = V<sub>in</sub>(N<sub>s</sub>/N<sub>p</sub>)D/(1 − D).','V<sub>out</sub> = V<sub>in</sub>(N<sub>s</sub>/N<sub>p</sub>)D/(1 − D).']},
+{mc:1,bm:'Mengapakah kapasitor keluaran yang merosot meningkatkan riak tetapi tidak menghilangkan keluaran?',en:'Why does a degraded output capacitor increase ripple without losing the output?',
+ o:[['Purata ditetapkan oleh D; kapasitor hanya melicinkan','The average is set by D; the capacitor only smooths'],['Kapasitor membekalkan semua tenaga','The capacitor supplies all the energy'],['Induktor menjadi terbuka','The inductor goes open']],c:0,
+ w:['V<sub>out</sub> = DV<sub>in</sub> tidak bergantung pada C. Kapasitans rendah atau ESR tinggi hanya membiarkan riak arus induktor muncul sebagai riak voltan yang lebih besar.','V<sub>out</sub> = DV<sub>in</sub> does not depend on C. Low capacitance or high ESR only lets the inductor ripple current appear as larger voltage ripple.']},
+{mc:1,bm:'Monitor pesakit memerlukan 5 V daripada sesalur 230 V AC. Apakah keperluan utama?',en:'A patient monitor needs 5 V from 230 V AC mains. What is the key requirement?',
+ o:[['Buck tidak terpencil kerana paling cekap','A non-isolated buck because it is most efficient'],['Penukar terpencil (contohnya flyback) untuk keselamatan pesakit','An isolated converter (for example flyback) for patient safety'],['Boost untuk menaikkan voltan','A boost to raise the voltage']],c:1,
+ w:['Pengubah memisahkan pesakit daripada sesalur voltan tinggi; pada kuasa rendah, flyback ialah pilihan biasa.','The transformer separates the patient from the high-voltage mains; at low power the flyback is the usual choice.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */ (function(){let p1='',p2='';for(let i=0;i<=120;i++){p1+=`${i},${60-27*(1)} `;p2+=`${230+i*1.08},${60-27*(0.55)} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1;document.getElementById('section-picker').value=cur}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true);document.querySelectorAll('#section-picker option').forEach(o=>o.textContent=e?o.dataset.en:o.dataset.bm)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#d9480f',FP='#7a3bb8',FR='#b42318';
+function Dots(id,defs){const D={defs,pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.step=dt=>{const g=$(id+'_d');if(!g)return;let h='';D.defs.forEach((p,i)=>{const el=$(id+'p'+i);if(!el)return;D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});g.innerHTML=h};
+ D.paths=()=>D.defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+`<g id="${id}_d"></g>`;return D}
+function outRows(el,rows){el.innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function lanes(cv,t0,rows,span,cursor){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=84;span=span||4;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit,refs]=r;const top=i*lh,yy=v=>top+lh-6-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(refs)refs.forEach(([v,c2])=>{x.setLineDash([5,4]);x.strokeStyle=c2;x.lineWidth=1.5;x.beginPath();x.moveTo(Lm,yy(v));x.lineTo(w,yy(v));x.stroke();x.setLineDash([])});
+  const N=Math.max(2,Math.floor(w-Lm));x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=N;k++){const t=t0-(N-k)/N*span;const v=f(t,k,N);k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  if(cursor!=null){const cx=Lm+(cursor-(t0-span))/span*N;x.strokeStyle=FR;x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(cx,top+2);x.lineTo(cx,top+lh-2);x.stroke();x.setLineDash([]);x.fillStyle=FR;x.beginPath();x.arc(cx,yy(f(cursor,0,N)),5,0,7);x.fill()}
+  x.fillStyle=col;x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+/* schematic pieces (SVG) */
+const INK='#22303c';
+function dio(cx,cy,ang,on,lbl,lx,ly){const c=on?FO:'#b8bec6';return `<g transform="translate(${cx},${cy}) rotate(${ang})"><polygon points="-16,-17 -16,17 15,0" fill="${c}" stroke="${on?FO:'#8a929b'}" stroke-width="3"/><line x1="16" y1="-18" x2="16" y2="18" stroke="${on?FO:'#8a929b'}" stroke-width="5"/></g><text x="${lx}" y="${ly}" font-size="22" font-weight="700" fill="${on?FO:'#6b7480'}">${lbl}</text>`}
+function resH(x1,x2,y){let p=`M${x1},${y}`;const n=6,d=(x2-x1)/n;for(let i=0;i<n;i++)p+=` L${x1+d*(i+0.5)},${y+(i%2?14:-14)}`;p+=` L${x2},${y}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function src(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M${cx-r*0.6},${cy} q${r*0.3},-${r*0.6} ${r*0.6},0 t${r*0.6},0" fill="none" stroke="${INK}" stroke-width="3.5"/>`}
+function coil(x,y1,y2,dir){const n=5,d=(y2-y1)/n;let p=`M${x},${y1}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 ${dir>0?1:0} 0,${d}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+const W=d=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+
+function resV(x,y1,y2){let p=`M${x},${y1}`;const n=6,d=(y2-y1)/n;for(let i=0;i<n;i++)p+=` L${x+(i%2?14:-14)},${y1+d*(i+0.5)}`;p+=` L${x},${y2}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function coilH(x1,x2,y){const n=4,d=(x2-x1)/n;let p=`M${x1},${y}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 1 ${d},0`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+function cap(x,y1,y2){const m=(y1+y2)/2;return W(`M${x},${y1} V${m-8} M${x},${m+8} V${y2}`)+`<line x1="${x-24}" y1="${m-8}" x2="${x+24}" y2="${m-8}" stroke="${INK}" stroke-width="5"/><line x1="${x-24}" y1="${m+8}" x2="${x+24}" y2="${m+8}" stroke="${INK}" stroke-width="5"/>`}
+function swH(x1,x2,y,cl){return `<circle cx="${x1}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x2}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x1}" y1="${y}" x2="${cl?x2:x2-8}" y2="${cl?y:y-34}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+function swV(x,y1,y2,cl){return `<circle cx="${x}" cy="${y1}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y2}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x}" y1="${y2}" x2="${cl?x:x+34}" y2="${cl?y1:y1+8}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${INK}"/>`;
+const lbl=(x,y,t,c,s)=>`<text x="${x}" y="${y}" font-size="${s||22}" font-weight="700" fill="${c||INK}">${t}</text>`;
+
+function tabsSet(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+function axes(x,L,B,Tp,R){x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();x.font='11px Inter,sans-serif';x.fillStyle=ink()}
+function quiz(pre,cases,opts){let i=Math.floor(Math.random()*cases.length);const up=()=>{const q=cases[i];$(pre+'_case').innerHTML=T(...q.s);$(pre+'_opts').innerHTML=opts.map((o,k)=>`<button class="ghost" data-i="${k}">${typeof o==='string'?o:T(...o)}</button>`).join('');$(pre+'_msg').className='msg';$(pre+'_msg').innerHTML=T('Pilih jawapan.','Choose an answer.');
+ document.querySelectorAll('#'+pre+'_opts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q.a;b.style.borderColor=ok?FG:FR;$(pre+'_msg').className='msg '+(ok?'ok':'no');$(pre+'_msg').innerHTML=ok?T('Betul. ','Correct. ')+T(...q.x):T('Belum tepat. Cuba lagi.','Not quite. Try again.')})};
+ $(pre+'_next').onclick=()=>{let n;do{n=Math.floor(Math.random()*cases.length)}while(n===i);i=n;up()};return up}
+
+const PI2=2*Math.PI,ph=t=>((t%1)+1)%1;
+const box=(x,y,w,col,t,fs)=>{fs=fs||30;return `<rect x="${x}" y="${y}" width="${w}" height="${fs*1.8}" rx="10" fill="#fff" stroke="${col}" stroke-width="4"/><text x="${x+w/2}" y="${y+fs*1.28}" font-size="${fs}" font-weight="700" fill="${col}" text-anchor="middle">${t}</text>`};
+
+/* 1 heat trap */
+function htUpd(){const I=+$('ht_i').value,Pl=5*I,Pr=7*I,Ps=Pl/0.92-Pl;$('ht_iv').textContent=fmt(I,1)+' A';outRows($('ht_out'),[[T('Kuasa beban','Load power'),fmt(Pl,1)+' W'],[T('Perintang: haba','Resistor: heat'),fmt(Pr,1)+' W ('+fmt(5/12*100,0)+'% η)'],[T('Buck: haba (η ≈ 92%)','Buck: heat (η ≈ 92%)'),fmt(Ps,1)+' W']]);
+ $('ht_msg').className='msg w';$('ht_msg').innerHTML=T(`Perintang menjatuhkan 7 V pada ${fmt(I,1)} A, jadi ${fmt(Pr,1)} W menjadi haba, lebih daripada kuasa yang sampai ke beban. Penukar buck membazirkan hanya ${fmt(Ps,1)} W.`,`The resistor drops 7 V at ${fmt(I,1)} A, so ${fmt(Pr,1)} W becomes heat, more than the power that reaches the load. A buck converter wastes only ${fmt(Ps,1)} W.`);
+ const cv=$('cv_ht');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=110,R=w-60,bh=(h-20)/3,mx=Math.max(Pr,Pl);[[T('Beban','Load'),Pl,FB],[T('Haba perintang','Resistor heat'),Pr,FR],[T('Haba buck','Buck heat'),Ps,FG]].forEach((b,i)=>{const y=10+i*bh;x.fillStyle=ink();x.font='12px Inter,sans-serif';x.fillText(b[0],4,y+bh/2+4);x.fillStyle=b[2];x.fillRect(L,y+6,b[1]/mx*(R-L),bh-14);x.fillStyle=ink();x.fillText(fmt(b[1],1)+' W',L+b[1]/mx*(R-L)+4,y+bh/2+4)})}
+$('ht_i').oninput=htUpd;
+
+/* 2 energy */
+function etUpd(){const L=+$('et_l').value*1e-6,I=+$('et_i').value,C=+$('et_c').value*1e-6,V=+$('et_v').value,EL=0.5*L*I*I,EC=0.5*C*V*V;$('et_lv').textContent=fmt(L*1e6,0)+' µH';$('et_iv').textContent=I+' A';$('et_cv').textContent=fmt(C*1e6,0)+' µF';$('et_vv').textContent=V+' V';
+ outRows($('et_out'),[['E<sub>L</sub> = ½LI²',fmt(EL*1e3,3)+' mJ'],['E<sub>C</sub> = ½CV²',fmt(EC*1e3,1)+' mJ']]);$('et_msg').className='msg ok';$('et_msg').innerHTML=T('Kedua-dua tenaga berkadar dengan kuasa dua: menggandakan arus atau voltan mengempat-gandakan tenaga tersimpan. Induktor menentang perubahan arus; kapasitor menentang perubahan voltan.','Both energies go with the square: doubling the current or voltage quadruples the stored energy. The inductor resists changes in current; the capacitor resists changes in voltage.')}
+['et_l','et_i','et_c','et_v'].forEach(i=>$(i).oninput=etUpd);
+
+/* 3 buck */
+let bkT=0,bkOn=null;const bkD=Dots('bk_ov',[{d:'M160,330 V150 H1180 V690 H160 V480',n:16,c:FO,r:13},{d:'M646,686 V150 H1156 V686 H646',n:12,c:FO,r:13}]);
+function bkC(){const Vin=+$('bk_vin').value,D=+$('bk_d').value,L=+$('bk_l').value*1e-6,R=+$('bk_r').value,f=1e5,K=2*L*f/R,Mccm=D,dcm=K<1-D,M=dcm?2/(1+Math.sqrt(1+4*K/(D*D))):Mccm,Vo=M*Vin,Io=Vo/R,dI=(Vin-Vo)*D/(L*f),dV=dI/(8*f*100e-6),delta=dcm?D*(1-M)/M:1-D;return{Vin,D,L,R,f,Vo,Io,dI,dV,dcm,delta}}
+function bkSw(){const c=bkC(),p=ph(bkT),on=p<c.D;lessonCircuit('bk_ov','buck',on,true,!c.dcm||p<c.D+c.delta);bkD.on=[false,false]}
+function bkUpd(){const c=bkC();$('bk_vinv').textContent=c.Vin+' V';$('bk_dv').textContent=fmt(c.D,2);$('bk_lv').textContent=fmt(c.L*1e6,0)+' µH';$('bk_rv').textContent=c.R+' Ω';
+ outRows($('bk_out'),[[c.dcm?'V<sub>out</sub> (DCM)':'V<sub>out</sub> = D V<sub>in</sub>',fmt(c.Vo,2)+' V'],['I<sub>out</sub>',fmt(c.Io,2)+' A'],['ΔI<sub>L</sub>',fmt(c.dI,2)+' A'],['ΔV<sub>out</sub> (C = 100 µF)',c.dcm?'— (CCM estimate only)':fmt(c.dV*1000,0)+' mV']]);
+ const m=$('bk_msg');m.className='msg '+(c.dcm?'w':'ok');m.innerHTML=c.dcm?T('ΔI<sub>L</sub>/2 melebihi I<sub>out</sub>: arus induktor jatuh ke sifar setiap kitar (mod tidak berterusan) dan V<sub>out</sub> = DV<sub>in</sub> tidak lagi tepat. Naikkan L atau beban.','ΔI<sub>L</sub>/2 exceeds I<sub>out</sub>: the inductor current falls to zero every cycle (discontinuous mode) and V<sub>out</sub> = DV<sub>in</sub> is no longer exact. Increase L or the load.'):T('Arus induktor naik semasa HIDUP dan turun semasa MATI tetapi tidak pernah sifar: mod berterusan. Induktor yang lebih besar memberi riak lebih kecil.','The inductor current rises during ON and falls during OFF but never reaches zero: continuous mode. A larger inductor gives smaller ripple.');bkOn=null;bkSw();bkDraw();bkS.reset()}
+function bkDraw(){const c=bkC(),Imin=c.dcm?0:c.Io-c.dI/2,iL=t=>{const p=ph(t);return Math.max(0,p<c.D?Imin+c.dI*p/c.D:Imin+c.dI-c.dI*(p-c.D)/c.delta)},vsw=t=>{const p=ph(t);return p<c.D?c.Vin:p<c.D+c.delta?0:c.Vo};lanes('cv_bk',bkT,[['v_sw',FB,vsw,-1,c.Vin*1.1,'V',[[c.Vo,FG]]],['i_L',FO,iL,0,Math.max(c.Io+c.dI,1)*1.15,'A',[[c.Io,'#9aa5b1']]],['V_out avg',FG,t=>c.Vo,0,c.Vin*1.1,'V']],3,bkT)}
+const bkS=stepper($('bk_steps'),$('bk_next'),()=>{const c=bkC();return[[c.dcm?`DCM: V<sub>out</sub> = <span class="rv">${fmt(c.Vo,2)} V</span> (ideal resistive-load model)`:`V<sub>out</sub> = ${fmt(c.D,2)} × ${c.Vin} = <span class="rv">${fmt(c.Vo,2)} V</span>`,c.dcm?T('Nisbah bergantung pada beban dalam DCM.','The ratio is load-dependent in DCM.'):T('Purata voltan nod suis.','The average of the switch-node voltage.')],[`I<sub>out</sub> = ${fmt(c.Vo,2)}/${c.R} = ${fmt(c.Io,2)} A`,T('Hukum Ohm pada beban.','Ohm\'s law on the load.')],[`ΔI<sub>L</sub> = (${c.Vin} − ${fmt(c.Vo,2)}) × ${fmt(c.D,2)}/(${fmt(c.L*1e6,0)}×10⁻⁶ × 100 000) = <span class="rv">${fmt(c.dI,2)} A</span>`,T('Voltan merentasi L semasa HIDUP dikali masa hidup, dibahagi L.','The voltage across L during ON times the on-time, divided by L.')]]});
+['bk_vin','bk_d','bk_l','bk_r'].forEach(i=>$(i).oninput=bkUpd);
+
+/* 4 boost */
+let bsT=0,bsOn=null;const bsD=Dots('bs_ov',[{d:'M110,330 V134 H640 V626 H110 V460',n:14,c:FO,r:12},{d:'M136,330 V140 H976 V626 H136 V470',n:16,c:FO,r:12}]);
+function bsC(){const Vin=+$('bs_vin').value,D=+$('bs_d').value,R=+$('bs_r').value,L=100e-6,f=1e5,K=2*L*f/R,Mccm=1/(1-D),dcm=K<D*(1-D)**2,M=dcm?(1+Math.sqrt(1+4*D*D/K))/2:Mccm,Vo=Vin*M,Io=Vo/R,IL=Vo*Io/Vin,dI=Vin*D/(L*f),delta=dcm?D/(M-1):1-D;return{Vin,D,R,Vo,Io,IL,dI,dcm,delta}}
+function bsSw(){const c=bsC(),p=ph(bsT),on=p<c.D;lessonCircuit('bs_ov','boost',on,true,!c.dcm||p<c.D+c.delta);bsD.on=[false,false]}
+function bsUpd(){const c=bsC();$('bs_vinv').textContent=c.Vin+' V';$('bs_dv').textContent=fmt(c.D,2);$('bs_rv').textContent=c.R+' Ω';
+ outRows($('bs_out'),[[c.dcm?'V<sub>out</sub> (DCM)':'V<sub>out</sub> = V<sub>in</sub>/(1 − D)',fmt(c.Vo,2)+' V'],['I<sub>out</sub>',fmt(c.Io,2)+' A'],[T('I<sub>L</sub> purata','Average I<sub>L</sub>'),fmt(c.IL,2)+' A'],['ΔI<sub>L</sub> (L = 100 µH)',fmt(c.dI,2)+' A']]);
+ const m=$('bs_msg');m.className='msg '+(c.D>0.8?'w':'ok');m.innerHTML=c.D>0.8?T('Pada D tinggi, gandaan teori menjadi sangat besar, tetapi dalam praktik kehilangan dan rintangan induktor menghadkan V<sub>out</sub> dan arus induktor menjadi sangat besar.','At high D the theoretical gain becomes very large, but in practice losses and inductor resistance limit V<sub>out</sub> and the inductor current becomes very large.'):T('Semasa MATI, voltan induktor menambah kepada V<sub>in</sub>, jadi V<sub>out</sub> &gt; V<sub>in</sub>. Arus input (I<sub>L</sub>) lebih besar daripada arus keluaran supaya kuasa seimbang.','During OFF, the inductor voltage adds to V<sub>in</sub>, so V<sub>out</sub> &gt; V<sub>in</sub>. The input current (I<sub>L</sub>) is larger than the output current so the power balances.');bsOn=null;bsSw();bsDraw()}
+function bsDraw(){const c=bsC(),Imin=c.dcm?0:c.IL-c.dI/2,iL=t=>{const p=ph(t);return Math.max(0,p<c.D?Imin+c.dI*p/c.D:Imin+c.dI-c.dI*(p-c.D)/c.delta)},vsw=t=>{const p=ph(t);return p<c.D?0:p<c.D+c.delta?c.Vo:c.Vin};lanes('cv_bs',bsT,[['v_S',FB,vsw,-1,c.Vo*1.1,'V'],['i_L',FO,iL,0,Math.max(c.IL+c.dI,1)*1.15,'A',[[c.IL,'#9aa5b1']]],['V_out avg',FG,t=>c.Vo,0,c.Vo*1.2,'V',[[c.Vin,'#9aa5b1']]]],3,bsT)}
+['bs_vin','bs_d','bs_r'].forEach(i=>$(i).oninput=bsUpd);
+
+/* 5 buck-boost corrected */
+let bbT=0;const bbD=Dots('bb_svg',[{d:'M60,140 V60 H260 V290 H60 V200',n:14,c:FO,r:7},{d:'M260,290 H520 V60 H260 V290',n:16,c:FO,r:7}]);
+function bbSvg(){lessonCircuit('bb_svg','inverting',ph(bbT)<+$('bb_d').value);bbD.on=[false,false]}
+function bbUpd(){const D=+$('bb_d').value,Vo=-D/(1-D)*12;$('bb_dv').textContent=fmt(D,2);outRows($('bb_out'),[['V<sub>out</sub>',fmt(Vo,2)+' V'],['|V<sub>out</sub>|/V<sub>in</sub>',fmt(D/(1-D),2)],[T('Mod','Mode'),D<0.5?T('turun langkah','step-down'):D>0.5?T('naik langkah','step-up'):T('sama magnitud','equal magnitude')]]);
+ $('bb_msg').className='msg ok';$('bb_msg').innerHTML=T('D &lt; 0.5 menurunkan magnitud, D &gt; 0.5 menaikkannya, dan pada D = 0.5 |V<sub>out</sub>| = V<sub>in</sub>. Arah diod menjadikan bahagian atas beban negatif.','D &lt; 0.5 steps the magnitude down, D &gt; 0.5 steps it up, and at D = 0.5 |V<sub>out</sub>| = V<sub>in</sub>. The diode direction makes the top of the load negative.');bbSvg();
+ const cv=$('cv_bb');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=40,R=w-10,Tp=10,B=h-24,X=d=>L+d/0.9*(R-L),Y=g=>B-Math.min(g,6)/6*(B-Tp);axes(x,L,B,Tp,R);[0,0.3,0.6,0.9].forEach(d=>x.fillText(d,X(d)-6,B+14));[0,1,3,6].forEach(g=>x.fillText(g+'×',4,Y(g)+4));
+ [[d=>d,FB,'Buck'],[d=>1/(1-d),FG,'Boost'],[d=>d/(1-d),FO,'|Buck-boost|']].forEach(([f,c,n],k)=>{x.strokeStyle=c;x.lineWidth=2.4;x.beginPath();for(let s=0;s<=90;s++){const d=s/100;s?x.lineTo(X(d),Y(f(d))):x.moveTo(X(d),Y(f(d)))}x.stroke();x.fillStyle=c;x.fillText(n,X(0.62+k*0.04)+4,Y(f(0.62+k*0.04))-6)});x.setLineDash([3,3]);x.strokeStyle=FR;x.beginPath();x.moveTo(X(D),Tp);x.lineTo(X(D),B);x.stroke();x.setLineDash([])}
+$('bb_d').oninput=bbUpd;
+
+/* 6 topology quiz */
+const TOP=['Buck','Boost','Buck-boost','Cuk','Flyback','Forward','Full-bridge'];
+const tqUp=quiz('tq',[{s:['Bateri 24 V kepada rel logik 5 V dalam kenderaan.','24 V battery to a 5 V logic rail in a vehicle.'],a:0,x:['Turun langkah, tidak terpencil: buck.','Step-down, non-isolated: buck.']},{s:['Panel solar 18 V kepada bas DC 48 V.','18 V solar panel to a 48 V DC bus.'],a:1,x:['Naik langkah: boost, V<sub>out</sub> = V<sub>in</sub>/(1 − D).','Step-up: boost, V<sub>out</sub> = V<sub>in</sub>/(1 − D).']},{s:['Rel −15 V daripada bekalan +12 V.','A −15 V rail from a +12 V supply.'],a:2,x:['Keluaran negatif dengan magnitud lebih tinggi: buck-boost dengan D = 0.556.','A negative output with higher magnitude: buck-boost with D = 0.556.']},{s:['Keluaran negatif dengan arus input dan keluaran yang licin untuk penguat audio sensitif.','A negative output with smooth input and output current for a sensitive audio amplifier.'],a:3,x:['Cuk memberi arus berterusan di kedua-dua sisi dan riak rendah.','Cuk gives continuous current on both sides and low ripple.']},{s:['Pengecas USB 5 V, 10 W daripada sesalur 230 V.','A 5 V, 10 W USB charger from 230 V mains.'],a:4,x:['Kuasa rendah dan perlu pemencilan: flyback.','Low power and needs isolation: flyback.']},{s:['Bekalan kuasa PC 300 W daripada sesalur.','A 300 W PC power supply from mains.'],a:5,x:['Kuasa sederhana, terpencil, lebih cekap daripada flyback: forward.','Medium power, isolated, more efficient than flyback: forward.']},{s:['Pengecas industri terpencil 10 kW.','A 10 kW isolated industrial charger.'],a:6,x:['Kuasa tinggi dengan empat suis: full-bridge.','High power with four switches: full-bridge.']}],TOP);
+
+/* 7 frequency */
+function fqC(f){const L=4/f,Psw=3e-6*f,Pc=1.5,Pcore=0.15+f*1e-6*0.2;return{L,Psw,Pc,Pl:Pc+Psw+Pcore,eta:60/(60+Pc+Psw+Pcore)*100}}
+function fqUpd(){const f=Math.pow(10,+$('fq_f').value)*1e3,c=fqC(f);$('fq_fv').textContent=f>=1e6?fmt(f/1e6,2)+' MHz':fmt(f/1e3,0)+' kHz';
+ outRows($('fq_out'),[[T('L untuk riak 30%','L for 30% ripple'),fmt(c.L*1e6,1)+' µH'],['P<sub>sw</sub>',fmt(c.Psw,2)+' W'],[T('Jumlah kehilangan','Total loss'),fmt(c.Pl,2)+' W'],['η',fmt(c.eta,1)+' %']]);
+ const m=$('fq_msg');m.className='msg '+(c.eta>96?'ok':c.eta>94?'w':'no');m.innerHTML=f>4e5?T('Induktor sangat kecil, tetapi kehilangan pensuisan kini mendominasi dan penukar menjadi panas. Inilah perangkap frekuensi dalam soalan tutorial 4.','The inductor is tiny, but switching loss now dominates and the converter runs hot. This is the frequency trap in tutorial question 4.'):f<3e4?T('Kehilangan pensuisan rendah, tetapi induktor menjadi sangat besar, berat dan mahal.','Switching loss is low, but the inductor becomes very large, heavy and costly.'):T('Kawasan kompromi: saiz komponen dan kehilangan kedua-duanya munasabah.','The compromise region: component size and losses are both reasonable.');
+ const cv=$('cv_fq');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=44,R=w-10,Tp=10,B=h-24,X=lf=>L+(lf-1)/2*(R-L),lf0=+$('fq_f').value;axes(x,L,B,Tp,R);['10 kHz','100 kHz','1 MHz'].forEach((s,i)=>x.fillText(s,X(1+i)-(i?20:0),B+14));
+ const curve=(f2,mx,col,lab)=>{x.strokeStyle=col;x.lineWidth=2.4;x.beginPath();for(let s=0;s<=100;s++){const lf=1+s/50,v=f2(Math.pow(10,lf)*1e3);const yy=B-Math.min(v,mx)/mx*(B-Tp);s?x.lineTo(X(lf),yy):x.moveTo(X(lf),yy)}x.stroke();x.fillStyle=col;x.fillText(lab,X(lab.length>14?1.05:2.3),Tp+12+(col===FO?14:0))};
+ curve(f=>fqC(f).L*1e6,400,FB,T('L diperlukan (µH)','L needed (µH)'));curve(f=>fqC(f).Pl,6,FO,T('jumlah kehilangan (W)','total loss (W)'));x.setLineDash([3,3]);x.strokeStyle=FR;x.beginPath();x.moveTo(X(lf0),Tp);x.lineTo(X(lf0),B);x.stroke();x.setLineDash([])}
+$('fq_f').oninput=fqUpd;
+
+/* 8 flyback */
+function fbUpd(){const n=+$('fb_n').value,D=+$('fb_d').value,Vo=325/n*D/(1-D);$('fb_nv').textContent=n+' : 1';$('fb_dv').textContent=fmt(D,3);outRows($('fb_out'),[['V<sub>out</sub>',fmt(Vo,2)+' V'],[T('D untuk 5 V','D for 5 V'),fmt(5*n/(325+5*n),3)]]);
+ const m=$('fb_msg');m.className='msg '+(Math.abs(Vo-5)<0.25?'ok':'w');m.innerHTML=Math.abs(Vo-5)<0.25?T('5 V USB dicapai. Nisbah lilitan melakukan kebanyakan penurunan, jadi D kekal sederhana dan pengguna dipisahkan daripada sesalur oleh pengubah.','5 V USB reached. The turns ratio does most of the step-down, so D stays moderate and the user is separated from the mains by the transformer.'):T('Laraskan D atau nisbah lilitan untuk mendapat 5 V.','Adjust D or the turns ratio to reach 5 V.')}
+['fb_n','fb_d'].forEach(i=>$(i).oninput=fbUpd);
+
+/* 9 troubleshooting */
+const TRO=[['Tiada bekalan input','Missing input supply'],['Kegagalan suis','Switch failure'],['Kegagalan litar kawalan','Control-circuit failure'],['Kapasitor merosot','Degraded capacitor'],['Kegagalan gelung suap balik / kitar tugas salah','Feedback-loop failure / incorrect duty cycle'],['Kehilangan pensuisan berlebihan','Excessive switching loss'],['Kawalan suap balik lemah (tidak stabil)','Poor feedback control (unstable)'],['Frekuensi pensuisan terlalu rendah','Switching frequency too low']];
+const trUp=quiz('tr',[{s:['Keluaran 0 V. Terminal input penukar membaca 0 V kerana fius telah terputus.','Output is 0 V. The converter input terminals read 0 V because a fuse has blown.'],a:0,x:['Sahkan input dahulu: pemeriksaan paling murah. Kemudian cari punca fius terputus.','Confirm the input first: the cheapest check. Then find why the fuse blew.']},{s:['Buck 24 V membaca 0 V. Input 24 V, denyut get hadir pada get MOSFET, tetapi nod suis sentiasa rendah.','A 24 V buck reads 0 V. Input is 24 V, gate pulses are present at the MOSFET gate, but the switch node sits permanently low.'],a:1,x:['Get dipacu tetapi suis tidak mengalir: MOSFET terbuka. Input dan pengawal sudah disahkan baik.','The gate is driven but the switch does not conduct: the MOSFET is open. The input and controller are already proven good.']},{s:['Buck membaca 0 V. Input 24 V hadir, tetapi tiada denyut keluar dari IC pengawal.','A buck reads 0 V. 24 V input is present, but no pulses come out of the controller IC.'],a:2,x:['Tanpa denyut, suis tidak pernah hidup. Semak bekalan IC, pin dayakan dan perlindungan.','Without pulses, the switch never turns on. Check the IC supply, enable pin and protection.']},{s:['Purata keluaran betul, tetapi riak menjadi tiga kali ganda selepas beberapa tahun beroperasi dalam persekitaran panas.','The average output is correct, but the ripple has trebled after some years in a hot environment.'],a:3,x:['Kapasitans kapasitor jatuh dan ESR naik; purata tidak berubah kerana ditetapkan oleh D, tetapi riak membesar.','The capacitor capacitance falls and ESR rises; the average does not change because D sets it, but the ripple grows.']},{s:['Buck 12 V ke 5 V sepatutnya D ≈ 0.42, tetapi D diukur 0.80 dan keluaran ≈ 9.6 V.','A 12 V to 5 V buck should run at D ≈ 0.42, but D measures 0.80 and the output is ≈ 9.6 V.'],a:4,x:['Input betul, jadi gelung suap balik (pembahagi rintangan atau penguat ralat) memerintah D yang salah.','The input is correct, so the feedback loop (resistor divider or error amplifier) is commanding the wrong D.']},{s:['f<sub>s</sub> dinaikkan dari 100 kHz ke 500 kHz untuk mengecilkan induktor; kini penukar terlalu panas.','f<sub>s</sub> was raised from 100 kHz to 500 kHz to shrink the inductor; the converter now overheats.'],a:5,x:['P<sub>sw</sub> berkadar dengan f<sub>s</sub>, jadi naik lima kali. Ukur suhu sambil mengubah f<sub>s</sub> pada beban tetap.','P<sub>sw</sub> is proportional to f<sub>s</sub>, so it rose five times. Measure temperature while varying f<sub>s</sub> at fixed load.']},{s:['Keluaran berayun dan berdering setiap kali beban berubah secara mendadak.','The output oscillates and rings every time the load changes suddenly.'],a:6,x:['Pampasan gelung suap balik lemah. Laraskan rangkaian pampasan.','Poor feedback-loop compensation. Tune the compensation network.']},{s:['Reka bentuk baharu dengan L dan C kecil beroperasi pada 20 kHz dan riak keluaran terlalu besar.','A new design with small L and C runs at 20 kHz and the output ripple is too large.'],a:7,x:['Riak berkadar songsang dengan f<sub>s</sub>. Naikkan f<sub>s</sub> atau besarkan L dan C.','Ripple is inversely proportional to f<sub>s</sub>. Raise f<sub>s</sub> or enlarge L and C.']}],TRO);
+
+let last=0;function loop(t){const dt=Math.min(0.1,(t-last)/1000);if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');
+ if(on(2)){bkT+=0.008;bkSw();bkD.step(dt);bkDraw()}if(on(3)){bsT+=0.008;bsSw();bsD.step(dt);bsDraw()}if(on(4)){bbT+=0.008;bbSvg();bbD.step(dt)}}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){htUpd();etUpd();bkUpd();bsUpd();bbUpd();tqUp();fqUpd();fbUpd();trUp()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 10, kemudian cuba lagi.','Keep going. Reread sections 1 to 10, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+document.getElementById('section-picker').onchange=e=>show(+e.target.value);show(0);setLang(true);
+}
+</script>
+<script>
+(()=>{const root=document.getElementById('extra_lab');if(!root)return;
+ const n=+root.dataset.chapter, isEN=()=>document.body.classList.contains('en'), tr=(a,b)=>isEN()?a:b;
+ const data={
+  1:[['AC → DC','AU → AT','AC supply','Bekalan AU','Rectifier','Penerus','DC load','Beban AT'],['DC → DC','AT → AT','Battery','Bateri','DC–DC converter','Penukar AT–AT','DC load','Beban AT'],['DC → AC','AT → AU','Battery / PV','Bateri / PV','Inverter','Penyongsang','AC load','Beban AU'],['AC → AC','AU → AU','AC supply','Bekalan AU','AC converter','Penukar AU','AC load','Beban AU']],
+  2:[['Diode','Diod','Forward bias','Pincang depan','Diode conducts','Diod mengalir','Load receives energy','Beban menerima tenaga'],['MOSFET','MOSFET','Gate voltage','Voltan get','Channel enhanced','Saluran dipertingkat','Controlled current','Arus terkawal'],['IGBT','IGBT','Gate voltage','Voltan get','IGBT conducts','IGBT mengalir','Controlled current','Arus terkawal'],['SCR','SCR','Forward bias + gate pulse','Pincang depan + denyut get','SCR latches','SCR terkunci','Current until commutation','Arus sehingga komutasi']],
+  3:[['Line reactor','Reaktor talian','Nonlinear load','Beban tidak linear','Series inductance','Induktans siri','Reduced current peaks','Puncak arus berkurang'],['Passive filter','Penapis pasif','Harmonics at PCC','Harmonik di PCC','Tuned branch','Cabang tertala','Selected harmonics diverted','Harmonik terpilih dialihkan'],['Active filter','Penapis aktif','Load current measured','Arus beban diukur','Compensating current','Arus pampasan','Reduced source distortion','Herotan punca berkurang']],
+  6:[['Solar PV','Solar PV','DC source','Punca AT','Inverter','Penyongsang','AC grid / load','Grid / beban AU'],['Motor drive','Pemacu motor','DC link','Pautan AT','Three-phase inverter','Penyongsang tiga fasa','Three-phase motor','Motor tiga fasa'],['UPS','UPS','Battery','Bateri','Inverter','Penyongsang','AC equipment','Peralatan AU']],
+  7:[['Solar PV','Solar PV','Variable DC','AT berubah','MPPT DC–DC','MPPT AT–AT','DC bus','Bas AT'],['Wind generator','Penjana angin','Variable AC','AU berubah','Rectifier / DC link','Penerus / pautan AT','DC bus','Bas AT'],['Fuel cell','Sel bahan api','Variable DC','AT berubah','Regulated DC–DC','AT–AT terkawal','DC bus','Bas AT'],['Storage','Storan','Battery','Bateri','Bidirectional DC–DC','AT–AT dua hala','DC bus','Bas AT']]
+ };
+ let selected=0;
+ const title=n===4?['Six-diode bridge: trace the conducting pair','Jambatan enam diod: jejak pasangan mengalir']:n===5?['Ćuk converter: trace both energy paths','Penukar Ćuk: jejak kedua-dua laluan tenaga']:['Explore the energy and control path','Terokai laluan tenaga dan kawalan'];
+ function draw(){
+ root.innerHTML='<h3>'+tr(...title)+'</h3>';
+ if(n===4){
+   root.innerHTML+='<label>'+tr('Electrical angle','Sudut elektrik')+' <b id="exangle">0°</b><input id="exphase" type="range" min="0" max="359" step="1" value="'+selected+'"></label><svg id="exbridge" viewBox="0 0 640 365" role="img" aria-label="Three-phase six-diode bridge"></svg><div id="exout" class="out"></div>';
+   const upd=()=>{selected=+document.getElementById('exphase').value;document.getElementById('exangle').textContent=selected+'°';let v=[0,1,2].map(k=>Math.sqrt(2)*230*Math.sin((selected-120*k)*Math.PI/180)),hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));let x=[130,250,370],color='#dc6b21',ink='#24334b';let path=(d,c=ink,w=3)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';let t=(a,b,s)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" fill="'+ink+'" font-size="16">'+s+'</text>';let d=(a,b,on)=>'<g transform="translate('+a+' '+b+') rotate(-90)" stroke="'+(on?color:ink)+'" stroke-width="3" fill="white"><path d="M-15 -11L15 0L-15 11Z"/><path d="M15 -14V14"/></g>';let h=path('M130 40H530V120 M530 220V300H130')+'<rect x="518" y="120" width="24" height="100" fill="white" stroke="'+ink+'" stroke-width="3"/>'+t(567,172,'R')+t(550,40,'+')+t(550,300,'−');x.forEach((a,i)=>{h+=path('M'+a+' 40V90 M'+a+' 120V225 M'+a+' 255V300')+d(a,105,i===hi)+d(a,240,i===lo)+t(a-22,167,'ABC'[i])+path('M'+(a-42)+' 175H'+a,i===hi||i===lo?color:ink,i===hi||i===lo?5:3)+'<circle cx="'+a+'" cy="175" r="4" fill="'+ink+'"/><circle cx="'+a+'" cy="40" r="3.5" fill="'+ink+'"/><circle cx="'+a+'" cy="300" r="3.5" fill="'+ink+'"/>'});
+ h+=path('M'+(x[hi]-42)+' 175H'+x[hi]+'V40H530V300H'+x[lo]+'V175H'+(x[lo]-42),color,5)+t(320,343,tr('Orange: conducting path through load','Jingga: laluan pengaliran melalui beban'));document.getElementById('exbridge').innerHTML=h;document.getElementById('exout').innerHTML='<div>'+tr('Conducting upper / lower diode','Diod atas / bawah mengalir')+'<b>'+['A','B','C'][hi]+'+ / '+['A','B','C'][lo]+'−</b></div><div>vₒ = v(max) − v(min)<b>'+(v[hi]-v[lo]).toFixed(1)+' V</b></div>'};
+ document.getElementById('exphase').oninput=upd;upd();return}
+ if(n===5){root.innerHTML+='<button id="exswitch">'+tr('Toggle switching state','Tukar keadaan suis')+'</button><svg id="exCuk" viewBox="0 0 640 350" role="img" aria-label="Cuk converter circuit"></svg><p id="exmsg"></p>';const up=()=>{lessonCircuit('exCuk','cuk',!!selected);document.getElementById('exmsg').textContent=selected?tr('ON: source charges L1; C1 supplies L2 and the load.','HIDUP: punca mengecas L1; C1 membekalkan L2 dan beban.'):tr('OFF: input energy replenishes C1; diode carries the inductor currents.','MATI: tenaga input mengecas semula C1; diod membawa arus induktor.')};document.getElementById('exswitch').onclick=()=>{selected=1-selected;up()};up();return}
+ const list=data[n];if(!list)return;const d=list[selected];root.innerHTML+='<div class="extra-options">'+list.map((d,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===selected)+'">'+tr(d[0],d[1])+'</button>').join('')+'</div><div class="chain">'+[2,4,6].map((j,i)=>'<div>'+tr(d[j],d[j+1])+'</div>'+(i<2?'<span aria-hidden="true">→</span>':'')).join('')+'</div>'+ '<p>'+tr('Follow the stages from source or command to the controlled result. This is a functional block diagram, not a wiring diagram.','Ikuti peringkat dari punca atau arahan ke hasil terkawal. Ini ialah rajah blok fungsi, bukan rajah pendawaian.')+'</p>';root.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;draw()});
+ }
+ draw();document.getElementById('len').addEventListener('click',draw);document.getElementById('lbm').addEventListener('click',draw)
+})();
+</script></body>
+</html>
