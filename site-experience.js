@@ -2,7 +2,7 @@
    Activate only with the owner's confirmed GoatCounter count endpoint. No tracking while empty. */
 (function(){
 "use strict";
-const ANALYTICS_ENDPOINT = "";
+const ANALYTICS_ENDPOINT = "https://ruzlainighoni.goatcounter.com/count";
 const hasAnalytics=/^https:\/\/[a-z0-9-]+\.goatcounter\.com\/count$/.test(ANALYTICS_ENDPOINT);
 const canonical=()=>{const c=document.querySelector('link[rel=canonical]');try{return c?new URL(c.href).pathname:location.pathname}catch(e){return location.pathname}};
 const path=canonical(),slug=path.replace(/^\/|\/index\.html$|\.html$|\/$/g,"").replace(/[^a-zA-Z0-9/_-]/g,"").replace(/\//g,"-")||"home";
