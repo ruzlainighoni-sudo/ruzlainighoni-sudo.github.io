@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BMT 3063 | AC Drives and PID Control</title>
-<meta name="description" content="An interactive smartphone lesson on AC drives and PID control: open compared with closed loop, speed and V/f control, a live feedback loop, a PID tuning lab with step response metrics and load disturbance, and a read-the-response tuning workshop, using the lecturer's own slides, with self-checking exercises. Bilingual Malay and English with a language toggle.">
+<meta name="description" content="An interactive smartphone lesson on AC drives and PID control: open compared with closed loop, speed and V/f control, a live feedback loop, a PID tuning lab with step response metrics and load disturbance, and a read-the-response tuning workshop, with self-checking exercises. Bilingual Malay and English with a language toggle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -97,8 +97,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">1. Gelung terbuka berbanding gelung tertutup</span><span class="en">1. Open loop compared with closed loop</span></h2>
 <p class="bm">Penghantar, lengan robot, mesin CNC, sistem HVAC dan casis EV mesti mengekalkan kelajuan malar walaupun beban berubah, bertindak balas serta-merta kepada perubahan persekitaran, dan beroperasi dengan cekap. Sistem <b>gelung terbuka</b> tiada suap balik: murah, tetapi kelajuan hanyut apabila beban berubah. Sistem <b>gelung tertutup</b> mengukur keluaran dan membetulkan ralat secara automatik.</p>
 <p class="en">Conveyors, robot arms, CNC machines, HVAC systems and EV chassis must hold a constant speed under varying loads, respond instantly to changes, and operate efficiently. An <b>open-loop</b> system has no feedback: cheap, but the speed drifts when the load changes. A <b>closed-loop</b> system measures the output and corrects the error automatically.</p>
-<img class="sch" src="img/s2.webp" alt="Real-world systems that demand stability, from the notes">
-<img class="sch" src="img/s3.webp" alt="Open-loop compared with closed-loop architecture, from the notes" loading="lazy">
+<img class="sch" src="img/s2.webp" alt="Real-world systems that demand stability">
+<img class="sch" src="img/s3.webp" alt="Open-loop compared with closed-loop architecture" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Uji: tambah beban pada penghantar</span><span class="en">Test: add load to a conveyor</span></h3>
 <div class="row"><button class="ghost" id="ol_fb" aria-pressed="false"><span class="bm">Gelung terbuka</span><span class="en">Open loop</span></button><button class="ghost" id="ol_ld" aria-pressed="false"><span class="bm">Tambah beban</span><span class="en">Add load</span></button></div>
@@ -113,8 +113,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Dalam motor AC yang dipacu penyongsang, putaran terikat kepada frekuensi bekalan: <b>kelajuan ∝ frekuensi</b>. Di bawah frekuensi asas, voltan biasanya dilaras secara hampir berkadar dengan frekuensi supaya fluks magnet kekal: <b>V/f = malar</b>. V terlalu tinggi → teras tepu dan panas. V terlalu rendah → daya kilas lemah.</p>
 <p class="en">In an inverter-driven AC motor, rotation is bound to the supply frequency: <b>speed ∝ frequency</b>. Below base frequency, voltage is normally adjusted approximately in proportion to frequency to maintain magnetic flux: <b>V/f = constant</b>. V too high → the core saturates and overheats. V too low → weak torque.</p>
 <div class="row"><div class="f">N<sub>s</sub> = 120f/p</div><div class="f">V/f = <span class="bm">malar</span><span class="en">constant</span></div></div>
-<img class="sch" src="img/s4.webp" alt="Speed proportional to frequency, from the notes">
-<img class="sch" src="img/s5.webp" alt="The iron rule of inverters: V/f control, from the notes" loading="lazy">
+<img class="sch" src="img/s4.webp" alt="Speed proportional to frequency">
+<img class="sch" src="img/s5.webp" alt="The iron rule of inverters: V/f control" loading="lazy">
 <div class="zone">
 <div class="ctl"><label for="vf_f"><span><span class="bm">Frekuensi</span><span class="en">Frequency</span></span><span class="iv" id="vf_fv"></span></label><input type="range" id="vf_f" min="5" max="60" step="1" value="25"></div>
 <div class="ctl"><label for="vf_v"><span><span class="bm">Voltan</span><span class="en">Voltage</span></span><span class="iv" id="vf_vv"></span></label><input type="range" id="vf_v" min="20" max="460" step="10" value="200"></div>
@@ -129,7 +129,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">3. Gelung suap balik: mengejar ralat sifar</span><span class="en">3. The feedback loop: chasing zero error</span></h2>
 <p class="bm">Sensor (pengekod kelajuan) mengukur kelajuan sebenar. Pembanding mengira ralat = rujukan − sebenar. Pengawal (otak) memproses ralat dan menentukan tindak balas. Penggerak (penukar, otot) melaraskan kuasa elektrik ke motor. Gelung terus membetulkan ralat; ralat keadaan mantap sifar bergantung pada pengawal dan had operasi.</p>
 <p class="en">The sensor (speed encoder) measures the actual speed. The comparator calculates error = reference − actual. The controller (the brain) processes the error and decides the response. The actuator (converter, the muscle) adjusts the electrical power to the motor. The loop continuously corrects the error; zero steady-state error depends on the controller and operating limits.</p>
-<img class="sch" src="img/s6.webp" alt="Feedback loop: comparator, controller, actuator, motor, sensor, from the notes">
+<img class="sch" src="img/s6.webp" alt="Feedback loop: comparator, controller, actuator, motor, sensor">
 <div class="zone">
 <svg id="fl_svg" viewBox="0 0 700 260" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px" aria-label="Live feedback loop with signal values"></svg>
 <div class="ctl"><label for="fl_r"><span><span class="bm">Rujukan kelajuan</span><span class="en">Speed reference</span></span><span class="iv" id="fl_rv"></span></label><input type="range" id="fl_r" min="0" max="1500" step="50" value="1000"></div>
@@ -144,7 +144,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Pengawal PID menggabungkan tindak balas serta-merta (P, kepada ralat <b>sekarang</b>), pembetulan sejarah (I, ralat terkumpul <b>lalu</b>) dan tindakan jangkaan (D, kadar perubahan ralat).</p>
 <p class="en">The PID controller combines immediate reaction (P, to the <b>present</b> error), historical correction (I, the accumulated <b>past</b> error) and anticipatory action (D, the rate of change of the error).</p>
 <div class="row"><div class="f">u = K<sub>p</sub>e + K<sub>i</sub>∫e dt + K<sub>d</sub> de/dt</div></div>
-<img class="sch" src="img/s7.webp" alt="Inside the PID controller, from the notes">
+<img class="sch" src="img/s7.webp" alt="Inside the PID controller">
 <div class="zone">
 <div class="tabs" id="pid_pre"></div>
 <div class="ctl"><label for="pid_p"><span>K<sub>p</sub></span><span class="iv" id="pid_pv"></span></label><input type="range" id="pid_p" min="0" max="20" step="0.1" value="2"></div>
@@ -157,16 +157,16 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="msg" id="pid_msg"></div>
 <div class="msg" id="pid_goal"></div>
 </div>
-<img class="sch" src="img/s8.webp" alt="System response characteristics: rise time, overshoot, settling time, steady-state error, from the notes" loading="lazy">
-<img class="sch" src="img/s9.webp" alt="Effect of increasing Kp, Ki and Kd, from the notes" loading="lazy">
+<img class="sch" src="img/s8.webp" alt="System response characteristics: rise time, overshoot, settling time, steady-state error" loading="lazy">
+<img class="sch" src="img/s9.webp" alt="Effect of increasing Kp, Ki and Kd" loading="lazy">
 </section>
 
 <!-- 5 -->
 <section class="sec" data-t="5">
 <h2><span class="bm">5. Intuisi penalaan dan matriks tindakan</span><span class="en">5. Tuning intuition and the action matrix</span></h2>
-<img class="sch" src="img/s10.webp" alt="The control dilemma: speed, accuracy and stability, from the notes">
-<img class="sch" src="img/s11.webp" alt="The engineer's five-step methodology, from the notes" loading="lazy">
-<img class="sch" src="img/s12.webp" alt="IF-THEN tuning matrix, from the notes" loading="lazy">
+<img class="sch" src="img/s10.webp" alt="The control dilemma: speed, accuracy and stability">
+<img class="sch" src="img/s11.webp" alt="The engineer's five-step methodology" loading="lazy">
+<img class="sch" src="img/s12.webp" alt="IF-THEN tuning matrix" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Baca gelombang: tindakan apa?</span><span class="en">Read the response: what action?</span></h3>
 <canvas id="cv_rd" height="200" aria-label="A response curve to diagnose"></canvas>
@@ -179,15 +179,15 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 6 -->
 <section class="sec" data-t="6">
 <h2><span class="bm">6. Carta alir diagnostik dan ringkasan</span><span class="en">6. Diagnostic flowchart and summary</span></h2>
-<img class="sch" src="img/s13.webp" alt="Diagnostic flowchart for root cause analysis, from the notes">
-<img class="sch" src="img/s14.webp" alt="Systemic blind spots to avoid, from the notes" loading="lazy">
+<img class="sch" src="img/s13.webp" alt="Diagnostic flowchart for root cause analysis">
+<img class="sch" src="img/s14.webp" alt="Systemic blind spots to avoid" loading="lazy">
 <ul>
 <li class="bm">Suap balik menentukan kawalan: tanpa gelung tertutup, sistem "terbang buta".</li><li class="en">Feedback defines control: without a closed loop, the system is flying blind.</li>
 <li class="bm">Di bawah kelajuan asas, V/f yang hampir malar mengekalkan fluks terkadar; di atas kelajuan asas, had voltan menyebabkan pelemahan medan.</li><li class="en">Below base speed, approximately constant V/f maintains rated flux; above base speed, the voltage limit causes field weakening.</li>
 <li class="bm">K<sub>i</sub> ialah senjata terhadap ralat keadaan mantap; K<sub>p</sub> terlalu tinggi menyebabkan ayunan; K<sub>d</sub> meredam lajakan.</li><li class="en">K<sub>i</sub> is the weapon against steady-state error; too high K<sub>p</sub> causes oscillation; K<sub>d</sub> damps overshoot.</li>
 <li class="bm">Jangan menala perisian tanpa henti jika puncanya ialah halangan mekanikal atau sensor rosak.</li><li class="en">Do not endlessly tune software when the cause is a mechanical blockage or a faulty sensor.</li>
 </ul>
-<img class="sch" src="img/s15.webp" alt="Core truths of motor control, from the notes" loading="lazy">
+<img class="sch" src="img/s15.webp" alt="Core truths of motor control" loading="lazy">
 </section>
 
 <!-- 7 -->
