@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+
+<html lang="ms">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BET 3013 · AC to DC Conversion | Ruzlaini Ghoni</title>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131c;--mute:#4b5263;--zone:#eef2ff;--line:#c9d2ee;--in:#1240e0;--out:#0b7a3b;--bad:#b42318;--warn:#9a5b00;--co:#1240e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e8ebf5;--mute:#a5adc2;--zone:#141a2e;--line:#2a3352;--in:#7c9bff;--out:#4fd08a;--bad:#ff8a80;--warn:#ffc266}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin-top:1.2em}
+body.en .bm,body:not(.en) .en{display:none!important}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:46px;border-radius:10px;border:2px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--in);border-color:var(--in)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.iv{color:var(--in);font-weight:600}.rv{color:var(--out);font-weight:600}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.fbox svg{position:relative!important;display:block;width:100%;height:auto;pointer-events:none;background:white;border:1px solid var(--line);border-radius:12px}
+.course-back{font-size:13px;font-weight:700;display:inline-block;color:#fff;margin-bottom:10px;text-decoration:underline}
+#extra_lab{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f6f9fc}#extra_lab h3{margin:4px 0 12px}#extra_lab svg{display:block;width:100%;height:auto;background:white;border-radius:10px;margin:12px 0}
+#extra_lab input[type=range]{width:100%;margin:8px 0}.extra-options{display:flex;flex-wrap:wrap;gap:7px}.extra-options button{font-size:14px}.chain{display:flex;align-items:center;gap:6px;margin:16px 0;flex-wrap:wrap}.chain div{border:1px solid #c5d6e4;border-radius:8px;padding:12px;flex:1;min-width:90px;background:white;font-weight:600;text-align:center}.chain span{color:#dc6b21;font-weight:700;font-size:20px}.active-flow{stroke-dasharray:9 8;animation:currentflow .85s linear infinite;pointer-events:none}
+@keyframes currentflow{to{stroke-dashoffset:-34}}@media(prefers-reduced-motion:reduce){.active-flow{animation:none}}
+.chapter-menu{display:block;margin:12px 0;color:inherit;font-size:15px;width:100%;max-width:440px;padding:10px;border-radius:8px;border:1px solid #bbcce2;background:white}
+.hero .cr{font-size:14px}footer a{color:var(--co);font-weight:600}
+</style></head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
+.tnav{min-height:40px;min-width:44px;padding:0 10px;font-size:24px;line-height:1;background:transparent;border:2px solid #fff}.tnav:disabled{opacity:.4}
+.lang{display:flex;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;min-height:40px;padding:4px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.prog{height:5px;background:var(--zone)}.prog i{display:block;height:100%;background:var(--out);width:0;transition:width .3s}
+.hero{background:var(--co);color:#fff;padding:26px 18px 30px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.05}
+.hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
+.hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
+</style>
+<div class="top"><b>BET 3013 · Chapter 4</b>
+<button aria-label="Back" class="tnav" id="tback">‹</button><button aria-label="Next" class="tnav" id="tnext">›</button>
+<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="lbm">BM</button><button aria-pressed="false" id="len">EN</button></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<header class="hero"><a class="course-back" href="/teaching.html#bet3013">← BET 3013 Power Electronics</a>
+<h1><span class="bm">Penukaran AU ke AT</span><span class="en">AC to DC Conversion</span></h1>
+<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
+<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
+<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<svg aria-hidden="true" viewbox="0 0 360 120">
+<polyline fill="none" id="hin" points="" stroke="#9fb6ff" stroke-width="3"></polyline>
+<rect fill="#fff" height="50" rx="8" width="90" x="130" y="35"></rect><text fill="#1240e0" font-family="Space Grotesk" font-size="13" font-weight="700" text-anchor="middle" x="175" y="66">AC–DC</text>
+<polyline fill="none" id="hout" points="" stroke="#b8f5d0" stroke-width="3"></polyline>
+</svg>
+<p class="en">Interactive models use stated ideal or simplified assumptions for learning. They are not hardware design or safety validation.</p><p class="bm">Model interaktif menggunakan andaian unggul atau ringkas untuk pembelajaran. Model ini bukan pengesahan reka bentuk perkakasan atau keselamatan.</p><select aria-label="Select section" class="chapter-menu" id="section-picker"><option data-bm="1. Mengapa penerus? Penerus separuh gelombang" data-en="1. Why rectify? The half-wave rectifier" value="0">1. Why rectify? The half-wave rectifier</option><option data-bm="2. Penerus jambatan gelombang penuh" data-en="2. The full-wave bridge rectifier" value="1">2. The full-wave bridge rectifier</option><option data-bm="3. Beban induktif (RL) dan diod roda bebas" data-en="3. Inductive loads (RL) and the freewheeling diode" value="2">3. Inductive loads (RL) and the freewheeling diode</option><option data-bm="4. Penerus tiga fasa" data-en="4. Three-phase rectification" value="3">4. Three-phase rectification</option><option data-bm="5. Penerus terkawal: sudut penyalaan α" data-en="5. Controlled rectifiers: the firing angle α" value="4">5. Controlled rectifiers: the firing angle α</option><option data-bm="6. Penerus terkawal tiga fasa" data-en="6. Three-phase controlled rectifiers" value="5">6. Three-phase controlled rectifiers</option><option data-bm="7. Menghapuskan riak dengan penapis" data-en="7. Removing ripple with filters" value="6">7. Removing ripple with filters</option><option data-bm="8. Matriks tipologi, aplikasi dan diagnostik" data-en="8. Typology matrix, applications and diagnostics" value="7">8. Typology matrix, applications and diagnostics</option><option data-bm="9. Ringkasan" data-en="9. Summary" value="8">9. Summary</option><option data-bm="10. Latihan" data-en="10. Exercises" value="9">10. Exercises</option></select></header>
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.sec{display:none;padding-top:22px}.sec.on{display:block}
+.zone{background:var(--zone);border-radius:14px;padding:16px;margin:14px 0}
+.eg{border-left:5px solid var(--out);padding:10px 14px;background:var(--zone);border-radius:0 12px 12px 0;margin:14px 0}
+.nav{display:flex;gap:10px;margin:26px 0 8px}.nav button{flex:1}
+.ctl{display:grid;gap:4px;margin:10px 0}.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--co)}
+canvas,.fig{touch-action:pan-y;width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:none;padding:10px 12px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li.show{display:block}.steps li.new{animation:fi .35s}.steps li::before{content:counter(s)". ";font-weight:700;color:var(--co)}
+.steps .why{display:block;font-size:15px;color:var(--mute)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.f{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;background:var(--zone);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.msg{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600}
+.msg.ok{background:rgba(11,122,59,.12);color:var(--out)}
+.msg.no{background:rgba(180,35,24,.12);color:var(--bad)}
+.msg.w{background:rgba(154,91,0,.13);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--zone);border-radius:10px;padding:8px 10px;font-size:14px}.out b{display:block;font-size:20px;color:var(--out);font-family:"Space Grotesk",system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{flex:1 1 30%;font-size:14px;padding:6px}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--in)}
+.note{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.probes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.probes div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}.probes i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;margin-right:6px;font-size:13px}.probes b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:18px;border-radius:6px;transition:width .3s}.bar b{text-align:right;font-family:"Space Grotesk",system-ui,sans-serif}
+
+.sch{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;margin:10px 0}.fbox .sch{margin:0}.fbox svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+<!-- 1 -->
+<section class="sec" data-t="1">
+<h2><span class="bm">1. Mengapa penerus? Penerus separuh gelombang</span><span class="en">1. Why rectify? The half-wave rectifier</span></h2>
+<p class="bm">Grid mengagihkan AC sebagai gelombang sinus, tetapi hampir semua elektronik digital, sistem bateri dan sesetengah pemacu industri memerlukan DC. Penerus memaksa gelombang dua arah menjadi denyut satu arah. Dalam penerus separuh gelombang, diod bertindak sebagai injap sehala: ia mengalir semasa separuh kitar positif dan menyekat semasa separuh kitar negatif.</p>
+<p class="en">The grid distributes AC as a sine wave, but nearly all digital electronics, battery systems and some industrial drives need DC. A rectifier forces the two-way wave into one-way pulses. In a half-wave rectifier the diode acts as a one-way valve: it conducts during the positive half cycle and blocks during the negative half cycle.</p>
+
+<div class="row"><div class="f">V<sub>dc</sub> = V<sub>m</sub>/π</div><div class="f">V<sub>m</sub> = √2 × V<sub>rms</sub></div></div>
+<div class="zone">
+<div class="fbox"><svg aria-hidden="true" id="hw_ov" preserveaspectratio="none" viewbox="0 0 1306 705"></svg></div>
+<div class="ctl"><label for="hw_vm"><span>V<sub>m</sub></span><span class="iv" id="hw_vmv"></span></label><input id="hw_vm" max="400" min="10" step="1" type="range" value="100"/></div>
+<canvas aria-label="Input and output voltage of the half-wave rectifier" height="200" id="cv_hw"></canvas>
+<div class="out" id="hw_out"></div>
+<div class="msg" id="hw_msg"></div>
+</div>
+</section>
+<!-- 2 -->
+<section class="sec" data-t="2">
+<h2><span class="bm">2. Penerus jambatan gelombang penuh</span><span class="en">2. The full-wave bridge rectifier</span></h2>
+<p class="bm">Dengan mengalirkan input AC melalui empat diod, separuh negatif gelombang <b>diterbalikkan</b>, bukan disekat. Kedua-dua separuh kitar digunakan, jadi voltan DC digandakan. Perhatikan pasangan diod yang mengalir bertukar setiap separuh kitar, tetapi arus melalui beban sentiasa dalam arah yang sama.</p>
+<p class="en">By routing the AC input through four diodes, the negative half of the sine wave is <b>flipped</b> rather than blocked. Both half cycles are used, so the DC voltage doubles. Notice the conducting diode pair swaps every half cycle, but the current through the load always flows the same way.</p>
+<div class="row"><div class="f">V<sub>dc</sub> = 2V<sub>m</sub>/π</div></div>
+<div class="zone">
+<svg aria-label="Bridge rectifier with conducting diodes highlighted" id="br_svg" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px" viewbox="0 0 620 360"></svg>
+<div class="ctl"><label for="br_vm"><span>V<sub>m</sub></span><span class="iv" id="br_vmv"></span></label><input id="br_vm" max="400" min="10" step="1" type="range" value="100"/></div>
+<canvas aria-label="Input and output voltage of the bridge rectifier" height="200" id="cv_br"></canvas>
+<div class="out" id="br_out"></div>
+<div class="msg" id="br_msg"></div>
+</div>
+
+
+
+</section>
+<!-- 3 -->
+<section class="sec" data-t="3">
+<h2><span class="bm">3. Beban induktif (RL) dan diod roda bebas</span><span class="en">3. Inductive loads (RL) and the freewheeling diode</span></h2>
+<p class="bm">Motor dan gegelung menyimpan tenaga magnet. Arus terus mengalir walaupun voltan bekalan jatuh ke sifar, jadi dalam penerus separuh gelombang voltan keluaran menjadi negatif untuk seketika. Diod roda bebas memberi laluan selamat kepada tenaga tersimpan, memotong bahagian negatif dan melicinkan arus.</p>
+<p class="en">Motors and coils store magnetic energy. Current keeps flowing even when the supply voltage drops to zero, so in a half-wave rectifier the output voltage goes negative for a while. A freewheeling diode gives the stored energy a safe path, removes the negative part and smooths the current.</p>
+<div class="zone">
+<div class="row"><button aria-pressed="false" id="rl_fw"><span class="bm">Diod roda bebas: TIADA</span><span class="en">Freewheeling diode: NONE</span></button></div>
+<div class="ctl"><label for="rl_phi"><span>ωL/R (<span class="bm">sudut beban</span><span class="en">load angle</span> φ)</span><span class="iv" id="rl_phiv"></span></label><input id="rl_phi" max="85" min="0" step="1" type="range" value="60"/></div>
+<canvas aria-label="Supply voltage, output voltage and load current for an RL load" height="240" id="cv_rl"></canvas>
+<div class="out" id="rl_out"></div>
+<div class="msg" id="rl_msg"></div>
+</div>
+
+</section>
+<!-- 4 -->
+<section class="sec" data-t="4">
+<h2><span class="bm">4. Penerus tiga fasa</span><span class="en">4. Three-phase rectification</span></h2>
+<p class="bm">Kuasa satu fasa tidak mencukupi untuk beban industri berat. Dengan bekalan tiga fasa, jurang antara puncak voltan sangat kecil, jadi keluaran DC jauh lebih licin, faktor riak lebih rendah dan kecekapan paling tinggi untuk sistem tanpa kawalan.</p>
+<p class="en">Single-phase power is insufficient for heavy industrial loads. With a three-phase supply, the gaps between voltage peaks are very small, so the DC output is much smoother, the ripple factor is lower and efficiency is the highest for uncontrolled systems.</p>
+<div class="row"><div class="f">V<sub>dc</sub> = 3√3 V<sub>m</sub>/π ≈ 1.654 V<sub>m</sub> = 1.35 V<sub>LL</sub></div></div>
+<div class="zone">
+<div class="tabs" id="tp_tabs"><button aria-pressed="false" data-m="1"><span class="bm">Jambatan satu fasa</span><span class="en">Single-phase bridge</span></button><button aria-pressed="true" data-m="3"><span class="bm">Jambatan tiga fasa</span><span class="en">Three-phase bridge</span></button></div>
+<canvas aria-label="Phase voltages and rectified output" height="230" id="cv_tp"></canvas>
+<div class="out" id="tp_out"></div>
+<div class="msg" id="tp_msg"></div>
+</div>
+
+
+
+<div data-chapter="4" id="extra_lab"></div></section>
+<!-- 5 -->
+<section class="sec" data-t="5">
+<h2><span class="bm">5. Penerus terkawal: sudut penyalaan α</span><span class="en">5. Controlled rectifiers: the firing angle α</span></h2>
+<p class="bm">Diod ialah suis automatik dengan keluaran tetap. SCR ialah suis yang diperintah: ia menunggu denyut get. Sudut dalam kitar AC apabila denyut tiba ialah <b>sudut penyalaan α</b>. Dengan melengahkan denyut, bahagian hadapan gelombang "dipotong" dan V<sub>dc</sub> berkurang. Dalam jambatan terkawal penuh dengan arus berterusan, jika α melebihi 90°, V<sub>dc</sub> menjadi negatif dan penukar bertindak sebagai penyongsang, menyuap kuasa kembali ke grid.</p>
+<p class="en">A diode is an automatic switch with a fixed output. An SCR is a commanded switch: it waits for a gate pulse. The angle in the AC cycle at which the pulse arrives is the <b>firing angle α</b>. Delaying the pulse "slices off" the front of the waveform and V<sub>dc</sub> falls. In a fully controlled bridge with continuous current, if α exceeds 90°, V<sub>dc</sub> becomes negative and the converter acts as an inverter, feeding power back to the grid.</p>
+<div class="row"><div class="f"><span class="bm">Separuh gelombang, R</span><span class="en">Half-wave, R</span>: V<sub>dc</sub> = [V<sub>m</sub>/2π](1 + cos α)</div><div class="f"><span class="bm">Jambatan, R</span><span class="en">Bridge, R</span>: V<sub>dc</sub> = [V<sub>m</sub>/π](1 + cos α)</div><div class="f"><span class="bm">Jambatan, arus berterusan</span><span class="en">Bridge, continuous current</span>: V<sub>dc</sub> = [2V<sub>m</sub>/π] cos α</div></div>
+<div class="zone">
+<div class="tabs" id="cr_tabs"><button aria-pressed="false" data-m="hw"><span class="bm">Separuh gelombang, R</span><span class="en">Half-wave, R</span></button><button aria-pressed="false" data-m="fr"><span class="bm">Jambatan, R</span><span class="en">Bridge, R</span></button><button aria-pressed="true" data-m="fl"><span class="bm">Jambatan, beban sangat induktif</span><span class="en">Bridge, highly inductive</span></button></div>
+<div class="ctl"><label for="cr_a"><span>α</span><span class="iv" id="cr_av"></span></label><input id="cr_a" max="175" min="0" step="1" type="range" value="45"/></div>
+<div class="ctl"><label for="cr_vm"><span>V<sub>m</sub></span><span class="iv" id="cr_vmv"></span></label><input id="cr_vm" max="400" min="50" step="5" type="range" value="325"/></div>
+<canvas aria-label="Supply, gate pulses and controlled output voltage" height="230" id="cv_cr"></canvas>
+<div class="out" id="cr_out"></div>
+<div class="msg" id="cr_msg"></div>
+<ol class="steps" id="cr_steps"></ol><button id="cr_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
+</div>
+
+
+
+
+
+</section>
+<!-- 6 -->
+<section class="sec" data-t="6">
+<h2><span class="bm">6. Penerus terkawal tiga fasa</span><span class="en">6. Three-phase controlled rectifiers</span></h2>
+<p class="bm">Jambatan enam SCR menggabungkan kuasa berterusan tiga fasa dengan ketepatan sudut penyalaan. Ia memberi keluaran DC yang sangat licin, kuasa besar dan voltan boleh laras, dan menjadi tulang belakang pemacu motor berkelajuan boleh ubah dan penghantaran HVDC.</p>
+<p class="en">The six-SCR bridge combines the continuous power of three-phase AC with the precision of the firing angle. It gives a very smooth, high-power, adjustable DC output, and is the backbone of variable-speed motor drives and HVDC transmission.</p>
+<div class="row"><div class="f">V<sub>dc</sub> = 1.35 V<sub>LL</sub> cos α</div></div>
+<div class="zone">
+<div class="ctl"><label for="t3_a"><span>α (V<sub>LL</sub> = 400 V)</span><span class="iv" id="t3_av"></span></label><input id="t3_a" max="170" min="0" step="1" type="range" value="30"/></div>
+<canvas aria-label="Three-phase controlled bridge output" height="220" id="cv_t3"></canvas>
+<div class="out" id="t3_out"></div>
+<div class="msg" id="t3_msg"></div>
+</div>
+
+</section>
+<!-- 7 -->
+<section class="sec" data-t="7">
+<h2><span class="bm">7. Menghapuskan riak dengan penapis</span><span class="en">7. Removing ripple with filters</span></h2>
+<p class="bm">Tiada penerus mentah menghasilkan DC yang rata sempurna; komponen AC yang berubah-ubah dipanggil <b>riak</b>. Kapasitor menyerap lonjakan dan mengisi lekukan voltan dengan menyimpan cas. Penapis LC memberi pelicinan yang lebih ketat. Menambah bilangan fasa juga mengurangkan riak asas.</p>
+<p class="en">No raw rectifier produces perfectly flat DC; the varying AC component is called <b>ripple</b>. A capacitor absorbs spikes and fills voltage dips by storing charge. LC filters give tighter smoothing. Increasing the number of phases also reduces the baseline ripple.</p>
+<div class="row"><div class="f">ΔV ≈ V<sub>m</sub>/(2 f R C) <span class="bm">(gelombang penuh)</span><span class="en">(full wave)</span></div></div>
+<div class="zone">
+<div class="ctl"><label for="fl_c"><span>C (V<sub>m</sub> = 17 V, 50 Hz)</span><span class="iv" id="fl_cv"></span></label><input id="fl_c" max="4" min="0" step="0.01" type="range" value="3.34"/></div>
+<div class="ctl"><label for="fl_r"><span>R<sub>beban</sub> / R<sub>load</sub></span><span class="iv" id="fl_rv"></span></label><input id="fl_r" max="1000" min="10" step="5" type="range" value="100"/></div>
+<canvas aria-label="Rectified and filtered output voltage" height="200" id="cv_fl"></canvas>
+<div class="out" id="fl_out"></div>
+<div class="msg" id="fl_msg"></div>
+</div>
+
+</section>
+<!-- 8 -->
+<section class="sec" data-t="8">
+<h2><span class="bm">8. Matriks tipologi, aplikasi dan diagnostik</span><span class="en">8. Typology matrix, applications and diagnostics</span></h2>
+
+<table><thead><tr><th><span class="bm">Topologi</span><span class="en">Topology</span></th><th>V<sub>dc</sub></th><th><span class="bm">Riak</span><span class="en">Ripple</span></th><th><span class="bm">Kawalan</span><span class="en">Control</span></th></tr></thead><tbody>
+<tr><td><span class="bm">Separuh gelombang</span><span class="en">Half-wave</span></td><td>0.318 V<sub>m</sub></td><td><span class="bm">Sangat tinggi</span><span class="en">Very high</span></td><td><span class="bm">Tiada</span><span class="en">None</span></td></tr>
+<tr><td><span class="bm">Jambatan</span><span class="en">Bridge</span></td><td>0.637 V<sub>m</sub></td><td><span class="bm">Sederhana</span><span class="en">Moderate</span></td><td><span class="bm">Tiada</span><span class="en">None</span></td></tr>
+<tr><td><span class="bm">Tiga fasa</span><span class="en">Three-phase</span></td><td>1.654 V<sub>m</sub></td><td><span class="bm">Rendah</span><span class="en">Low</span></td><td><span class="bm">Tiada</span><span class="en">None</span></td></tr>
+<tr><td><span class="bm">Jambatan SCR</span><span class="en">SCR bridge</span></td><td>0.637 V<sub>m</sub> cos α</td><td><span class="bm">Bergantung α</span><span class="en">Depends on α</span></td><td>α</td></tr>
+<tr><td><span class="bm">SCR tiga fasa</span><span class="en">Three-phase SCR</span></td><td>1.35 V<sub>LL</sub> cos α</td><td><span class="bm">Rendah</span><span class="en">Low</span></td><td>α</td></tr></tbody></table>
+
+<div class="zone">
+<div class="msg w" id="tr_case"></div>
+<div class="opts" id="tr_opts"></div>
+<div class="msg" id="tr_msg"></div>
+<div class="row"><button class="ghost" id="tr_next"><span class="bm">Kes seterusnya</span><span class="en">Next case</span></button></div>
+</div>
+
+</section>
+<!-- 9 -->
+<section class="sec" data-t="9">
+<h2><span class="bm">9. Ringkasan</span><span class="en">9. Summary</span></h2>
+
+<ul>
+<li class="bm">Separuh gelombang: V<sub>dc</sub> = V<sub>m</sub>/π; jambatan: 2V<sub>m</sub>/π.</li><li class="en">Half-wave: V<sub>dc</sub> = V<sub>m</sub>/π; bridge: 2V<sub>m</sub>/π.</li>
+<li class="bm">Beban induktif memerlukan diod roda bebas.</li><li class="en">Inductive loads need a freewheeling diode.</li>
+<li class="bm">Tiga fasa memberi DC paling licin: 1.35 V<sub>LL</sub>.</li><li class="en">Three-phase gives the smoothest DC: 1.35 V<sub>LL</sub>.</li>
+<li class="bm">SCR membenarkan kawalan melalui α; α &gt; 90° (arus berterusan) = mod penyongsang.</li><li class="en">SCRs allow control through α; α &gt; 90° (continuous current) = inverter mode.</li>
+<li class="bm">Penapis kapasitor dan LC mengurangkan riak tetapi tidak menghapuskannya sepenuhnya.</li><li class="en">Capacitor and LC filters reduce ripple but never remove it completely.</li>
+</ul>
+</section>
+<!-- 10 -->
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.q h3{margin-top:0;font-size:17px;color:var(--co)}
+.q .pt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:8px 0}
+.q .pt input{width:100%;min-height:46px;border:2px solid var(--in);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .pt input.ok{border-color:var(--out)}.q .pt input.no{border-color:var(--bad)}
+.q .opts{display:grid;gap:8px}.q .opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.q .opts button.sel{border-color:var(--in)}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sol{background:var(--zone);border-radius:10px;padding:10px 14px;margin-top:8px}
+.score{font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;color:var(--out)}
+</style>
+<section class="sec" data-t="10">
+<h2><span class="bm">10. Latihan</span><span class="en">10. Exercises</span></h2>
+<p class="bm">Taip jawapan anda dan tekan <b>Semak</b>. Jika salah, baca petunjuk dan cuba lagi. Selepas dua cubaan, butang <b>Tunjuk jawapan</b> akan muncul. Soalan bermula mudah dan menjadi lebih mencabar.</p>
+<p class="en">Type your answer and tap <b>Check</b>. If it is wrong, read the hint and try again. After two tries, a <b>Show answer</b> button appears. Questions start easy and get harder.</p>
+<div id="qs"></div>
+<div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
+</section>
+<div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BET 3013 · Chapter 4 · AC to DC Conversion<br/>© 2026 Ruzlaini Ghoni · Developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni<br/><a href="/">ruzlainighoni-sudo.github.io</a></footer>
+</main>
+<script>
+function lessonCircuit(id,kind,on,di=true,conduct=true){
+ const el=document.getElementById(id);if(!el)return;
+ el.setAttribute('viewBox','0 0 640 350');
+ const ink='#24334b',hot='#dc6b21',cold='#c4cedb',green='#168366';
+ const wire=d=>`<path d="${d}" stroke="${ink}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+ const flow=d=>`<path d="${d}" class="active-flow" stroke="${hot}" stroke-width="5" fill="none" stroke-linejoin="round"/>`;
+ const txt=(x,y,s)=>`<text x="${x}" y="${y}" font-size="17" fill="${ink}" text-anchor="middle">${s}</text>`;
+ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="${ink}"/>`;
+ const sw=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><circle cx="${x+60}" cy="${y}" r="5" fill="white" stroke="${ink}" stroke-width="3"/><path d="M${x},${y} L${on?x+60:x+52},${on?y:y-30}" stroke="${on?green:ink}" stroke-width="4"/>`;
+ const sv=(x,y,on)=>`<g transform="translate(${x},${y}) rotate(90)">${sw(0,0,on)}</g>`;
+ const diode=(x,y,a,active)=>`<g transform="translate(${x},${y}) rotate(${a})" stroke="${active?hot:ink}" stroke-width="3" fill="white"><path d="M-15,-12 L15,0 L-15,12 Z"/><path d="M15,-14 V14" fill="none"/></g>`;
+ const coil=(x,y)=>`<path d="M${x},${y} ${Array.from({length:4},()=>`q12,-25 24,0`).join(' ')}" stroke="${ink}" stroke-width="3" fill="none"/>`;
+ const res=(x,y)=>`<rect x="${x-12}" y="${y}" width="24" height="65" stroke="${ink}" stroke-width="3" fill="white"/>`;
+ const cap=(x,y)=>`<path d="M${x-20},${y}h40 M${x-20},${y+12}h40" stroke="${ink}" stroke-width="3"/>`;
+ const source=(ac=false)=>`<circle cx="65" cy="165" r="27" stroke="${ink}" stroke-width="3" fill="white"/>${ac?'<path d="M47 165q9 -18 18 0t18 0" fill="none" stroke="'+ink+'" stroke-width="2"/>':txt(65,157,'+')+txt(65,180,'−')}${txt(30,212,ac?'AC':'DC')}`;
+ let a='',p='',label='';
+ if(kind==='simple'||kind==='half'||kind==='free'){
+  a=wire('M65 138V65H185 M245 65H510V138 M510 203V270H65V192')+source(kind==='half')+res(510,138)+txt(545,172,'R')+txt(510,302,'Load');
+  if(kind==='half'){a+=wire('M185 65H200 M230 65H245')+diode(215,65,0,on)+txt(215,40,'D');label=on?'D ON':'D OFF'}
+  else {a+=sw(185,65,on)+txt(215,26,'S');label=on?'S ON':'S OFF'}
+  if(kind==='free'){
+    // Load includes a series inductance. A diode is placed antiparallel to the entire load.
+    a=wire('M65 138V65H185 M245 65H370V95 M370 191V203 M370 250V270H65V192')+source()+sw(185,65,on)+txt(215,26,'S')+`<g transform="translate(370 95) rotate(90)">${coil(0,0)}</g>`+`<rect x="358" y="203" width="24" height="47" fill="white" stroke="${ink}" stroke-width="3"/>`+txt(405,145,'L')+txt(405,230,'R');
+    if(di)a+=wire('M370 65H525V150 M525 180V270H370')+diode(525,165,-90,!on&&conduct)+txt(555,170,'D')+dot(370,65)+dot(370,270);
+    p=on?'M65 138V65H370V95 M370 191V270H65V192':di&&conduct?'M370 65V270H525V65H370':'';
+    label=on?'S ON':di&&conduct?'S OFF · D ON':'S OFF';
+  } else p=on?'M65 138V65H510V270H65V192':'';
+ }
+ if(kind==='buck'){
+  a=wire('M65 138V65H145 M205 65H270 M366 65H525V138 M525 203V270H65V192 M235 65V150 M235 180V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+coil(270,65)+diode(235,165,-90,!on&&conduct)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(318,30,'L')+txt(266,170,'D')+txt(473,170,'C')+txt(555,174,'R')+dot(235,65)+dot(235,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H525V270H65V192':conduct?'M235 65H525V270H235V65':'';
+  label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='boost'){
+  a=wire('M65 138V65H140 M236 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V135 M270 195V270 M445 65V159 M445 171V270')+source()+coil(140,65)+sv(270,135,on)+diode(335,65,0,!on&&conduct)+res(525,138)+cap(445,159)+txt(188,30,'L')+txt(335,40,'D')+txt(300,170,'S')+txt(474,172,'C')+txt(555,175,'R')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192':conduct?'M65 138V65H525V270H65V192':'';
+  if(on)p+=' M445 171V270H525V65H445V159';label=on?'S ON · D OFF':conduct?'S OFF · D ON':'S OFF · iL = 0';
+ }
+ if(kind==='inverting'){
+  a=wire('M65 138V65H145 M205 65H320 M350 65H525V138 M525 203V270H65V192 M270 65V95 M270 191V270 M445 65V159 M445 171V270')+source()+sw(145,65,on)+`<g transform="translate(270 95) rotate(90)">${coil(0,0)}</g>`+diode(335,65,180,!on)+res(525,138)+cap(445,159)+txt(175,27,'S')+txt(300,145,'L')+txt(335,40,'D')+txt(475,172,'C')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(270,65)+dot(270,270)+dot(445,65)+dot(445,270);
+  p=on?'M65 138V65H270V270H65V192 M445 159V65H525V270H445V171':'M270 65V270H525V65H270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ if(kind==='cuk'){
+  a=wire('M65 138V65H120 M216 65H275 M287 65H350 M446 65H525V138 M525 203V270H65V192 M245 65V135 M245 195V270 M315 65V150 M315 180V270 M480 65V159 M480 171V270')+source()+coil(120,65)+coil(350,65)+`<path d="M275 45v40 M287 45v40" stroke="${ink}" stroke-width="3"/>`+sv(245,135,on)+diode(315,165,90,!on)+res(525,138)+cap(480,159)+txt(168,30,'L1')+txt(281,26,'C1')+txt(398,30,'L2')+txt(220,175,'S')+txt(341,175,'D')+txt(465,195,'C2')+txt(555,175,'R')+txt(566,63,'−')+txt(566,270,'+')+dot(245,65)+dot(245,270)+dot(315,65)+dot(315,270)+dot(480,65)+dot(480,270);
+  p=on?'M65 138V65H245V270H65V192 M245 270H525V65H287 M275 65H245V270':'M65 138V65H275 M287 65H315V270H65V192 M315 270H525V65H315V270';
+  label=on?'S ON · D OFF':'S OFF · D ON';
+ }
+ el.innerHTML=a+(p?flow(p):'')+txt(320,335,label);
+}
+</script><script id="exlogic">
+var EX=[
+{bm:'Penerus separuh gelombang dengan V<sub>m</sub> = 100 V. Kira V<sub>dc</sub>.',en:'Half-wave rectifier with V<sub>m</sub> = 100 V. Calculate V<sub>dc</sub>.',
+ parts:[{l:'V<sub>dc</sub>',u:'V',a:31.8,t:0.1,d:[[v=>near(v,63.7,0.2),'Itu formula jambatan. Separuh gelombang ialah V<sub>m</sub>/π.','That is the bridge formula. Half-wave is V<sub>m</sub>/π.'],[v=>near(v,70.7,0.2),'Itu V<sub>rms</sub> AC, bukan V<sub>dc</sub>.','That is the AC V<sub>rms</sub>, not V<sub>dc</sub>.']]}],
+ sol:['V<sub>dc</sub> = 100/π = <b>31.8 V</b>','V<sub>dc</sub> = 100/π = <b>31.8 V</b>'],h:['V<sub>dc</sub> = V<sub>m</sub>/π.','V<sub>dc</sub> = V<sub>m</sub>/π.']},
+{bm:'Jambatan gelombang penuh dengan V<sub>m</sub> = 100 V. Kira V<sub>dc</sub>.',en:'Full-wave bridge with V<sub>m</sub> = 100 V. Calculate V<sub>dc</sub>.',
+ parts:[{l:'V<sub>dc</sub>',u:'V',a:63.7,t:0.1,d:[[v=>near(v,31.8,0.2),'Jambatan menggunakan kedua-dua separuh kitar: 2V<sub>m</sub>/π.','The bridge uses both half cycles: 2V<sub>m</sub>/π.']]}],
+ sol:['V<sub>dc</sub> = 2 × 100/π = <b>63.7 V</b>','V<sub>dc</sub> = 2 × 100/π = <b>63.7 V</b>'],h:['V<sub>dc</sub> = 2V<sub>m</sub>/π.','V<sub>dc</sub> = 2V<sub>m</sub>/π.']},
+{bm:'Bekalan 230 V<sub>rms</sub> menyuap penerus separuh gelombang. Kira V<sub>m</sub> dan V<sub>dc</sub>.',en:'A 230 V<sub>rms</sub> supply feeds a half-wave rectifier. Calculate V<sub>m</sub> and V<sub>dc</sub>.',
+ parts:[{l:'V<sub>m</sub>',u:'V',a:325.3,t:0.5,d:[[v=>near(v,162.6,0.5),'Darab dengan √2, jangan bahagi.','Multiply by √2, do not divide.']]},{l:'V<sub>dc</sub>',u:'V',a:103.5,t:0.3,d:[[v=>near(v,73.2,0.3),'Gunakan V<sub>m</sub>, bukan V<sub>rms</sub>, dalam V<sub>m</sub>/π.','Use V<sub>m</sub>, not V<sub>rms</sub>, in V<sub>m</sub>/π.']]}],
+ sol:['V<sub>m</sub> = √2 × 230 = <b>325.3 V</b>; V<sub>dc</sub> = 325.3/π = <b>103.5 V</b>','V<sub>m</sub> = √2 × 230 = <b>325.3 V</b>; V<sub>dc</sub> = 325.3/π = <b>103.5 V</b>'],h:['V<sub>m</sub> = √2 V<sub>rms</sub>.','V<sub>m</sub> = √2 V<sub>rms</sub>.']},
+{bm:'Penerus separuh gelombang terkawal, beban R, V<sub>m</sub> = 100 V, α = 60°. Kira V<sub>dc</sub>.',en:'Half-wave controlled rectifier, R load, V<sub>m</sub> = 100 V, α = 60°. Calculate V<sub>dc</sub>.',
+ parts:[{l:'V<sub>dc</sub>',u:'V',a:23.87,t:0.1,d:[[v=>near(v,7.96,0.1),'Gunakan (1 + cos α), bukan cos α sahaja.','Use (1 + cos α), not cos α alone.'],[v=>near(v,47.7,0.2),'Penyebut ialah 2π untuk separuh gelombang.','The denominator is 2π for half-wave.']]}],
+ sol:['V<sub>dc</sub> = (100/2π)(1 + 0.5) = <b>23.9 V</b>','V<sub>dc</sub> = (100/2π)(1 + 0.5) = <b>23.9 V</b>'],h:['V<sub>dc</sub> = [V<sub>m</sub>/2π](1 + cos α).','V<sub>dc</sub> = [V<sub>m</sub>/2π](1 + cos α).']},
+{bm:'Jambatan SCR terkawal penuh, arus berterusan, V<sub>m</sub> = 325 V, α = 30°. Kira V<sub>dc</sub>.',en:'Fully controlled SCR bridge, continuous current, V<sub>m</sub> = 325 V, α = 30°. Calculate V<sub>dc</sub>.',
+ parts:[{l:'V<sub>dc</sub>',u:'V',a:179.2,t:0.5,d:[[v=>near(v,103.5,0.5),'Faktor yang betul ialah 2V<sub>m</sub>/π, bukan V<sub>m</sub>/π.','The correct factor is 2V<sub>m</sub>/π, not V<sub>m</sub>/π.'],[v=>near(v,31.9,0.5),'Kalkulator dalam radian; tukar kepada darjah.','Calculator in radians; switch to degrees.']]}],
+ sol:['V<sub>dc</sub> = (2 × 325/π) × cos 30° = 206.9 × 0.866 = <b>179.2 V</b>','V<sub>dc</sub> = (2 × 325/π) × cos 30° = 206.9 × 0.866 = <b>179.2 V</b>'],h:['V<sub>dc</sub> = [2V<sub>m</sub>/π] cos α.','V<sub>dc</sub> = [2V<sub>m</sub>/π] cos α.']},
+{bm:'Jambatan yang sama pada α = 120°. Kira V<sub>dc</sub>.',en:'The same bridge at α = 120°. Calculate V<sub>dc</sub>.',
+ parts:[{l:'V<sub>dc</sub>',u:'V',a:-103.5,t:0.5,d:[[v=>near(v,103.5,0.5),'cos 120° = −0.5, jadi V<sub>dc</sub> negatif: mod penyongsang.','cos 120° = −0.5, so V<sub>dc</sub> is negative: inverter mode.']]}],
+ sol:['V<sub>dc</sub> = 206.9 × cos 120° = <b>−103.5 V</b> (kuasa mengalir kembali ke grid)','V<sub>dc</sub> = 206.9 × cos 120° = <b>−103.5 V</b> (power flows back to the grid)'],h:['Perhatikan tanda cos α.','Watch the sign of cos α.']},
+{bm:'Jambatan diod tiga fasa disuap daripada 400 V talian ke talian. Kira V<sub>dc</sub>.',en:'A three-phase diode bridge is fed from 400 V line to line. Calculate V<sub>dc</sub>.',
+ parts:[{l:'V<sub>dc</sub>',u:'V',a:540,t:1.5,d:[[v=>near(v,360,2),'Gunakan 1.35 × V<sub>LL</sub>, bukan 0.9 × V<sub>LL</sub> (satu fasa).','Use 1.35 × V<sub>LL</sub>, not 0.9 × V<sub>LL</sub> (single phase).']]}],
+ sol:['V<sub>dc</sub> = 1.35 × 400 = <b>540 V</b>','V<sub>dc</sub> = 1.35 × 400 = <b>540 V</b>'],h:['V<sub>dc</sub> = 1.35 V<sub>LL</sub>.','V<sub>dc</sub> = 1.35 V<sub>LL</sub>.']},
+{bm:'Jambatan SCR tiga fasa, 400 V<sub>LL</sub>, α = 60°. Kira V<sub>dc</sub>.',en:'Three-phase SCR bridge, 400 V<sub>LL</sub>, α = 60°. Calculate V<sub>dc</sub>.',
+ parts:[{l:'V<sub>dc</sub>',u:'V',a:270,t:1,d:[[v=>near(v,540,2),'Darab dengan cos 60° = 0.5.','Multiply by cos 60° = 0.5.']]}],
+ sol:['V<sub>dc</sub> = 1.35 × 400 × 0.5 = <b>270 V</b>','V<sub>dc</sub> = 1.35 × 400 × 0.5 = <b>270 V</b>'],h:['V<sub>dc</sub> = 1.35 V<sub>LL</sub> cos α.','V<sub>dc</sub> = 1.35 V<sub>LL</sub> cos α.']},
+{bm:'Penerus gelombang penuh: V<sub>m</sub> = 17 V, R = 100 Ω, C = 2200 µF, f = 50 Hz. Anggarkan riak puncak ke puncak.',en:'Full-wave rectifier: V<sub>m</sub> = 17 V, R = 100 Ω, C = 2200 µF, f = 50 Hz. Estimate the peak-to-peak ripple.',
+ parts:[{l:'ΔV',u:'V',a:0.773,t:0.01,d:[[v=>near(v,1.545,0.02),'Gelombang penuh mempunyai frekuensi riak 2f: gunakan 2fRC.','Full wave has a ripple frequency of 2f: use 2fRC.'],[v=>near(v,773,2),'Tukar 2200 µF kepada 0.0022 F.','Convert 2200 µF to 0.0022 F.']]}],
+ sol:['ΔV = 17/(2 × 50 × 100 × 0.0022) = <b>0.77 V</b>','ΔV = 17/(2 × 50 × 100 × 0.0022) = <b>0.77 V</b>'],h:['ΔV ≈ V<sub>m</sub>/(2fRC).','ΔV ≈ V<sub>m</sub>/(2fRC).']},
+{mc:1,bm:'Apakah yang dilakukan oleh diod roda bebas dalam penerus dengan beban RL?',en:'What does a freewheeling diode do in a rectifier with an RL load?',
+ o:[['Menaikkan voltan puncak','Raises the peak voltage'],['Membawa arus induktor apabila bekalan negatif, jadi keluaran tidak menjadi negatif','Carries the inductor current when the supply is negative, so the output does not go negative'],['Menukar AC kepada DC','Converts AC to DC']],c:1,
+ w:['Tanpanya, induktor memaksa penerus terus mengalir ke dalam separuh negatif, menurunkan V<sub>dc</sub> dan boleh menghalang SCR daripada mati.','Without it, the inductor forces the rectifier to keep conducting into the negative half, lowering V<sub>dc</sub> and possibly preventing an SCR from turning off.']},
+{mc:1,bm:'Mengapakah keluaran tiga fasa memerlukan penapisan yang jauh lebih sedikit?',en:'Why does three-phase output need far less filtering?',
+ o:[['Voltan puncaknya lebih tinggi','Its peak voltage is higher'],['Enam denyut bertindih setiap kitar mengecilkan jurang antara puncak','Six overlapping pulses per cycle shrink the gaps between peaks'],['Ia menggunakan SCR','It uses SCRs']],c:1,
+ w:['Keluaran tidak pernah jatuh lebih daripada kira-kira 13% di bawah puncak, dan frekuensi riaknya 300 Hz, jadi mudah ditapis.','The output never drops more than about 13% below the peak, and its ripple frequency is 300 Hz, so it is easy to filter.']},
+{mc:1,bm:'Dalam jambatan SCR terkawal penuh dengan arus berterusan, apakah yang berlaku apabila α melebihi 90°?',en:'In a fully controlled SCR bridge with continuous current, what happens when α exceeds 90°?',
+ o:[['V<sub>dc</sub> menjadi negatif dan penukar menyongsang kuasa kembali ke AC','V<sub>dc</sub> becomes negative and the converter inverts power back to AC'],['SCR rosak','The SCRs fail'],['V<sub>dc</sub> berganda','V<sub>dc</sub> doubles']],c:0,
+ w:['cos α negatif untuk α &gt; 90°. Dengan punca DC di sisi beban, kuasa mengalir dari DC ke grid.','cos α is negative for α &gt; 90°. With a DC source on the load side, power flows from DC to the grid.']}
+];
+function near(v,a,t){return Math.abs(v-a)<=t}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s==='')return null;var v=Number(s);return isFinite(v)?v:NaN}
+function checkPart(p,raw){var v=parseNum(raw);if(v===null)return{k:'empty'};if(isNaN(v))return{k:'nan'};
+ if(near(v,p.a,p.t))return{k:'ok'};
+ if(p.alt)for(var i=0;i<p.alt.length;i++)if(near(v,p.alt[i][0],p.alt[i][1]))return{k:'alt',i:i};
+ for(var j=0;j<(p.d||[]).length;j++)if(p.d[j][0](v))return{k:'diag',i:j};
+ return{k:'no'}}
+if(typeof module!=='undefined')module.exports={EX:EX,checkPart:checkPart};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let EN=false;const T=(b,e)=>EN?e:b;
+const ink=()=>getComputedStyle(document.body).color;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#1240e0'};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';const a=Math.abs(x);return a>=1e4?x.toFixed(0):Number(x.toFixed(d)).toString()};
+const fR=r=>r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
+const par=(a,b)=>a*b/(a+b);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c._h||(c._h=+c.getAttribute('height'));const x=c.getContext('2d');if(c._w!==w||c._r!==r){c._w=w;c._r=r;c.style.height=h+'px';c.width=w*r;c.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+
+/* stepper helper */
+function stepper(ol,btn,getSteps){let n=0;
+ function render(keep){const s=getSteps();if(!keep)n=Math.min(n,s.length);ol.innerHTML=s.map((t,i)=>`<li class="${i<n?'show':''}${keep&&i===n-1?' new':''}">${t[0]}<span class="why">${t[1]}</span></li>`).join('');
+  btn.style.display=n>=s.length?'none':''}
+ btn.onclick=()=>{n++;render(true)};
+ return{render:()=>render(false),reset:()=>{n=0;render(false)}}}
+
+/* hero */ (function(){let p1='',p2='';for(let i=0;i<=120;i++){p1+=`${i},${60-27*(Math.sin(i/120*4*Math.PI))} `;p2+=`${230+i*1.08},${60-27*(Math.abs(Math.sin(i/120*4*Math.PI)))} `}$('hin').setAttribute('points',p1);$('hout').setAttribute('points',p2)})();
+
+/* sections nav */
+const secs=[...document.querySelectorAll('.sec')];let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));$('back').disabled=$('tback').disabled=cur===0;$('tnext').disabled=cur===secs.length-1;$('next').style.visibility=cur===secs.length-1?'hidden':'visible';$('pbar').style.width=((cur+1)/secs.length*100)+'%';redrawAll();if(cur||i===0&&secs[0].dataset.seen)secs[cur].scrollIntoView({block:'start'});secs[0].dataset.seen=1;document.getElementById('section-picker').value=cur}
+$('next').onclick=$('tnext').onclick=()=>show(cur+1);$('back').onclick=$('tback').onclick=()=>show(cur-1);
+
+/* language */
+function setLang(e){EN=e;document.body.classList.toggle('en',e);document.documentElement.lang=e?'en':'ms';$('lbm').setAttribute('aria-pressed',!e);$('len').setAttribute('aria-pressed',e);redrawAll();renderQs(true);document.querySelectorAll('#section-picker option').forEach(o=>o.textContent=e?o.dataset.en:o.dataset.bm)}
+$('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
+
+const FB='#1240e0',FG='#0b7a3b',FO='#d9480f',FP='#7a3bb8',FR='#b42318';
+function Dots(id,defs){const D={defs,pos:defs.map(p=>Array.from({length:p.n},(_,i)=>i/p.n)),sp:defs.map(()=>0),on:defs.map(()=>true)};
+ D.step=dt=>{const g=$(id+'_d');if(!g)return;let h='';D.defs.forEach((p,i)=>{const el=$(id+'p'+i);if(!el)return;D.pos[i]=D.pos[i].map(q=>((q+D.sp[i]*dt)%1+1)%1);if(reduce||!D.on[i])return;const L=el.getTotalLength();h+=D.pos[i].map(q=>{const pt=el.getPointAtLength(q*L);return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${p.r||11}" fill="${p.c}" stroke="#fff" stroke-width="2"/>`}).join('')});g.innerHTML=h};
+ D.paths=()=>D.defs.map((p,i)=>`<path id="${id}p${i}" d="${p.d}" fill="none"/>`).join('')+`<g id="${id}_d"></g>`;return D}
+function outRows(el,rows){el.innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function lanes(cv,t0,rows,span,cursor){const c=$(cv);if(!c.offsetParent)return;const {x,w,h}=sizeCv(c);const n=rows.length,lh=h/n,Lm=84;span=span||4;
+ rows.forEach((r,i)=>{const [nm,col,f,lo,hi,unit,refs]=r;const top=i*lh,yy=v=>top+lh-6-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(lh-14);
+  x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(Lm,top+lh);x.lineTo(w,top+lh);x.stroke();if(lo<0&&hi>0){x.beginPath();x.moveTo(Lm,yy(0));x.lineTo(w,yy(0));x.stroke()}
+  if(refs)refs.forEach(([v,c2])=>{x.setLineDash([5,4]);x.strokeStyle=c2;x.lineWidth=1.5;x.beginPath();x.moveTo(Lm,yy(v));x.lineTo(w,yy(v));x.stroke();x.setLineDash([])});
+  const N=Math.max(2,Math.floor(w-Lm));x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();for(let k=0;k<=N;k++){const t=t0-(N-k)/N*span;const v=f(t,k,N);k?x.lineTo(Lm+k,yy(v)):x.moveTo(Lm+k,yy(v))}x.stroke();
+  if(cursor!=null){const cx=Lm+(cursor-(t0-span))/span*N;x.strokeStyle=FR;x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(cx,top+2);x.lineTo(cx,top+lh-2);x.stroke();x.setLineDash([]);x.fillStyle=FR;x.beginPath();x.arc(cx,yy(f(cursor,0,N)),5,0,7);x.fill()}
+  x.fillStyle=col;x.font='bold 12px Inter,sans-serif';x.fillText(nm,4,top+16);x.fillStyle=ink();x.font='11px Inter,sans-serif';x.fillText(unit,4,top+31)})}
+/* schematic pieces (SVG) */
+const INK='#22303c';
+function dio(cx,cy,ang,on,lbl,lx,ly){const c=on?FO:'#b8bec6';return `<g transform="translate(${cx},${cy}) rotate(${ang})"><polygon points="-16,-17 -16,17 15,0" fill="${c}" stroke="${on?FO:'#8a929b'}" stroke-width="3"/><line x1="16" y1="-18" x2="16" y2="18" stroke="${on?FO:'#8a929b'}" stroke-width="5"/></g><text x="${lx}" y="${ly}" font-size="22" font-weight="700" fill="${on?FO:'#6b7480'}">${lbl}</text>`}
+function resH(x1,x2,y){let p=`M${x1},${y}`;const n=6,d=(x2-x1)/n;for(let i=0;i<n;i++)p+=` L${x1+d*(i+0.5)},${y+(i%2?14:-14)}`;p+=` L${x2},${y}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function src(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M${cx-r*0.6},${cy} q${r*0.3},-${r*0.6} ${r*0.6},0 t${r*0.6},0" fill="none" stroke="${INK}" stroke-width="3.5"/>`}
+function coil(x,y1,y2,dir){const n=5,d=(y2-y1)/n;let p=`M${x},${y1}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 ${dir>0?1:0} 0,${d}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+const W=d=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+
+function resV(x,y1,y2){let p=`M${x},${y1}`;const n=6,d=(y2-y1)/n;for(let i=0;i<n;i++)p+=` L${x+(i%2?14:-14)},${y1+d*(i+0.5)}`;p+=` L${x},${y2}`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+function coilH(x1,x2,y){const n=4,d=(x2-x1)/n;let p=`M${x1},${y}`;for(let i=0;i<n;i++)p+=` a${d/2},${d/2} 0 0 1 ${d},0`;return `<path d="${p}" fill="none" stroke="${INK}" stroke-width="4"/>`}
+function cap(x,y1,y2){const m=(y1+y2)/2;return W(`M${x},${y1} V${m-8} M${x},${m+8} V${y2}`)+`<line x1="${x-24}" y1="${m-8}" x2="${x+24}" y2="${m-8}" stroke="${INK}" stroke-width="5"/><line x1="${x-24}" y1="${m+8}" x2="${x+24}" y2="${m+8}" stroke="${INK}" stroke-width="5"/>`}
+function swH(x1,x2,y,cl){return `<circle cx="${x1}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x2}" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x1}" y1="${y}" x2="${cl?x2:x2-8}" y2="${cl?y:y-34}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+function swV(x,y1,y2,cl){return `<circle cx="${x}" cy="${y1}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y2}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><line x1="${x}" y1="${y2}" x2="${cl?x:x+34}" y2="${cl?y1:y1+8}" stroke="${cl?FG:FR}" stroke-width="6" stroke-linecap="round"/>`}
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${INK}"/>`;
+const lbl=(x,y,t,c,s)=>`<text x="${x}" y="${y}" font-size="${s||22}" font-weight="700" fill="${c||INK}">${t}</text>`;
+
+function tabsSet(id,m){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+function axes(x,L,B,Tp,R){x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(L,Tp);x.lineTo(L,B);x.lineTo(R,B);x.stroke();x.font='11px Inter,sans-serif';x.fillStyle=ink()}
+function quiz(pre,cases,opts){let i=Math.floor(Math.random()*cases.length);const up=()=>{const q=cases[i];$(pre+'_case').innerHTML=T(...q.s);$(pre+'_opts').innerHTML=opts.map((o,k)=>`<button class="ghost" data-i="${k}">${typeof o==='string'?o:T(...o)}</button>`).join('');$(pre+'_msg').className='msg';$(pre+'_msg').innerHTML=T('Pilih jawapan.','Choose an answer.');
+ document.querySelectorAll('#'+pre+'_opts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q.a;b.style.borderColor=ok?FG:FR;$(pre+'_msg').className='msg '+(ok?'ok':'no');$(pre+'_msg').innerHTML=ok?T('Betul. ','Correct. ')+T(...q.x):T('Belum tepat. Cuba lagi.','Not quite. Try again.')})};
+ $(pre+'_next').onclick=()=>{let n;do{n=Math.floor(Math.random()*cases.length)}while(n===i);i=n;up()};return up}
+
+const PI2=2*Math.PI,BG='#f7f6f1';
+const box=(x,y,w,col,t,fs)=>{fs=fs||30;return `<rect x="${x}" y="${y}" width="${w}" height="${fs*1.8}" rx="10" fill="#fff" stroke="${col}" stroke-width="4"/><text x="${x+w/2}" y="${y+fs*1.28}" font-size="${fs}" font-weight="700" fill="${col}" text-anchor="middle">${t}</text>`};
+const ph=t=>((t%1)+1)%1;
+
+/* 1 half-wave on slide 3 */
+let hwT=0;const hwD=Dots('hw_ov',[{d:'M235,240 V100 H1148 V560 H235 V425',n:14,c:FO,r:13}]);
+function hwUpd(){const Vm=+$('hw_vm').value;$('hw_vmv').textContent=Vm+' V';outRows($('hw_out'),[['V<sub>dc</sub> = V<sub>m</sub>/π',fmt(Vm/Math.PI,1)+' V'],['V<sub>rms</sub> (in)',fmt(Vm/Math.SQRT2,1)+' V'],[T('Riak puncak ke puncak','Peak-to-peak ripple'),fmt(Vm,0)+' V']]);
+ $('hw_msg').className='msg w';$('hw_msg').innerHTML=T('Diod menyekat arus sepanjang separuh kitar negatif, maka tiada kuasa beban dibekalkan dalam selang itu; riak keluaran adalah besar.','The diode blocks current during the negative half-cycle, so no load power is delivered during that interval; the output has substantial ripple.');hwSw();hwDraw()}
+function hwSw(){const v=+$('hw_vm').value*Math.sin(PI2*hwT);lessonCircuit('hw_ov','half',v>1e-6);hwD.on=[false]}
+function hwDraw(){const Vm=+$('hw_vm').value;lanes('cv_hw',hwT,[['v_s',FB,t=>Vm*Math.sin(PI2*t),-Vm*1.1,Vm*1.1,'V'],['v_o',FO,t=>Math.max(0,Vm*Math.sin(PI2*t)),-Vm*0.1,Vm*1.1,'V',[[Vm/Math.PI,FG]]]],2.5,hwT)}
+$('hw_vm').oninput=hwUpd;
+
+/* 2 bridge (corrected SVG) */
+let brT=0;const brD=Dots('br_svg',[{d:'M70,140 V50 H300 L420,170 H560 V330 H150 V170 H180 L300,290 H70 V200',n:18,c:FO,r:7},{d:'M70,200 V290 H300 L420,170 H560 V330 H150 V170 H180 L300,50 H70 V140',n:18,c:FO,r:7}]);
+function brSvg(){const pos=ph(brT)<0.5,Vm=+$('br_vm').value,v=Vm*Math.sin(PI2*brT),W='stroke="'+INK+'" stroke-width="4" fill="none"';
+ $('br_svg').innerHTML=`<g id="br_g"><path d="M70,140 V50 H300 M70,200 V290 H145 a5,5 0 0 1 10,0 H300 M420,170 H560 V190 M560,270 V330 H150 V170 H180" ${W}/><path d="M180,170 L300,50 L420,170 L300,290 Z" ${W}/>${resV(560,190,270)}${src(70,170,30)}<text x="22" y="120" font-size="20" font-weight="700" fill="${pos?FR:FB}">${pos?'+':'−'}</text><text x="22" y="236" font-size="20" font-weight="700" fill="${pos?FB:FR}">${pos?'−':'+'}</text>
+ ${dio(240,110,-45,!pos,'D1',196,92)}${dio(360,110,45,pos,'D2',378,92)}${dio(240,230,45,pos,'D3',190,262)}${dio(360,230,-45,!pos,'D4',382,262)}<text x="430" y="160" font-size="20" font-weight="700" fill="${FR}">+</text><text x="158" y="160" font-size="20" font-weight="700" fill="${FB}">−</text><text x="574" y="236" font-size="18" fill="${INK}">R</text>
+ <text x="300" y="350" font-size="17" text-anchor="middle" fill="${INK}">v_s = ${fmt(v,0)} V · v_o = ${fmt(Math.abs(v),0)} V · ${pos?'D2 + D3':'D4 + D1'} ${T('mengalir','conducting')}</text></g>`+brD.paths();brD.on=[pos,!pos];brD.sp=[0.04+0.1*Math.abs(Math.sin(PI2*brT)),0.04+0.1*Math.abs(Math.sin(PI2*brT))]}
+function brUpd(){const Vm=+$('br_vm').value;$('br_vmv').textContent=Vm+' V';outRows($('br_out'),[['V<sub>dc</sub> = 2V<sub>m</sub>/π',fmt(2*Vm/Math.PI,1)+' V'],[T('Frekuensi riak','Ripple frequency'),'100 Hz']]);$('br_msg').className='msg ok';$('br_msg').innerHTML=T('Kedua-dua separuh kitar digunakan dan V<sub>dc</sub> berganda. Faktor riak lebih rendah daripada separuh gelombang tetapi keluaran masih berdenyut kuat.','Both half cycles are used and V<sub>dc</sub> doubles. The ripple factor is lower than for half-wave rectification, but the unfiltered output still varies from zero to the peak.');brSvg();brDraw()}
+function brDraw(){const Vm=+$('br_vm').value;lanes('cv_br',brT,[['v_s',FB,t=>Vm*Math.sin(PI2*t),-Vm*1.1,Vm*1.1,'V'],['v_o',FO,t=>Math.abs(Vm*Math.sin(PI2*t)),-Vm*0.1,Vm*1.1,'V',[[2*Vm/Math.PI,FG]]]],2.5,brT)}
+$('br_vm').oninput=brUpd;
+
+/* 3 RL */
+let rlFW=false,rlT=0,rlW=null;
+function rlSim(){const phi=+$('rl_phi').value*Math.PI/180,wl=Math.max(1e-3,Math.tan(phi)),N=720;let i=0,vo=new Array(N),io=new Array(N);for(let cyc=0;cyc<6;cyc++)for(let k=0;k<N;k++){const th=k/N*PI2,dth=PI2/N,vs=Math.sin(th);let v;if(phi<0.001){v=Math.max(0,vs);i=v}else if(vs>0||(!rlFW&&i>0)){v=vs;i=vs+(i-vs)*Math.exp(-dth/wl);if(i<0)i=0;if(i===0&&vs<=0)v=0}else{v=0;i*=Math.exp(-dth/wl);if(i<0)i=0}if(cyc===5){vo[k]=v;io[k]=i}}
+ let ext=0;for(let k=360;k<N;k++)if(vo[k]<-1e-4)ext=k;const vdc=vo.reduce((a,b)=>a+b,0)/N;rlW={vo,io,ext:ext?(ext-360)/2:0,vdc,imin:Math.min(...io)};return rlW}
+function rlUpd(){const w=rlSim(),phi=+$('rl_phi').value;$('rl_phiv').textContent=fmt(Math.tan(phi*Math.PI/180),2)+' (φ = '+phi+'°)';$('rl_fw').setAttribute('aria-pressed',rlFW);$('rl_fw').innerHTML=rlFW?T('Diod roda bebas: DIPASANG','Freewheeling diode: FITTED'):T('Diod roda bebas: TIADA','Freewheeling diode: NONE');
+ outRows($('rl_out'),[['V<sub>dc</sub> / V<sub>m</sub>',fmt(w.vdc,3)],[T('Keluaran negatif selama','Negative output for'),fmt(w.ext,0)+'°'],[T('Arus minimum','Minimum current'),fmt(w.imin,2)+' (pu)']]);
+ const m=$('rl_msg');m.className='msg '+(rlFW?'ok':w.ext>0?'w':'');m.innerHTML=rlFW?T('Diod roda bebas mengambil alih arus apabila bekalan menjadi negatif: v<sub>o</sub> diapit pada 0, V<sub>dc</sub> naik kembali ke 0.318 V<sub>m</sub> dan arus lebih licin.','The freewheeling diode takes over the current when the supply goes negative: v<sub>o</sub> is clamped at 0, V<sub>dc</sub> returns to 0.318 V<sub>m</sub> and the current is smoother.'):w.ext>0?T(`Induktor memaksa diod terus mengalir ${fmt(w.ext,0)}° ke dalam separuh negatif. Keluaran menjadi negatif dan V<sub>dc</sub> jatuh kepada ${fmt(w.vdc,3)} V<sub>m</sub>.`,`The inductor forces the diode to keep conducting ${fmt(w.ext,0)}° into the negative half. The output goes negative and V<sub>dc</sub> falls to ${fmt(w.vdc,3)} V<sub>m</sub>.`):T('Beban rintangan: arus berhenti tepat pada 180°.','Resistive load: the current stops exactly at 180°.');rlDraw()}
+function rlDraw(){if(!rlW)return;const w=rlW,g=a=>t=>a[Math.floor(ph(t)*720)%720];lanes('cv_rl',rlT,[['v_s',FB,t=>Math.sin(PI2*t),-1.1,1.1,'pu'],['v_o',FO,g(w.vo),-1.1,1.1,'pu'],['i_o',FG,g(w.io),0,Math.max(0.3,...w.io)*1.1,'pu']],2,rlT)}
+$('rl_fw').onclick=()=>{rlFW=!rlFW;rlUpd()};$('rl_phi').oninput=rlUpd;
+
+/* 4 three-phase */
+let tpM='3';function tpUpd(){tabsSet('tp_tabs',tpM);const three=tpM==='3';outRows($('tp_out'),three?[['V<sub>dc</sub>','1.654 V<sub>m</sub>'],[T('Riak p-p','Ripple p-p'),'13.4 % '+T('daripada puncak','of peak')],[T('Frekuensi riak','Ripple frequency'),'300 Hz']]:[['V<sub>dc</sub>','0.637 V<sub>m</sub>'],[T('Riak p-p','Ripple p-p'),'100 % '+T('daripada puncak','of peak')],[T('Frekuensi riak','Ripple frequency'),'100 Hz']]);
+ $('tp_msg').className='msg '+(three?'ok':'w');$('tp_msg').innerHTML=three?T('Enam denyut setiap kitar mengisi jurang antara puncak, jadi keluaran hampir rata walaupun tanpa penapis.','Six pulses per cycle fill the gaps between peaks, so the output is almost flat even without a filter.'):T('Satu fasa: keluaran jatuh ke sifar dua kali setiap kitar, jadi memerlukan penapis besar.','Single phase: the output drops to zero twice per cycle, so it needs a large filter.');
+ const cv=$('cv_tp');if(!cv.offsetParent)return;const {x,w,h}=sizeCv(cv),L=10,R=w-10,y0=h*0.55,A=h*0.22,X=t=>L+t/2*(R-L),Y=v=>y0-v*A,cols=[FB,FG,'#8a5cc2'];x.strokeStyle=css('--line');x.beginPath();x.moveTo(L,y0);x.lineTo(R,y0);x.stroke();
+ const phs=three?[0,1,2]:[0];phs.forEach(k=>{x.strokeStyle=cols[k];x.lineWidth=1.3;x.globalAlpha=0.7;x.beginPath();for(let s=0;s<=400;s++){const t=s/200;const v=Math.sin(PI2*t-k*PI2/3);s?x.lineTo(X(t),Y(v)):x.moveTo(X(t),Y(v))}x.stroke();x.globalAlpha=1});
+ x.strokeStyle=FO;x.lineWidth=3;x.beginPath();for(let s=0;s<=400;s++){const t=s/200;let v;if(three){const vv=[0,1,2].map(k=>Math.sin(PI2*t-k*PI2/3));v=Math.max(...vv)-Math.min(...vv)}else v=Math.abs(Math.sin(PI2*t));s?x.lineTo(X(t),Y(v)):x.moveTo(X(t),Y(v))}x.stroke();
+ x.fillStyle=FO;x.font='bold 12px Inter,sans-serif';x.fillText(three?T('keluaran (V_LL)','output (V_LL)'):T('keluaran','output'),L+4,Y(1.85))}
+document.querySelectorAll('#tp_tabs button').forEach(b=>b.onclick=()=>{tpM=b.dataset.m;tpUpd()});
+
+/* 5 controlled */
+let crM='fl',crT=0;
+function crF(a){const ar=a*Math.PI/180;return{hw:t=>{const p=ph(t)*PI2;return p>=ar&&p<=Math.PI?Math.sin(p):0},fr:t=>{const p=(ph(t)*PI2)%Math.PI;return p>=ar?Math.abs(Math.sin(ph(t)*PI2)):0},fl:t=>{const p=ph(t)*PI2,q=((p-ar)%PI2+PI2)%PI2;return q<Math.PI?Math.sin(p):-Math.sin(p)}}[crM]}
+function crC(){const a=+$('cr_a').value,Vm=+$('cr_vm').value,ar=a*Math.PI/180;const vdc={hw:Vm/(2*Math.PI)*(1+Math.cos(ar)),fr:Vm/Math.PI*(1+Math.cos(ar)),fl:2*Vm/Math.PI*Math.cos(ar)}[crM];return{a,Vm,ar,vdc}}
+function crUpd(){tabsSet('cr_tabs',crM);const c=crC();$('cr_av').textContent=c.a+'°';$('cr_vmv').textContent=c.Vm+' V';
+ outRows($('cr_out'),[['V<sub>dc</sub>',fmt(c.vdc,1)+' V'],[T('Maksimum (α = 0)','Maximum (α = 0)'),fmt({hw:c.Vm/Math.PI,fr:2*c.Vm/Math.PI,fl:2*c.Vm/Math.PI}[crM],1)+' V'],[T('Mod','Mode'),c.vdc<-0.05?T('penyongsang','inverter'):T('penerus','rectifier')]]);
+ const m=$('cr_msg');m.className='msg '+(c.vdc<-0.05?'no':Math.abs(c.vdc)<0.5?'w':'ok');m.innerHTML=crM==='fl'?(c.a>90?T('α &gt; 90°: V<sub>dc</sub> negatif. Dengan punca DC (contohnya motor yang membrek), kuasa mengalir dari DC kembali ke grid AC: mod penyongsangan.','α &gt; 90°: V<sub>dc</sub> is negative. With a DC source (for example a braking motor), power flows from DC back to the AC grid: inversion mode.'):c.a===90?T('α = 90°: kawasan positif dan negatif sama, V<sub>dc</sub> = 0.','α = 90°: the positive and negative areas are equal, V<sub>dc</sub> = 0.'):T('Beban induktif mengekalkan arus berterusan, jadi SCR terus mengalir selepas 180° sehingga pasangan seterusnya dinyalakan. V<sub>dc</sub> = (2V<sub>m</sub>/π) cos α.','The inductive load keeps the current continuous, so each SCR keeps conducting past 180° until the next pair fires. V<sub>dc</sub> = (2V<sub>m</sub>/π) cos α.')):T('Beban rintangan: SCR mati pada setiap lintasan sifar, jadi keluaran tidak pernah negatif. Melengahkan α memotong bahagian hadapan dan mengurangkan kawasan.','Resistive load: the SCR turns off at every zero crossing, so the output is never negative. Delaying α slices off the front and reduces the area.');crDraw();crS.reset()}
+function crDraw(){const c=crC(),f=crF(c.a),ar=c.ar;lanes('cv_cr',crT,[['v_s',FB,t=>c.Vm*Math.sin(PI2*t),-c.Vm*1.1,c.Vm*1.1,'V'],['i_G',FR,t=>{const p=ph(t)*PI2,d=Math.abs(p-ar),d2=Math.abs(p-ar-Math.PI);return (d<0.08||(crM!=='hw'&&d2<0.08))?1:0},-0.2,1.2,''],['v_o',FO,t=>c.Vm*f(t),-c.Vm*1.1,c.Vm*1.1,'V',[[c.vdc,FG]]]],2,crT)}
+const crS=stepper($('cr_steps'),$('cr_next'),()=>{const c=crC();const k={hw:['V<sub>m</sub>/2π',c.Vm/(2*Math.PI),'(1 + cos α)',1+Math.cos(c.ar)],fr:['V<sub>m</sub>/π',c.Vm/Math.PI,'(1 + cos α)',1+Math.cos(c.ar)],fl:['2V<sub>m</sub>/π',2*c.Vm/Math.PI,'cos α',Math.cos(c.ar)]}[crM];return[[`${k[0]} = ${fmt(k[1],2)} V`,T('Faktor tetap daripada V<sub>m</sub>.','The fixed factor from V<sub>m</sub>.')],[`${k[2]} = ${fmt(k[3],3)} (α = ${c.a}°)`,T('Kalkulator dalam darjah.','Calculator in degrees.')],[`V<sub>dc</sub> = ${fmt(k[1],2)} × ${fmt(k[3],3)} = <span class="rv">${fmt(c.vdc,1)} V</span>`,T('Darab kedua-duanya.','Multiply them.')]]});
+document.querySelectorAll('#cr_tabs button').forEach(b=>b.onclick=()=>{crM=b.dataset.m;$('cr_a').max=crM==='fl'?175:180;crUpd()});['cr_a','cr_vm'].forEach(i=>$(i).oninput=crUpd);
+
+/* 6 three-phase controlled */
+let t3T=0;const VLLp=400*Math.SQRT2;const LV=[0,1,2].flatMap(a=>[0,1,2].filter(b=>b!==a).map(b=>[a,b]));
+function t3v(th,a){const pv=k=>Math.sin(th-k*PI2/3),pd=k=>Math.sin(th-a-k*PI2/3);let best=null,bv=-9;LV.forEach(([i,j])=>{const v=pd(i)-pd(j);if(v>bv){bv=v;best=[i,j]}});return (pv(best[0])-pv(best[1]))/Math.sqrt(3)}
+function t3Upd(){const a=+$('t3_a').value,ar=a*Math.PI/180,vdc=1.35*400*Math.cos(ar);$('t3_av').textContent=a+'°';outRows($('t3_out'),[['V<sub>dc</sub> = 1.35 × 400 × cos α',fmt(vdc,1)+' V'],[T('Mod','Mode'),vdc<-0.5?T('penyongsang','inverter'):T('penerus','rectifier')]]);
+ const m=$('t3_msg');m.className='msg '+(vdc<-0.5?'no':'ok');m.innerHTML=vdc<-0.5?T('α melebihi 90°: penyongsangan komutasi talian memerlukan arus AT berterusan daripada punca AT aktif serta margin komutasi mencukupi.','α beyond 90°: negative average voltage permits line-commutated inversion only with continuous DC current maintained by an active DC-side source and sufficient commutation margin.'):T('Enam segmen voltan talian setiap kitar, setiap satu dilengahkan sebanyak α.','Six line-voltage segments per cycle, each delayed by α.');t3Draw()}
+function t3Draw(){const a=+$('t3_a').value*Math.PI/180;lanes('cv_t3',t3T,[['v_o',FO,t=>VLLp*t3v(ph(t)*PI2,a),-VLLp*1.05,VLLp*1.05,'V',[[1.35*400*Math.cos(a),FG]]]],1.5)}
+$('t3_a').oninput=t3Upd;
+
+/* 7 filter */
+let flW=null;function flSim(){const C=Math.pow(10,+$('fl_c').value)*1e-6,R=+$('fl_r').value,Vm=17,N=1000;let v=0,out=[];for(let k=0;k<N*4;k++){const t=k/N*0.02,dt=0.02/N,vs=Math.abs(Vm*Math.sin(PI2*50*t));v=Math.max(vs,v*Math.exp(-dt/(R*C)));if(k>=N*3)out.push(v)}const mx=Math.max(...out),mn=Math.min(...out);flW={out,C,R,dv:mx-mn,est:Vm/(2*50*R*C),vdc:out.reduce((s,q)=>s+q,0)/N};return flW}
+function flUpd(){const w=flSim();$('fl_cv').textContent=fmt(w.C*1e6,0)+' µF';$('fl_rv').textContent=w.R+' Ω';outRows($('fl_out'),[[T('Riak p-p (simulasi)','Ripple p-p (simulated)'),fmt(w.dv,2)+' V'],['V<sub>m</sub>/(2fRC) (small-ripple approx.)',fmt(w.est,2)+' V'],['V<sub>dc</sub>',fmt(w.vdc,2)+' V']]);
+ const m=$('fl_msg');m.className='msg '+(w.dv<1?'ok':w.dv<4?'w':'no');m.innerHTML=T('Kapasitor mengecas pada puncak dan menyahcas melalui beban di antara puncak. RC yang lebih besar memberi riak lebih kecil, tetapi riak tidak pernah menjadi sifar. Beban berat (R kecil) menyahcas kapasitor lebih cepat.','The capacitor charges at the peaks and discharges through the load between them. A larger RC gives less ripple, but the ripple never reaches zero. A heavy load (small R) drains the capacitor faster.');
+ const cv=$('cv_fl');if(!cv.offsetParent)return;const {x,w:ww,h}=sizeCv(cv),L=40,R=ww-10,Tp=10,B=h-22,X=k=>L+k/1000*(R-L),Y=v=>B-v/18*(B-Tp);axes(x,L,B,Tp,R);x.fillText('17 V',4,Y(17)+4);x.fillText('0',4,B);x.fillText('20 ms',R-34,B+14);
+ x.strokeStyle='#c5cdd6';x.lineWidth=1.5;x.beginPath();for(let k=0;k<1000;k++){const v=Math.abs(17*Math.sin(PI2*k/1000));k?x.lineTo(X(k),Y(v)):x.moveTo(X(k),Y(v))}x.stroke();x.strokeStyle=FO;x.lineWidth=2.6;x.beginPath();w.out.forEach((v,k)=>{k?x.lineTo(X(k),Y(v)):x.moveTo(X(k),Y(v))});x.stroke()}
+['fl_c','fl_r'].forEach(i=>$(i).oninput=flUpd);
+
+/* 8 diagnostics */
+const TRO=[['Diod rosak / SCR tidak dicetuskan / tiada input AC','Diode damaged / SCR not triggered / no AC input'],['Sudut penyalaan salah','Incorrect firing angle'],['Satu diod jambatan terbuka (beroperasi separuh gelombang)','One bridge diode open (half-wave operation)'],['Penapis kapasitor gagal','Capacitor filter failed'],['Arus melebihi had / pelesapan haba lemah','Current exceeding limits / poor heat dissipation'],['Arus tidak sampai sifar (beban induktif tanpa diod roda bebas)','Current not reaching zero (inductive load, no freewheeling diode)']];
+const trUp=quiz('tr',[{s:['Keluaran DC sifar. Input AC diukur hadir di terminal penerus.','Zero DC output. AC input is measured present at the rectifier terminals.'],a:0,x:['Dengan AC hadir, semak diod (ujian diod) atau denyut get SCR.','With AC present, check the diodes (diode test) or the SCR gate pulses.']},{s:['Pemacu jambatan diod memberi kira-kira separuh voltan DC yang dijangka; osiloskop menunjukkan satu denyut setiap kitar, bukan dua.','A diode bridge drive gives roughly half the expected DC voltage; the scope shows one pulse per cycle, not two.'],a:2,x:['Satu denyut setiap kitar bermaksud satu laluan jambatan terbuka, jadi ia beroperasi seperti separuh gelombang (V<sub>m</sub>/π dan bukan 2V<sub>m</sub>/π).','One pulse per cycle means one bridge path is open, so it behaves like half-wave (V<sub>m</sub>/π instead of 2V<sub>m</sub>/π).']},{s:['Pemacu SCR memberi voltan rendah dan motor perlahan, tetapi semua SCR mengalir dan bentuk gelombang lengkap.','An SCR drive gives low voltage and the motor runs slow, but all SCRs conduct and the waveform is complete.'],a:1,x:['V<sub>dc</sub> berkadar dengan cos α. Semak tetapan dan penyegerakan litar penyalaan.','V<sub>dc</sub> scales with cos α. Check the firing circuit setting and synchronisation.']},{s:['Bekalan lulus ujian tanpa beban tetapi menunjukkan riak teruk apabila dibebankan.','A supply passes its no-load test but shows severe ripple once loaded.'],a:3,x:['Tanpa beban kapasitor tidak menyahcas, jadi kerosakan tersembunyi. Ukur kapasitans atau ESR kapasitor penapis.','With no load the capacitor does not discharge, so the fault is hidden. Measure the capacitance or ESR of the filter capacitor.']},{s:['Diod penerus menjadi terlalu panas dan berubah warna selepas beban ditambah.','The rectifier diodes overheat and discolour after the load was increased.'],a:4,x:['Arus melebihi kadaran atau sink haba tidak mencukupi. Bandingkan arus beban dengan kadaran diod.','The current exceeds the rating or the heat sink is inadequate. Compare the load current with the diode rating.']},{s:['SCR terus mengalir selepas voltan bekalan melalui sifar, memacu beban gegelung.','An SCR keeps conducting after the supply voltage crosses zero, driving a coil load.'],a:5,x:['Induktor mengekalkan arus melalui SCR. Pasang diod roda bebas supaya arus beralih dan SCR boleh mati.','The inductor holds current through the SCR. Fit a freewheeling diode so the current transfers and the SCR can turn off.']}],TRO);
+
+let last=0;function loop(t){const dt=Math.min(0.1,(t-last)/1000);if(t-last>40){last=t;const on=i=>secs[i].classList.contains('on');
+ if(on(0)){const was=ph(hwT)<0.5;hwT+=0.006;hwSw();hwD.step(dt);hwDraw()}if(on(1)){brT+=0.006;brSvg();brD.step(dt);brDraw()}if(on(2)){rlT+=0.006;rlDraw()}if(on(4)){crT+=0.006;crDraw()}if(on(5)){t3T+=0.006;t3Draw()}}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+function redrawAll(){hwUpd();brUpd();rlUpd();tpUpd();crUpd();t3Upd();flUpd();trUp()}
+
+/* 7 exercises */
+const st=EX.map(()=>({tries:0,done:false,right:false,vals:[],pick:null,msg:'',cls:'',showSol:false}));
+function qHtml(q,i){const s=st[i];let body='';
+ if(q.mc)body=`<div class="opts">${q.o.map((o,j)=>`<button data-i="${i}" data-o="${j}" class="${s.pick===j?'sel':''}" ${s.done?'disabled':''}>${T(...o)}</button>`).join('')}</div>`;
+ else body=q.parts.map((p,j)=>`<div class="pt"><label for="x${i}_${j}">${p.l}${p.u?' ('+p.u+')':''}</label><input id="x${i}_${j}" inputmode="decimal" autocomplete="off" value="${s.vals[j]==null?'':s.vals[j]}" class="${s.pc&&s.pc[j]||''}" ${s.done?'disabled':''}></div>`).join('');
+ return `<div class="q" id="q${i}"><h3>${T('Soalan','Question')} ${i+1}</h3><p>${T(q.bm,q.en)}</p>${body}
+ <div class="msg ${s.cls}" ${s.msg?'':'hidden'}>${s.msg}</div>
+ <div class="acts">${s.done?'':`<button data-chk="${i}">${T('Semak','Check')}</button>`}${!s.done&&s.tries>=2?`<button class="ghost" data-ans="${i}">${T('Tunjuk jawapan','Show answer')}</button>`:''}</div>
+ ${s.showSol?`<div class="sol">${q.mc?T(...q.w):T(...q.sol)}</div>`:''}</div>`}
+function renderQs(keepMsgs){if(keepMsgs)st.forEach((s,i)=>{if(s.msgKey)s.msg=s.msgKey()});$('qs').innerHTML=EX.map(qHtml).join('');score()}
+function score(){const n=st.filter(s=>s.right).length,d=st.filter(s=>s.done).length;$('sc').textContent=n+' / '+EX.length;
+ $('sc_t').textContent=d<EX.length?T(`${d} daripada ${EX.length} soalan selesai.`,`${d} of ${EX.length} questions done.`):n===EX.length?T('Cemerlang! Semua betul. Anda bersedia untuk ujian.','Excellent! All correct. You are ready for the test.'):n>=EX.length*0.7?T('Bagus! Ulang kaji soalan yang salah sekali lagi.','Good work! Review the wrong questions once more.'):T('Teruskan usaha. Baca semula bahagian 1 hingga 9, kemudian cuba lagi.','Keep going. Reread sections 1 to 9, then try again.');
+ $('retry').style.display=d&&st.some(s=>s.done&&!s.right)?'':'none'}
+$('qs').addEventListener('input',e=>{const m=e.target.id.match(/^x(\d+)_(\d+)$/);if(m)st[+m[1]].vals[+m[2]]=e.target.value});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o!==undefined){st[+d.i].pick=+d.o;renderQs(true);return}
+ if(d.chk!==undefined)check(+d.chk);
+ if(d.ans!==undefined){const s=st[+d.ans];s.done=true;s.showSol=true;s.msgKey=()=>T('Ini jalan kerja penuh. Cuba lagi kemudian dengan butang di bawah.','Here is the full working. Try again later with the button below.');s.cls='w';renderQs(true);$('q'+d.ans).scrollIntoView({block:'nearest'})}});
+const praise=[['Betul! Hebat.','Correct! Great work.'],['Tepat sekali!','Spot on!'],['Bagus, jawapan betul.','Well done, that is right.']];
+function check(i){const q=EX[i],s=st[i];
+ if(q.mc){if(s.pick===null){s.msgKey=()=>T('Pilih satu jawapan dahulu.','Choose an answer first.');s.cls='w';renderQs(true);return}
+  s.tries++;if(s.pick===q.c){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)}
+  else{s.cls='no';const tr=s.tries;s.msgKey=()=>T('Belum tepat. ','Not quite. ')+(tr>=2?T('Tekan Tunjuk jawapan untuk penjelasan.','Tap Show answer for the explanation.'):T('Fikirkan fasa dan galangan setiap konfigurasi dalam jadual ringkasan.','Think about the phase and impedance of each configuration in the summary table.'))}
+  renderQs(true);return}
+ const res=q.parts.map((p,j)=>checkPart(p,s.vals[j]==null?'':s.vals[j]));
+ if(res.some(r=>r.k==='empty')){s.msgKey=()=>T('Isi semua kotak jawapan dahulu.','Fill in every answer box first.');s.cls='w';s.pc=res.map(r=>r.k==='empty'?'no':'');renderQs(true);return}
+ if(res.some(r=>r.k==='nan')){s.msgKey=()=>T('Taip nombor sahaja, tanpa unit. Contoh: 2.5','Type numbers only, without units. Example: 2.5');s.cls='w';renderQs(true);return}
+ s.tries++;s.pc=res.map(r=>r.k==='ok'||r.k==='alt'?'ok':'no');
+ const allOk=res.every(r=>r.k==='ok'||r.k==='alt');
+ const parts=res.map((r,j)=>{const p=q.parts[j],lab=p.l;if(r.k==='alt')return()=>`${lab}: ${T(p.alt[r.i][2],p.alt[r.i][3])}`;
+  if(r.k==='diag')return()=>`${lab}: ${T(p.d[r.i][1],p.d[r.i][2])}`;if(r.k==='no')return()=>`${lab}: ${T('belum betul.','not right yet.')} ${T(...q.h)}`;return null}).filter(Boolean);
+ if(allOk){s.done=s.right=s.showSol=true;s.cls='ok';const p=praise[i%3];s.msgKey=()=>T(...p)+' '+T('Toleransi pembundaran ±','Rounding tolerance ±')+q.parts.map(p=>p.t).join(', ')+(parts.length?'<br>'+parts.map(f=>f()).join('<br>'):'')}
+ else{s.cls='no';const tr=s.tries;s.msgKey=()=>parts.map(f=>f()).join('<br>')+(tr>=2?'<br>'+T('Anda boleh tekan Tunjuk jawapan.','You can tap Show answer.'):'')}
+ renderQs(true)}
+$('retry').onclick=()=>{st.forEach(s=>{if(s.done&&!s.right)Object.assign(s,{tries:0,done:false,vals:[],pick:null,msg:'',msgKey:null,cls:'',showSol:false,pc:null})});renderQs(true);$('qs').scrollIntoView()};
+
+let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==roW){roW=w;redrawAll()}});ro.observe(document.querySelector('main'));
+document.getElementById('section-picker').onchange=e=>show(+e.target.value);show(0);setLang(true);
+}
+</script>
+<script>
+(()=>{const root=document.getElementById('extra_lab');if(!root)return;
+ const n=+root.dataset.chapter, isEN=()=>document.body.classList.contains('en'), tr=(a,b)=>isEN()?a:b;
+ const data={
+  1:[['AC → DC','AU → AT','AC supply','Bekalan AU','Rectifier','Penerus','DC load','Beban AT'],['DC → DC','AT → AT','Battery','Bateri','DC–DC converter','Penukar AT–AT','DC load','Beban AT'],['DC → AC','AT → AU','Battery / PV','Bateri / PV','Inverter','Penyongsang','AC load','Beban AU'],['AC → AC','AU → AU','AC supply','Bekalan AU','AC converter','Penukar AU','AC load','Beban AU']],
+  2:[['Diode','Diod','Forward bias','Pincang depan','Diode conducts','Diod mengalir','Load receives energy','Beban menerima tenaga'],['MOSFET','MOSFET','Gate voltage','Voltan get','Channel enhanced','Saluran dipertingkat','Controlled current','Arus terkawal'],['IGBT','IGBT','Gate voltage','Voltan get','IGBT conducts','IGBT mengalir','Controlled current','Arus terkawal'],['SCR','SCR','Forward bias + gate pulse','Pincang depan + denyut get','SCR latches','SCR terkunci','Current until commutation','Arus sehingga komutasi']],
+  3:[['Line reactor','Reaktor talian','Nonlinear load','Beban tidak linear','Series inductance','Induktans siri','Reduced current peaks','Puncak arus berkurang'],['Passive filter','Penapis pasif','Harmonics at PCC','Harmonik di PCC','Tuned branch','Cabang tertala','Selected harmonics diverted','Harmonik terpilih dialihkan'],['Active filter','Penapis aktif','Load current measured','Arus beban diukur','Compensating current','Arus pampasan','Reduced source distortion','Herotan punca berkurang']],
+  6:[['Solar PV','Solar PV','DC source','Punca AT','Inverter','Penyongsang','AC grid / load','Grid / beban AU'],['Motor drive','Pemacu motor','DC link','Pautan AT','Three-phase inverter','Penyongsang tiga fasa','Three-phase motor','Motor tiga fasa'],['UPS','UPS','Battery','Bateri','Inverter','Penyongsang','AC equipment','Peralatan AU']],
+  7:[['Solar PV','Solar PV','Variable DC','AT berubah','MPPT DC–DC','MPPT AT–AT','DC bus','Bas AT'],['Wind generator','Penjana angin','Variable AC','AU berubah','Rectifier / DC link','Penerus / pautan AT','DC bus','Bas AT'],['Fuel cell','Sel bahan api','Variable DC','AT berubah','Regulated DC–DC','AT–AT terkawal','DC bus','Bas AT'],['Storage','Storan','Battery','Bateri','Bidirectional DC–DC','AT–AT dua hala','DC bus','Bas AT']]
+ };
+ let selected=0;
+ const title=n===4?['Six-diode bridge: trace the conducting pair','Jambatan enam diod: jejak pasangan mengalir']:n===5?['Ćuk converter: trace both energy paths','Penukar Ćuk: jejak kedua-dua laluan tenaga']:['Explore the energy and control path','Terokai laluan tenaga dan kawalan'];
+ function draw(){
+ root.innerHTML='<h3>'+tr(...title)+'</h3>';
+ if(n===4){
+   root.innerHTML+='<label>'+tr('Electrical angle','Sudut elektrik')+' <b id="exangle">0°</b><input id="exphase" type="range" min="0" max="359" step="1" value="'+selected+'"></label><svg id="exbridge" viewBox="0 0 640 365" role="img" aria-label="Three-phase six-diode bridge"></svg><div id="exout" class="out"></div>';
+   const upd=()=>{selected=+document.getElementById('exphase').value;document.getElementById('exangle').textContent=selected+'°';let v=[0,1,2].map(k=>Math.sqrt(2)*230*Math.sin((selected-120*k)*Math.PI/180)),hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));let x=[130,250,370],color='#dc6b21',ink='#24334b';let path=(d,c=ink,w=3)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';let t=(a,b,s)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" fill="'+ink+'" font-size="16">'+s+'</text>';let d=(a,b,on)=>'<g transform="translate('+a+' '+b+') rotate(-90)" stroke="'+(on?color:ink)+'" stroke-width="3" fill="white"><path d="M-15 -11L15 0L-15 11Z"/><path d="M15 -14V14"/></g>';let h=path('M130 40H530V120 M530 220V300H130')+'<rect x="518" y="120" width="24" height="100" fill="white" stroke="'+ink+'" stroke-width="3"/>'+t(567,172,'R')+t(550,40,'+')+t(550,300,'−');x.forEach((a,i)=>{h+=path('M'+a+' 40V90 M'+a+' 120V225 M'+a+' 255V300')+d(a,105,i===hi)+d(a,240,i===lo)+t(a-22,167,'ABC'[i])+path('M'+(a-42)+' 175H'+a,i===hi||i===lo?color:ink,i===hi||i===lo?5:3)+'<circle cx="'+a+'" cy="175" r="4" fill="'+ink+'"/><circle cx="'+a+'" cy="40" r="3.5" fill="'+ink+'"/><circle cx="'+a+'" cy="300" r="3.5" fill="'+ink+'"/>'});
+ h+=path('M'+(x[hi]-42)+' 175H'+x[hi]+'V40H530V300H'+x[lo]+'V175H'+(x[lo]-42),color,5)+t(320,343,tr('Orange: conducting path through load','Jingga: laluan pengaliran melalui beban'));document.getElementById('exbridge').innerHTML=h;document.getElementById('exout').innerHTML='<div>'+tr('Conducting upper / lower diode','Diod atas / bawah mengalir')+'<b>'+['A','B','C'][hi]+'+ / '+['A','B','C'][lo]+'−</b></div><div>vₒ = v(max) − v(min)<b>'+(v[hi]-v[lo]).toFixed(1)+' V</b></div>'};
+ document.getElementById('exphase').oninput=upd;upd();return}
+ if(n===5){root.innerHTML+='<button id="exswitch">'+tr('Toggle switching state','Tukar keadaan suis')+'</button><svg id="exCuk" viewBox="0 0 640 350" role="img" aria-label="Cuk converter circuit"></svg><p id="exmsg"></p>';const up=()=>{lessonCircuit('exCuk','cuk',!!selected);document.getElementById('exmsg').textContent=selected?tr('ON: source charges L1; C1 supplies L2 and the load.','HIDUP: punca mengecas L1; C1 membekalkan L2 dan beban.'):tr('OFF: input energy replenishes C1; diode carries the inductor currents.','MATI: tenaga input mengecas semula C1; diod membawa arus induktor.')};document.getElementById('exswitch').onclick=()=>{selected=1-selected;up()};up();return}
+ const list=data[n];if(!list)return;const d=list[selected];root.innerHTML+='<div class="extra-options">'+list.map((d,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===selected)+'">'+tr(d[0],d[1])+'</button>').join('')+'</div><div class="chain">'+[2,4,6].map((j,i)=>'<div>'+tr(d[j],d[j+1])+'</div>'+(i<2?'<span aria-hidden="true">→</span>':'')).join('')+'</div>'+ '<p>'+tr('Follow the stages from source or command to the controlled result. This is a functional block diagram, not a wiring diagram.','Ikuti peringkat dari punca atau arahan ke hasil terkawal. Ini ialah rajah blok fungsi, bukan rajah pendawaian.')+'</p>';root.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;draw()});
+ }
+ draw();document.getElementById('len').addEventListener('click',draw);document.getElementById('lbm').addEventListener('click',draw)
+})();
+</script></body>
+</html>
