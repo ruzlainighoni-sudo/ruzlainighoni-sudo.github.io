@@ -1,0 +1,29 @@
+name: Website quality checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check local links, lesson navigation and JavaScript
+        run: python scripts/site-qa.py
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Check desktop and mobile interactions
+        run: |
+          python -m http.server 8000 >/tmp/rg-web.log 2>&1 &
+          node scripts/site-browser-qa.cjs
