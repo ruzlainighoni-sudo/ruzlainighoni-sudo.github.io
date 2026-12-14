@@ -54,7 +54,7 @@ function lessonShortcuts(){
     return a.lastElementChild;
   };
   const home=link('/','M3 10 12 3l9 7v10h-6v-7H9v7H3Z');
-  bar.append(document.createElement('i'));
+  const divider=document.createElement("i");divider.setAttribute("aria-hidden","true");bar.append(divider);
   const lessons=link('/teaching.html'+(subject?'#'+subject:''),'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14');
   const labels=()=>{
     bar.setAttribute('aria-label',tr('Site navigation','Navigasi laman'));
@@ -100,7 +100,7 @@ const send=button(tr("Email feedback","E-mel maklum balas"),()=>{if(!selection)r
 const rate=button(tr("Send rating without email","Hantar penarafan tanpa e-mel"),()=>{if(!selection)return;if(!allowed||typeof window.goatcounter?.count!=="function"){fstat.textContent=tr("Rating service unavailable. You can send feedback by email.","Perkhidmatan penarafan tidak tersedia. Anda boleh menghantar maklum balas melalui e-mel.");return}event("learner-rating-"+selection);fstat.textContent=tr("Thank you. Your rating has been requested; delivery depends on your connection.","Terima kasih. Penarafan anda telah diminta; penghantaran bergantung pada sambungan anda.");rate.disabled=true});rate.disabled=!selection;
 controls.append(send);if(allowed)controls.append(rate);wrap.append(label,sel,controls,fstat,make("p",tr("Email feedback opens your email app and includes your email address when you send it. Please do not include personal information or unpublished research data.","Maklum balas e-mel membuka aplikasi e-mel dan menyertakan alamat e-mel apabila dihantar. Jangan sertakan maklumat peribadi atau data penyelidikan belum diterbitkan."),"rg-exp-note"));
 }
-const privacy=make("p","","rg-exp-privacy");const a=make("a",tr("Privacy and feedback information","Maklumat privasi dan maklum balas"));a.href="/privacy.html";privacy.append(a);wrap.append(privacy);
+const privacy=make("p","","rg-exp-privacy");const a=make("a",tr("Privacy and feedback information","Maklumat privasi dan maklum balas"));a.href="/privacy.html";privacy.append(a,document.createTextNode(" · "));const policy=make("a",tr("Resource usage","Penggunaan sumber"));policy.href="/resource-policy.html";privacy.append(policy);wrap.append(privacy);
 };
 const credit=document.querySelector(".rg-lesson-credit");const main=document.querySelector("main")||document.body;const foot=document.querySelector("footer");if(credit)credit.before(wrap);else if(foot)foot.before(wrap);else main.append(wrap);draw();
 const observer=new MutationObserver(()=>{if(wrap.dataset.lang!==String(isBM())){wrap.dataset.lang=String(isBM());draw()}});wrap.dataset.lang=String(isBM());observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});observer.observe(document.body,{attributes:true,attributeFilter:["class"]});

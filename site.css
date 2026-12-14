@@ -47,3 +47,23 @@ header .brand{margin-right:auto}
  .quick-links a{gap:4px}
 }
 @media(max-width:345px){.quick-links svg{display:none}.quick-links{gap:12px}}
+
+/* Launch UX: accessible search, clear destinations, and responsive navigation. */
+[hidden]{display:none!important}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3676e7;outline-offset:3px}
+.rg-intro{max-width:750px;margin:-15px 0 24px}
+.lesson-search{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:clamp(16px,3vw,24px);margin:0 0 24px}
+.lesson-search label{display:block;font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.lesson-search-row{display:flex;gap:10px;align-items:stretch}
+.lesson-search input{min-width:0;flex:1;border:1px solid #9aafcf;border-radius:8px;background:white;padding:10px 12px;min-height:48px;font-size:16px}
+.lesson-search p{font-size:.92rem;margin:8px 0 0}.lesson-search #lesson-count{font-weight:600}
+#lesson-results h2{margin:24px 0 12px}
+.lesson-result{display:block;border-top:1px solid var(--line);padding:15px 8px;min-height:56px}
+.lesson-result strong{display:block;color:var(--blue);font-size:1.08rem}.lesson-result span{display:block;color:var(--muted);font-size:.9rem}.lesson-result:hover{background:var(--bg)}
+#lessons details,#lessons .application-card,#lessons .research-feature{scroll-margin-top:12px}
+.rg-info{max-width:880px}.rg-info h2{font-size:1.4rem;line-height:1.25;margin:27px 0 9px}.rg-info p{margin:10px 0 16px;overflow-wrap:anywhere}.rg-info p a:not(.btn),.rg-info article a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}.rg-info .rg-lead{font-size:1.12rem;max-width:750px}.rg-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;font-size:.9rem;color:var(--muted);margin:0 0 18px}.rg-breadcrumb a{text-decoration:underline}.rg-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 30px}.rg-info-grid article{border:1px solid var(--line);border-radius:12px;padding:20px;background:#f7faff}.rg-info-grid h2{margin:8px 0}.rg-info-grid p{margin:8px 0 12px}
+footer{flex-wrap:wrap}footer .rg-footer-links{display:flex;flex-wrap:wrap;gap:14px}footer .rg-footer-links a{width:auto;min-height:44px;height:auto;display:inline-flex;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+#primary a{min-height:44px}footer nav:not(.rg-footer-links) a{min-width:44px;min-height:44px}
+@media(min-width:1221px) and (max-width:1450px){html{scroll-padding-top:72px}header .bar{min-height:66px;justify-content:space-between}header #menu{display:block;background:white;border:1px solid #c3d1eb;border-radius:9px;padding:0 14px;min-height:44px;font-weight:600}header #menu[aria-expanded=true]{background:var(--ink);color:white}header #primary{display:none}header #primary.open{display:grid;position:absolute;right:3%;top:100%;width:min(360px,94%);grid-template-columns:1fr;gap:0;margin:0;padding:8px 14px;max-height:calc(100dvh - 74px);overflow:auto;background:white;border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 14px 26px #1023481c}header #primary a{padding:10px 8px;white-space:normal}}
+@media(max-width:600px){.rg-info-grid{grid-template-columns:1fr}.lesson-search-row .btn{padding:8px 12px}.rg-intro{margin-top:0}footer nav{justify-content:center;flex-wrap:wrap}#lessons .list a{align-items:flex-start}.record b{white-space:normal}.record{overflow-wrap:anywhere}.rg-info h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
