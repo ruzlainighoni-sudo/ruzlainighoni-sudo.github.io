@@ -41,5 +41,30 @@ assert.deepEqual(failures,[],"Browser errors at "+viewport.width+"px");
 await page.close();
 console.log("Passed browser smoke test:",viewport.width+"px");
 }
+// Visit every lesson on a narrow mobile screen. Check navigation and runtime errors.
+const mobile=await browser.newPage({viewport:{width:390,height:844}});
+await mobile.route("**/*",route=>{const u=new URL(route.request().url());return u.hostname==="127.0.0.1"?route.continue():route.abort()});
+await mobile.goto("http://127.0.0.1:8000/teaching.html",{waitUntil:"domcontentloaded"});
+const lessonUrls=await mobile.locator('#lessons a[href*="lessons/"]').evaluateAll(links=>[...new Set(links.map(a=>a.href))]);
+assert.equal(lessonUrls.length,41);
+const lessonErrors=[], overflowPages=[];
+let current="";
+mobile.on("pageerror",e=>lessonErrors.push(current+": "+e.message));
+for(const url of lessonUrls){
+current=new URL(url).pathname;
+const response=await mobile.goto(url,{waitUntil:"domcontentloaded",timeout:15000});
+assert.equal(response.status(),200,current);
+await mobile.locator("#rg-routes").waitFor({state:"visible",timeout:5000});
+assert.equal(await mobile.locator("#rg-routes a").count(),2,current);
+assert.equal(await mobile.locator("#rg-routes a").first().getAttribute("href"),"/");
+assert.match(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),/^\/teaching\.html/);
+if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current);
+}
+console.log("Opened "+lessonUrls.length+" lessons at 390px; verified shared navigation.");
+console.log("Lesson runtime errors:",JSON.stringify(lessonErrors));
+console.log("Lesson horizontal overflow:",JSON.stringify(overflowPages));
+await mobile.close();
+assert.deepEqual(lessonErrors,[],"Lesson runtime errors");
+assert.deepEqual(overflowPages,[],"Lesson horizontal overflow");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
