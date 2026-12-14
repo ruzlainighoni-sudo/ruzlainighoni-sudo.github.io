@@ -8,7 +8,15 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320
 const page=await browser.newPage({viewport});
 const failures=[];
 page.on("pageerror",e=>failures.push(e.message));
-await page.goto("http://127.0.0.1:8000/teaching.html");
+await page.goto("http://127.0.0.1:8000/");
+await page.getByRole("link",{name:"Explore lessons",exact:true}).click();
+await page.waitForURL("**/teaching.html?v=tvet-20261214");
+await page.getByText("Understanding begins with the fundamentals.",{exact:false}).waitFor({state:"visible"});
+assert.match(await page.locator("#lessons .rg-intro").first().innerText(),/Technical and Vocational Education and Training \(TVET\)/);
+await page.locator(".quick-links a").first().click();
+await page.locator(".quick-links a").nth(1).click();
+await page.waitForURL("**/teaching.html?v=tvet-20261214");
+await page.getByText("Understanding begins with the fundamentals.",{exact:false}).waitFor({state:"visible"});
 const search=page.locator("#lesson-query");
 await search.waitFor({state:"visible"});
 await search.fill("diod");
