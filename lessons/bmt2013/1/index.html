@@ -32,7 +32,7 @@ img.sch[src="img/s54.webp"]{clip-path:inset(3% 0 0 round 12px)}
 </style>
 
 <meta name="description" content="Explore BJT as a Small Signal Amplifier through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/1/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BJT as a Small Signal Amplifier | BMT 2013 Electronic System | Ruzlaini Ghoni"><meta property="og:description" content="Explore BJT as a Small Signal Amplifier through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/1/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BJT as a Small Signal Amplifier | BMT 2013 Electronic System | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore BJT as a Small Signal Amplifier through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
-</head>
+<style>.rg-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}.rg-table-scroll table{min-width:540px}.rg-table-scroll:focus-visible{outline:2px solid var(--in);outline-offset:2px}</style></head>
 <body>
 
 <style>
@@ -220,7 +220,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 6 -->
 <section class="sec" data-t="6">
 <h2><span class="bm">6. Ringkasan dan pencarian kerosakan</span><span class="en">6. Summary and troubleshooting</span></h2>
-<table class="stack">
+<div class="rg-table-scroll" tabindex="0" role="region" aria-label="Amplifier configuration comparison"><table class="stack">
 <thead><tr><th></th><th>CE (R<sub>E</sub> <span class="bm">dipintas</span><span class="en">bypassed</span>)</th><th>CE (R<sub>E</sub> <span class="bm">tidak dipintas</span><span class="en">unbypassed</span>)</th><th>CC</th><th>CB</th></tr></thead>
 <tbody>
 <tr><td>Z<sub>i</sub></td><td>R<sub>B</sub> ∥ βr<sub>e</sub></td><td>R<sub>B</sub> ∥ β(r<sub>e</sub>+R<sub>E</sub>)</td><td>R<sub>B</sub> ∥ β(r<sub>e</sub>+R<sub>E</sub>)</td><td>R<sub>E</sub> ∥ r<sub>e</sub></td></tr>
@@ -229,7 +229,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <tr><td>A<sub>i</sub></td><td>≈ β</td><td>−A<sub>v</sub>Z<sub>i</sub>/R<sub>C</sub></td><td><span class="bm">tinggi</span><span class="en">high</span></td><td>≈ −1</td></tr>
 <tr><td><span class="bm">Fasa</span><span class="en">Phase</span></td><td>180°</td><td>180°</td><td><span class="bm">sefasa</span><span class="en">in phase</span></td><td><span class="bm">sefasa</span><span class="en">in phase</span></td></tr>
 <tr><td><span class="bm">Masuk / keluar</span><span class="en">In / out</span></td><td>B / C</td><td>B / C</td><td>B / E</td><td>E / C</td></tr>
-</tbody></table>
+</tbody></table></div>
 <div class="eg"><span class="bm">Penggunaan sebenar: CE untuk peringkat pra-penguat mikrofon (gandaan voltan besar). CC (pengikut pemancar) sebagai penimbal sebelum pembesar suara kerana Z<sub>o</sub> rendah. CB dalam penerima radio frekuensi tinggi.</span><span class="en">Real use: CE for a microphone preamplifier stage (large voltage gain). CC (emitter follower) as a buffer before a speaker because Z<sub>o</sub> is low. CB in high frequency radio receivers.</span></div>
 <h3><span class="bm">Pencarian kerosakan</span><span class="en">Troubleshooting</span></h3>
 <ol>
