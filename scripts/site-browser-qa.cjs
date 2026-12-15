@@ -142,6 +142,30 @@ if(/^\/lessons\/bet[1-6]\.html$/.test(current)){
  assert.equal(await sim.locator(".bw-result").innerText(),before,current);
  if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current+" application");
  console.log("Verified mechanics application:",current);
+if(current.endsWith("/bet4.html")){
+ const ids=["p2","p3","p4","p6","pd","pt"],indices=[2,3,4,6,7,8];
+ for(let k=0;k<ids.length;k++){
+  await mobile.locator("#menuB").click();
+  await mobile.locator("#menuL button[data-p='"+indices[k]+"']").click();
+  const lab=mobile.locator("#eq4-"+ids[k]);
+  await lab.waitFor({state:"visible"});
+  const a=await lab.locator(".eq4-stage").innerText();
+  await lab.locator(".eq4-next").click();
+  assert.notEqual(await lab.locator(".eq4-stage").innerText(),a);
+  await lab.locator(".eq4-reset").click();
+  assert.equal(await lab.locator(".eq4-stage").innerText(),a);
+  assert.ok(await lab.locator("svg line,svg path,svg rect").count()>0);
+  if(ids[k]==="p2"){await lab.locator("select").selectOption("pinroller");assert.match(await lab.locator(".eq4-output").innerText(),/Statically determinate/);await lab.locator("select").selectOption("pins");assert.match(await lab.locator(".eq4-output").innerText(),/indeterminate/);}
+  if(ids[k]==="p3"){for(let i=0;i<4;i++)await lab.locator(".eq4-next").click();assert.match(await lab.locator(".eq4-output").innerText(),/B = 107\.26 kN/);assert.match(await lab.locator(".eq4-output").innerText(),/Ay = 33\.35 kN/);}
+  if(ids[k]==="p4"){for(let i=0;i<2;i++)await lab.locator(".eq4-next").click();assert.match(await lab.locator(".eq4-output").innerText(),/By = 21\.00 kN · Ay = 6\.00 kN/);const a=lab.locator("input").nth(1);await a.evaluate(e=>{e.value=13;e.dispatchEvent(new Event("input",{bubbles:true}))});await lab.locator(".eq4-next").click();assert.match(await lab.locator(".eq4-output").innerText(),/contact equilibrium is impossible/);}
+  if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current+" "+ids[k]+" equilibrium lab");
+ }
+ await mobile.locator("#menuB").click();await mobile.locator("#menuL button[data-p='5']").click();
+ assert.equal(await mobile.locator("#p5 .eq4-motion").count(),3);
+ await mobile.locator("#p5 .eq4-motion").first().click();await mobile.waitForTimeout(200);await mobile.locator("#p5 .eq4-motion").first().click();
+ console.log("Verified all Chapter 4 guided equilibrium pages and mission animations");
+}
+
 }
 }
 console.log("Opened "+lessonUrls.length+" lessons at 390px; verified shared navigation.");
