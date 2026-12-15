@@ -67,6 +67,35 @@ assert.equal(await mobile.locator("#rg-routes a").count(),2,current);
 assert.equal(await mobile.locator("#rg-routes a").first().getAttribute("href"),"/");
 assert.match(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),/^\/teaching\.html/);
 if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current);
+if(/^\/lessons\/bet[1-6]\.html$/.test(current)){
+ const sim=mobile.locator("#bet-real-application"),jump=mobile.locator(".bw-jump");
+ await jump.click();await sim.waitFor({state:"visible"});
+ assert.equal(await sim.locator("svg").count(),1,current);
+ assert.ok(await sim.locator(".bw-result").innerText(),current);
+ const before=await sim.locator(".bw-result").innerText();
+ const first=sim.locator("input[type=range]").first();
+ await first.evaluate(el=>{el.value=el.max;el.dispatchEvent(new Event("input",{bubbles:true}))});
+ assert.notEqual(await sim.locator(".bw-result").innerText(),before,current);
+ await sim.locator(".bw-reset").click();
+ assert.equal(await sim.locator(".bw-result").innerText(),before,current);
+ if(current.endsWith("bet6.html")){
+  const m=sim.locator("input[type=range]").nth(1);
+  await m.evaluate(el=>{el.value=1800;el.dispatchEvent(new Event("input",{bubbles:true}))});
+  assert.match(await sim.locator(".bw-result").innerText(),/Vehicle moves uphill/);
+  await m.evaluate(el=>{el.value=100;el.dispatchEvent(new Event("input",{bubbles:true}))});
+  assert.match(await sim.locator(".bw-result").innerText(),/Vehicle moves downhill/);
+  await m.evaluate(el=>{el.value=400;el.dispatchEvent(new Event("input",{bubbles:true}))});
+  assert.match(await sim.locator(".bw-result").innerText(),/Equilibrium: no motion/);
+  await sim.locator(".bw-reset").click();
+  assert.match(await sim.locator(".bw-result").innerText(),/a = 0.75 m\/s²/);
+ }
+ await sim.locator(".bw-play").click();
+ await mobile.waitForTimeout(250);
+ await sim.locator(".bw-reset").click();
+ assert.equal(await sim.locator(".bw-result").innerText(),before,current);
+ if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current+" application");
+ console.log("Verified mechanics application:",current);
+}
 }
 console.log("Opened "+lessonUrls.length+" lessons at 390px; verified shared navigation.");
 console.log("Lesson runtime errors:",JSON.stringify(lessonErrors));
