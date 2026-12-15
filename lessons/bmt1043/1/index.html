@@ -514,5 +514,5 @@ for(const el of document.querySelectorAll('[data-circuit-lab]')){const cfg=confi
 function render(){let model=cfg.fn(phase,val,mode);q('.lab-visual').innerHTML=model.diagram;q('.lab-wave').innerHTML=model.wave||'';q('.lab-read').innerHTML=model.values.map(v=>output(...v)).join('');q('.lab-state').textContent=model.state;q('.lab-note').textContent=model.note;q('output').textContent=f(val,2);if(el.dataset.circuitLab==='fet')input.disabled=!(mode===1||mode===3)}
 q('.lab-play').onclick=()=>{running=!running;last=0;labels()};q('.lab-step').onclick=()=>{running=false;phase=(phase+.0625)%1;labels();render()};q('.lab-reset').onclick=()=>{running=false;phase=0;val=Math.min(cfg.param[4],+input.max);input.value=val;labels();render()};function tick(t){if(running&&el.offsetParent&&t-last>=65){phase=(phase+.018)%1;last=t;render()}requestAnimationFrame(tick)}new MutationObserver(()=>{labels();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});labels();render();requestAnimationFrame(tick)}
 })();
-</script></body>
+</script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script></body>
 </html>
