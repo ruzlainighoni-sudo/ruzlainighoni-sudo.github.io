@@ -67,6 +67,53 @@ assert.equal(await mobile.locator("#rg-routes a").count(),2,current);
 assert.equal(await mobile.locator("#rg-routes a").first().getAttribute("href"),"/");
 assert.match(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),/^\/teaching\.html/);
 if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current);
+if(/^\/lessons\/(?:bmt1043|bmt2013|bet3013|bmt3063)\/\d+b?\/index\.html$/.test(current)){
+ const bench=mobile.locator("#virtual-circuit-bench");
+ await mobile.locator(".vcb-jump").waitFor({state:"visible"});
+ await mobile.locator(".vcb-jump").click();await bench.waitFor({state:"visible"});
+ const models=await bench.locator(".vcb-type option").evaluateAll(a=>a.map(o=>o.value));
+ for(const model of models){
+  await bench.locator(".vcb-type").selectOption(model);
+  assert.ok(await bench.locator(".vcb-circuit path, .vcb-circuit rect, .vcb-circuit circle").count(),current+" "+model);
+  const normal=await bench.locator(".vcb-measures").innerText();
+  assert.ok(normal.length>10&&!/NaN|undefined|Infinity/.test(normal),current+" "+model);
+  assert.ok(await bench.locator(".vcb-scope path").count()>=2,current+" "+model);
+  const dc=await bench.locator(".vcb-readout").innerText();
+  assert.match(dc,/V DC/);
+  await bench.locator(".vcb-meter-mode").selectOption("vRMS");assert.match(await bench.locator(".vcb-readout").innerText(),/V RMS/);
+  const probeOptions=await bench.locator(".vcb-meter-probe option").evaluateAll(a=>a.map(o=>o.value));
+  await bench.locator(".vcb-meter-probe").selectOption(probeOptions[0]);
+  await bench.locator(".vcb-ch1").selectOption(probeOptions[0]);
+  for(const fault of ["1","2"]){
+   await bench.locator(".vcb-fault").selectOption(fault);
+   assert.ok(!/NaN|undefined|Infinity/.test(await bench.locator(".vcb-measures").innerText()),current+" "+model+" fault "+fault);
+   await bench.locator(".vcb-reveal").click();assert.match(await bench.locator(".vcb-fault-msg").innerText(),/Injected fault:/);
+  }
+  await bench.locator(".vcb-reset").click();assert.equal(await bench.locator(".vcb-measures").innerText(),normal,current+" "+model+" reset");
+  const knob=bench.locator("input[type=range]").first();await knob.evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event("input",{bubbles:true}))});
+  assert.ok(!/NaN|undefined|Infinity/.test(await bench.locator(".vcb-measures").innerText()),current+" "+model+" parameter");
+  await bench.locator(".vcb-step").click();await bench.locator(".vcb-reset").click();
+  if(model==="astable"){
+   assert.match(await bench.locator(".vcb-measures").innerText(),/1\.006 s/);
+   const cap=bench.locator("input[type=range]").nth(1);await cap.evaluate(e=>{e.value=66;e.dispatchEvent(new Event("input",{bubbles:true}))});
+   assert.match(await bench.locator(".vcb-measures").innerText(),/2\.013 s/);
+   await bench.locator(".vcb-reset").click();
+  }
+  if(model==="buck"){assert.match(await bench.locator(".vcb-measures").innerText(),/Vout = 4\.50 V/);}
+  if(model==="boost"){assert.match(await bench.locator(".vcb-measures").innerText(),/Vout = 18\.00 V/);}
+  if(model==="triac"){
+   await bench.locator(".vcb-meter-mode").selectOption("vRMS");await bench.locator(".vcb-meter-probe").selectOption("output");
+   assert.ok(parseFloat(await bench.locator(".vcb-readout").innerText())>20);
+   await bench.locator(".vcb-fault").selectOption("1");assert.equal(parseFloat(await bench.locator(".vcb-readout").innerText()),0);
+   await bench.locator(".vcb-reset").click();
+  }
+ }
+ const langButton=mobile.locator(current.includes("/3b/")?"#bm":"#lbm");await langButton.click();assert.match(await bench.locator(".vcb-title").innerText(),/Meja ujian/);
+ await mobile.locator(current.includes("/3b/")?"#en":"#len").click();assert.match(await bench.locator(".vcb-title").innerText(),/Interactive circuit/);
+ if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current+" circuit bench");
+ console.log("Verified virtual circuit bench:",current,models.join(", "));
+}
+
 if(/^\/lessons\/bet[1-6]\.html$/.test(current)){
  const sim=mobile.locator("#bet-real-application"),jump=mobile.locator(".bw-jump");
  await jump.click();await sim.waitFor({state:"visible"});
