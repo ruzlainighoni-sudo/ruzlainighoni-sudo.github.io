@@ -25,7 +25,7 @@ const sections=[...document.querySelectorAll("main section.sec")],labs=[];
 function init(kind,section){
 const cfg=configs[kind],simple=kind==="lp"||kind==="hp";
 const host=document.createElement("article");host.id="filter-"+kind;host.className="fl-lab";
-host.innerHTML='<h3></h3><p class="fl-desc"></p><div class="fl-controls"></div><svg class="fl-circuit" viewBox="0 0 520 290" role="img"></svg><div class="fl-metrics"></div><h4 class="fl-wave-title"></h4><svg class="fl-wave" viewBox="0 0 520 245" role="img"></svg><h4 class="fl-bode-title"></h4><svg class="fl-bode" viewBox="0 0 520 220" role="img"></svg><div class="fl-buttons"><button type="button" class="fl-play"></button><button type="button" class="fl-sweep"></button><button type="button" class="fl-reset"></button></div><p class="fl-explain"></p><p class="fl-app"></p><p class="fl-note"></p>';
+host.innerHTML='<h3></h3><p class="fl-desc"></p><div class="fl-controls"></div><svg class="fl-circuit" viewBox="0 0 520 290" role="img"></svg><p class="fl-instant fl-note"></p><div class="fl-metrics"></div><h4 class="fl-wave-title"></h4><svg class="fl-wave" viewBox="0 0 520 245" role="img"></svg><h4 class="fl-bode-title"></h4><svg class="fl-bode" viewBox="0 0 520 220" role="img"></svg><div class="fl-buttons"><button type="button" class="fl-play"></button><button type="button" class="fl-sweep"></button><button type="button" class="fl-reset"></button></div><p class="fl-explain"></p><p class="fl-app"></p><p class="fl-note"></p>';
 section.append(host);const q=s=>host.querySelector(s);
 const defaults={r:kind==="bs"?1/(TAU*50*1e-3):3.3,c:kind==="bs"?1000:100,f:kind==="bs"?50:500,Q:2,order:"rc",wave: simple?"square":"sine"};
 let s={...defaults},playing=false,sweeping=false,raf=0,last=0,cursor=0,sweepStart=0,base=0,waveData=null,calc=null;
@@ -55,7 +55,7 @@ d+=path("M321 113 V55 H121 V83",C.gold,2)+tx(228,47,"−b/Q",C.gold,12)+path("M4
 if(kind==="bp"){d+=path("M321 113 V210 H286",C.out)+block(176,187,110,48,"1/Q","BP")+arrow(176,211,92,211,C.out)+tx(72,215,"Vo",C.out);}
 else{d+=path("M181 113 V211 H220",C.out)+path("M459 113 V249 H269 V235",C.out)+block(220,187,98,48,"Σ","h + l")+arrow(318,211,410,211,C.out)+tx(432,215,"Vo",C.out);}
 d+=tx(260,277,L("Functional signal-flow diagram • ideal integrators","Rajah aliran isyarat fungsi • pengamir ideal"),C.muted,11);}
-return d}
+return d+'<g class="fl-flow"></g>'}
 function waves(){
 const mixed=s.wave==="mixed",baseF=mixed?10:s.f,T=2/baseF,N=800;
 const direct=kind==="hp"?calc.K:kind==="bs"?1:0;
@@ -97,13 +97,19 @@ function recompute(){calc=params();waveData=waves();labels();q(".fl-circuit").in
 [L("Sine gain |H(f)|","Gandaan sinus |H(f)|"),F(gain,4)],
 [L("Relative gain","Gandaan relatif"),relative<1e-10?"−∞ dB":F(20*Math.log10(relative),2)+" dB"],
 [L("Sine phase","Fasa sinus"),gain<1e-10?L("Undefined","Tidak tertakrif"):F(Math.atan2(h[1],h[0])*180/pi,1)+"°"],
-[L("Waveform output swing","Ayunan keluaran gelombang"),F(swing,1)+"%"]];
+[L("Waveform output swing","Ayunan keluaran gelombang"),F(swing,1)+"%"]];if(calc.rc)data.push([L("Time constant / input period","Pemalar masa / tempoh masukan"),F(calc.tau*s.f,3)]);
 if(!simple)data.push(["Q",F(calc.Q,1)],[L("Lower −3 dB edge","Sempadan bawah −3 dB"),F(calc.lo,2)+" Hz"],[L("Upper −3 dB edge","Sempadan atas −3 dB"),F(calc.hi,2)+" Hz"],[L("Bandwidth f₀/Q","Lebar jalur f₀/Q"),F(calc.f0/calc.Q,2)+" Hz"]);
 if(s.wave==="mixed")data.push([L("Wanted 10 Hz gain","Gandaan 10 Hz dikehendaki"),F(amp(10),4)],[L("50 Hz interference gain","Gandaan gangguan 50 Hz"),F(amp(50),6)]);
 q(".fl-metrics").innerHTML=data.map(([a,b])=>"<div>"+E(a)+"<strong>"+E(b)+"</strong></div>").join("");
 q(".fl-explain").textContent=kind==="lp"?L("As RC increases, the cutoff decreases. For a square wave, the capacitor has less time to approach each input level; the waveform becomes smoother.","Apabila RC meningkat, frekuensi genting menurun. Bagi gelombang segi empat, kapasitor mempunyai kurang masa untuk menghampiri setiap aras masukan; gelombang menjadi lebih licin."):kind==="hp"?L("A square-wave edge is followed by a decay toward zero. When RC is small compared with the period, the output resembles short positive and negative pulses.","Tepi gelombang segi empat diikuti susutan ke sifar. Apabila RC kecil berbanding tempoh, keluaran menyerupai denyut positif dan negatif pendek."):kind==="bp"?L("At f₀, the normalized band-pass gain is one. Increasing Q narrows the −3 dB bandwidth.","Pada f₀, gandaan jalur lulus ternormal ialah satu. Meningkatkan Q menyempitkan lebar jalur −3 dB."):L("At f₀, the ideal notch output for a sine input is zero. A higher Q rejects a narrower band around f₀.","Pada f₀, keluaran takuk ideal bagi masukan sinus ialah sifar. Q lebih tinggi menolak jalur lebih sempit sekitar f₀.");
 drawWave();drawBode();moveCursor();}
-function moveCursor(){const x=49+452*cursor,i=Math.min(waveData.N,Math.round(cursor*waveData.N)),el=q(".fl-cursor"),dot=q(".fl-dot");if(el){el.setAttribute("x1",x);el.setAttribute("x2",x);dot.setAttribute("cx",x);dot.setAttribute("cy",waveData.Y(waveData.output[i]))}}
+function moveCursor(){const x=49+452*cursor,i=Math.min(waveData.N,Math.round(cursor*waveData.N)),el=q(".fl-cursor"),dot=q(".fl-dot"),vi=waveData.input[i],vo=waveData.output[i],overlay=q(".fl-flow");if(el){el.setAttribute("x1",x);el.setAttribute("x2",x);dot.setAttribute("cx",x);dot.setAttribute("cy",waveData.Y(vo))}
+let msg="t = "+F(cursor*waveData.T*1000,3)+" ms · Vin = "+F(vi,3)+" V · Vout = "+F(vo,3)+" V";
+if(calc.rc){const hp=kind==="hp",vc=hp?vi-vo:vo,ir=(hp?vo:vi-vo)/(s.r*1000),dir=Math.sign(ir);msg+=" · VC = "+F(vc,3)+" V · I = "+F(ir*1000,4)+" mA";
+if(overlay){let d=tx(160,212,"VC = "+F(vc,2)+" V",C.out,12);if(Math.abs(ir)>1e-9){const pos=mod(cursor*8),xx=70+30*(dir>0?pos:1-pos),yy=115+95*(dir>0?pos:1-pos);d+=arrow(dir>0?xx-10:xx+10,96,dir>0?xx+10:xx-10,96,C.green)+circ(310,yy,3.8,C.green)+tx(415,178,ir>0?L("Positive current","Arus positif"):L("Negative current","Arus negatif"),C.green,11)}overlay.innerHTML=d}}
+else if(overlay)overlay.innerHTML="";
+q(".fl-instant").textContent=msg;
+}
 function stop(){playing=false;sweeping=false;cancelAnimationFrame(raf);last=0}
 function tick(t){if(!playing&&!sweeping)return;if(document.hidden||!section.classList.contains("on")){stop();labels();return}if(!last)last=t;const dt=t-last;if(dt>=45){cursor=mod(cursor+dt/4000);if(sweeping){const elapsed=(t-sweepStart)/1000;s.f=clamp(base*10**(-2+4*Math.min(1,elapsed/12)),1,1000000);recompute();if(elapsed>=12){stop();labels();return}}else moveCursor();last=t}raf=requestAnimationFrame(tick)}
 q(".fl-play").onclick=()=>{const was=playing&&!sweeping;stop();if(!was){if(matchMedia("(prefers-reduced-motion: reduce)").matches){cursor=mod(cursor+.125);moveCursor()}else{playing=true;raf=requestAnimationFrame(tick)}}labels()};
