@@ -11,7 +11,7 @@ for(let attempt=0;attempt<40&&!ready;attempt++){
 assert.ok(ready,"Local website test server did not start");
 const browser=await chromium.launch({headless:true});
 try{
-for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:640}]){
+for(const viewport of [{width:1440,height:900},{width:1280,height:800},{width:390,height:844},{width:320,height:640}]){
 const page=await browser.newPage({viewport});
 const failures=[];
 page.on("pageerror",e=>failures.push(e.message));
@@ -52,7 +52,7 @@ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>inne
 assert.equal(overflow,false,"Horizontal overflow at "+viewport.width+"px: "+p);
 if(p==="/"){assert.equal(await page.locator("#rg-experience").count(),0);assert.equal(await page.locator("a[href='/academic-cv.pdf']").count()>0,true);if(viewport.width>=1024)assert.equal(await page.locator("#primary").isVisible(),true)}
 if(p==="/books.html"){assert.equal(await page.locator(".book img").count(),7);assert.equal(await page.locator(".book img[alt='']").count(),0);assert.equal(await page.locator(".book-award").count(),1);assert.equal(await page.locator("#magazine-articles").count(),1)}
-if(p==="/research.html"){assert.equal(await page.locator("#funded-research").count(),1);assert.match(await page.locator("#matches").innerText(),/40 publications/);assert.equal(await page.locator("#magazine-articles").count(),0)}
+if(p==="/research.html"){assert.equal(await page.locator("#funded-research").count(),1);assert.match(await page.locator("#matches").innerText(),/^40 linked publications in this collection$/);assert.equal(await page.locator("#magazine-articles").count(),0);await page.locator("#publication-group").selectOption("Other contributions");assert.match(await page.locator("#matches").innerText(),/^4 linked publications in this collection$/);await page.locator("#publication-group").selectOption("");assert.match(await page.locator("#matches").innerText(),/^40 linked publications in this collection$/)}
 if(p==="/postgraduate.html")assert.equal(await page.locator("#keep-going-audio").count(),0);
 if(p==="/postgraduate-journey.html")assert.equal(await page.locator("#keep-going-audio").count(),1);
 const menu=page.locator("#menu");if(await menu.isVisible()){await menu.click();assert.equal(await menu.getAttribute("aria-expanded"),"true");await page.keyboard.press("Escape");assert.equal(await menu.getAttribute("aria-expanded"),"false")}
