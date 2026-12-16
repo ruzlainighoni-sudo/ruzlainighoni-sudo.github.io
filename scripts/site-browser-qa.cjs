@@ -2,6 +2,13 @@
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 (async()=>{
+// Wait for the local static test server to start before opening the browser.
+let ready=false;
+for(let attempt=0;attempt<40&&!ready;attempt++){
+  try{const r=await fetch("http://127.0.0.1:8000/");ready=r.ok;}catch(e){}
+  if(!ready)await new Promise(r=>setTimeout(r,250));
+}
+assert.ok(ready,"Local website test server did not start");
 const browser=await chromium.launch({headless:true});
 try{
 for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:640}]){
