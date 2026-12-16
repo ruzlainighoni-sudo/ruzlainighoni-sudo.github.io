@@ -11,12 +11,12 @@ page.on("pageerror",e=>failures.push(e.message));
 await page.goto("http://127.0.0.1:8000/");
 await page.getByRole("link",{name:"Explore lessons",exact:true}).click();
 await page.waitForURL("**/teaching.html?v=tvet-20261214");
-await page.getByText("Understanding begins with the fundamentals.",{exact:false}).waitFor({state:"visible"});
-assert.match(await page.locator("#lessons .rg-intro").first().innerText(),/Technical and Vocational Education and Training \(TVET\)/);
+await page.getByText("Free interactive lessons for students of engineering",{exact:false}).waitFor({state:"visible"});
+assert.match(await page.locator("#lessons .rg-intro").first().innerText(),/live circuit simulations, worked examples and practice activities/);
 await page.locator(".quick-links a").first().click();
 await page.locator(".quick-links a").nth(1).click();
 await page.waitForURL("**/teaching.html?v=tvet-20261214");
-await page.getByText("Understanding begins with the fundamentals.",{exact:false}).waitFor({state:"visible"});
+await page.getByText("Free interactive lessons for students of engineering",{exact:false}).waitFor({state:"visible"});
 const search=page.locator("#lesson-query");
 await search.waitFor({state:"visible"});
 await search.fill("diod");
@@ -64,6 +64,8 @@ const response=await mobile.goto(url,{waitUntil:"domcontentloaded",timeout:15000
 assert.equal(response.status(),200,current);
 await mobile.locator("#rg-routes").waitFor({state:"visible",timeout:5000});
 assert.equal(await mobile.locator("#rg-routes a").count(),2,current);
+assert.equal(await mobile.locator("body").getAttribute("data-rg-lesson"),"true",current+" shared design");
+assert.equal(await mobile.locator("html").getAttribute("lang"),"en",current+" English default");
 assert.equal(await mobile.locator("#rg-routes a").first().getAttribute("href"),"/");
 assert.match(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),/^\/teaching\.html/);
 if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current);
@@ -144,6 +146,28 @@ if(current==="/lessons/bmt2013/8/index.html"){
  console.log("Verified all four filter waveform labs and selected numerical responses");
 }
 
+}
+
+
+// Check the six new worked application benches, with exact default numerical values.
+if(/^\/lessons\/bmt3063\/[1-6]\/index\.html$/.test(current)){
+ const number=Number(current.split("/")[3]);const target=[0,6,4,4,5,4,2][number];
+ await mobile.evaluate(target=>{for(let i=0;i<20&&!document.querySelector("main section.sec").classList.contains("on");i++)document.getElementById("back").click();for(let i=1;i<target;i++)document.getElementById("next").click()},target);
+ const app=mobile.locator("#rg-application-bench");await app.waitFor({state:"visible"});
+ const result=app.locator(".rg-bench-results"),initial=await result.innerText();
+ const expected=[[],["1 W","0.24 W","98.98 %"],["1 Vpp","2 Vpp"],["1 A","0.5 A","CCM"],["113.14 V","195.96 V"],["1.5 kW","0.84 kW"],["1200 r/min","1164 r/min","320 V"]][number];
+ for(const value of expected)assert.ok(initial.includes(value),current+" expected "+value+" got "+initial);
+ const slider=app.locator("input[type=range]").first();const normal=await slider.inputValue();
+ await slider.evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event("input",{bubbles:true}))});
+ assert.notEqual(await result.innerText(),initial,current+" new bench interaction");
+ await slider.evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}))},normal);
+ assert.equal(await result.innerText(),initial,current+" new bench reset");
+ await app.locator(".rg-reveal").click();await app.locator(".rg-answer").waitFor({state:"visible"});
+ await mobile.locator("#lbm").click();assert.equal(await mobile.locator("html").getAttribute("lang"),"ms");
+ assert.match(await app.locator(".rg-reveal").innerText(),/Sembunyi jawapan/);
+ await mobile.locator("#len").click();
+ assert.ok(!await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),current+" application bench overflow");
+ console.log("Verified new application bench:",current);
 }
 
 if(/^\/lessons\/bet[1-6]\.html$/.test(current)){
