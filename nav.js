@@ -12,7 +12,7 @@ primary.addEventListener("click",e=>{if(e.target.closest("a"))toggleMenu(false)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&primary.classList.contains("open")){toggleMenu(false);menuButton.focus()}});
 function closeOutside(e){if(primary.classList.contains("open")&&headerBar&&!headerBar.contains(e.target))toggleMenu(false)}
 document.addEventListener("pointerdown",closeOutside);document.addEventListener("focusin",closeOutside);addEventListener("pageshow",()=>toggleMenu(false));
-const media=matchMedia("(max-width:1450px)");if(media.addEventListener)media.addEventListener("change",()=>toggleMenu(false));else if(media.addListener)media.addListener(()=>toggleMenu(false));
+const media=matchMedia("(max-width:1023px)");if(media.addEventListener)media.addEventListener("change",()=>toggleMenu(false));else if(media.addListener)media.addListener(()=>toggleMenu(false));
 }
 document.querySelectorAll(".awards details").forEach(group=>group.addEventListener("toggle",()=>{if(group.open)document.querySelectorAll(".awards details[open]").forEach(other=>{if(group!==other)other.open=false})}));
 const main=document.querySelector("main");if(main&&!main.id)main.id="main";
