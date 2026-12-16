@@ -46,3 +46,21 @@ body[data-rg-lesson]>.top>button:not(.tnav){padding:4px 7px!important;min-width:
 body[data-rg-lesson] :is(.top,.toprow,header) .lang button{min-width:35px!important;padding:5px 7px!important}}
 @media(max-width:335px){body[data-rg-lesson]>.top,body[data-rg-kind="mechanics"]>header{flex-wrap:wrap}body[data-rg-lesson]>.top>b,body[data-rg-kind="mechanics"]>header>b{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.rg-bench .rg-bench-meter i{transition:none!important}}
+
+/* BET 2143: align the mechanics frame with the DIA lesson design. */
+body[data-rg-kind="mechanics"]{--bg:light-dark(#f4f6fa,#0d1726);--soft:light-dark(#ffffff,#16233a);--navy:#12263f;--line:light-dark(#d9dee7,#2b3c58);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body[data-rg-kind="mechanics"]>header{background:#12263f!important;justify-content:space-between}
+body[data-rg-kind="mechanics"]>header #menuB{order:2;font:600 13px/1.2 system-ui,sans-serif;border:1px solid #9eb3ce!important;border-radius:8px;min-height:40px}
+body[data-rg-kind="mechanics"]>header>b{order:0}
+body[data-rg-kind="mechanics"]>header .lang{order:1}
+body[data-rg-kind="mechanics"]>.bar{height:6px;background:#d9dee7}
+body[data-rg-kind="mechanics"]>.bar i{background:#ea7a1e;border-radius:6px}
+body[data-rg-kind="mechanics"] .pg{max-width:640px;padding:14px}
+body[data-rg-kind="mechanics"] .pg h1{font:700 25px/1.25 system-ui,sans-serif!important}
+body[data-rg-kind="mechanics"] .pg h2{font:700 21px/1.3 system-ui,sans-serif}
+body[data-rg-kind="mechanics"] .pg h3{font:700 18px/1.3 system-ui,sans-serif}
+body[data-rg-kind="mechanics"] .card{border:1px solid var(--line);box-shadow:0 1px 2px #0000000a}
+body[data-rg-kind="mechanics"] nav.bot{background:var(--bg);border-top:1px solid var(--line);padding:10px max(14px,calc((100% - 612px)/2)) calc(10px + env(safe-area-inset-bottom,0px));}
+body[data-rg-kind="mechanics"] nav.bot button{font:600 15px/1.2 system-ui,sans-serif;border-radius:10px;min-height:48px}
+body[data-rg-kind="mechanics"] nav.bot button.pri{background:#12263f;border-color:#12263f;color:#fff}
+body[data-rg-kind="mechanics"] #p0 .scene img{max-height:260px;object-fit:contain;width:100%}
