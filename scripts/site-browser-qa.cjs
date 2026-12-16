@@ -112,6 +112,38 @@ if(/^\/lessons\/(?:bmt1043|bmt2013|bet3013|bmt3063)\/\d+b?\/index\.html$/.test(c
  await mobile.locator(current.includes("/3b/")?"#en":"#len").click();assert.match(await bench.locator(".vcb-title").innerText(),/Interactive circuit/);
  if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current+" circuit bench");
  console.log("Verified virtual circuit bench:",current,models.join(", "));
+if(current==="/lessons/bmt2013/8/index.html"){
+ const set=async(el,v)=>{await el.evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}))},v)};
+ // Return to the first section, then use each new shortcut.
+ for(const kind of ["lp","hp","bp","bs"]){
+  await mobile.evaluate(()=>{for(let i=0;i<8&&!document.querySelector("main section.sec").classList.contains("on");i++)document.getElementById("back").click()});
+  await mobile.locator('.fl-jump[data-filter="'+kind+'"]').click();
+  const lab=mobile.locator("#filter-"+kind);await lab.waitFor({state:"visible"});
+  assert.equal(await lab.locator("svg").count(),3);
+  const metric=lab.locator(".fl-metrics");
+  const initial=await metric.innerText();assert.ok(initial.length>50&&!/NaN|undefined|Infinity/.test(initial));
+  assert.ok(await lab.locator(".fl-wave path").count()>=2);
+  const wave=lab.locator('[data-key="wave"] select');
+  await wave.selectOption("sine");
+  const r=kind==="bs"?1/(2*Math.PI*50*1e-3):3.3, c=kind==="bs"?1000:100;
+  const f0=1/(2*Math.PI*r*1000*c*1e-9);
+  await set(lab.locator('[data-key="f"] input'),Math.log10(f0));
+  const value=async label=>parseFloat(await metric.locator("div").filter({hasText:label}).locator("strong").innerText());
+  if(kind==="lp"||kind==="hp"){
+   assert.ok(Math.abs(await value("Sine gain")-Math.SQRT1_2)<.003);
+   await lab.locator('[data-key="order"] select').selectOption("sk");
+   assert.ok(Math.abs(await value("Sine gain")-(3-Math.SQRT2)*Math.SQRT1_2)<.004);
+  }
+  if(kind==="bp"){assert.ok(Math.abs(await value("Sine gain")-1)<.002);const old=await value("Bandwidth");await set(lab.locator('[data-key="Q"] input'),8);assert.ok(await value("Bandwidth")<old);}
+  if(kind==="bs"){assert.ok(await value("Sine gain")<.01);await lab.locator(".fl-preset").click();assert.ok(await value("50 Hz interference gain")<.00001);assert.ok(await value("Wanted 10 Hz gain")>.99);}
+  await lab.locator(".fl-reset").click();assert.equal(await metric.innerText(),initial);
+  await lab.locator(".fl-play").click();await mobile.waitForTimeout(100);await lab.locator(".fl-reset").click();
+  assert.ok(!await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),"Filter page overflow "+kind);
+ }
+ await mobile.locator("#lbm").click();assert.match(await mobile.locator("#filter-bs h3").innerText(),/Penapis henti jalur/);await mobile.locator("#len").click();
+ console.log("Verified all four filter waveform labs and selected numerical responses");
+}
+
 }
 
 if(/^\/lessons\/bet[1-6]\.html$/.test(current)){
