@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>BET 3013 · DC-DC Converters | Ruzlaini Ghoni</title>
+<title>BET 3013 | Chapter 5: DC–DC Converters: Principles and Topologies | Ruzlaini Ghoni</title>
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -34,9 +34,10 @@ html{scroll-padding-top:64px}
 .chapter-menu{display:block;margin:12px 0;color:inherit;font-size:15px;width:100%;max-width:440px;padding:10px;border-radius:8px;border:1px solid #bbcce2;background:white}
 .hero .cr{font-size:14px}footer a{color:var(--co);font-weight:600}
 </style>
-<meta name="description" content="Explore DC-DC Converters through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bet3013/5/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="DC-DC Converters | BET 3013 Power Electronics | Ruzlaini Ghoni"><meta property="og:description" content="Explore DC-DC Converters through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bet3013/5/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DC-DC Converters"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DC-DC Converters | BET 3013 Power Electronics | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore DC-DC Converters through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore DC–DC Converters through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bet3013/5/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BET 3013 | Chapter 5: DC–DC Converters: Principles and Topologies | Ruzlaini Ghoni"><meta property="og:description" content="Explore DC–DC Converters through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bet3013/5/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DC–DC Converters"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BET 3013 | Chapter 5: DC–DC Converters: Principles and Topologies | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore DC–DC Converters through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<link rel="stylesheet" href="/lesson-unified.css?v=1">
 </head>
-<body>
+<body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
 .top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
@@ -50,15 +51,16 @@ html{scroll-padding-top:64px}
 .hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
 .hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
 </style>
-<div class="top"><b>BET 3013 · Chapter 5</b>
+<div class="top"><b><span class="rg-course-label">BET 3013</span><span class="rg-chapter-label">Chapter 5</span></b>
 <button aria-label="Back" class="tnav" id="tback">‹</button><button aria-label="Next" class="tnav" id="tnext">›</button>
-<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="lbm">BM</button><button aria-pressed="false" id="len">EN</button></div></div>
+<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="len">EN</button><button aria-pressed="false" id="lbm">BM</button></div></div>
 <div class="prog"><i id="pbar"></i></div>
 <header class="hero"><a class="course-back" href="/teaching.html#bet3013">← BET 3013 Power Electronics</a>
-<h1><span class="bm">Penukar AT-AT</span><span class="en">DC-DC Converters</span></h1>
-<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
-<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
-<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+<h1><span class="bm">Penukar AT-AT</span><span class="en">DC–DC Converters: Principles and Topologies</span></h1>
+
+
+
+<p class="en rg-hook">How can switching and energy storage turn a battery voltage into a higher or lower DC voltage?</p><p class="bm rg-hook" lang="ms">Bagaimanakah pensuisan dan penyimpanan tenaga menukar voltan bateri kepada voltan DC yang lebih tinggi atau rendah?</p>
 <svg aria-hidden="true" viewbox="0 0 360 120">
 <polyline fill="none" id="hin" points="" stroke="#9fb6ff" stroke-width="3"></polyline>
 <rect fill="#fff" height="50" rx="8" width="90" x="130" y="35"></rect><text fill="#1240e0" font-family="Space Grotesk" font-size="13" font-weight="700" text-anchor="middle" x="175" y="66">DC–DC</text>
@@ -102,8 +104,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 1 -->
 <section class="sec" data-t="1">
 <h2><span class="bm">1. Perangkap haba: mengapa tidak guna perintang?</span><span class="en">1. The heat trap: why not just use a resistor?</span></h2>
-<p class="bm">Perintang menurunkan voltan dengan membakar lebihan kuasa sebagai haba, jadi ia sangat tidak cekap. Penukar DC-DC (pencincang) memindahkan tenaga menggunakan pensuisan frekuensi tinggi dan komponen reaktif, dengan pembaziran kuasa hampir sifar.</p>
-<p class="en">A series resistor drops voltage and dissipates power as heat; its output voltage also depends on load current. DC-DC converters (choppers) transfer energy using high-frequency switching and reactive components, with lower losses in a well-designed converter.</p>
+<p class="bm">Perintang menurunkan voltan dengan membakar lebihan kuasa sebagai haba, jadi ia sangat tidak cekap. Penukar DC–DC (pencincang) memindahkan tenaga menggunakan pensuisan frekuensi tinggi dan komponen reaktif, dengan pembaziran kuasa hampir sifar.</p>
+<p class="en">A series resistor drops voltage and dissipates power as heat; its output voltage also depends on load current. DC–DC converters (choppers) transfer energy using high-frequency switching and reactive components, with lower losses in a well-designed converter.</p>
 
 <div class="zone">
 <h3><span class="bm">12 V kepada 5 V</span><span class="en">12 V to 5 V</span></h3>
@@ -213,8 +215,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 8 -->
 <section class="sec" data-t="8">
 <h2><span class="bm">8. Penukar terpencil dan SMPS</span><span class="en">8. Isolated converters and the SMPS</span></h2><p class="en note">Voltage conversion ratios shown in the formulas assume ideal continuous-conduction operation (CCM), unless the simulator explicitly identifies DCM.</p><p class="bm note">Nisbah voltan dalam formula mengandaikan operasi unggul mod arus berterusan (CCM), kecuali simulator menyatakan DCM.</p>
-<p class="bm">Pemencilan dengan pengubah memberi <b>keselamatan</b> (melindungi pengguna daripada sesalur AC voltan tinggi), <b>penskalaan</b> (nisbah voltan yang sangat besar) dan <b>kawalan hingar</b>. Flyback (kuasa rendah, pengecas USB) menyimpan tenaga dalam pengubah lalu memindahkannya; forward (kuasa sederhana, bekalan PC) memindahkan tenaga terus semasa suis tertutup; full-bridge (kuasa tinggi) menggunakan empat suis. SMPS ialah sistem lengkap: sesalur AC → penerus → penukar DC-DC frekuensi tinggi → keluaran bersih, dengan gelung suap balik.</p>
-<p class="en">Transformer isolation gives <b>safety</b> (protecting users from high-voltage AC mains), <b>scaling</b> (very large voltage ratios) and <b>noise control</b>. The flyback (low power, USB chargers) stores energy in the transformer then transfers it; the forward (medium power, PC supplies) transfers energy directly while the switch is closed; the full-bridge (high power) uses four switches. The SMPS is the complete system: AC mains → rectifier → high-frequency DC-DC converter → clean output, with a feedback loop.</p>
+<p class="bm">Pemencilan dengan pengubah memberi <b>keselamatan</b> (melindungi pengguna daripada sesalur AC voltan tinggi), <b>penskalaan</b> (nisbah voltan yang sangat besar) dan <b>kawalan hingar</b>. Flyback (kuasa rendah, pengecas USB) menyimpan tenaga dalam pengubah lalu memindahkannya; forward (kuasa sederhana, bekalan PC) memindahkan tenaga terus semasa suis tertutup; full-bridge (kuasa tinggi) menggunakan empat suis. SMPS ialah sistem lengkap: sesalur AC → penerus → penukar DC–DC frekuensi tinggi → keluaran bersih, dengan gelung suap balik.</p>
+<p class="en">Transformer isolation gives <b>safety</b> (protecting users from high-voltage AC mains), <b>scaling</b> (very large voltage ratios) and <b>noise control</b>. The flyback (low power, USB chargers) stores energy in the transformer then transfers it; the forward (medium power, PC supplies) transfers energy directly while the switch is closed; the full-bridge (high power) uses four switches. The SMPS is the complete system: AC mains → rectifier → high-frequency DC–DC converter → clean output, with a feedback loop.</p>
 
 <div class="row"><div class="f">Flyback: V<sub>out</sub> = V<sub>in</sub> × (N<sub>s</sub>/N<sub>p</sub>) × D/(1 − D)</div></div>
 <div class="zone">
@@ -244,7 +246,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">10. Ringkasan</span><span class="en">10. Summary</span></h2>
 
 <ul>
-<li class="bm">Penukar DC-DC menggunakan suis, induktor dan kapasitor untuk mengubah voltan dengan cekap.</li><li class="en">DC-DC converters use switches, inductors and capacitors to change voltage efficiently.</li>
+<li class="bm">Penukar DC–DC menggunakan suis, induktor dan kapasitor untuk mengubah voltan dengan cekap.</li><li class="en">DC–DC converters use switches, inductors and capacitors to change voltage efficiently.</li>
 <li class="bm">Buck: DV<sub>in</sub>; boost: V<sub>in</sub>/(1 − D); buck-boost dan Cuk: −[D/(1 − D)]V<sub>in</sub>.</li><li class="en">Buck: DV<sub>in</sub>; boost: V<sub>in</sub>/(1 − D); buck-boost and Cuk: −[D/(1 − D)]V<sub>in</sub>.</li>
 <li class="bm">Frekuensi tinggi = komponen kecil tetapi kehilangan pensuisan lebih tinggi.</li><li class="en">High frequency = smaller components but higher switching loss.</li>
 <li class="bm">Penukar terpencil (flyback, forward, full-bridge) memberi keselamatan, nisbah besar dan kawalan hingar.</li><li class="en">Isolated converters (flyback, forward, full-bridge) give safety, large ratios and noise control.</li>
@@ -271,7 +273,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="zone" id="sc_box"><div class="score" id="sc"></div><p id="sc_t"></p><button id="retry"><span class="bm">Cuba semula soalan yang salah</span><span class="en">Retry the wrong questions</span></button></div>
 </section>
 <div class="nav"><button class="ghost" id="back"><span class="bm">← Kembali</span><span class="en">← Back</span></button><button id="next"><span class="bm">Seterusnya →</span><span class="en">Next →</span></button></div>
-<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BET 3013 · Chapter 5 · DC-DC Converters<br/>© 2026 Ruzlaini Ghoni · Developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni<br/><a href="/">ruzlainighoni-sudo.github.io</a></footer>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:12px">BET 3013 · Chapter 5 · DC–DC Converters<br/>© 2026 Ruzlaini Ghoni · Developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni<br/><a href="/">ruzlainighoni-sudo.github.io</a></footer>
 </main>
 <script>
 function lessonCircuit(id,kind,on,di=true,conduct=true){

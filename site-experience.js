@@ -2,6 +2,7 @@
    Activate only with the owner's confirmed GoatCounter count endpoint. No tracking while empty. */
 (function(){
 "use strict";
+document.querySelectorAll('footer a[href*="facebook.com/search/people/"]').forEach(a=>a.remove());
 const ANALYTICS_ENDPOINT = "https://ruzlainighoni.goatcounter.com/count";
 const hasAnalytics=/^https:\/\/[a-z0-9-]+\.goatcounter\.com\/count$/.test(ANALYTICS_ENDPOINT);
 const canonical=()=>{const c=document.querySelector('link[rel=canonical]');try{return c?new URL(c.href).pathname:location.pathname}catch(e){return location.pathname}};

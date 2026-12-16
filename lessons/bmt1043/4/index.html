@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bipolar junction transistors</title>
+<title>BMT 1043 | Chapter 4: Bipolar Junction Transistors | Ruzlaini Ghoni</title>
 <meta name="claude:search" content="An interactive smartphone lesson for BMT 1043 Electronics on bipolar junction transistors: structure, DC analysis with base and collector current flow on the lecturer's schematic, collector curves and the DC load line, the transistor amplifier with clipping, the transistor switch driving an LED, and a voltage-measurement troubleshooting bench, with self-checking exercises. Bilingual Malay and English with a language toggle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -28,9 +28,10 @@ html{scroll-padding-top:64px}
 .circuit-lab{margin:20px 0;padding:16px;border:1px solid #c5d6e9;border-radius:14px;background:var(--zone,#eef4ff);overflow:hidden}.circuit-lab .lab-title{font-size:1.12rem;margin:0 0 12px}.circuit-lab .lab-modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.circuit-lab .lab-modes button{flex:1 1 130px;min-width:0;font-size:.86rem}.circuit-lab svg{display:block;width:100%;height:auto;background:white;border:1px solid #dbe3f0;border-radius:10px;margin:7px 0;max-height:370px}.lab-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:10px 0}.lab-read div{padding:8px;background:white;color:#102348;border-radius:7px;border:1px solid #dbe3f0}.lab-read span{display:block;font-size:.78rem;color:#495d7c}.lab-read strong{font-size:1.02rem}.lab-state{font-weight:600;min-height:3em}.lab-ctl label{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center;font-weight:600}.lab-ctl input{grid-column:1/-1;width:100%;min-height:44px}.lab-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.lab-actions button{flex:1;min-height:44px}.lab-note{font-size:.8rem;line-height:1.6}.circuit-lab .lab-modes button[aria-pressed=true]{border-color:#1240e0;box-shadow:inset 0 0 0 1px #1240e0}.circuit-lab .lab-modes button[aria-pressed=false]{background:#fff;color:#24354c}.circuit-lab .lab-visual,.circuit-lab .lab-wave{min-width:0}
 
 </style><script>const __lessonImages={};</script>
-<meta name="description" content="Explore Bipolar Junction Transistors through interactive examples in BMT 1043 Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt1043/4/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Bipolar Junction Transistors | BMT 1043 Electronics | Ruzlaini Ghoni"><meta property="og:description" content="Explore Bipolar Junction Transistors through interactive examples in BMT 1043 Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt1043/4/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bipolar Junction Transistors | BMT 1043 Electronics | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Bipolar Junction Transistors through interactive examples in BMT 1043 Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore Bipolar Junction Transistors through interactive examples in BMT 1043 Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt1043/4/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 1043 | Chapter 4: Bipolar Junction Transistors | Ruzlaini Ghoni"><meta property="og:description" content="Explore Bipolar Junction Transistors through interactive examples in BMT 1043 Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt1043/4/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 1043 | Chapter 4: Bipolar Junction Transistors | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Bipolar Junction Transistors through interactive examples in BMT 1043 Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<link rel="stylesheet" href="/lesson-unified.css?v=1">
 </head>
-<body class="en">
+<body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
@@ -45,15 +46,16 @@ html{scroll-padding-top:64px}
 .hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
 .hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
 </style>
-<div class="top"><b>BMT 1043 Electronics · Chapter 4</b>
+<div class="top"><b><span class="rg-course-label">BMT 1043</span><span class="rg-chapter-label">Chapter 4</span></b>
 <button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
-<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="lang" role="group" aria-label="Language"><button id="len" aria-pressed="true">EN</button><button id="lbm" aria-pressed="false">BM</button></div></div>
 <div class="prog"><i id="pbar"></i></div>
 <header class="hero">
 <h1><span class="bm">Transistor Simpang Dwikutub</span><span class="en">Bipolar Junction Transistors</span></h1>
 
-<p class="bm">Terokai konsep langkah demi langkah. Pilih <b>Seterusnya</b> untuk meneruskan pembelajaran. Laraskan peluncur untuk melihat kesan perubahan pada litar atau simulasi.</p>
-<p class="en">Explore the concepts step by step. Select <b>Next</b> to continue. Adjust the sliders to see how changes affect the circuit or simulation.</p>
+
+
+<p class="en rg-hook">How can a small base current control a much larger collector current?</p><p class="bm rg-hook" lang="ms">Bagaimanakah arus tapak yang kecil mengawal arus pengumpul yang lebih besar?</p>
 <svg viewBox="0 0 360 120" aria-hidden="true">
 <polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
 <rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">BJT</text>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>BET 3013 · Harmonics and Power Quality | Ruzlaini Ghoni</title>
+<title>BET 3013 | Chapter 3: Harmonics and Power Quality | Ruzlaini Ghoni</title>
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -34,9 +34,10 @@ html{scroll-padding-top:64px}
 .chapter-menu{display:block;margin:12px 0;color:inherit;font-size:15px;width:100%;max-width:440px;padding:10px;border-radius:8px;border:1px solid #bbcce2;background:white}
 .hero .cr{font-size:14px}footer a{color:var(--co);font-weight:600}
 </style>
-<meta name="description" content="Explore Harmonics and Power Quality through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bet3013/3/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Harmonics and Power Quality | BET 3013 Power Electronics | Ruzlaini Ghoni"><meta property="og:description" content="Explore Harmonics and Power Quality through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bet3013/3/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Harmonics and Power Quality"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Harmonics and Power Quality | BET 3013 Power Electronics | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Harmonics and Power Quality through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore Harmonics and Power Quality through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bet3013/3/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BET 3013 | Chapter 3: Harmonics and Power Quality | Ruzlaini Ghoni"><meta property="og:description" content="Explore Harmonics and Power Quality through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bet3013/3/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Harmonics and Power Quality"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BET 3013 | Chapter 3: Harmonics and Power Quality | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Harmonics and Power Quality through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<link rel="stylesheet" href="/lesson-unified.css?v=1">
 </head>
-<body>
+<body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
 .top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
@@ -50,15 +51,16 @@ html{scroll-padding-top:64px}
 .hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
 .hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
 </style>
-<div class="top"><b>BET 3013 · Chapter 3</b>
+<div class="top"><b><span class="rg-course-label">BET 3013</span><span class="rg-chapter-label">Chapter 3</span></b>
 <button aria-label="Back" class="tnav" id="tback">‹</button><button aria-label="Next" class="tnav" id="tnext">›</button>
-<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="lbm">BM</button><button aria-pressed="false" id="len">EN</button></div></div>
+<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="len">EN</button><button aria-pressed="false" id="lbm">BM</button></div></div>
 <div class="prog"><i id="pbar"></i></div>
 <header class="hero"><a class="course-back" href="/teaching.html#bet3013">← BET 3013 Power Electronics</a>
 <h1><span class="bm">Harmonik dan Kualiti Kuasa</span><span class="en">Harmonics and Power Quality</span></h1>
-<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
-<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
-<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+
+
+
+<p class="en rg-hook">Why can a converter draw a distorted current even when the supply voltage is sinusoidal?</p><p class="bm rg-hook" lang="ms">Mengapakah penukar boleh menarik arus terherot walaupun voltan bekalan berbentuk sinus?</p>
 <svg aria-hidden="true" viewbox="0 0 360 120">
 <polyline fill="none" id="hin" points="" stroke="#9fb6ff" stroke-width="3"></polyline>
 <rect fill="#fff" height="50" rx="8" width="90" x="130" y="35"></rect><text fill="#1240e0" font-family="Space Grotesk" font-size="13" font-weight="700" text-anchor="middle" x="175" y="66">FILTER</text>

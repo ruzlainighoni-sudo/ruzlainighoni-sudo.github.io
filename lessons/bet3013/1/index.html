@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>BET 3013 · Controlling Electrical Energy | Ruzlaini Ghoni</title>
+<title>BET 3013 | Chapter 1: Controlling Electrical Energy | Ruzlaini Ghoni</title>
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -34,9 +34,10 @@ html{scroll-padding-top:64px}
 .chapter-menu{display:block;margin:12px 0;color:inherit;font-size:15px;width:100%;max-width:440px;padding:10px;border-radius:8px;border:1px solid #bbcce2;background:white}
 .hero .cr{font-size:14px}footer a{color:var(--co);font-weight:600}
 </style>
-<meta name="description" content="Explore Controlling Electrical Energy through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bet3013/1/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Controlling Electrical Energy | BET 3013 Power Electronics | Ruzlaini Ghoni"><meta property="og:description" content="Explore Controlling Electrical Energy through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bet3013/1/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Controlling Electrical Energy"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Controlling Electrical Energy | BET 3013 Power Electronics | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Controlling Electrical Energy through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore Controlling Electrical Energy through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bet3013/1/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BET 3013 | Chapter 1: Controlling Electrical Energy | Ruzlaini Ghoni"><meta property="og:description" content="Explore Controlling Electrical Energy through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bet3013/1/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Controlling Electrical Energy"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BET 3013 | Chapter 1: Controlling Electrical Energy | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Controlling Electrical Energy through interactive examples in BET 3013 Power Electronics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<link rel="stylesheet" href="/lesson-unified.css?v=1">
 </head>
-<body>
+<body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
 .top b{font-family:"Space Grotesk",system-ui,sans-serif;flex:1;font-size:15px}
@@ -50,15 +51,16 @@ html{scroll-padding-top:64px}
 .hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
 .hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
 </style>
-<div class="top"><b>BET 3013 · Chapter 1</b>
+<div class="top"><b><span class="rg-course-label">BET 3013</span><span class="rg-chapter-label">Chapter 1</span></b>
 <button aria-label="Back" class="tnav" id="tback">‹</button><button aria-label="Next" class="tnav" id="tnext">›</button>
-<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="lbm">BM</button><button aria-pressed="false" id="len">EN</button></div></div>
+<div aria-label="Language" class="lang" role="group"><button aria-pressed="true" id="len">EN</button><button aria-pressed="false" id="lbm">BM</button></div></div>
 <div class="prog"><i id="pbar"></i></div>
 <header class="hero"><a class="course-back" href="/teaching.html#bet3013">← BET 3013 Power Electronics</a>
 <h1><span class="bm">Mengawal Tenaga Elektrik</span><span class="en">Controlling Electrical Energy</span></h1>
-<div class="cr">Prepared by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni</div>
-<p class="bm">Pelajaran interaktif untuk telefon. Tekan <b>Seterusnya</b> untuk bergerak satu bahagian demi satu bahagian. Gerakkan peluncur dan lihat apa yang berlaku.</p>
-<p class="en">An interactive phone lesson. Tap <b>Next</b> to move one section at a time. Move the sliders and watch what happens.</p>
+
+
+
+<p class="en rg-hook">How can electronic switches control electrical energy without wasting most of it as heat?</p><p class="bm rg-hook" lang="ms">Bagaimanakah suis elektronik mengawal tenaga elektrik tanpa membazir sebahagian besarnya sebagai haba?</p>
 <svg aria-hidden="true" viewbox="0 0 360 120">
 <polyline fill="none" id="hin" points="" stroke="#9fb6ff" stroke-width="3"></polyline>
 <rect fill="#fff" height="50" rx="8" width="90" x="130" y="35"></rect><text fill="#1240e0" font-family="Space Grotesk" font-size="13" font-weight="700" text-anchor="middle" x="175" y="66">CONTROL</text>
@@ -169,7 +171,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <table class="tbl"><thead><tr><th><span class="bm">Peranti</span><span class="en">Device</span></th><th><span class="bm">Kawalan</span><span class="en">Control</span></th><th><span class="bm">Kelajuan</span><span class="en">Speed</span></th><th><span class="bm">Kegunaan</span><span class="en">Typical use</span></th></tr></thead><tbody>
 <tr><td>Diode</td><td><span class="bm">Tanpa kawalan</span><span class="en">Uncontrolled</span></td><td><span class="bm">Pantas</span><span class="en">Fast</span></td><td><span class="bm">Penerus, roda bebas</span><span class="en">Rectifier, freewheeling</span></td></tr>
 <tr><td>BJT</td><td><span class="bm">Kawalan arus</span><span class="en">Current-controlled</span></td><td><span class="bm">Sederhana</span><span class="en">Moderate</span></td><td><span class="bm">Litar pensuisan lama</span><span class="en">Older switching circuits</span></td></tr>
-<tr><td>MOSFET</td><td><span class="bm">Kawalan voltan</span><span class="en">Voltage-controlled</span></td><td><span class="bm">Sangat pantas</span><span class="en">Very fast</span></td><td>SMPS, DC-DC</td></tr>
+<tr><td>MOSFET</td><td><span class="bm">Kawalan voltan</span><span class="en">Voltage-controlled</span></td><td><span class="bm">Sangat pantas</span><span class="en">Very fast</span></td><td>SMPS, DC–DC</td></tr>
 <tr><td>IGBT</td><td><span class="bm">Kawalan voltan</span><span class="en">Voltage-controlled</span></td><td><span class="bm">Sederhana hingga pantas</span><span class="en">Moderate to fast</span></td><td><span class="bm">Penyongsang, pemacu motor dan EV</span><span class="en">Inverters, motor and EV drives</span></td></tr>
 <tr><td>SCR</td><td><span class="bm">Get hidupkan sahaja</span><span class="en">Gate turn-on only</span></td><td><span class="bm">Perlahan</span><span class="en">Slower</span></td><td><span class="bm">Penerus AC terkawal</span><span class="en">Controlled AC rectifiers</span></td></tr>
 <tr><td>GTO</td><td><span class="bm">Get hidup/mati</span><span class="en">Gate turn-on/off</span></td><td><span class="bm">Perlahan</span><span class="en">Slower</span></td><td><span class="bm">Kawalan industri kuasa tinggi</span><span class="en">High-power industrial control</span></td></tr></tbody></table>
@@ -470,7 +472,7 @@ function selUpd(){tabsSet('sel_c',selC);tabsSet('sel_f',selF);tabsSet('sel_p',se
  if(selC==='none'){d='Diode';why=['Tiada isyarat get diperlukan; diod mengalir apabila dipincang hadapan. Sesuai untuk penerus dan roda bebas.','No gate signal is needed; the diode conducts when forward biased. Suited to rectifiers and freewheeling.']}
  else if(selC==='on'){d='SCR';why=['SCR dihidupkan oleh get tetapi hanya mati apabila arus jatuh ke sifar, jadi ia sesuai untuk AC 50 Hz yang melalui sifar secara semula jadi, contohnya penerus terkawal.','The SCR is turned on by its gate but only turns off when its current falls to zero, so it suits 50 Hz AC that crosses zero naturally, for example controlled rectifiers.'];if(selF!=='line')why=[why[0]+' Ia terlalu perlahan untuk frekuensi tinggi dan tidak boleh dimatikan dalam pencincang DC.',why[1]+' It is too slow for high frequency and cannot be turned off in a DC chopper.']}
  else if(selP==='vhigh'){d=selF==='high'?'IGBT (modul)':'GTO';why=selF==='high'?['Kuasa MW pada frekuensi tinggi biasanya memerlukan modul IGBT selari; GTO terlalu perlahan.','MW power at high frequency usually needs paralleled IGBT modules; the GTO is too slow.']:['GTO boleh dihidupkan dan dimatikan oleh get dan tahan kuasa sangat tinggi, tetapi perlahan.','The GTO can be turned on and off by its gate and handles very high power, but it is slow.']}
- else if(selF==='high'){d='MOSFET';why=['MOSFET dikawal voltan dan paling pantas, sesuai untuk SMPS dan penukar DC-DC pada frekuensi tinggi.','The MOSFET is voltage-controlled and the fastest, ideal for SMPS and DC-DC converters at high frequency.'];if(selP==='high')why=[why[0]+' Untuk kW, pilih MOSFET kuasa (atau SiC MOSFET).',why[1]+' For kW levels, choose a power MOSFET (or SiC MOSFET).']}
+ else if(selF==='high'){d='MOSFET';why=['MOSFET dikawal voltan dan paling pantas, sesuai untuk SMPS dan penukar DC–DC pada frekuensi tinggi.','The MOSFET is voltage-controlled and the fastest, ideal for SMPS and DC–DC converters at high frequency.'];if(selP==='high')why=[why[0]+' Untuk kW, pilih MOSFET kuasa (atau SiC MOSFET).',why[1]+' For kW levels, choose a power MOSFET (or SiC MOSFET).']}
  else{d='IGBT';why=['IGBT menggabungkan get kawalan voltan dengan kemampuan arus tinggi, sesuai untuk penyongsang, pemacu motor dan EV hingga kira-kira 20 kHz.','The IGBT combines a voltage-controlled gate with high current capability, suited to inverters, motor and EV drives up to about 20 kHz.']}
  $('sel_msg').innerHTML=`<b>${T('Cadangan','Suggested')}: ${d}</b><br>${T(...why)}`}
 [['sel_c',v=>selC=v],['sel_f',v=>selF=v],['sel_p',v=>selP=v]].forEach(([id,s])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{s(b.dataset.m);selUpd()}));

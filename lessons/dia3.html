@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chapter 3: Measurement | DIA 2023 Technical Mathematics</title>
+<title>DIA 2023 | Chapter 3: Measurement | Ruzlaini Ghoni</title>
 <meta name="claude:search" content="An interactive mobile lesson on measurement for diploma technical mathematics, in English with Malay below. Students convert units on a prefix staircase, watch an ant walk a perimeter, cut and slide shapes to find area, unfold a cuboid net, stack unit cubes for volume, unroll a circle and resize sectors, then answer self-checking practice questions. A bilingual phone-friendly geometry and mensuration tutorial and quiz.">
 <style>
 
@@ -35,7 +35,7 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;paddin
 .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
 .secname{max-width:640px;margin:4px auto 0;font-size:13px;opacity:.85}
 main{max-width:640px;margin:0 auto;padding:14px 14px 110px}
-.sec{display:none;animation:fade .35s ease}
+.sec{display:none}
 .sec.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h1{font-size:25px;line-height:1.25;margin:6px 0 10px;color:var(--navy)}
@@ -152,12 +152,13 @@ header .toprow .lang{display:flex}
 header .lang button{font-size:14px;min-width:44px;padding:0 10px}
 .brand b{display:block}
 </style>
-<meta name="description" content="Explore Measurement through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/dia3.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Measurement | DIA 2023 Technical Mathematics | Ruzlaini Ghoni"><meta property="og:description" content="Explore Measurement through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/dia3.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Measurement | DIA 2023 Technical Mathematics | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Measurement through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
-</head>
-<body class="en">
+<meta name="description" content="Explore Measurement through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/dia3.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="DIA 2023 | Chapter 3: Measurement | Ruzlaini Ghoni"><meta property="og:description" content="Explore Measurement through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/dia3.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DIA 2023 | Chapter 3: Measurement | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Measurement through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<link rel="stylesheet" href="/lesson-unified.css?v=1">
+<noscript><style>.sec{display:block!important;opacity:1!important;animation:none!important}nav.bar{display:none!important}</style></noscript></head>
+<body class="en" data-rg-lesson="true" data-rg-kind="math">
 <header>
   <div class="toprow">
-    <div class="brand"><b>Chapter 3: Measurement</b><span class="bm">Bab 3: Pengukuran</span><span style="display:block">DIA 2023 Technical Mathematics</span><span class="bm">DIA 2023 Matematik Teknikal</span></div>
+    <div class="brand"><span class="rg-course-label">DIA 2023</span><span class="rg-chapter-label">Chapter 3</span></div>
     <div class="lang" role="group" aria-label="Lesson language">
       <button id="bEN" class="on" aria-pressed="true">EN</button>
       <button id="bBM" aria-pressed="false" aria-label="English and Bahasa Melayu">EN + BM</button>
@@ -168,8 +169,9 @@ header .lang button{font-size:14px;min-width:44px;padding:0 10px}
 </header>
 <main id="main">
 <!-- 0 INTRO -->
-<section class="sec" data-bm="Pengenalan" data-en="Introduction">
+<section class="sec on" data-bm="Pengenalan" data-en="Introduction">
   <h1><span class="bm">Pengenalan kepada Pengukuran: Kotak Alat Jurutera</span><span class="en">Introduction to Measurement: The Engineer's Essential Toolkit</span></h1>
+<p class="en rg-hook">How do you read a measurement correctly and avoid errors when changing units?</p><p class="bm rg-hook" lang="ms">Bagaimanakah anda membaca ukuran dengan betul dan mengelakkan ralat semasa menukar unit?</p>
   <p class="bm">Setiap projek kejuruteraan bermula dengan ukuran yang tepat. Dalam bab ini anda akan mengukur dalam satu dimensi (garisan), dua dimensi (permukaan rata) dan tiga dimensi (objek pepejal), serta bulatan.</p>
   <p class="en">Every engineering project starts with accurate measurement. In this chapter you will measure in one dimension (lines), two dimensions (flat surfaces) and three dimensions (solid objects), plus circles.</p>
   <div class="toolgrid">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chapter 5: Basic Statistics | DIA 2023 Technical Mathematics</title>
+<title>DIA 2023 | Chapter 5: Basic Statistics | Ruzlaini Ghoni</title>
 <meta name="claude:search" content="An interactive mobile lesson on basic statistics for diploma technical mathematics, in English with Malay below. Students sort raw data into frequency tables, build pie charts, histograms, frequency polygons and ogives, find the mean on a balance, the median with moving pointers and the mode, and measure range, variance and standard deviation, then answer self-checking practice questions. A bilingual phone-friendly statistics tutorial and quiz.">
 <style>
 
@@ -35,7 +35,7 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;paddin
 .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
 .secname{max-width:640px;margin:4px auto 0;font-size:13px;opacity:.85}
 main{max-width:640px;margin:0 auto;padding:14px 14px 110px}
-.sec{display:none;animation:fade .35s ease}
+.sec{display:none}
 .sec.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h1{font-size:25px;line-height:1.25;margin:6px 0 10px;color:var(--navy)}
@@ -153,12 +153,13 @@ header .toprow .lang{display:flex}
 header .lang button{font-size:14px;min-width:44px;padding:0 10px}
 .brand b{display:block}
 </style>
-<meta name="description" content="Explore Basic Statistics through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/dia5.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Basic Statistics | DIA 2023 Technical Mathematics | Ruzlaini Ghoni"><meta property="og:description" content="Explore Basic Statistics through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/dia5.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Basic Statistics | DIA 2023 Technical Mathematics | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Basic Statistics through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
-</head>
-<body class="en">
+<meta name="description" content="Explore Basic Statistics through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/dia5.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="DIA 2023 | Chapter 5: Basic Statistics | Ruzlaini Ghoni"><meta property="og:description" content="Explore Basic Statistics through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/dia5.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DIA 2023 | Chapter 5: Basic Statistics | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Basic Statistics through interactive examples and exercises in DIA 2023 Technical Mathematics, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<link rel="stylesheet" href="/lesson-unified.css?v=1">
+<noscript><style>.sec{display:block!important;opacity:1!important;animation:none!important}nav.bar{display:none!important}</style></noscript></head>
+<body class="en" data-rg-lesson="true" data-rg-kind="math">
 <header>
   <div class="toprow">
-    <div class="brand"><b>Chapter 5: Basic Statistics</b><span class="bm">Bab 5: Statistik Asas</span><span style="display:block">DIA 2023 Technical Mathematics</span><span class="bm">DIA 2023 Matematik Teknikal</span></div>
+    <div class="brand"><span class="rg-course-label">DIA 2023</span><span class="rg-chapter-label">Chapter 5</span></div>
     <div class="lang" role="group" aria-label="Lesson language">
       <button id="bEN" class="on" aria-pressed="true">EN</button>
       <button id="bBM" aria-pressed="false" aria-label="English and Bahasa Melayu">EN + BM</button>
@@ -169,8 +170,9 @@ header .lang button{font-size:14px;min-width:44px;padding:0 10px}
 </header>
 <main id="main">
 <!-- 0 INTRO -->
-<section class="sec" data-bm="Pengenalan" data-en="Introduction">
+<section class="sec on" data-bm="Pengenalan" data-en="Introduction">
   <h1><span class="bm">Dari Kekacauan kepada Kejelasan: Statistik Asas</span><span class="en">From Chaos to Clarity: Basic Statistics</span></h1>
+<p class="en rg-hook">How can you tell what a collection of measurements is really saying?</p><p class="bm rg-hook" lang="ms">Bagaimanakah anda mentafsir maklumat sebenar daripada sekumpulan ukuran?</p>
   <p class="bm">Semua analisis bermula dengan data mentah, iaitu maklumat asal yang belum diproses. Ia biasanya tidak tersusun dan sukar difahami. Bab ini membimbing anda mengubah nombor mentah menjadi cerita yang jelas dalam tiga langkah.</p>
   <p class="en">All analysis begins with raw data: the original, unprocessed information collected from a source. It is usually unsorted and hard to read. This chapter guides you through turning raw numbers into a clear story in three steps.</p>
   <div class="card">

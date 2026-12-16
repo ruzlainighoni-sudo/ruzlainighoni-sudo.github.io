@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 3063 | Fundamentals of power electronics</title>
+<title>BMT 3063 | Chapter 1: Fundamentals of Power Electronics | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -31,9 +31,10 @@ img.sch[src="img/s5.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-
 img.sch[src="img/s8.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1400/681;object-fit:cover;object-position:center bottom}
 </style>
 
-<meta name="description" content="Explore Fundamentals of Power Electronics through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Fundamentals of Power Electronics | BMT 3063 Power Electronics and Drives | Ruzlaini Ghoni"><meta property="og:description" content="Explore Fundamentals of Power Electronics through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fundamentals of Power Electronics"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fundamentals of Power Electronics | BMT 3063 Power Electronics and Drives | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Fundamentals of Power Electronics through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore Fundamentals of Power Electronics through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 3063 | Chapter 1: Fundamentals of Power Electronics | Ruzlaini Ghoni"><meta property="og:description" content="Explore Fundamentals of Power Electronics through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fundamentals of Power Electronics"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 3063 | Chapter 1: Fundamentals of Power Electronics | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Fundamentals of Power Electronics through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<link rel="stylesheet" href="/lesson-unified.css?v=1">
 </head>
-<body>
+<body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
@@ -48,15 +49,16 @@ img.sch[src="img/s8.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-
 .hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
 .hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
 </style>
-<div class="top"><b>BMT 3063 · Chapter 1</b>
+<div class="top"><b><span class="rg-course-label">BMT 3063</span><span class="rg-chapter-label">Chapter 1</span></b>
 <button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
-<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="lang" role="group" aria-label="Language"><button id="len" aria-pressed="true">EN</button><button id="lbm" aria-pressed="false">BM</button></div></div>
 <div class="prog"><i id="pbar"></i></div>
 <header class="hero">
 <h1><span class="bm">Asas Elektronik Kuasa</span><span class="en">Fundamentals of Power Electronics</span></h1>
 
-<p class="bm">Terokai konsep langkah demi langkah. Pilih <b>Seterusnya</b> untuk meneruskan pembelajaran. Laraskan peluncur untuk melihat kesan perubahan pada litar atau simulasi.</p>
-<p class="en">Explore the concepts step by step. Select <b>Next</b> to continue. Adjust the sliders to see how changes affect the circuit or simulation.</p>
+
+
+<p class="en rg-hook">Why does an efficient motor drive need both switching devices and a path for stored inductive energy?</p><p class="bm rg-hook" lang="ms">Mengapakah pemacu motor yang cekap memerlukan peranti pensuisan dan laluan untuk tenaga induktif tersimpan?</p>
 <svg viewBox="0 0 360 120" aria-hidden="true">
 <polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
 <rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">Switch</text>
@@ -501,5 +503,5 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../practice.js" data-n="1"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script></body>
+<script src="../practice.js" data-n="1"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script></body>
 </html>

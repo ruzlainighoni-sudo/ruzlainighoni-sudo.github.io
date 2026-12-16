@@ -1,4 +1,6 @@
 (()=>{"use strict";
+// Do not link to a people-search page as a personal social profile.
+document.querySelectorAll('footer a[href*="facebook.com/search/people/"]').forEach(a=>a.remove());
 const menuButton=document.getElementById('menu'),primary=document.getElementById('primary');
 if(primary&&!primary.querySelector('a[href="/stem.html"]')){const a=document.createElement("a");a.href="/stem.html";a.textContent="STEM outreach";const next=primary.querySelector('a[href="/industry.html"]');primary.insertBefore(a,next||null)}
 if(primary){for(const a of primary.querySelectorAll("a")){if(a.origin===location.origin&&a.pathname===location.pathname)a.setAttribute("aria-current","page")}}

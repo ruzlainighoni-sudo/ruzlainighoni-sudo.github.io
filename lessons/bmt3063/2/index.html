@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 3063 | Rectifiers</title>
+<title>BMT 3063 | Chapter 2: AC-to-DC Rectifiers | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -25,9 +25,10 @@ html{scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../practice.css">
-<meta name="description" content="Explore AC/DC Rectifiers through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="AC/DC Rectifiers | BMT 3063 Power Electronics and Drives | Ruzlaini Ghoni"><meta property="og:description" content="Explore AC/DC Rectifiers through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AC/DC Rectifiers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AC/DC Rectifiers | BMT 3063 Power Electronics and Drives | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore AC/DC Rectifiers through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore AC/DC Rectifiers through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 3063 | Chapter 2: AC-to-DC Rectifiers | Ruzlaini Ghoni"><meta property="og:description" content="Explore AC/DC Rectifiers through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AC/DC Rectifiers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 3063 | Chapter 2: AC-to-DC Rectifiers | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore AC/DC Rectifiers through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<link rel="stylesheet" href="/lesson-unified.css?v=1">
 </head>
-<body>
+<body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px}
@@ -42,15 +43,16 @@ html{scroll-padding-top:64px}
 .hero .cr{font-weight:600;opacity:.95;margin:.4em 0 1em}
 .hero svg{width:100%;max-width:560px;display:block;margin-top:10px}
 </style>
-<div class="top"><b>BMT 3063 · Chapter 2</b>
+<div class="top"><b><span class="rg-course-label">BMT 3063</span><span class="rg-chapter-label">Chapter 2</span></b>
 <button class="tnav" id="tback" aria-label="Back">‹</button><button class="tnav" id="tnext" aria-label="Next">›</button>
-<div class="lang" role="group" aria-label="Language"><button id="lbm" aria-pressed="true">BM</button><button id="len" aria-pressed="false">EN</button></div></div>
+<div class="lang" role="group" aria-label="Language"><button id="len" aria-pressed="true">EN</button><button id="lbm" aria-pressed="false">BM</button></div></div>
 <div class="prog"><i id="pbar"></i></div>
 <header class="hero">
 <h1><span class="bm">Penerus AC/DC</span><span class="en">AC/DC Rectifiers</span></h1>
 
-<p class="bm">Terokai konsep langkah demi langkah. Pilih <b>Seterusnya</b> untuk meneruskan pembelajaran. Laraskan peluncur untuk melihat kesan perubahan pada litar atau simulasi.</p>
-<p class="en">Explore the concepts step by step. Select <b>Next</b> to continue. Adjust the sliders to see how changes affect the circuit or simulation.</p>
+
+
+<p class="en rg-hook">How does a motor drive obtain a DC link from AC, and what happens when the load changes?</p><p class="bm rg-hook" lang="ms">Bagaimanakah pemacu motor memperoleh pautan DC daripada AC, dan apakah yang berlaku apabila beban berubah?</p>
 <svg viewBox="0 0 360 120" aria-hidden="true">
 <polyline id="hin" fill="none" stroke="#9fb6ff" stroke-width="3" points=""/>
 <rect x="130" y="35" width="90" height="50" rx="8" fill="#fff"/><text x="175" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="16" fill="#1240e0" font-weight="700">Diode</text>
@@ -467,5 +469,5 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../practice.js" data-n="2"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script></body>
+<script src="../practice.js" data-n="2"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script></body>
 </html>
