@@ -99,6 +99,28 @@ if(current.startsWith("/lessons/dei1003/")){
  assert.ok((await mobile.locator("#calc-result").innerText()).length>10);
  assert.equal(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),"/teaching.html#dei1003");
  assert.equal(await mobile.locator("main img").evaluate(e=>e.complete&&e.naturalWidth>0),true);
+ const ib=mobile.locator("#instrument-bench"); await ib.waitFor({state:"visible"});
+ const tasks=await ib.locator(".ib-taskbar button").count(); assert.ok(tasks>=3,current);
+ for(let j=0;j<tasks;j++){
+  await ib.locator(".ib-taskbar button").nth(j).click();
+  for(let k=0;k<12;k++){await ib.locator("#ib-next").click();if((await ib.locator("#ib-stage").innerText()).includes("Interpret the result"))break;}
+  const status=await ib.locator("#ib-feedback").getAttribute("class");
+  assert.match(status,/good/,current+" "+await ib.locator("#ib-title").innerText()+" "+await ib.locator("#ib-feedback").innerText());
+  assert.ok(!/NaN|undefined/.test(await ib.locator("#ib-display").innerText()),current);
+  assert.ok(await ib.locator("#ib-live strong").count()>0);
+  assert.ok(!await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),current+" instrument overflow");
+ }
+ if(current.endsWith("/1/index.html")){
+  await ib.locator(".ib-taskbar button").nth(1).click();
+  await ib.locator("#ib-mode").selectOption("adc");
+  await ib.locator("#ib-redport").selectOption("A");
+  await ib.locator("#ib-blackport").selectOption("COM");
+  await ib.locator("#ib-red").selectOption("P");
+  await ib.locator("#ib-black").selectOption("N");
+  await ib.locator("#ib-power").click();
+  assert.equal(await ib.locator("#ib-display").innerText(),"STOP");
+ }
+ console.log("Verified "+tasks+" guided measurement experiments:",current);
  console.log("Verified Electrical Technology laboratory:",current);
 }
 if(/^\/lessons\/(?:bmt1043|bmt2013|bet3013|bmt3063)\/\d+b?\/index\.html$/.test(current)){
@@ -264,4 +286,5 @@ assert.deepEqual(lessonErrors,[],"Lesson runtime errors");
 assert.deepEqual(overflowPages,[],"Lesson horizontal overflow");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
+
 
