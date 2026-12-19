@@ -104,6 +104,20 @@ if(current.startsWith("/lessons/bekalan-elektrik/")){
  const count=await mobile.locator("#tabs button").count();assert.ok(count>=4);
  for(let j=0;j<count;j++){
   await mobile.locator("#tabs button").nth(j).click();
+  const photo=mobile.locator("#equipment-photo");
+  if(await photo.isVisible())assert.ok(await photo.locator("img").evaluate(async i=>{await i.decode();return i.naturalWidth>0&&!!i.alt}),current+" real equipment image");
+  if(current.includes("/6/")&&j===0){
+   assert.ok(await mobile.locator("#machine").isHidden());
+   for(let k=0;k<6;k++){
+    await mobile.locator("#ctrl0").selectOption(String(k));
+    assert.ok(await photo.locator("img").evaluate(async i=>{await i.decode();return i.naturalWidth>0&&!!i.alt}));
+    await mobile.locator("#ctrl1").selectOption(String([1,2,3,3,4,3][k]));
+    assert.match(await mobile.locator("#metrics").innerText(),/Correct/);
+    await mobile.locator("#ctrl1").selectOption(String(k===0?2:1));
+    assert.match(await mobile.locator("#metrics").innerText(),/Look again/);
+   }
+   await mobile.locator("#reset").click();
+  }
   const initial=await mobile.locator("#metrics").innerText();
   assert.ok(initial.length>6&&!/NaN|undefined|Infinity/.test(initial),current);
   const ctrl=mobile.locator("#controls input, #controls select").first();
@@ -115,7 +129,7 @@ if(current.startsWith("/lessons/bekalan-elektrik/")){
   await mobile.locator("#clear").click();
  }
  await mobile.locator(".answer").first().click();assert.ok((await mobile.locator(".feedback").first().innerText()).length>8);
- assert.ok(await mobile.locator("main img").evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0&&i.alt)));
+ assert.ok(await mobile.locator("main img").evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.every(i=>i.complete&&i.naturalWidth>0&&i.alt)}));
  const desk=await browser.newPage({viewport:{width:1280,height:900}});
  await desk.route("**/*",route=>new URL(route.request().url()).hostname==="127.0.0.1"?route.continue():route.abort());
  await desk.goto(url,{waitUntil:"domcontentloaded"});await desk.locator("#metrics .metric").first().waitFor();
