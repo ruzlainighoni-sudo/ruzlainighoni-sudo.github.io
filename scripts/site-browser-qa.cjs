@@ -63,6 +63,21 @@ assert.deepEqual(failures,[],"Browser errors at "+viewport.width+"px");
 await page.close();
 console.log("Passed browser smoke test:",viewport.width+"px");
 }
+// The public feed is asynchronous and keeps a saved fallback. Test independently of WordPress availability.
+const feed=await browser.newPage({viewport:{width:390,height:844}});
+await feed.route("https://public-api.wordpress.com/**",route=>route.fulfill({status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify({posts:[{title:"Earlier test post",URL:"https://ruzlainighoni.wordpress.com/earlier/",date:"2026-12-18T08:00:00+08:00",excerpt:"<p>Earlier summary.</p>"},{title:"Latest &amp; greatest",URL:"https://ruzlainighoni.wordpress.com/latest/",date:"2026-12-19T08:00:00+08:00",excerpt:"<p>Updated summary.</p>"}]})}));
+await feed.goto("http://127.0.0.1:8000/");
+await feed.locator("#blog-feed-list a").first().waitFor();
+await feed.getByRole("link",{name:"Latest & greatest ↗",exact:true}).waitFor();
+assert.equal(await feed.locator("#blog-feed-list a").first().innerText(),"Latest & greatest ↗");
+assert.match(await feed.locator("#blog-feed-status").innerText(),/Updated from WordPress/);
+await feed.unroute("https://public-api.wordpress.com/**");
+await feed.route("https://public-api.wordpress.com/**",route=>route.abort());
+await feed.reload();
+await feed.getByText(/Showing the last successful update/).waitFor();
+assert.equal(await feed.locator("#blog-feed-list a").first().innerText(),"Latest & greatest ↗");
+assert.ok(!await feed.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2));
+await feed.close();console.log("Verified automatic WordPress feed and cached fallback");
 // Visit every lesson on a narrow mobile screen. Check navigation and runtime errors.
 const mobile=await browser.newPage({viewport:{width:390,height:844}});
 await mobile.route("**/*",route=>{const u=new URL(route.request().url());return u.hostname==="127.0.0.1"?route.continue():route.abort()});
