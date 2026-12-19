@@ -57,6 +57,8 @@ if(p==="/postgraduate.html")assert.equal(await page.locator("#keep-going-audio")
 if(p==="/postgraduate-journey.html")assert.equal(await page.locator("#keep-going-audio").count(),1);
 const menu=page.locator("#menu");if(await menu.isVisible()){await menu.click();assert.equal(await menu.getAttribute("aria-expanded"),"true");await page.keyboard.press("Escape");assert.equal(await menu.getAttribute("aria-expanded"),"false")}
 }
+await page.goto("http://127.0.0.1:8000/lessons/dei1003/1/index.html");
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Electrical Technology overflow at "+viewport.width+"px");
 assert.deepEqual(failures,[],"Browser errors at "+viewport.width+"px");
 await page.close();
 console.log("Passed browser smoke test:",viewport.width+"px");
@@ -66,7 +68,7 @@ const mobile=await browser.newPage({viewport:{width:390,height:844}});
 await mobile.route("**/*",route=>{const u=new URL(route.request().url());return u.hostname==="127.0.0.1"?route.continue():route.abort()});
 await mobile.goto("http://127.0.0.1:8000/teaching.html",{waitUntil:"domcontentloaded"});
 const lessonUrls=await mobile.locator('#lessons a[href*="lessons/"]').evaluateAll(links=>[...new Set(links.map(a=>a.href))]);
-assert.equal(lessonUrls.length,41);
+assert.equal(lessonUrls.length,50);
 const lessonErrors=[], overflowPages=[];
 let current="";
 mobile.on("pageerror",e=>lessonErrors.push(current+": "+e.message));
@@ -81,6 +83,24 @@ assert.equal(await mobile.locator("html").getAttribute("lang"),"en",current+" En
 assert.equal(await mobile.locator("#rg-routes a").first().getAttribute("href"),"/");
 assert.match(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),/^\/teaching\.html/);
 if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current);
+if(current.startsWith("/lessons/dei1003/")){
+ await mobile.locator("#metrics .metric").first().waitFor();
+ await mobile.locator("#play").click();
+ await mobile.locator("#reset").click();
+ const baseline=await mobile.locator("#metrics").innerText();
+ assert.ok(!/NaN|undefined/.test(baseline),current);
+ const first=mobile.locator("#controls input").first();
+ await first.evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event("input",{bubbles:true}))});
+ assert.notEqual(await mobile.locator("#metrics").innerText(),baseline,current);
+ await mobile.locator("#reset").click();
+ assert.equal(await mobile.locator("#metrics").innerText(),baseline,current);
+ await mobile.locator(".choice").first().click();
+ assert.ok((await mobile.locator(".feedback").first().innerText()).length>8);
+ assert.ok((await mobile.locator("#calc-result").innerText()).length>10);
+ assert.equal(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),"/teaching.html#dei1003");
+ assert.equal(await mobile.locator("main img").evaluate(e=>e.complete&&e.naturalWidth>0),true);
+ console.log("Verified Electrical Technology laboratory:",current);
+}
 if(/^\/lessons\/(?:bmt1043|bmt2013|bet3013|bmt3063)\/\d+b?\/index\.html$/.test(current)){
  const bench=mobile.locator("#virtual-circuit-bench");
  await mobile.locator(".vcb-jump").waitFor({state:"visible"});
@@ -244,3 +264,4 @@ assert.deepEqual(lessonErrors,[],"Lesson runtime errors");
 assert.deepEqual(overflowPages,[],"Lesson horizontal overflow");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
+
