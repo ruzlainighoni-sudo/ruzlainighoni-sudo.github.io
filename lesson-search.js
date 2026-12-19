@@ -2,7 +2,7 @@
 const root=document.querySelector("#lessons"),box=document.querySelector("#lesson-search"),query=document.querySelector("#lesson-query"),clear=document.querySelector("#lesson-clear"),results=document.querySelector("#lesson-results"),list=document.querySelector("#lesson-result-list"),count=document.querySelector("#lesson-count");
 if(!root||!box||!query||!clear||!results||!list||!count)return;
 const courses=[...root.querySelectorAll("details")],browse=[root.querySelector(".research-feature"),root.querySelector(".grid"),root.querySelector(".discovery")].filter(Boolean);
-const aliases={"dei1003":"electrical technology teknologi elektrik asas elektrik","dia2023":"matematik teknikal","bet2143":"statik dinamik mechanics","bmt1043":"elektronik","bmt2013":"sistem elektronik","bet3013":"elektronik kuasa","bet4054":"drive technology teknologi pemacu motor VFD PID servo stepper BLDC industrial automation","bmt3063":"elektronik kuasa pemacu motor"};
+const aliases={"bekalan-elektrik":"MPU bekalan elektrik electrical supply asas elektrik current tenaga malaysia ST TNB tariff wiring safety generation distribution transmission","dei1003":"electrical technology teknologi elektrik asas elektrik","dia2023":"matematik teknikal","bet2143":"statik dinamik mechanics","bmt1043":"elektronik","bmt2013":"sistem elektronik","bet3013":"elektronik kuasa","bet4054":"drive technology teknologi pemacu motor VFD PID servo stepper BLDC industrial automation","bmt3063":"elektronik kuasa pemacu motor"};
 const extra={"Introduction to Semiconductors":"pengenalan semikonduktor","Diode Applications":"aplikasi diod","Special-Purpose Diodes":"diod khas","Bipolar Junction Transistors":"transistor simpang dwikutub BJT","Transistor Bias Circuits":"litar pincang transistor","Field Effect Transistors":"transistor kesan medan FET MOSFET","Controlling Electrical Energy":"kawalan tenaga elektrik","Power Semiconductor Devices":"peranti semikonduktor kuasa SCR MOSFET IGBT","Harmonics and Power Quality":"harmonik kualiti kuasa THD","AC to DC Conversion":"rectifier penerus AC DC","DC-DC Converters":"buck boost penukar dc","DC to AC Inverters":"inverter penyongsang PWM","Power Electronics for Renewable Energy":"tenaga boleh baharu solar"};
 const norm=s=>s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const entries=[];
@@ -25,4 +25,5 @@ if(!hits.length){const p=document.createElement("p");p.textContent="No matching 
 }
 box.hidden=false;query.addEventListener("input",render);clear.addEventListener("click",()=>{query.value="";render();query.focus()});query.addEventListener("keydown",e=>{if(e.key==="Escape"){query.value="";render()}});addEventListener("hashchange",()=>{query.value="";render();openHash()});addEventListener("pageshow",()=>{render();openHash()});render();openHash();
 })();
+
 

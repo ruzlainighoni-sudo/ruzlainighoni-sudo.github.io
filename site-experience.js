@@ -24,7 +24,7 @@ function lessonShortcuts(){
   const subject=/^bet\d+\.html$/.test(folder)?'bet2143':/^dia\d+\.html$/.test(folder)?'dia2023':
     folder==='think-like-a-researcher'?'think-researcher':
     location.pathname.match(/\/(renewable|mobility)\//)?.[1]||
-    (/^(dei1003|bet3013|bet4054|bmt1043|bmt2013|bmt3063)$/.test(folder)?folder:'');
+    (/^(bekalan-elektrik|dei1003|bet3013|bet4054|bmt1043|bmt2013|bmt3063)$/.test(folder)?folder:'');
   const css=document.createElement('style');
   css.textContent=`
   html{--rg-height:calc(44px + env(safe-area-inset-top,0px));scroll-padding-top:calc(var(--rg-height) + var(--rg-top,0px) + 8px)}
@@ -111,4 +111,5 @@ const observer=new MutationObserver(()=>{if(wrap.dataset.lang!==String(isBM())){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
 

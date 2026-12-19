@@ -83,7 +83,7 @@ const mobile=await browser.newPage({viewport:{width:390,height:844}});
 await mobile.route("**/*",route=>{const u=new URL(route.request().url());return u.hostname==="127.0.0.1"?route.continue():route.abort()});
 await mobile.goto("http://127.0.0.1:8000/teaching.html",{waitUntil:"domcontentloaded"});
 const lessonUrls=await mobile.locator('#lessons a[href*="lessons/"]').evaluateAll(links=>[...new Set(links.map(a=>a.href))]);
-assert.equal(lessonUrls.length,55);
+assert.equal(lessonUrls.length,61);
 const lessonErrors=[], overflowPages=[];
 let current="";
 mobile.on("pageerror",e=>lessonErrors.push(current+": "+e.message));
@@ -98,6 +98,31 @@ assert.equal(await mobile.locator("html").getAttribute("lang"),"en",current+" En
 assert.equal(await mobile.locator("#rg-routes a").first().getAttribute("href"),"/");
 assert.match(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),/^\/teaching\.html/);
 if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current);
+if(current.startsWith("/lessons/bekalan-elektrik/")){
+ assert.equal(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),"/teaching.html#bekalan-elektrik");
+ await mobile.locator("#metrics .metric").first().waitFor();
+ const count=await mobile.locator("#tabs button").count();assert.ok(count>=4);
+ for(let j=0;j<count;j++){
+  await mobile.locator("#tabs button").nth(j).click();
+  const initial=await mobile.locator("#metrics").innerText();
+  assert.ok(initial.length>6&&!/NaN|undefined|Infinity/.test(initial),current);
+  const ctrl=mobile.locator("#controls input, #controls select").first();
+  await ctrl.evaluate(e=>{if(e.tagName==="SELECT"){e.selectedIndex=(e.selectedIndex+1)%e.options.length;}else{e.value=e.value===e.max?e.min:e.max;}e.dispatchEvent(new Event("input",{bubbles:true}))});
+  assert.notEqual(await mobile.locator("#metrics").innerText(),initial,current+" experiment "+j);
+  await mobile.locator("#reset").click();
+  assert.equal(await mobile.locator("#metrics").innerText(),initial,current);
+  await mobile.locator("#record").click();assert.ok((await mobile.locator("#records").innerText()).includes("Trial"));
+  await mobile.locator("#clear").click();
+ }
+ await mobile.locator(".answer").first().click();assert.ok((await mobile.locator(".feedback").first().innerText()).length>8);
+ assert.ok(await mobile.locator("main img").evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0&&i.alt)));
+ const desk=await browser.newPage({viewport:{width:1280,height:900}});
+ await desk.route("**/*",route=>new URL(route.request().url()).hostname==="127.0.0.1"?route.continue():route.abort());
+ await desk.goto(url,{waitUntil:"domcontentloaded"});await desk.locator("#metrics .metric").first().waitFor();
+ assert.ok(await desk.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),current+" desktop overflow");
+ await desk.close();
+ console.log("Verified "+count+" electrical supply experiments: "+current);
+}
 if(current.startsWith("/lessons/bet4054/")){
  assert.equal(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),"/teaching.html#bet4054");
  await mobile.locator("#metrics .metric").first().waitFor();
@@ -330,6 +355,7 @@ assert.deepEqual(lessonErrors,[],"Lesson runtime errors");
 assert.deepEqual(overflowPages,[],"Lesson horizontal overflow");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
+
 
 
 
