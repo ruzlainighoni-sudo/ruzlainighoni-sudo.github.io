@@ -60,7 +60,7 @@ function lessonShortcuts(){
   const labels=()=>{
     bar.setAttribute('aria-label',tr('Site navigation','Navigasi laman'));
     home.textContent=tr('Home','Utama');
-    lessons.textContent=tr('Lessons','Pelajaran');
+    lessons.textContent=tr('Lectures','Kuliah');
   };
   labels();
   const lang=new MutationObserver(labels);
@@ -83,7 +83,7 @@ document.addEventListener("click",e=>{const a=e.target.closest?.("a");if(!a)retu
 if(!path.startsWith("/lessons/")&&path!=="/teaching.html")return;
 if(document.getElementById("rg-experience"))return;
 const style=document.createElement("style");style.textContent='.rg-experience{box-sizing:border-box;width:min(100%,1000px);margin:24px auto;padding:18px;border:1px solid #d7e2ed;background:#f7fafc;border-radius:12px;color:#102348;font:15px/1.6 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}.rg-experience h2{font:600 19px/1.3 Arial,sans-serif;margin:0 0 8px}.rg-experience p{margin:8px 0;color:#495d7c;font-size:14px;line-height:1.6}.rg-experience .rg-exp-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.rg-experience .rg-exp-btn,.rg-experience select{font:600 14px/1.4 Arial,sans-serif;border:1px solid #bccde0;border-radius:8px;background:#fff;color:#102348;padding:10px 13px;min-height:44px;max-width:100%;cursor:pointer}.rg-experience .rg-exp-btn:focus-visible,.rg-experience select:focus-visible{outline:3px solid #3676e7;outline-offset:2px}.rg-experience .rg-exp-primary{background:#244ec8;color:white;border-color:#244ec8}.rg-experience a{color:#244ec8;text-decoration:underline}.rg-experience label{display:block;font-size:14px;font-weight:600;margin:10px 0 5px}.rg-experience .rg-exp-status{min-height:20px;font-size:13px}.rg-experience hr{border:0;border-top:1px solid #d7e2ed;margin:16px 0}.rg-exp-privacy{font-size:12px;margin:8px 0}.rg-exp-privacy a{color:inherit;text-decoration:underline}.rg-experience .rg-exp-note{font-size:12px}.rg-experience .rg-exp-choice{width:100%;max-width:300px}@media(max-width:600px){.rg-experience{padding:14px;margin:18px auto}.rg-experience .rg-exp-row button{flex:1 1 130px}}';document.head.appendChild(style);
-const wrap=document.createElement("section");wrap.id="rg-experience";wrap.className="rg-experience";wrap.style.maxWidth="min(1000px, 92vw)";wrap.setAttribute("aria-label","Lesson sharing and feedback");
+const wrap=document.createElement("section");wrap.id="rg-experience";wrap.className="rg-experience";wrap.style.maxWidth="min(1000px, 92vw)";wrap.setAttribute("aria-label","Lecture sharing and feedback");
 const isLesson=path.startsWith("/lessons/");
 const make=(tag,txt,cl)=>{const el=document.createElement(tag);if(txt)el.textContent=txt;if(cl)el.className=cl;return el};
 let selection="";const draw=()=>{
@@ -94,12 +94,12 @@ const row=make("div","","rg-exp-row"),status=make("p","","rg-exp-status");status
 row.append(button(tr("Share","Kongsi"),async()=>{if(navigator.share){try{await navigator.share({title:title,url:url()});event("share")}catch(e){if(e.name!=="AbortError")status.textContent=tr("Use Copy link instead.","Gunakan Salin pautan.")}}else {try{await navigator.clipboard.writeText(url());status.textContent=tr("Link copied.","Pautan disalin.");event("copy-link")}catch(e){status.textContent=url()}}}),button(tr("Copy link","Salin pautan"),async()=>{try{await navigator.clipboard.writeText(url());status.textContent=tr("Link copied.","Pautan disalin.");event("copy-link")}catch(e){status.textContent=url()}}));
 const wa=button("WhatsApp",()=>{event("share-whatsapp");window.open("https://wa.me/?text="+encodeURIComponent(title+"\n"+url()),"_blank","noopener,noreferrer")});row.append(wa);wrap.append(row,status);
 if(isLesson){
-wrap.append(make("hr"),make("h2",tr("Help improve this lesson","Bantu menambah baik pelajaran ini")),make("p",tr("Did this lesson help you understand the topic? Your feedback is voluntary and will not affect your grades.","Adakah pelajaran ini membantu anda memahami topik ini? Maklum balas adalah sukarela dan tidak menjejaskan gred anda.")));
+wrap.append(make("hr"),make("h2",tr("Help improve this lecture","Bantu menambah baik pelajaran ini")),make("p",tr("Did this lecture help you understand the topic? Your feedback is voluntary and will not affect your grades.","Adakah pelajaran ini membantu anda memahami topik ini? Maklum balas adalah sukarela dan tidak menjejaskan gred anda.")));
 const label=make("label",tr("Your experience","Pengalaman anda"));label.htmlFor="rg-feedback-choice";const sel=make("select","","rg-exp-choice");sel.id=label.htmlFor;
 const choices=[["",tr("Choose a response","Pilih respons")],["helpful",tr("Yes, it helped","Ya, membantu")],["partly",tr("Somewhat","Agak membantu")],["not-yet",tr("Not yet","Belum")]];
 choices.forEach(([v,t])=>{const o=make("option",t);o.value=v;sel.append(o)});sel.value=selection;sel.addEventListener("change",()=>{selection=sel.value;send.disabled=!selection;rate.disabled=!selection});
 const controls=make("div","","rg-exp-row"),fstat=make("p","","rg-exp-status");fstat.setAttribute("aria-live","polite");
-const send=button(tr("Email feedback","E-mel maklum balas"),()=>{if(!selection)return;const answer=choices.find(x=>x[0]===selection)[1];const body="Lesson: "+title+"\nPage: "+url()+"\nResponse: "+answer+"\n\nOptional suggestion (please do not include personal or research data):\n";event("feedback-email-click");location.href="mailto:ruzlaini@uctati.edu.my?subject="+encodeURIComponent("Lesson feedback: "+title)+"&body="+encodeURIComponent(body);fstat.textContent=tr("Send the feedback from your email app when you are ready.","Hantar maklum balas melalui aplikasi e-mel anda apabila bersedia.")});send.disabled=!selection;
+const send=button(tr("Email feedback","E-mel maklum balas"),()=>{if(!selection)return;const answer=choices.find(x=>x[0]===selection)[1];const body="Lecture: "+title+"\nPage: "+url()+"\nResponse: "+answer+"\n\nOptional suggestion (please do not include personal or research data):\n";event("feedback-email-click");location.href="mailto:ruzlaini@uctati.edu.my?subject="+encodeURIComponent("Lecture feedback: "+title)+"&body="+encodeURIComponent(body);fstat.textContent=tr("Send the feedback from your email app when you are ready.","Hantar maklum balas melalui aplikasi e-mel anda apabila bersedia.")});send.disabled=!selection;
 const rate=button(tr("Send rating without email","Hantar penarafan tanpa e-mel"),()=>{if(!selection)return;if(!allowed||typeof window.goatcounter?.count!=="function"){fstat.textContent=tr("Rating service unavailable. You can send feedback by email.","Perkhidmatan penarafan tidak tersedia. Anda boleh menghantar maklum balas melalui e-mel.");return}event("learner-rating-"+selection);fstat.textContent=tr("Thank you for your feedback.","Terima kasih atas maklum balas anda.");rate.disabled=true});rate.disabled=!selection;
 controls.append(send);if(allowed)controls.append(rate);wrap.append(label,sel,controls,fstat,make("p",tr("Email feedback opens your email app and includes your email address when you send it. Please do not include personal information or unpublished research data.","Maklum balas e-mel membuka aplikasi e-mel dan menyertakan alamat e-mel apabila dihantar. Jangan sertakan maklumat peribadi atau data penyelidikan belum diterbitkan."),"rg-exp-note"));
 }
@@ -109,7 +109,21 @@ const credit=document.querySelector(".rg-lesson-credit");const main=document.que
 const observer=new MutationObserver(()=>{if(wrap.dataset.lang!==String(isBM())){wrap.dataset.lang=String(isBM());draw()}});wrap.dataset.lang=String(isBM());observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});observer.observe(document.body,{attributes:true,attributeFilter:["class"]});
 
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+function lectureLabels(){
+ const rename=s=>s.replace(/\bExplore lessons\b/gi,"Explore Lecture Notes").replace(/\b(?:Lesson|Lecture) notes\b/gi,"Lecture Notes").replace(/\bLessons\b/g,"Lectures").replace(/\blessons\b/g,"lectures").replace(/\bLesson\b/g,"Lecture").replace(/\blesson\b/g,"lecture");
+ if(path.startsWith("/lessons/")){
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=walker.nextNode()){const el=n.parentElement;if(!el||el.closest("script,style,code,pre,textarea,svg"))continue;let next=rename(n.nodeValue);if(next.trim()==="Notes"&&el.closest("a,h2,h3,summary"))next=next.replace("Notes","Lecture Notes");if(next!==n.nodeValue)n.nodeValue=next;}
+ }
+}
+function boot(){
+ init();lectureLabels();
+ if(/^\/lessons\/(?:bet3013|bmt3063|bmt1043|bmt2013)\/(?:[1-9]|3b)\//.test(location.pathname)){
+  const css=document.createElement("link");css.rel="stylesheet";css.href="/learning-motion.css?v=20261219c";document.head.append(css);
+  const script=document.createElement("script");script.src="/learning-motion.js?v=20261219c";document.head.append(script);
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
 
 

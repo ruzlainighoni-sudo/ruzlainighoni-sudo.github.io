@@ -16,21 +16,21 @@ const page=await browser.newPage({viewport});
 const failures=[];
 page.on("pageerror",e=>failures.push(e.message));
 await page.goto("http://127.0.0.1:8000/");
-await page.getByRole("link",{name:"Explore lessons",exact:true}).click();
+await page.getByRole("link",{name:"Explore Lecture Notes",exact:true}).click();
 await page.waitForURL("**/teaching.html?v=tvet-20261214");
-await page.getByText("Free interactive lessons for students of engineering",{exact:false}).waitFor({state:"visible"});
+await page.getByText("Free interactive lectures for students of engineering",{exact:false}).waitFor({state:"visible"});
 assert.match(await page.locator("#lessons .rg-intro").first().innerText(),/live circuit simulations, worked examples and practice activities/);
 await page.locator(".quick-links a").first().click();
 await page.locator(".quick-links a").nth(1).click();
 await page.waitForURL("**/teaching.html?v=tvet-20261214");
-await page.getByText("Free interactive lessons for students of engineering",{exact:false}).waitFor({state:"visible"});
+await page.getByText("Free interactive lectures for students of engineering",{exact:false}).waitFor({state:"visible"});
 const search=page.locator("#lesson-query");
 await search.waitFor({state:"visible"});
 await search.fill("diod");
 await page.getByRole("link",{name:/Diode Applications/}).waitFor();
 assert.match(await page.locator("#lesson-count").innerText(),/resources found/);
 await search.fill("zzzznonexistent");
-await page.getByText("No matching lessons.").waitFor();
+await page.getByText("No matching lectures.").waitFor();
 await page.locator("#lesson-clear").click();
 await page.locator("#bet3013 summary").click();
 await page.getByRole("link",{name:/Controlling Electrical Energy/}).click();
@@ -205,6 +205,32 @@ if(current.startsWith("/lessons/dei1003/")){
  }
  console.log("Verified "+tasks+" guided measurement experiments:",current);
  console.log("Verified Electrical Technology laboratory:",current);
+}
+// The complementary energy, waveform and commutation laboratories.
+const enhanced=/^\/lessons\/(?:bet3013\/(?:1|4|5|7)|bmt3063\/(?:1|2|3|3b|4|5)|bmt1043\/(?:2|3)|bmt2013\/(?:5|9))\/index\.html$/.test(current);
+if(enhanced){
+ await mobile.locator("[data-rg-motion]").first().waitFor({state:"attached",timeout:10000});
+ const panels=mobile.locator("[data-rg-motion]");
+ for(let i=0;i<await panels.count();i++){
+  const result=await panels.nth(i).evaluate(root=>{
+   const sel=root.querySelector(".rgm-mode"),phase=root.querySelector(".rgm-phase");let checked=0;
+   for(const opt of [...sel.options]){
+    sel.value=opt.value;sel.dispatchEvent(new Event("change",{bubbles:true}));
+    phase.value="250";phase.dispatchEvent(new Event("input",{bubbles:true}));
+    const values=root.querySelector(".rgm-metrics").textContent;
+    if(/NaN|undefined|Infinity/.test(values))throw Error(opt.value+" invalid metrics");
+    if(!root.querySelector(".rgm-circuit").innerHTML.length)throw Error(opt.value+" empty circuit");
+    const before=root.querySelector(".rgm-time").textContent;
+    root.querySelector('[data-action="step"]').click();
+    if(root.querySelector(".rgm-time").textContent===before)throw Error(opt.value+" no step");
+    if(opt.value==="commutation"&&!values.includes("Total load current"))throw Error("Missing commutation readings");
+    if(["buck","boost","bb","cuk","flyback","forward"].includes(opt.value)&&!values.includes("Net volt-seconds"))throw Error("Missing volt-second balance");
+    root.querySelector('[data-action="reset"]').click();checked++;
+   }
+   return checked;
+  });assert.ok(result>0,current);
+ }
+ console.log("Verified supplementary current and energy laboratories: "+current);
 }
 if(/^\/lessons\/(?:bmt1043|bmt2013|bet3013|bmt3063)\/\d+b?\/index\.html$/.test(current)){
  const bench=mobile.locator("#virtual-circuit-bench");
