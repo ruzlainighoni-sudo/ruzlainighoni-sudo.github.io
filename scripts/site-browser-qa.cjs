@@ -90,7 +90,7 @@ if(current.startsWith("/lessons/dei1003/")){
  const baseline=await mobile.locator("#metrics").innerText();
  assert.ok(!/NaN|undefined/.test(baseline),current);
  const first=mobile.locator("#controls input").first();
- await first.evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event("input",{bubbles:true}))});
+ await first.evaluate(e=>{e.value=e.value===e.max?e.min:e.max;e.dispatchEvent(new Event("input",{bubbles:true}))});
  assert.notEqual(await mobile.locator("#metrics").innerText(),baseline,current);
  await mobile.locator("#reset").click();
  assert.equal(await mobile.locator("#metrics").innerText(),baseline,current);
