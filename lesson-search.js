@@ -8,7 +8,7 @@ const norm=s=>s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").r
 const entries=[];
 for(const d of courses){
 const h=d.querySelector("h3")?.textContent||"",code=d.querySelector("small")?.textContent||"",subject=code+" · "+h;
-const toggle=()=>{d.querySelector(".link").textContent=d.open?"Hide lessons":"View lessons"};
+const toggle=()=>{d.querySelector(".link").textContent=d.open?"Hide lectures":"View lectures"};
 d.addEventListener("toggle",toggle);toggle();
 for(const a of d.querySelectorAll(".list a")){
 const chap=a.querySelector("span")?.textContent||"",title=a.textContent.slice(chap.length).trim();
@@ -21,7 +21,7 @@ function openHash(){const id=location.hash.slice(1);const d=courses.find(x=>x.id
 function render(){const tokens=norm(query.value).split(" ").filter(Boolean);const active=tokens.length>0;clear.disabled=!query.value;results.hidden=!active;browse.forEach(x=>x.hidden=active);list.replaceChildren();if(!active){count.textContent=entries.length+" learning resources available. Browse by subject below.";return}
 const score=e=>tokens.reduce((n,t)=>n+(norm(e.title).includes(t)?4:0)+(norm(e.subject).includes(t)?2:0),0);const hits=entries.filter(e=>tokens.every(t=>e.search.includes(t))).sort((a,b)=>score(b)-score(a));count.textContent=hits.length+" of "+entries.length+" resources found.";
 for(const e of hits){const a=document.createElement("a");a.href=e.url;a.className="lesson-result";const title=document.createElement("strong");title.textContent=e.title;const sub=document.createElement("span");sub.textContent=[e.subject,e.chapter].filter(Boolean).join(" · ");a.append(title,sub);list.append(a);}
-if(!hits.length){const p=document.createElement("p");p.textContent="No matching lessons. Try a shorter term, a course code, or clear the search to browse all subjects.";list.append(p);}
+if(!hits.length){const p=document.createElement("p");p.textContent="No matching lectures. Try a shorter term, a course code, or clear the search to browse all subjects.";list.append(p);}
 }
 box.hidden=false;query.addEventListener("input",render);clear.addEventListener("click",()=>{query.value="";render();query.focus()});query.addEventListener("keydown",e=>{if(e.key==="Escape"){query.value="";render()}});addEventListener("hashchange",()=>{query.value="";render();openHash()});addEventListener("pageshow",()=>{render();openHash()});render();openHash();
 })();
