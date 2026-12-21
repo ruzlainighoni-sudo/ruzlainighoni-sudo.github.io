@@ -279,6 +279,29 @@ if(/^\/lessons\/(?:bmt1043|bmt2013|bet3013|bmt3063)\/\d+b?\/index\.html$/.test(c
  console.log("Verified virtual circuit bench:",current,models.join(", "));
 if(current==="/lessons/bmt2013/8/index.html"){
  const set=async(el,v)=>{await el.evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}))},v)};
+ // Verify mixed-signal filtering before the detailed single-filter labs.
+ await mobile.evaluate(()=>{for(let i=0;i<8&&!document.querySelector("main section.sec").classList.contains("on");i++)document.getElementById("back").click()});
+ const journey=mobile.locator("#signal-journey");await journey.waitFor({state:"visible"});
+ const modeButtons=journey.locator(".sj-modes button");
+ const gain=async i=>parseFloat(await journey.locator(".sj-tone").nth(i).locator("b").innerText());
+ for(const [i,expected] of [[0,[94.9,28.7,14.8]],[1,[7.7,61.0,83.8]],[2,[5.0,100,31.6]],[3,[99.9,0,94.9]]]){
+  await modeButtons.nth(i).click();
+  for(let j=0;j<3;j++)assert.ok(Math.abs(await gain(j)-expected[j])<.15,"Mixed-signal filter "+i+" tone "+j);
+  assert.ok(await journey.locator(".sj-input path").count()>0);
+  assert.ok(await journey.locator(".sj-output path").count()>0);
+ }
+ await journey.locator(".sj-solo button").nth(2).click();
+ assert.match(await journey.locator(".sj-tone").nth(1).innerText(),/0\.000 V/);
+ await journey.locator(".sj-answers button").nth(1).click();assert.match(await journey.locator(".sj-result").innerText(),/Correct/);
+ await journey.locator(".sj-reset").click();
+ if((await journey.locator(".sj-play").innerText())==="Pause")await journey.locator(".sj-play").click();
+ const oldTrace=await journey.locator(".sj-input path").getAttribute("d");await journey.locator(".sj-step").click();
+ assert.notEqual(await journey.locator(".sj-input path").getAttribute("d"),oldTrace);
+ await set(journey.locator(".sj-f"),5);assert.ok(Math.abs(await gain(0)-70.7)<.15);
+ await mobile.locator("#lbm").click();assert.match(await journey.locator(".sj-title").innerText(),/Lihat isyarat ditapis/);
+ await mobile.locator("#len").click();await journey.locator(".sj-reset").click();
+ assert.ok(!await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),"Mixed-signal filter page overflow");
+ console.log("Verified moving mixed-signal filter journey, all modes, gain, notch, controls and bilingual labels");
  // Return to the first section, then use each new shortcut.
  for(const kind of ["lp","hp","bp","bs"]){
   await mobile.evaluate(()=>{for(let i=0;i<8&&!document.querySelector("main section.sec").classList.contains("on");i++)document.getElementById("back").click()});

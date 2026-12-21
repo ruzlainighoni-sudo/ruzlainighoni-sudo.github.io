@@ -103,8 +103,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 1 -->
 <section class="sec" data-t="1">
 <h2><span class="bm">1. Sambutan penapis asas</span><span class="en">1. Basic filter responses</span></h2>
-<p class="bm">Penapis aktif menggabungkan penguatan op-amp dengan penapis RC pasif. Penapis membenarkan julat frekuensi tertentu lalu (jalur lulus) dan menyekat yang lain (jalur henti). Frekuensi genting f<sub>c</sub> ialah titik −3 dB, iaitu apabila keluaran jatuh kepada 0.707 daripada nilai jalur lulus.</p>
-<p class="en">An active filter combines op-amp amplification with a passive RC filter. A filter lets a certain range of frequencies through (the passband) and blocks the rest (the stopband). The critical frequency f<sub>c</sub> is the −3 dB point, where the output falls to 0.707 of its passband value.</p>
+<p class="bm">Penapis aktif menggabungkan penguatan op-amp dengan penapis RC pasif. Penapis melalukan julat frekuensi tertentu (jalur lulus) dan melemahkan frekuensi lain (jalur henti). Pelemahan bermaksud pengurangan amplitud, bukan semestinya penyingkiran sepenuhnya. Frekuensi genting f<sub>c</sub> ialah titik −3 dB, iaitu apabila keluaran jatuh kepada 0.707 daripada nilai jalur lulus.</p>
+<p class="en">An active filter combines op-amp amplification with a passive RC filter. A filter passes a selected range of frequencies (the passband) and attenuates other frequencies (the stopband). Attenuation means a reduction in amplitude, not necessarily complete removal. The critical frequency f<sub>c</sub> is the −3 dB point, where the output falls to 0.707 of its passband value.</p>
+<article id="signal-journey" aria-label="Animated mixed signal filtering"></article>
 <div class="row"><div class="f">f<sub>c</sub> = 1/(2πRC)</div><div class="f">Q = f<sub>0</sub>/BW</div></div>
 <div class="zone" id="z1">
 <div class="tabs" id="b_tabs"></div>
@@ -465,5 +466,5 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../lab.js" data-chapter="8"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/filter-wave-labs.js?v=3"></script></body>
+<script src="../lab.js" data-chapter="8"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/filter-wave-labs.js?v=3"></script><script defer src="/lessons/filter-signal-journey.js?v=1"></script></body>
 </html>
