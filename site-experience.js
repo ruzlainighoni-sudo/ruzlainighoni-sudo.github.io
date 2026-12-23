@@ -22,6 +22,7 @@ function lessonShortcuts(){
   if(!location.pathname.startsWith('/lessons/') || document.getElementById('rg-routes'))return;
   const folder=location.pathname.split('/')[2];
   const subject=/^bet\d+\.html$/.test(folder)?'bet2143':/^dia\d+\.html$/.test(folder)?'dia2023':
+    folder==='discover'?'discover':
     folder==='think-like-a-researcher'?'think-researcher':
     location.pathname.match(/\/(renewable|mobility)\//)?.[1]||
     (/^(bekalan-elektrik|dei1003|bet3013|bet4054|bmt1043|bmt2013|bmt3063)$/.test(folder)?folder:'');

@@ -83,7 +83,7 @@ const mobile=await browser.newPage({viewport:{width:390,height:844}});
 await mobile.route("**/*",route=>{const u=new URL(route.request().url());return u.hostname==="127.0.0.1"?route.continue():route.abort()});
 await mobile.goto("http://127.0.0.1:8000/teaching.html",{waitUntil:"domcontentloaded"});
 const lessonUrls=await mobile.locator('#lessons a[href*="lessons/"]').evaluateAll(links=>[...new Set(links.map(a=>a.href))]);
-assert.equal(lessonUrls.length,61);
+assert.equal(lessonUrls.length,69);
 const lessonErrors=[], overflowPages=[];
 let current="";
 mobile.on("pageerror",e=>lessonErrors.push(current+": "+e.message));
@@ -98,6 +98,21 @@ assert.equal(await mobile.locator("html").getAttribute("lang"),"en",current+" En
 assert.equal(await mobile.locator("#rg-routes a").first().getAttribute("href"),"/");
 assert.match(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),/^\/teaching\.html/);
 if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current);
+if(current.startsWith("/lessons/discover/")){
+ const lab=mobile.locator("#experiment");await lab.locator("#metrics strong").first().waitFor();
+ assert.equal(await mobile.locator(".photo img").evaluate(async i=>{await i.decode();return !!i.alt&&i.naturalWidth>0}),true,current+" photo");
+ const data=JSON.parse(await mobile.locator("#discover-data").textContent());const metrics=lab.locator("#metrics");
+ if(await lab.locator("#play").innerText()==="Pause")await lab.locator("#play").click();
+ await lab.locator("#reset").click();const initial=await metrics.innerText();assert.ok(initial.length>12&&!/NaN|undefined|Infinity/.test(initial));
+ const knob=lab.locator("input[type=range]").first();await knob.evaluate(e=>{e.value=e.value===e.max?e.min:e.max;e.dispatchEvent(new Event("input",{bubbles:true}))});
+ assert.notEqual(await metrics.innerText(),initial,current+" parameter");
+ await lab.locator("#reset").click();assert.equal(await metrics.innerText(),initial,current+" reset");
+ await lab.locator(".mode").nth(1).click();assert.equal(await lab.locator(".mode").nth(1).getAttribute("aria-pressed"),"true");
+ await lab.locator("#reset").click();const before=await lab.locator("canvas").evaluate(c=>c.toDataURL());await lab.locator("#step").click();assert.notEqual(await lab.locator("canvas").evaluate(c=>c.toDataURL()),before,current+" animation step");
+ await mobile.locator("#answers button").nth(data.correct).click();assert.match(await mobile.locator("#feedback").innerText(),/Correct/);
+ await mobile.locator("details summary").click();assert.ok(await mobile.locator("details p").first().isVisible());assert.ok(!await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),current+" overflow");
+ console.log("Verified public discovery lecture:",current);
+}
 if(current.startsWith("/lessons/bekalan-elektrik/")){
  assert.equal(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),"/teaching.html#bekalan-elektrik");
  await mobile.locator("#metrics .metric").first().waitFor();
