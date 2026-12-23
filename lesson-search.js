@@ -17,6 +17,11 @@ entries.push({url:a.href,title,subject,chapter:chap,search:norm([title,subject,c
 for(const [id,subject,keywords] of [["think-researcher","Research Methodology","MGE1020 PGE1020 methodology metodologi penyelidikan research gap literature review methodology viva research questions"],["renewable","Everyday technology","solar wind water hydro tenaga boleh baharu renewable"],["mobility","Everyday technology","electric vehicles EV kereta elektrik tren motor charging magnet"]]){
 const a=document.getElementById(id);if(!a)continue;const title=a.querySelector("h2,h3")?.textContent||a.textContent.trim();entries.push({url:a.href,title,subject,chapter:"",search:norm(title+" "+subject+" "+keywords)});
 }
+for(const a of root.querySelectorAll(".discovery a[id^='discover-']")){
+const title=a.querySelector("h3")?.textContent||a.textContent.trim();
+const keywords={"discover-battery":"cells series parallel lithium energy storage bateri","discover-phone":"charger USB wireless pengecas telefon","discover-aircon":"inverter air conditioner compressor cooling penyaman udara","discover-induction":"induction cooker eddy current magnetic heating dapur aruhan","discover-maglev":"train magnetic levitation linear motor kereta api","discover-backup":"UPS battery backup power outage bekalan sandaran","discover-robot":"servo motor encoder feedback robotics robot industri","discover-grid":"HVDC transmission converter grid penghantaran elektrik"};
+entries.push({url:a.href,title,subject:"Everyday technology · Power Electronics",chapter:"",search:norm(title+" "+a.textContent+" "+(keywords[a.id]||""))});
+}
 function openHash(){const id=location.hash.slice(1);const d=courses.find(x=>x.id===id);if(d)d.open=true;}
 function render(){const tokens=norm(query.value).split(" ").filter(Boolean);const active=tokens.length>0;clear.disabled=!query.value;results.hidden=!active;browse.forEach(x=>x.hidden=active);list.replaceChildren();if(!active){count.textContent=entries.length+" learning resources available. Browse by subject below.";return}
 const score=e=>tokens.reduce((n,t)=>n+(norm(e.title).includes(t)?4:0)+(norm(e.subject).includes(t)?2:0),0);const hits=entries.filter(e=>tokens.every(t=>e.search.includes(t))).sort((a,b)=>score(b)-score(a));count.textContent=hits.length+" of "+entries.length+" resources found.";
