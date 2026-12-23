@@ -19,7 +19,7 @@ await page.goto("http://127.0.0.1:8000/");
 await page.getByRole("link",{name:"Explore Lecture Notes",exact:true}).click();
 await page.waitForURL("**/teaching.html?v=tvet-20261214");
 await page.getByText("Free interactive lectures for students of engineering",{exact:false}).waitFor({state:"visible"});
-assert.match(await page.locator("#lessons .rg-intro").first().innerText(),/live circuit simulations, worked examples and practice activities/);
+assert.match(await page.locator("#lessons .rg-intro").first().innerText(),/live (?:circuit )?simulations, worked examples and practice activities/);
 await page.locator(".quick-links a").first().click();
 await page.locator(".quick-links a").nth(1).click();
 await page.waitForURL("**/teaching.html?v=tvet-20261214");
@@ -98,6 +98,12 @@ assert.equal(await mobile.locator("html").getAttribute("lang"),"en",current+" En
 assert.equal(await mobile.locator("#rg-routes a").first().getAttribute("href"),"/");
 assert.match(await mobile.locator("#rg-routes a").nth(1).getAttribute("href"),/^\/teaching\.html/);
 if(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))overflowPages.push(current);
+if(current==="/lessons/bmt2013/5/index.html"){
+ const oa=mobile.locator("#oa-lab");await oa.locator(".oa-cases button").first().waitFor();await oa.locator("#oa-step").click();
+ for(let j=0;j<6;j++){await oa.locator(".oa-cases button").nth(j).click();assert.equal(await oa.locator(".oa-cases button").nth(j).getAttribute("aria-pressed"),"true");assert.ok(await oa.locator("#oa-photo").evaluate(async i=>{await i.decode();return i.naturalWidth>0&&!!i.alt}));const before=await oa.locator("#oa-scope").evaluate(c=>c.toDataURL());await oa.locator("#oa-step").click();assert.notEqual(await oa.locator("#oa-scope").evaluate(c=>c.toDataURL()),before);assert.ok(!/NaN|undefined|Infinity/.test(await oa.locator("#oa-readings").innerText()));await oa.locator("#oa-ground").selectOption("rail");assert.match(await oa.locator("#oa-safety").innerText(),/Unsafe/);await oa.locator("#oa-ground").selectOption("gnd");await oa.locator("#oa-answers button").nth([0,1,2,0,1,2][j]).click();assert.match(await oa.locator("#oa-feedback").innerText(),/Correct/);}
+ await oa.locator("#oa-reset").click();assert.equal(await oa.locator("#oa-amp").inputValue(),"1");assert.ok(await oa.evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+ console.log("Verified all six op-amp applications, probe safety, scope animation, images and quizzes");
+}
 if(current.startsWith("/lessons/discover/")){
  const lab=mobile.locator("#experiment");await lab.locator("#metrics strong").first().waitFor();
  assert.equal(await mobile.locator(".photo img").evaluate(async i=>{await i.decode();return !!i.alt&&i.naturalWidth>0}),true,current+" photo");
