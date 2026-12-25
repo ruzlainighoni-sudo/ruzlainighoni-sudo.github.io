@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 3063 | Chapter 4: DC-to-AC Inverters | Ruzlaini Ghoni</title>
+<title>DC-to-AC Inverters | BMT 3063 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -25,8 +25,10 @@ html{scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../practice.css">
-<meta name="description" content="Explore DC-to-AC Inverters through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/4/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 3063 | Chapter 4: DC-to-AC Inverters | Ruzlaini Ghoni"><meta property="og:description" content="Explore DC-to-AC Inverters through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/4/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DC-to-AC Inverters"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 3063 | Chapter 4: DC-to-AC Inverters | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore DC-to-AC Inverters through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore bridge inverters, switching and AC output waveforms. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/4/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="DC-to-AC Inverters | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore bridge inverters, switching and AC output waveforms. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/4/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DC-to-AC Inverters"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DC-to-AC Inverters | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore bridge inverters, switching and AC output waveforms. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/4/index.html#lecture","name":"DC-to-AC Inverters","description":"Explore bridge inverters, switching and AC output waveforms. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/4/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/4/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"DC-to-AC Inverters","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/4/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -100,8 +102,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">1. Konsep teras: seli buatan</span><span class="en">1. The core concept: artificial alternation</span></h2>
 <p class="bm">Penyongsang menukar DC kepada AC. Tidak seperti penjana AC semula jadi, penyongsang <b>memaksa corak pensuisan buatan</b> untuk menghasilkan gelombang AC daripada sumber DC yang rata. Suis bertindak sebagai pengawal trafik yang menterbalikkan arah arus melalui beban mengikut arahan.</p>
 <p class="en">An inverter converts DC to AC. Unlike a natural AC generator, an inverter <b>forces an artificial switching pattern</b> to create an AC waveform from a flat DC source. The switches act as traffic controllers that reverse the direction of current through the load on command.</p>
-<img class="sch" src="img/s2.webp" alt="The inverter and its applications: solar, UPS, EV motor, VFD, from the notes">
-<img class="sch" src="img/s3.webp" alt="Positive and negative half cycle current through the load, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s2.webp" alt="The inverter and its applications: solar, UPS, EV motor, VFD, from the notes">
+<img decoding="async" class="sch" src="img/s3.webp" alt="Positive and negative half cycle current through the load, from the notes" loading="lazy">
 <div class="eg"><span class="bm">Contoh harian: apabila bekalan elektrik terputus, UPS komputer menyongsangkan DC bateri 12 V kepada AC 230 V supaya komputer terus berfungsi.</span><span class="en">Daily example: when the power fails, a computer UPS inverts the 12 V battery DC into 230 V AC so the computer keeps running.</span></div>
 </section>
 
@@ -121,9 +123,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="out" id="hb_out"></div>
 <div class="msg" id="hb_msg"></div>
 </div>
-<img class="sch" src="img/s4.webp" alt="Half-bridge inverter, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s4.webp" alt="Half-bridge inverter, from the notes" loading="lazy">
 
-<p><span class="en">The left leg contains S1 above S3. The right leg contains S2 above S4. The diagonal pairs S1 and S4, then S2 and S3, reverse the voltage across the load.</span><span class="bm">Kaki kiri mempunyai S1 di atas S3. Kaki kanan mempunyai S2 di atas S4. Pasangan pepenjuru S1 dan S4, kemudian S2 dan S3, menyongsangkan voltan merentasi beban.</span></p><img class="sch" src="img/s6.webp" alt="Topology comparison matrix, from the notes" loading="lazy">
+<p><span class="en">The left leg contains S1 above S3. The right leg contains S2 above S4. The diagonal pairs S1 and S4, then S2 and S3, reverse the voltage across the load.</span><span class="bm">Kaki kiri mempunyai S1 di atas S3. Kaki kanan mempunyai S2 di atas S4. Pasangan pepenjuru S1 dan S4, kemudian S2 dan S3, menyongsangkan voltan merentasi beban.</span></p><img decoding="async" class="sch" src="img/s6.webp" alt="Topology comparison matrix, from the notes" loading="lazy">
 </section>
 
 <!-- 3 -->
@@ -148,7 +150,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Tetimbang penuh menghasilkan gelombang segi empat. Walaupun ia AC, gelombang segi empat mengandungi harmonik yang menyebabkan motor panas dan bergetar. Mengikut siri Fourier, gelombang segi empat ialah hasil tambah sinus pada frekuensi ganjil: 1, 3, 5, 7, …</p>
 <p class="en">A full bridge produces a square wave. Although it is AC, a square wave contains harmonics that make motors run hot and rough. By Fourier series, a square wave is a sum of sines at odd frequencies: 1, 3, 5, 7, …</p>
 <div class="row"><div class="f">V<sub>rms</sub> = V<sub>DC</sub></div><div class="f">V<sub>fund(peak)</sub> = 4V<sub>DC</sub>/π</div><div class="f">V<sub>n(peak)</sub> = 4V<sub>DC</sub>/(nπ)</div></div>
-<img class="sch" src="img/s8.webp" alt="Square wave compared with sine wave, from the notes">
+<img decoding="async" class="sch" src="img/s8.webp" alt="Square wave compared with sine wave, from the notes">
 <div class="zone">
 <div class="ctl"><label for="fo_v"><span>V<sub>DC</sub></span><span class="iv" id="fo_vv"></span></label><input type="range" id="fo_v" min="10" max="400" step="10" value="100"></div>
 <div class="ctl"><label for="fo_n"><span><span class="bm">Harmonik dijumlahkan sehingga</span><span class="en">Harmonics added up to</span> n</span><span class="iv" id="fo_nv"></span></label><input type="range" id="fo_n" min="1" max="31" step="2" value="1"></div>
@@ -157,7 +159,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="out" id="fo_out"></div>
 <div class="msg" id="fo_msg"></div>
 </div>
-<img class="sch" src="img/s12.webp" alt="The math behind the wave, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s12.webp" alt="The math behind the wave, from the notes" loading="lazy">
 </section>
 
 <!-- 5 -->
@@ -166,7 +168,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Pengawal membandingkan gelombang sinus rujukan dengan gelombang pembawa segi tiga. Apabila rujukan melebihi pembawa, suis HIDUP. Lebar denyut berubah mengikut sinus, jadi purata voltan meniru gelombang sinus sebenar. <b>Indeks modulasi m<sub>a</sub></b> mengawal amplitud, dan <b>frekuensi rujukan</b> mengawal frekuensi keluaran.</p>
 <p class="en">The controller compares a reference sine wave with a triangular carrier. When the reference is above the carrier, the switch is ON. The pulse widths vary with the sine, so the average voltage mimics a true sine wave. The <b>modulation index m<sub>a</sub></b> controls the amplitude, and the <b>reference frequency</b> controls the output frequency.</p>
 <div class="row"><div class="f">V<sub>fund(peak)</sub> = m<sub>a</sub> × V<sub>DC</sub> (m<sub>a</sub> ≤ 1)</div><div class="f">N<sub>s</sub> = 120f/p</div></div>
-<img class="sch" src="img/s9.webp" alt="Sinusoidal PWM: reference, carrier and switching pulses, from the notes">
+<img decoding="async" class="sch" src="img/s9.webp" alt="Sinusoidal PWM: reference, carrier and switching pulses, from the notes">
 <div class="zone">
 <div class="ctl"><label for="sp_m"><span><span class="bm">Indeks modulasi</span><span class="en">Modulation index</span> m<sub>a</sub></span><span class="iv" id="sp_mv"></span></label><input type="range" id="sp_m" min="0" max="1.3" step="0.05" value="0.8"></div>
 <div class="ctl"><label for="sp_f"><span><span class="bm">Frekuensi keluaran</span><span class="en">Output frequency</span></span><span class="iv" id="sp_fv"></span></label><input type="range" id="sp_f" min="5" max="100" step="5" value="50"></div>
@@ -175,7 +177,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="out" id="sp_out"></div>
 <div class="msg" id="sp_msg"></div>
 </div>
-<img class="sch" src="img/s10.webp" alt="Controlling amplitude and frequency, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s10.webp" alt="Controlling amplitude and frequency, from the notes" loading="lazy">
 </section>
 
 <!-- 6 -->
@@ -183,14 +185,14 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">6. Beban induktif dan diod roda bebas</span><span class="en">6. Inductive loads and freewheeling diodes</span></h2>
 <p class="bm">Dalam beban induktif seperti motor, arus ketinggalan voltan dan terus mengalir walaupun suis dibuka. Diod roda bebas yang selari songsang dengan setiap suis memberi laluan selamat kepada arus ini, mengelakkan lonjakan voltan. Dalam makmal bahagian 2, pilih beban motor dan lihat diod (D1 hingga D4) mengalir semasa masa mati.</p>
 <p class="en">In inductive loads like motors, current lags the voltage and keeps flowing even when the switches open. A freewheeling diode in anti-parallel with each switch gives this current a safe path, preventing voltage spikes. In the section 2 lab, pick a motor load and watch the diodes (D1 to D4) conduct during the dead time.</p>
-<img class="sch" src="img/s11.webp" alt="H-bridge with freewheeling diodes and current lagging voltage, from the notes">
+<img decoding="async" class="sch" src="img/s11.webp" alt="H-bridge with freewheeling diodes and current lagging voltage, from the notes">
 </section>
 
 <!-- 7 -->
 <section class="sec" data-t="7">
 <h2><span class="bm">7. Analisis dan diagnostik</span><span class="en">7. Analysis and diagnostics</span></h2>
-<img class="sch" src="img/s13.webp" alt="Five step analysis protocol, from the notes">
-<img class="sch" src="img/s14.webp" alt="Diagnostic matrix for inverters, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s13.webp" alt="Five step analysis protocol, from the notes">
+<img decoding="async" class="sch" src="img/s14.webp" alt="Diagnostic matrix for inverters, from the notes" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Meja ujian penyongsang</span><span class="en">Inverter test bench</span></h3>
 <canvas id="cv_ix" height="200" aria-label="Measured inverter output"></canvas>
@@ -442,5 +444,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../practice.js" data-n="4"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script></body>
+<script src="../practice.js" data-n="4"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt3063">All lecture notes in this subject</a></li><li><a href="/lessons/bmt3063/3b/index.html">Isolated DC–DC Converters</a></li><li><a href="/lessons/bmt3063/5/index.html">Motor Drives</a></li></ul></nav>
+</body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 2013 | Chapter 5: Op-Amps and Negative Feedback | Ruzlaini Ghoni</title>
+<title>Op-Amps and Negative Feedback | BMT 2013 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -30,9 +30,11 @@ html{scroll-padding-top:64px}
 img.sch[src="img/s38.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1084/740;object-fit:cover;object-position:right center}
 </style>
 
-<meta name="description" content="Explore Op-Amps and Negative Feedback through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/5/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 2013 | Chapter 5: Op-Amps and Negative Feedback | Ruzlaini Ghoni"><meta property="og:description" content="Explore Op-Amps and Negative Feedback through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/5/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 2013 | Chapter 5: Op-Amps and Negative Feedback | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Op-Amps and Negative Feedback through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore op-amp circuits, negative feedback, gain and applications. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/5/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Op-Amps and Negative Feedback | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore op-amp circuits, negative feedback, gain and applications. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/5/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Op-Amps and Negative Feedback | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore op-amp circuits, negative feedback, gain and applications. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
 <link rel="stylesheet" href="opamp-lab.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/5/index.html#lecture","name":"Op-Amps and Negative Feedback","description":"Explore op-amp circuits, negative feedback, gain and applications. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/5/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/5/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"Op-Amps and Negative Feedback","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/5/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -106,11 +108,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">1. Penguat kendalian (op-amp)</span><span class="en">1. The operational amplifier (op-amp)</span></h2>
 <p class="bm">Op-amp ialah litar lengkap dalam satu cip. Ia dikuasakan oleh dua bekalan DC (+V dan −V) dan mempunyai masukan songsang (−), masukan tak songsang (+) dan satu keluaran. Op-amp unggul mempunyai gandaan dan lebar jalur tak terhingga. Op-amp sebenar mempunyai gandaan sangat tinggi, galangan masukan sangat tinggi, galangan keluaran sangat rendah dan lebar jalur yang luas.</p>
 <p class="en">An op-amp is a complete circuit in one chip. It is powered by two DC supplies (+V and −V) and has an inverting input (−), a noninverting input (+) and one output. An ideal op-amp has infinite gain and bandwidth. A real op-amp has very high gain, very high input impedance, very low output impedance and wide bandwidth.</p><p><a href="#oa-lab"><span class="en">Jump to the six-application comparison lab ↓</span><span class="bm">Ke makmal perbandingan enam aplikasi ↓</span></a></p>
-<img class="sch" src="img/s3.webp" alt="Op-amp symbol and packages, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s3.webp" alt="Op-amp symbol and packages, from the notes" loading="lazy">
 <h3><span class="bm">Mod masukan dan CMRR</span><span class="en">Input modes and CMRR</span></h3>
 <div class="zone">
 <div class="tabs" id="md_tabs"></div>
-<img class="sch" id="md_img" src="img/s7.webp" alt="Input mode, from the notes">
+<img decoding="async" class="sch" id="md_img" src="img/s7.webp" alt="Input mode, from the notes">
 <div class="ctl"><label for="md_c"><span>CMRR</span><span class="iv" id="md_cv"></span></label><input type="range" id="md_c" min="20" max="120" step="5" value="80"></div>
 <canvas id="cv_md" height="300" aria-label="Inverting input, noninverting input and output"></canvas>
 <div class="msg w" id="md_msg"></div>
@@ -121,9 +123,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm"><b>Voltan ofset masukan V<sub>OS</sub></b>: voltan DC pembeza yang diperlukan untuk menjadikan keluaran tepat 0 V. <b>Arus pincang masukan</b>: arus DC yang diperlukan oleh peringkat pertama. <b>Arus ofset masukan</b>: beza antara dua arus pincang. <b>Kadar slew</b>: kelajuan maksimum perubahan voltan keluaran.</p>
 <p class="en"><b>Input offset voltage V<sub>OS</sub></b>: the DC differential voltage needed to make the output exactly 0 V. <b>Input bias current</b>: the DC current the first stage needs. <b>Input offset current</b>: the difference between the two bias currents. <b>Slew rate</b>: the fastest rate at which the output voltage can change.</p>
 <div id="oa-lab"><h3><span class="en">Six basic op-amp applications: interactive comparison lab</span><span class="bm">Enam aplikasi asas op-amp: makmal perbandingan interaktif</span></h3><p class="en">Select a circuit, predict its output, and test it using the virtual oscilloscope. Both channels share one voltage scale.</p><p class="bm">Pilih litar, ramalkan keluaran dan uji menggunakan osiloskop maya. Kedua-dua saluran menggunakan skala voltan yang sama.</p><div class="oa-cases" role="group" aria-label="Op-amp configuration"></div>
-<div class="oa-card oa-img"><figure><img id="oa-photo" src="img/oa-ph.webp" alt="pH electrode application photograph"><figcaption id="oa-credit"></figcaption></figure><div><h4 id="oa-app-title"></h4><p id="oa-app"></p></div></div>
+<div class="oa-card oa-img"><figure><img decoding="async" id="oa-photo" src="img/oa-ph.webp" alt="pH electrode application photograph"><figcaption id="oa-credit"></figcaption></figure><div><h4 id="oa-app-title"></h4><p id="oa-app"></p></div></div>
 <div class="oa-card"><h4><span class="en">Circuit and feedback</span><span class="bm">Litar dan suap balik</span></h4><canvas id="oa-circuit" width="700" height="320" role="img" aria-label="Op-amp circuit showing feedback, components and probe connections"></canvas><p id="oa-flow" class="oa-note"></p><p id="oa-formula" class="oa-formula"></p><div class="oa-controls"></div></div>
-<div class="oa-card"><h4><span class="en">Connect the oscilloscope</span><span class="bm">Sambungkan osiloskop</span></h4><p class="oa-note en">This is a virtual, isolated low-voltage bench with a common 0 V reference. A real grounded scope requires both ground clips at circuit ground. Never connect a ground clip to a supply rail or signal node.</p><p class="oa-note bm">Makmal maya voltan rendah terasing ini menggunakan rujukan 0 V sepunya. Klip bumi osiloskop sebenar mesti disambung ke bumi litar, bukan rel bekalan atau nod isyarat.</p><details><summary><span class="en">See a real oscilloscope probe</span><span class="bm">Lihat prob osiloskop sebenar</span></summary><figure><img src="img/oa-probe.webp" alt="Real oscilloscope probe with pointed tip and ground clip"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Oscilloscope_probe.jpg">Severino666, Wikimedia Commons</a> · Public domain · Resized</figcaption></figure></details><div class="oa-pins"><label><span class="oa-blue">CH1</span> <span class="en">probe tip</span><span class="bm">hujung prob</span><select id="oa-ch1" aria-label="CH1 probe tip"></select></label><label><span class="oa-green">CH2</span> <span class="en">probe tip</span><span class="bm">hujung prob</span><select id="oa-ch2" aria-label="CH2 probe tip"></select></label><label><span class="en">Both ground clips</span><span class="bm">Kedua-dua klip bumi</span><select id="oa-ground" aria-label="Both ground clips"><option value="gnd">Circuit 0 V</option><option value="out">Output (incorrect)</option><option value="rail">Supply rail (incorrect)</option><option value="none">Disconnected</option></select></label><label><span class="en">Playback speed</span><span class="bm">Kelajuan animasi</span><select id="oa-speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><p id="oa-safety" role="status" class="oa-note"></p><canvas id="oa-scope" width="700" height="310" role="img" aria-label="Two oscilloscope traces on a shared voltage scale"></canvas><div class="oa-transport"><button type="button" id="oa-play">Pause</button><button type="button" id="oa-step"><span class="en">Step</span><span class="bm">Langkah</span></button><button type="button" id="oa-reset"><span class="en">Reset</span><span class="bm">Set semula</span></button></div><div class="oa-readings" id="oa-readings"></div><p id="oa-result" role="status"></p><p class="oa-note en">Idealised model: ±15 V rails, output limited to ±13 V. The integrator assumes a centred periodic waveform; clipping is illustrative, not a transient or recovery model. Practical differentiators need bandwidth limiting.</p><p class="oa-note bm">Model ideal: bekalan ±15 V, keluaran terhad kepada ±13 V. Pengamir mengandaikan gelombang berkala berpusat; pemotongan hanya ilustrasi. Pembeza praktikal memerlukan had lebar jalur.</p></div>
+<div class="oa-card"><h4><span class="en">Connect the oscilloscope</span><span class="bm">Sambungkan osiloskop</span></h4><p class="oa-note en">This is a virtual, isolated low-voltage bench with a common 0 V reference. A real grounded scope requires both ground clips at circuit ground. Never connect a ground clip to a supply rail or signal node.</p><p class="oa-note bm">Makmal maya voltan rendah terasing ini menggunakan rujukan 0 V sepunya. Klip bumi osiloskop sebenar mesti disambung ke bumi litar, bukan rel bekalan atau nod isyarat.</p><details><summary><span class="en">See a real oscilloscope probe</span><span class="bm">Lihat prob osiloskop sebenar</span></summary><figure><img decoding="async" src="img/oa-probe.webp" alt="Real oscilloscope probe with pointed tip and ground clip"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Oscilloscope_probe.jpg">Severino666, Wikimedia Commons</a> · Public domain · Resized</figcaption></figure></details><div class="oa-pins"><label><span class="oa-blue">CH1</span> <span class="en">probe tip</span><span class="bm">hujung prob</span><select id="oa-ch1" aria-label="CH1 probe tip"></select></label><label><span class="oa-green">CH2</span> <span class="en">probe tip</span><span class="bm">hujung prob</span><select id="oa-ch2" aria-label="CH2 probe tip"></select></label><label><span class="en">Both ground clips</span><span class="bm">Kedua-dua klip bumi</span><select id="oa-ground" aria-label="Both ground clips"><option value="gnd">Circuit 0 V</option><option value="out">Output (incorrect)</option><option value="rail">Supply rail (incorrect)</option><option value="none">Disconnected</option></select></label><label><span class="en">Playback speed</span><span class="bm">Kelajuan animasi</span><select id="oa-speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><p id="oa-safety" role="status" class="oa-note"></p><canvas id="oa-scope" width="700" height="310" role="img" aria-label="Two oscilloscope traces on a shared voltage scale"></canvas><div class="oa-transport"><button type="button" id="oa-play">Pause</button><button type="button" id="oa-step"><span class="en">Step</span><span class="bm">Langkah</span></button><button type="button" id="oa-reset"><span class="en">Reset</span><span class="bm">Set semula</span></button></div><div class="oa-readings" id="oa-readings"></div><p id="oa-result" role="status"></p><p class="oa-note en">Idealised model: ±15 V rails, output limited to ±13 V. The integrator assumes a centred periodic waveform; clipping is illustrative, not a transient or recovery model. Practical differentiators need bandwidth limiting.</p><p class="oa-note bm">Model ideal: bekalan ±15 V, keluaran terhad kepada ±13 V. Pengamir mengandaikan gelombang berkala berpusat; pemotongan hanya ilustrasi. Pembeza praktikal memerlukan had lebar jalur.</p></div>
 <div class="oa-card"><h4><span class="en">Predict and check</span><span class="bm">Ramal dan semak</span></h4><p id="oa-question"></p><div id="oa-answers"></div><p id="oa-feedback" role="status"></p></div></div>
 </section>
 
@@ -135,7 +137,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="zone" id="fb">
 <h3 style="margin-top:0"><span class="bm">Makmal suap balik</span><span class="en">Feedback lab</span></h3>
 <div class="tabs" id="fb_tabs"></div>
-<div class="fbox" id="fb_box"><img class="sch" id="fb_img" src="img/s13.webp" alt="Op-amp configuration from the notes"><svg id="fb_ov" viewBox="0 0 1100 737" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox" id="fb_box"><img decoding="async" class="sch" id="fb_img" src="img/s13.webp" alt="Op-amp configuration from the notes"><svg id="fb_ov" viewBox="0 0 1100 737" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="probes" id="fb_pr"></div>
 <div class="ctl"><label for="fb_v"><span><span class="bm">Puncak V<sub>in</sub></span><span class="en">Peak V<sub>in</sub></span></span><span class="iv" id="fb_vv"></span></label><input type="range" id="fb_v" min="0.05" max="5" step="0.05" value="0.5"></div>
 <div class="ctl" id="fb_ric"><label for="fb_ri"><span>R<sub>i</sub></span><span class="iv" id="fb_riv"></span></label><input type="range" id="fb_ri" min="1" max="20" step="0.5" value="10"></div>
@@ -151,7 +153,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 3 -->
 <section class="sec" data-t="3">
 <h2><span class="bm">3. Kesan suap balik pada galangan dan pampasan</span><span class="en">3. Feedback effect on impedance, and compensation</span></h2>
-<img class="sch" src="img/s15.webp" alt="Noninverting amplifier impedance, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s15.webp" alt="Noninverting amplifier impedance, from the notes" loading="lazy">
 <div class="row"><div class="f">B = R<sub>i</sub>/(R<sub>i</sub> + R<sub>f</sub>)</div><div class="f">Z<sub>in(NI)</sub> = (1 + A<sub>ol</sub>B)Z<sub>in</sub></div><div class="f">Z<sub>out</sub> = Z<sub>out(ol)</sub>/(1 + A<sub>ol</sub>B)</div><div class="f">Z<sub>in(I)</sub> ≈ R<sub>i</sub></div></div>
 <div class="zone">
 <div class="ctl"><label for="z_ri"><span>R<sub>i</sub></span><span class="iv" id="z_riv"></span></label><input type="range" id="z_ri" min="1" max="50" step="1" value="10"></div>
@@ -163,8 +165,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h3><span class="bm">Pampasan arus pincang dan voltan ofset</span><span class="en">Bias current and offset voltage compensation</span></h3>
 <p class="bm">Arus pincang menghasilkan voltan ralat keluaran. Untuk penguat songsang dan tak songsang, letakkan perintang R<sub>c</sub> = R<sub>i</sub> ∥ R<sub>f</sub> pada masukan tak songsang. Voltan ofset dihapuskan dengan potensiometer pada terminal offset null.</p>
 <p class="en">Bias current creates an output error voltage. For inverting and noninverting amplifiers, put a resistor R<sub>c</sub> = R<sub>i</sub> ∥ R<sub>f</sub> on the noninverting input. The offset voltage is removed with a potentiometer on the offset null terminals.</p>
-<img class="sch" src="img/s18.webp" alt="Bias current compensation resistors, from the notes" loading="lazy">
-<img class="sch" src="img/s19.webp" alt="Offset null potentiometer on a 741, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s18.webp" alt="Bias current compensation resistors, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s19.webp" alt="Offset null potentiometer on a 741, from the notes" loading="lazy">
 </section>
 
 <!-- 4 -->
@@ -181,7 +183,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="msg w" id="bo_msg"></div>
 <p class="note"><span class="bm">Op-amp jenis 741: A<sub>ol(mid)</sub> = 200 000 (106 dB), f<sub>c(ol)</sub> = 5 Hz, jadi f<sub>T</sub> = 1 MHz.</span><span class="en">A 741-type op-amp: A<sub>ol(mid)</sub> = 200 000 (106 dB), f<sub>c(ol)</sub> = 5 Hz, so f<sub>T</sub> = 1 MHz.</span></p>
 </div>
-<img class="sch" src="img/s23.webp" alt="Open-loop and closed-loop gain, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s23.webp" alt="Open-loop and closed-loop gain, from the notes" loading="lazy">
 </section>
 
 <!-- 5 -->
@@ -197,9 +199,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <canvas id="cv_cp" height="260" aria-label="Comparator input and output"></canvas>
 <div class="msg w" id="cp_msg"></div>
 </div>
-<div class="row"><img class="sch" src="img/s25.webp" alt="Nonzero-level detector with zener reference, from the notes" loading="lazy"></div>
-<img class="sch" src="img/s26.webp" alt="Noise causing false triggering, from the notes" loading="lazy">
-<img class="sch" src="img/s28.webp" alt="Output bounding with zener diodes, from the notes" loading="lazy">
+<div class="row"><img decoding="async" class="sch" src="img/s25.webp" alt="Nonzero-level detector with zener reference, from the notes" loading="lazy"></div>
+<img decoding="async" class="sch" src="img/s26.webp" alt="Noise causing false triggering, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s28.webp" alt="Output bounding with zener diodes, from the notes" loading="lazy">
 <div class="eg"><span class="bm">Contoh: pengesan suhu lebih dalam peti sejuk atau pengering rambut membandingkan voltan penderia dengan rujukan dan menghidupkan amaran apabila had dilepasi. Histeresis menghalang geganti berkelip-kelip di sekitar had.</span><span class="en">Example: an over-temperature detector in a fridge or hair dryer compares the sensor voltage with a reference and turns on an alarm when the limit is crossed. Hysteresis stops the relay chattering around the limit.</span></div>
 </section>
 
@@ -211,7 +213,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="f">V<sub>OUT</sub> = −R<sub>f</sub>(V<sub>IN1</sub>/R<sub>1</sub> + V<sub>IN2</sub>/R<sub>2</sub> + V<sub>IN3</sub>/R<sub>3</sub>)</div>
 <div class="zone" id="sm">
 <div class="tabs" id="sm_tabs"></div>
-<div class="fbox"><img class="sch" src="img/s31.webp" alt="Summing amplifier from the notes"><svg id="sm_ov" viewBox="0 0 1100 730" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" src="img/s31.webp" alt="Summing amplifier from the notes"><svg id="sm_ov" viewBox="0 0 1100 730" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="probes" id="sm_pr"></div>
 <div id="sm_ctl"></div>
 <ol class="steps" id="sm_steps"></ol>
@@ -229,7 +231,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="row"><div class="f">ΔV<sub>out</sub>/Δt = −V<sub>in</sub>/(R<sub>i</sub>C)</div><div class="f">V<sub>out</sub> = −(V<sub>C</sub>/t)R<sub>f</sub>C</div></div>
 <div class="zone">
 <div class="tabs" id="ig_tabs"><button data-m="i" aria-pressed="true"><span class="bm">Pengamir</span><span class="en">Integrator</span></button><button data-m="d" aria-pressed="false"><span class="bm">Pembeza</span><span class="en">Differentiator</span></button></div>
-<img class="sch" id="ig_img" src="img/s34.webp" alt="Integrator from the notes">
+<img decoding="async" class="sch" id="ig_img" src="img/s34.webp" alt="Integrator from the notes">
 <div class="ctl"><label for="ig_v"><span><span class="bm">Puncak V<sub>in</sub></span><span class="en">Peak V<sub>in</sub></span></span><span class="iv" id="ig_vv"></span></label><input type="range" id="ig_v" min="0.5" max="5" step="0.1" value="2"></div>
 <div class="ctl"><label for="ig_f"><span><span class="bm">Frekuensi</span><span class="en">Frequency</span></span><span class="iv" id="ig_fv"></span></label><input type="range" id="ig_f" min="100" max="5000" step="100" value="1000"></div>
 <div class="ctl"><label for="ig_r"><span>R</span><span class="iv" id="ig_rv"></span></label><input type="range" id="ig_r" min="1" max="100" step="1" value="10"></div>
@@ -247,7 +249,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">Three op-amps give high input impedance, high CMRR, low output offset and low output impedance. The gain is set by one external resistor R<sub>G</sub>.</p>
 <div class="f">A<sub>cl</sub> = 1 + 2R/R<sub>G</sub></div>
 <div class="zone">
-<img class="sch" src="img/s37.webp" alt="Instrumentation amplifier with gain resistor, from the notes">
+<img decoding="async" class="sch" src="img/s37.webp" alt="Instrumentation amplifier with gain resistor, from the notes">
 <div class="ctl"><label for="ia_g"><span>R<sub>G</sub></span><span class="iv" id="ia_gv"></span></label><input type="range" id="ia_g" min="0.1" max="50" step="0.1" value="1"></div>
 <canvas id="cv_ia" height="270" aria-label="Noisy inputs and clean amplified output"></canvas>
 <div class="msg w" id="ia_msg"></div>
@@ -256,20 +258,20 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h3><span class="bm">Penguat pengasingan</span><span class="en">Isolation amplifier</span></h3>
 <p class="bm">Mengasingkan masukan dan keluaran sepenuhnya untuk keselamatan, dengan tiga bumi berasingan. Pengayun frekuensi tinggi, pemodulat dan penyahmodulat membolehkan transformer yang kecil. Digunakan dalam peralatan perubatan, penjanaan kuasa dan industri.</p>
 <p class="en">It isolates the input and output completely for safety, with three separate grounds. A high frequency oscillator, modulator and demodulator allow a small transformer. Used in medical, power generation and industrial equipment.</p>
-<img class="sch" src="img/s40.webp" alt="Isolation amplifier block diagram, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s40.webp" alt="Isolation amplifier block diagram, from the notes" loading="lazy">
 <h3><span class="bm">Penguat transkonduktans (OTA)</span><span class="en">Operational transconductance amplifier (OTA)</span></h3>
 <div class="row"><div class="f">g<sub>m</sub> = I<sub>out</sub>/V<sub>in</sub> = K I<sub>BIAS</sub></div><div class="f">A<sub>v</sub> = g<sub>m</sub>R<sub>L</sub></div></div>
 <div class="zone">
-<img class="sch" src="img/s43.webp" alt="OTA with resistance-controlled gain, from the notes">
+<img decoding="async" class="sch" src="img/s43.webp" alt="OTA with resistance-controlled gain, from the notes">
 <div class="ctl"><label for="ot_i"><span>I<sub>BIAS</sub></span><span class="iv" id="ot_iv"></span></label><input type="range" id="ot_i" min="1" max="500" step="1" value="100"></div>
 <div class="ctl"><label for="ot_r"><span>R<sub>L</sub></span><span class="iv" id="ot_rv"></span></label><input type="range" id="ot_r" min="1" max="50" step="1" value="10"></div>
 <div class="out" id="ot_out"></div>
 <p class="note"><span class="bm">K = 16 S/A (bergantung pada reka bentuk dalaman). Mengubah I<sub>BIAS</sub> mengawal gandaan, jadi OTA boleh membuat modulasi amplitud.</span><span class="en">K = 16 S/A (depends on the internal design). Changing I<sub>BIAS</sub> controls the gain, so an OTA can do amplitude modulation.</span></p>
 </div>
-<img class="sch" src="img/s44.webp" alt="OTA amplitude modulator, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s44.webp" alt="OTA amplitude modulator, from the notes" loading="lazy">
 <h3><span class="bm">Penguat log dan antilog</span><span class="en">Log and antilog amplifiers</span></h3>
 <p class="bm">Diod atau BJT dalam gelung suap balik memberi keluaran logaritma kerana lengkung simpang pn adalah eksponen.</p><p class="en">A diode or BJT in the feedback loop gives a logarithmic output because the pn junction curve is exponential.</p>
-<img class="sch" src="img/s46.webp" alt="Log amplifiers with diode and BJT, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s46.webp" alt="Log amplifiers with diode and BJT, from the notes" loading="lazy">
 <div class="f">V<sub>out</sub> = −(0.025 V) ln(V<sub>in</sub>/(I<sub>R</sub>R<sub>1</sub>))</div>
 <div class="zone">
 <div class="ctl"><label for="lg_v"><span>V<sub>in</sub></span><span class="iv" id="lg_vv"></span></label><input type="range" id="lg_v" min="-2" max="1.2" step="0.05" value="0"></div>
@@ -277,11 +279,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="note"><span class="bm">I<sub>R</sub> = 50 nA, R<sub>1</sub> = 100 kΩ. Setiap kali V<sub>in</sub> naik 10 kali, V<sub>out</sub> hanya berubah 0.025 × ln 10 = 57.6 mV.</span><span class="en">I<sub>R</sub> = 50 nA, R<sub>1</sub> = 100 kΩ. Every 10 times increase in V<sub>in</sub> changes V<sub>out</sub> by only 0.025 × ln 10 = 57.6 mV.</span></p>
 </div>
 <h3><span class="bm">Penukar dan litar lain</span><span class="en">Converters and other circuits</span></h3>
-<div class="row"><img class="sch" src="img/s49.webp" alt="Constant-current source, from the notes" loading="lazy" style="flex:1 1 160px"><img class="sch" src="img/s50.webp" alt="Current-to-voltage converter, from the notes" loading="lazy" style="flex:1 1 160px"></div>
+<div class="row"><img decoding="async" class="sch" src="img/s49.webp" alt="Constant-current source, from the notes" loading="lazy" style="flex:1 1 160px"><img decoding="async" class="sch" src="img/s50.webp" alt="Current-to-voltage converter, from the notes" loading="lazy" style="flex:1 1 160px"></div>
 <div class="row"><div class="f">I<sub>L</sub> = V<sub>IN</sub>/R<sub>i</sub></div><div class="f">V<sub>out</sub> = I<sub>i</sub>R<sub>f</sub></div></div>
 <p class="bm">Sumber arus malar memberi arus beban yang tetap walaupun beban berubah. Penukar arus ke voltan sesuai untuk penderia cahaya (fotodiod). Pengesan puncak mengecas kapasitor ke paras puncak masukan dan diod menghalangnya daripada nyahcas.</p>
 <p class="en">A constant-current source gives a load current that stays fixed even if the load changes. A current-to-voltage converter suits light sensors (photodiodes). A peak detector charges a capacitor to the input's peak level, and the diode stops it discharging.</p>
-<img class="sch" src="img/s51.webp" alt="Peak detector, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s51.webp" alt="Peak detector, from the notes" loading="lazy">
 </section>
 
 <!-- 9 -->
@@ -564,5 +566,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../lab.js" data-chapter="5"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="opamp-lab.js?v=2"></script></body>
+<script src="../lab.js" data-chapter="5"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="opamp-lab.js?v=2"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt2013">All lecture notes in this subject</a></li><li><a href="/lessons/bmt2013/4/index.html">Power Amplifiers</a></li><li><a href="/lessons/bmt2013/7/index.html">Oscillators</a></li></ul></nav>
+</body>
 </html>

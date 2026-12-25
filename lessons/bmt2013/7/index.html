@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 2013 | Chapter 7: Oscillators | Ruzlaini Ghoni</title>
+<title>Oscillators | BMT 2013 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -32,8 +32,10 @@ img.sch[src="img/s18.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect
 img.sch[src="img/s29.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1100/716;object-fit:cover;object-position:center bottom}
 </style>
 
-<meta name="description" content="Explore Oscillators through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/7/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 2013 | Chapter 7: Oscillators | Ruzlaini Ghoni"><meta property="og:description" content="Explore Oscillators through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/7/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 2013 | Chapter 7: Oscillators | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Oscillators through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore oscillation, feedback and oscillator circuits. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/7/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Oscillators | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore oscillation, feedback and oscillator circuits. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/7/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Oscillators | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore oscillation, feedback and oscillator circuits. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/7/index.html#lecture","name":"Oscillators","description":"Explore oscillation, feedback and oscillator circuits. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/7/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/7/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"Oscillators","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/7/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -110,7 +112,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="f"><span class="bm">Syarat ayunan: anjakan fasa gelung = 0° dan gandaan gelung A<sub>v</sub>B = 1</span><span class="en">Conditions for oscillation: loop phase shift = 0° and loop gain A<sub>v</sub>B = 1</span></div>
 <div class="zone">
 <h3 style="margin-top:0"><span class="bm">Makmal permulaan ayunan</span><span class="en">Oscillation start-up lab</span></h3>
-<img class="sch" src="img/s5.webp" alt="Feedback oscillator principle, from the notes">
+<img decoding="async" class="sch" src="img/s5.webp" alt="Feedback oscillator principle, from the notes">
 <div class="ctl"><label for="su_g"><span><span class="bm">Gandaan gelung A<sub>v</sub>B</span><span class="en">Loop gain A<sub>v</sub>B</span></span><span class="iv" id="su_gv"></span></label><input type="range" id="su_g" min="0.9" max="1.2" step="0.01" value="1.05"></div>
 <div class="tabs" id="su_tabs"><button data-a="0" aria-pressed="false"><span class="bm">Tanpa kawalan gandaan</span><span class="en">No gain control</span></button><button data-a="1" aria-pressed="true"><span class="bm">Dengan kawalan gandaan automatik</span><span class="en">With automatic gain control</span></button></div>
 <canvas id="cv_su" height="220" aria-label="Oscillator output building up from noise"></canvas>
@@ -127,7 +129,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">The lead-lag circuit in the positive feedback loop is a narrow bandpass filter. At f<sub>r</sub> its phase shift is 0° and it reduces the signal to 1/3. So the amplifier must give <b>A<sub>cl</sub> = 3</b> (R<sub>1</sub> = 2R<sub>2</sub>) for a loop gain of 1.</p>
 <div class="f">f<sub>r</sub> = 1/(2πRC)</div>
 <div class="zone">
-<div class="fbox"><img class="sch" src="img/s8.webp" alt="Wien-bridge oscillator from the notes"><svg id="wb_ov" viewBox="0 0 1100 1031" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" src="img/s8.webp" alt="Wien-bridge oscillator from the notes"><svg id="wb_ov" viewBox="0 0 1100 1031" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="probes" id="wb_pr"></div>
 <div class="ctl"><label for="wb_r"><span>R = R<sub>3</sub> = R<sub>4</sub></span><span class="iv" id="wb_rv"></span></label><input type="range" id="wb_r" min="1" max="100" step="1" value="10"></div>
 <div class="ctl"><label for="wb_c"><span>C = C<sub>1</sub> = C<sub>2</sub></span><span class="iv" id="wb_cv"></span></label><input type="range" id="wb_c" min="0.001" max="0.1" step="0.001" value="0.01"></div>
@@ -140,7 +142,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h3><span class="bm">Permulaan dan kawalan gandaan automatik</span><span class="en">Start-up and automatic gain control</span></h3>
 <p class="bm">Semasa bekalan dihidupkan, gandaan mesti lebih daripada 1 supaya hingar permulaan berkembang. Diod zener belakang-ke-belakang kelihatan terbuka pada mulanya, kemudian mengurangkan gandaan apabila keluaran mencapai voltan runtuh. Kaedah ini mudah tetapi menyebabkan herotan. JFET dalam gelung suap balik negatif mengawal gandaan dengan lebih tepat.</p>
 <p class="en">When the supply is switched on, the gain must be above 1 so the start-up noise grows. Back-to-back zener diodes look open at first, then reduce the gain when the output reaches their breakdown voltage. This is simple but causes distortion. A JFET in the negative feedback loop controls the gain more precisely.</p>
-<div class="row"><img class="sch" src="img/s10.webp" alt="Zener start-up circuit, from the notes" loading="lazy" style="flex:1 1 160px"><img class="sch" src="img/s11.webp" alt="JFET automatic gain control, from the notes" loading="lazy" style="flex:1 1 160px"></div>
+<div class="row"><img decoding="async" class="sch" src="img/s10.webp" alt="Zener start-up circuit, from the notes" loading="lazy" style="flex:1 1 160px"><img decoding="async" class="sch" src="img/s11.webp" alt="JFET automatic gain control, from the notes" loading="lazy" style="flex:1 1 160px"></div>
 </section>
 
 <!-- 3 -->
@@ -150,7 +152,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">Three RC circuits give 180° of phase shift. Added to the 180° of the inverting amplifier, the total is 360° (in phase). The RC network reduces the signal to 1/29 at f<sub>r</sub>, so the gain must be at least <b>29</b> (R<sub>f</sub> ≥ 29R<sub>3</sub>).</p>
 <div class="f">f<sub>r</sub> = 1/(2π√6 RC)</div>
 <div class="zone">
-<img class="sch" src="img/s12.webp" alt="Phase-shift oscillator from the notes">
+<img decoding="async" class="sch" src="img/s12.webp" alt="Phase-shift oscillator from the notes">
 <div class="ctl"><label for="ps_r"><span>R</span><span class="iv" id="ps_rv"></span></label><input type="range" id="ps_r" min="1" max="100" step="1" value="10"></div>
 <div class="ctl"><label for="ps_c"><span>C</span><span class="iv" id="ps_cv"></span></label><input type="range" id="ps_c" min="0.001" max="0.1" step="0.001" value="0.001"></div>
 <div class="ctl"><label for="ps_f"><span><span class="bm">Frekuensi ujian (× f<sub>r</sub>)</span><span class="en">Test frequency (× f<sub>r</sub>)</span></span><span class="iv" id="ps_fv"></span></label><input type="range" id="ps_f" min="0.3" max="3" step="0.05" value="1"></div>
@@ -161,7 +163,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 </div>
 <h3><span class="bm">Pengayun twin-T</span><span class="en">Twin-T oscillator</span></h3>
 <p class="bm">Penapis henti jalur twin-T dalam gelung suap balik negatif menyekat semua frekuensi kecuali f<sub>r</sub>, jadi hanya frekuensi salunan yang boleh berayun.</p><p class="en">A twin-T bandstop filter in the negative feedback loop blocks all frequencies except f<sub>r</sub>, so only the resonant frequency can oscillate.</p>
-<img class="sch" src="img/s13.webp" alt="Twin-T oscillator and response, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s13.webp" alt="Twin-T oscillator and response, from the notes" loading="lazy">
 </section>
 
 <!-- 4 -->
@@ -171,7 +173,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">RC oscillators are limited to about 1 MHz. For higher frequencies, LC oscillators are used with a transistor as the active device. The LC tank sets the frequency: energy swings back and forth between the capacitor's electric field and the inductor's magnetic field.</p>
 <div class="zone">
 <div class="tabs" id="lc_tabs"></div>
-<div class="fbox" id="lc_box"><img class="sch" id="lc_img" src="img/s15.webp" alt="LC oscillator from the notes"><svg id="lc_ov" viewBox="0 0 1100 734" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox" id="lc_box"><img decoding="async" class="sch" id="lc_img" src="img/s15.webp" alt="LC oscillator from the notes"><svg id="lc_ov" viewBox="0 0 1100 734" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div id="lc_ctl"></div>
 <div id="lc_bars"></div>
 <div class="out" id="lc_out"></div>
@@ -180,8 +182,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h3><span class="bm">Pengayun kawalan hablur</span><span class="en">Crystal-controlled oscillator</span></h3>
 <p class="bm">Hablur kuarza mempunyai frekuensi salunan semula jadi dan ialah pengayun yang paling stabil dan tepat. Hablur di bawah kira-kira 20 MHz; frekuensi lebih tinggi dicapai dalam mod overton (gandaan ganjil frekuensi asas).</p>
 <p class="en">A quartz crystal has a natural resonant frequency and gives the most stable and accurate oscillator. Crystals are below about 20 MHz; higher frequencies are reached in overtone mode (odd multiples of the fundamental).</p>
-<img class="sch" src="img/s19.webp" alt="Quartz crystal and its electrical equivalent, from the notes" loading="lazy">
-<img class="sch" src="img/s20.webp" alt="Crystal-controlled oscillator, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s19.webp" alt="Quartz crystal and its electrical equivalent, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s20.webp" alt="Crystal-controlled oscillator, from the notes" loading="lazy">
 </section>
 
 <!-- 5 -->
@@ -191,7 +193,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">Relaxation oscillators use RC timing and a device that changes state to produce a periodic non-sinusoidal waveform.</p>
 <div class="zone">
 <div class="tabs" id="rx_tabs"></div>
-<img class="sch" id="rx_img" src="img/s22.webp" alt="Relaxation oscillator from the notes">
+<img decoding="async" class="sch" id="rx_img" src="img/s22.webp" alt="Relaxation oscillator from the notes">
 <div id="rx_ctl"></div>
 <canvas id="cv_rx" height="250" aria-label="Relaxation oscillator waveforms"></canvas>
 <div class="out" id="rx_out"></div>
@@ -206,7 +208,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">In astable mode, C<sub>ext</sub> charges through R<sub>1</sub> + R<sub>2</sub> up to 2/3 V<sub>CC</sub>, then discharges through R<sub>2</sub> into the DISCH pin down to 1/3 V<sub>CC</sub>. The output is high while charging and low while discharging.</p>
 <div class="row"><div class="f">f<sub>r</sub> = 1.44/((R<sub>1</sub> + 2R<sub>2</sub>)C<sub>ext</sub>)</div><div class="f"><span class="bm">Kitar tugas</span><span class="en">Duty cycle</span> = (R<sub>1</sub> + R<sub>2</sub>)/(R<sub>1</sub> + 2R<sub>2</sub>) × 100%</div><div class="f"><span class="bm">Dengan diod</span><span class="en">With diode</span>: R<sub>1</sub>/(R<sub>1</sub> + R<sub>2</sub>) × 100%</div></div>
 <div class="zone">
-<div class="fbox"><img class="sch" src="img/s28.webp" alt="555 timer astable circuit with diode option, from the notes"><svg id="tm_ov" viewBox="0 0 1100 734" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" src="img/s28.webp" alt="555 timer astable circuit with diode option, from the notes"><svg id="tm_ov" viewBox="0 0 1100 734" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="probes" id="tm_pr"></div>
 <div class="tabs" id="tm_tabs"><button data-d="0" aria-pressed="true"><span class="bm">Tanpa diod (kitar tugas &gt; 50%)</span><span class="en">No diode (duty cycle &gt; 50%)</span></button><button data-d="1" aria-pressed="false"><span class="bm">Dengan diod D<sub>1</sub></span><span class="en">With diode D<sub>1</sub></span></button></div>
 <div class="ctl"><label for="tm_r1"><span>R<sub>1</sub></span><span class="iv" id="tm_r1v"></span></label><input type="range" id="tm_r1" min="1" max="100" step="1" value="10"></div>
@@ -218,7 +220,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="note"><span class="bm">Titik hijau = arus mengecas, merah = arus menyahcas. Masa diperlahankan supaya mudah dilihat.</span><span class="en">Green dots = charging current, red = discharging current. Time is slowed down so it is easy to see.</span></p>
 </div>
 <p class="bm">Pemasa 555 juga boleh menjadi pengayun kawalan voltan (VCO): voltan kawalan pada pin CONT (5) mengubah frekuensi keluaran.</p><p class="en">The 555 can also be a voltage-controlled oscillator (VCO): a control voltage on the CONT pin (5) changes the output frequency.</p>
-<img class="sch" src="img/s29.webp" alt="555 timer as a VCO, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s29.webp" alt="555 timer as a VCO, from the notes" loading="lazy">
 <div class="eg"><span class="bm">Contoh: lampu LED berkelip, penggera dan pembaz mainan sering menggunakan 555 kerana ia murah dan hanya memerlukan dua perintang dan satu kapasitor.</span><span class="en">Example: flashing LEDs, alarms and toy buzzers often use a 555 because it is cheap and needs only two resistors and one capacitor.</span></div>
 </section>
 
@@ -495,5 +497,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../lab.js" data-chapter="7"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script></body>
+<script src="../lab.js" data-chapter="7"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt2013">All lecture notes in this subject</a></li><li><a href="/lessons/bmt2013/5/index.html">Op-Amps and Negative Feedback</a></li><li><a href="/lessons/bmt2013/8/index.html">Active Filters</a></li></ul></nav>
+</body>
 </html>

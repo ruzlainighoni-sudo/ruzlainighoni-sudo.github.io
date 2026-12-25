@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 2013 | Chapter 8: Active Filters | Ruzlaini Ghoni</title>
+<title>Active Filters | BMT 2013 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -30,8 +30,10 @@ html{scroll-padding-top:64px}
 img.sch[src="img/s11.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1100/737;object-fit:cover;object-position:center bottom}
 </style>
 
-<meta name="description" content="Explore Active Filters through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/8/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 2013 | Chapter 8: Active Filters | Ruzlaini Ghoni"><meta property="og:description" content="Explore Active Filters through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/8/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 2013 | Chapter 8: Active Filters | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Active Filters through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore low-pass, high-pass, band-pass and band-stop filter responses. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/8/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Active Filters | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore low-pass, high-pass, band-pass and band-stop filter responses. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/8/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Active Filters | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore low-pass, high-pass, band-pass and band-stop filter responses. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/8/index.html#lecture","name":"Active Filters","description":"Explore low-pass, high-pass, band-pass and band-stop filter responses. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/8/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/8/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"Active Filters","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/8/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -109,7 +111,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="row"><div class="f">f<sub>c</sub> = 1/(2πRC)</div><div class="f">Q = f<sub>0</sub>/BW</div></div>
 <div class="zone" id="z1">
 <div class="tabs" id="b_tabs"></div>
-<img class="sch" id="b_img" src="img/s4.webp" alt="Filter response from the notes">
+<img decoding="async" class="sch" id="b_img" src="img/s4.webp" alt="Filter response from the notes">
 <div id="b_ctl"></div>
 <div class="ctl"><label for="b_t"><span><span class="bm">Frekuensi isyarat ujian</span><span class="en">Test signal frequency</span></span><span class="iv" id="b_tv"></span></label><input type="range" id="b_t" min="1" max="5" step="0.01" value="3"></div>
 <canvas id="cv_bb" height="240" aria-label="Frequency response with test frequency marker"></canvas>
@@ -127,7 +129,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en"><b>Butterworth</b>: a very flat passband, the most widely used. <b>Chebyshev</b>: a steeper roll-off but with ripples in the passband and a non-linear phase. <b>Bessel</b>: the most linear phase, good for filtering pulses without distortion. The response type is set by the <b>damping factor DF</b>, fixed by the negative feedback R<sub>1</sub> and R<sub>2</sub>.</p>
 <div class="row"><div class="f">DF = 2 − R<sub>1</sub>/R<sub>2</sub></div><div class="f"><span class="bm">Setiap kutub: −20 dB/dekad</span><span class="en">Each pole: −20 dB/decade</span></div></div>
 <div class="zone">
-<img class="sch" src="img/s10.webp" alt="Active filter with negative feedback setting the damping factor, from the notes">
+<img decoding="async" class="sch" src="img/s10.webp" alt="Active filter with negative feedback setting the damping factor, from the notes">
 <div class="tabs" id="df_tabs"></div>
 <div class="ctl"><label for="df_d"><span>DF</span><span class="iv" id="df_dv"></span></label><input type="range" id="df_d" min="0.6" max="1.9" step="0.01" value="1.414"></div>
 <div class="ctl"><label for="df_p"><span><span class="bm">Bilangan kutub</span><span class="en">Number of poles</span></span><span class="iv" id="df_pv"></span></label><input type="range" id="df_p" min="1" max="4" step="1" value="2"></div>
@@ -136,7 +138,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="out" id="df_out"></div>
 <div class="msg w" id="df_msg"></div>
 </div>
-<img class="sch" src="img/s11.webp" alt="Cascaded filter stages for more poles, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s11.webp" alt="Cascaded filter stages for more poles, from the notes" loading="lazy">
 <p class="cap"><span class="bm">Menyambung peringkat secara lata menambah kutub. Setiap kutub menambah −20 dB/dekad pada kecuraman.</span><span class="en">Cascading stages adds poles. Each pole adds −20 dB/decade to the roll-off.</span></p>
 </section>
 
@@ -148,7 +150,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="f">f<sub>c</sub> = 1/(2π√(R<sub>A</sub>R<sub>B</sub>C<sub>A</sub>C<sub>B</sub>))</div>
 <div class="zone">
 <div class="tabs" id="sk_tabs"><button data-m="lp" aria-pressed="true"><span class="bm">Lulus rendah</span><span class="en">Low-pass</span></button><button data-m="hp" aria-pressed="false"><span class="bm">Lulus tinggi</span><span class="en">High-pass</span></button></div>
-<img class="sch" id="sk_img" src="img/s12.webp" alt="Sallen-Key filter from the notes">
+<img decoding="async" class="sch" id="sk_img" src="img/s12.webp" alt="Sallen-Key filter from the notes">
 <div id="sk_ctl"></div>
 <div class="ctl"><label for="sk_t"><span><span class="bm">Frekuensi isyarat ujian</span><span class="en">Test signal frequency</span></span><span class="iv" id="sk_tv"></span></label><input type="range" id="sk_t" min="1" max="5" step="0.01" value="3"></div>
 <canvas id="cv_skb" height="240" aria-label="Sallen-Key response"></canvas>
@@ -166,7 +168,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">Three ways: (1) a cascade of high-pass and low-pass, (2) multiple feedback (MFB), and (3) state-variable (a summing amplifier + two integrators) which gives low-pass, high-pass and band-pass outputs at once.</p>
 <div class="zone">
 <div class="tabs" id="bp_tabs"></div>
-<img class="sch" id="bp_img" src="img/s14.webp" alt="Band-pass filter from the notes">
+<img decoding="async" class="sch" id="bp_img" src="img/s14.webp" alt="Band-pass filter from the notes">
 <div id="bp_ctl"></div>
 <div class="ctl"><label for="bp_t"><span><span class="bm">Frekuensi isyarat ujian</span><span class="en">Test signal frequency</span></span><span class="iv" id="bp_tv"></span></label><input type="range" id="bp_t" min="1" max="5" step="0.01" value="3"></div>
 <canvas id="cv_bpb" height="240" aria-label="Band-pass response"></canvas>
@@ -175,7 +177,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="msg w" id="bp_msg"></div>
 <div class="row"><button class="ghost" id="bp_sw"><span class="bm">Sapu frekuensi automatik</span><span class="en">Auto frequency sweep</span></button></div>
 </div>
-<img class="sch" src="img/s19.webp" alt="State-variable band-pass peak, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s19.webp" alt="State-variable band-pass peak, from the notes" loading="lazy">
 </section>
 
 <!-- 5 -->
@@ -184,7 +186,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Penapis henti jalur menyekat satu jalur frekuensi tertentu. Reka bentuk MFB serupa dengan jalur lulus, kecuali kedudukan R<sub>3</sub> dan penambahan R<sub>4</sub>. Penapis takuk (notch) yang sempit sering digunakan untuk membuang dengung 50 Hz daripada bekalan elektrik.</p>
 <p class="en">A band-stop filter blocks one particular band of frequencies. The MFB design is similar to the band-pass, except for the position of R<sub>3</sub> and the addition of R<sub>4</sub>. A narrow notch filter is often used to remove 50 Hz hum from the mains supply.</p>
 <div class="zone">
-<img class="sch" src="img/s20.webp" alt="Multiple-feedback band-stop filter from the notes">
+<img decoding="async" class="sch" src="img/s20.webp" alt="Multiple-feedback band-stop filter from the notes">
 <div class="ctl"><label for="bs_f"><span>f<sub>0</sub></span><span class="iv" id="bs_fv"></span></label><input type="range" id="bs_f" min="20" max="200" step="1" value="50"></div>
 <div class="ctl"><label for="bs_q"><span>Q</span><span class="iv" id="bs_qv"></span></label><input type="range" id="bs_q" min="0.5" max="20" step="0.5" value="5"></div>
 <canvas id="cv_bsb" height="220" aria-label="Notch response"></canvas>
@@ -466,5 +468,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../lab.js" data-chapter="8"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/filter-wave-labs.js?v=3"></script><script defer src="/lessons/filter-signal-journey.js?v=1"></script></body>
+<script src="../lab.js" data-chapter="8"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/filter-wave-labs.js?v=3"></script><script defer src="/lessons/filter-signal-journey.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt2013">All lecture notes in this subject</a></li><li><a href="/lessons/bmt2013/7/index.html">Oscillators</a></li><li><a href="/lessons/bmt2013/9/index.html">A/D and D/A Converters</a></li></ul></nav>
+</body>
 </html>

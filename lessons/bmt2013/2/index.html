@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 2013 | Chapter 2: FET Amplifiers | Ruzlaini Ghoni</title>
+<title>FET Amplifiers | BMT 2013 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -31,8 +31,10 @@ img.sch[src="img/s11.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect
 img.sch[src="img/s12.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:688/577;object-fit:cover;object-position:center bottom}
 </style>
 
-<meta name="description" content="Explore FET Amplifiers through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/2/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 2013 | Chapter 2: FET Amplifiers | Ruzlaini Ghoni"><meta property="og:description" content="Explore FET Amplifiers through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/2/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 2013 | Chapter 2: FET Amplifiers | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore FET Amplifiers through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore FET amplification, voltage gain and bias conditions. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/2/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="FET Amplifiers | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore FET amplification, voltage gain and bias conditions. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/2/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="FET Amplifiers | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore FET amplification, voltage gain and bias conditions. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/2/index.html#lecture","name":"FET Amplifiers","description":"Explore FET amplification, voltage gain and bias conditions. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/2/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/2/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"FET Amplifiers","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/2/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -129,12 +131,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Arus I<sub>d</sub> mengalir melalui perintang salir R<sub>d</sub> dan menghasilkan voltan keluaran. Maka gandaan voltan boleh dikira terus daripada g<sub>m</sub> dan R<sub>d</sub>:</p>
 <p class="en">The current I<sub>d</sub> flows through the drain resistor R<sub>d</sub> and produces the output voltage. So the voltage gain can be found directly from g<sub>m</sub> and R<sub>d</sub>:</p>
 <div class="f">A<sub>v</sub> = V<sub>ds</sub>/V<sub>gs</sub> = g<sub>m</sub>R<sub>d</sub></div>
-<img class="sch" src="img/s5.webp" alt="Voltage gain Av = gm Rd (from the notes)" loading="lazy">
+<img decoding="async" class="sch" src="img/s5.webp" alt="Voltage gain Av = gm Rd (from the notes)" loading="lazy">
 <p class="bm">Dua perkara boleh <b>mengurangkan</b> gandaan:</p>
 <p class="en">Two things can <b>reduce</b> the gain:</p>
 <ul><li class="bm"><b>r<sub>ds</sub></b> selari dengan R<sub>D</sub>. Jika r<sub>ds</sub> tidak jauh lebih besar daripada R<sub>D</sub>, R<sub>d</sub> = R<sub>D</sub> ∥ r<sub>ds</sub> menjadi lebih kecil.</li><li class="en"><b>r<sub>ds</sub></b> is in parallel with R<sub>D</sub>. If r<sub>ds</sub> is not much larger than R<sub>D</sub>, R<sub>d</sub> = R<sub>D</sub> ∥ r<sub>ds</sub> becomes smaller.</li>
 <li class="bm"><b>R<sub>S</sub> tidak dipintas</b>. Semakin besar R<sub>S</sub>, semakin kecil gandaan: A<sub>v</sub> = g<sub>m</sub>R<sub>D</sub>/(1 + g<sub>m</sub>R<sub>S</sub>).</li><li class="en"><b>Unbypassed R<sub>S</sub></b>. The bigger R<sub>S</sub>, the smaller the gain: A<sub>v</sub> = g<sub>m</sub>R<sub>D</sub>/(1 + g<sub>m</sub>R<sub>S</sub>).</li></ul>
-<img class="sch" src="img/s6.webp" alt="rds in parallel with RD (from the notes)" loading="lazy"><img class="sch" src="img/s7.webp" alt="Unbypassed RS example, gm = 4 mS (from the notes)" loading="lazy"><p class="cap"><span class="bm">Kiri: r<sub>ds</sub> selari dengan R<sub>D</sub>. Kanan: contoh R<sub>S</sub> tidak dipintas.</span><span class="en">Top: r<sub>ds</sub> in parallel with R<sub>D</sub>. Bottom: unbypassed R<sub>S</sub> example.</span></p>
+<img decoding="async" class="sch" src="img/s6.webp" alt="rds in parallel with RD (from the notes)" loading="lazy"><img decoding="async" class="sch" src="img/s7.webp" alt="Unbypassed RS example, gm = 4 mS (from the notes)" loading="lazy"><p class="cap"><span class="bm">Kiri: r<sub>ds</sub> selari dengan R<sub>D</sub>. Kanan: contoh R<sub>S</sub> tidak dipintas.</span><span class="en">Top: r<sub>ds</sub> in parallel with R<sub>D</sub>. Bottom: unbypassed R<sub>S</sub> example.</span></p>
 <div class="zone">
 <h3 style="margin-top:0"><span class="bm">Kalkulator gandaan</span><span class="en">Gain calculator</span></h3>
 <div class="ctl"><label for="v_gm"><span>g<sub>m</sub></span><span class="iv" id="v_gmv"></span></label><input type="range" id="v_gm" min="1" max="10" step="0.5" value="4"></div>
@@ -154,11 +156,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">3. Penguat sumber sepunya (CS)</span><span class="en">3. Common-source (CS) amplifier</span></h2>
 <p class="bm">Dalam penguat CS pincang sendiri, isyarat masuk di get dan keluar di salir. Sumber berada pada bumi AU melalui C<sub>2</sub>. Ia penguat FET yang paling banyak digunakan, dan keluarannya <b>songsang 180°</b>.</p>
 <p class="en">In a self-biased CS amplifier, the signal enters at the gate and leaves at the drain. The source is at AC ground through C<sub>2</sub>. It is the most used FET amplifier, and its output is <b>inverted 180°</b>.</p>
-<img class="sch" src="img/s8.webp" alt="Self-biased common-source amplifier and waveforms (from the notes)" loading="lazy">
+<img decoding="async" class="sch" src="img/s8.webp" alt="Self-biased common-source amplifier and waveforms (from the notes)" loading="lazy">
 <h3><span class="bm">Analisis DC: titik-Q</span><span class="en">DC analysis: the Q-point</span></h3>
 <p class="bm">Untuk DC, kapasitor dianggap litar buka. Pincang di titik tengah paling biasa, jadi <b>I<sub>D</sub> = I<sub>DSS</sub>/2</b>. Lengkung pindah menunjukkan bagaimana ayunan V<sub>gs</sub> menghasilkan ayunan I<sub>d</sub> di sekitar titik-Q.</p>
 <p class="en">For DC, capacitors are treated as open. Midpoint bias is most common, so <b>I<sub>D</sub> = I<sub>DSS</sub>/2</b>. The transfer curve shows how a V<sub>gs</sub> swing produces an I<sub>d</sub> swing around the Q-point.</p>
-<img class="sch" src="img/s10.webp" alt="Common-source amplifier for DC analysis (from the notes)" loading="lazy">
+<img decoding="async" class="sch" src="img/s10.webp" alt="Common-source amplifier for DC analysis (from the notes)" loading="lazy">
 <div class="zone">
 <div class="ctl"><label for="t_idss"><span>I<sub>DSS</sub></span><span class="iv" id="t_idssv"></span></label><input type="range" id="t_idss" min="4" max="20" step="1" value="12"></div>
 <div class="ctl"><label for="t_off"><span>V<sub>GS(off)</sub></span><span class="iv" id="t_offv"></span></label><input type="range" id="t_off" min="-8" max="-2" step="0.5" value="-4"></div>
@@ -169,18 +171,18 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <button class="ghost" id="t_mid"><span class="bm">Tetapkan titik tengah (I<sub>D</sub> = I<sub>DSS</sub>/2)</span><span class="en">Set midpoint (I<sub>D</sub> = I<sub>DSS</sub>/2)</span></button>
 <p class="note"><span class="bm">Lengkung: I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>GS(off)</sub>)², daripada bab sebelum ini.</span><span class="en">Curve: I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>GS(off)</sub>)², from the previous chapter.</span></p>
 </div>
-<img class="sch" src="img/s9.webp" alt="JFET transfer and drain curves with signal (from the notes)" loading="lazy">
+<img decoding="async" class="sch" src="img/s9.webp" alt="JFET transfer and drain curves with signal (from the notes)" loading="lazy">
 <h3><span class="bm">Analisis AU: kesan beban R<sub>L</sub></span><span class="en">AC analysis: effect of the load R<sub>L</sub></span></h3>
 <p class="bm">Untuk AU, kapasitor dianggap litar pintas. Sumber ke bumi, dan R<sub>L</sub> menjadi <b>selari</b> dengan R<sub>D</sub>. Ini mengurangkan rintangan salir keseluruhan:</p>
 <p class="en">For AC, capacitors are treated as shorts. The source goes to ground, and R<sub>L</sub> becomes <b>parallel</b> with R<sub>D</sub>. This lowers the total drain resistance:</p>
-<img class="sch" src="img/s11.webp" alt="AC equivalent of the common-source amplifier (from the notes)" loading="lazy"><img class="sch" src="img/s12.webp" alt="RL in parallel with RD (from the notes)" loading="lazy">
+<img decoding="async" class="sch" src="img/s11.webp" alt="AC equivalent of the common-source amplifier (from the notes)" loading="lazy"><img decoding="async" class="sch" src="img/s12.webp" alt="RL in parallel with RD (from the notes)" loading="lazy">
 <div class="f">R<sub>d</sub> = R<sub>D</sub> ∥ R<sub>L</sub> &nbsp;→&nbsp; A<sub>v</sub> = g<sub>m</sub>R<sub>d</sub></div>
 <div class="zone" id="ad">
 <h3 style="margin-top:0"><span class="bm">Makmal DC + AU: lihat kedua-dua komponen bekerja</span><span class="en">DC + AC lab: watch both components working</span></h3>
 <p class="bm">Litar sebenar sentiasa membawa <b>DC</b> (pincang, menetapkan titik-Q) dan <b>AU</b> (isyarat) serentak. Kita menganalisisnya berasingan, kemudian menjumlahkannya (prinsip superposisi).</p>
 <p class="en">A real circuit always carries <b>DC</b> (the bias that sets the Q-point) and <b>AC</b> (the signal) at the same time. We analyse them separately, then add them (superposition).</p>
 <div class="tabs" id="ad_tabs"><button data-m="dc" aria-pressed="false"><span class="bm">DC sahaja</span><span class="en">DC only</span></button><button data-m="ac" aria-pressed="false"><span class="bm">AU sahaja</span><span class="en">AC only</span></button><button data-m="both" aria-pressed="true"><span class="bm">DC + AU (litar sebenar)</span><span class="en">DC + AC (real circuit)</span></button></div>
-<div class="fbox"><img class="sch" src="img/s10.webp" alt="Common-source amplifier from the notes"><svg id="ad_ov" viewBox="0 0 848 585" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" src="img/s10.webp" alt="Common-source amplifier from the notes"><svg id="ad_ov" viewBox="0 0 848 585" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="msg w" id="ad_msg"></div>
 <div class="ctl"><label for="ad_vin"><span><span class="bm">Puncak V<sub>in</sub></span><span class="en">Peak V<sub>in</sub></span></span><span class="iv" id="ad_vinv"></span></label><input type="range" id="ad_vin" min="0" max="0.5" step="0.01" value="0.15"></div>
 <div class="ctl"><label for="ad_id"><span>I<sub>DQ</sub></span><span class="iv" id="ad_idv"></span></label><input type="range" id="ad_id" min="0.5" max="3.5" step="0.1" value="2"></div>
@@ -199,11 +201,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h3 style="margin-top:0"><span class="bm">D-MOSFET pincang sifar</span><span class="en">Zero-biased D-MOSFET</span></h3>
 <p class="bm">Dengan V<sub>GS</sub> = 0, analisis salir sangat mudah kerana <b>I<sub>D</sub> = I<sub>DSS</sub></b>. Ayunan isyarat berlaku dalam <b>kedua-dua</b> mod susutan (V<sub>gs</sub> negatif) dan mod peningkatan (V<sub>gs</sub> positif). Analisis AU sama seperti JFET.</p>
 <p class="en">With V<sub>GS</sub> = 0, drain analysis is easy because <b>I<sub>D</sub> = I<sub>DSS</sub></b>. The signal swings in <b>both</b> depletion mode (negative V<sub>gs</sub>) and enhancement mode (positive V<sub>gs</sub>). AC analysis is the same as the JFET.</p>
-<img class="sch" src="img/s13.webp" alt="Zero-biased D-MOSFET amplifier (from the notes)" loading="lazy"><img class="sch" src="img/s14.webp" alt="D-MOSFET swings in both modes (from the notes)" loading="lazy">
+<img decoding="async" class="sch" src="img/s13.webp" alt="Zero-biased D-MOSFET amplifier (from the notes)" loading="lazy"><img decoding="async" class="sch" src="img/s14.webp" alt="D-MOSFET swings in both modes (from the notes)" loading="lazy">
 <h3><span class="bm">E-MOSFET pincang pembahagi voltan</span><span class="en">Voltage-divider biased E-MOSFET</span></h3>
 <p class="bm">E-MOSFET hanya beroperasi dalam <b>mod peningkatan</b>. Pembahagi voltan menetapkan V<sub>GS</sub> di atas voltan ambang V<sub>GS(th)</sub>. Untuk analisis DC, cari pemalar K dahulu:</p>
 <p class="en">The E-MOSFET works <b>only in enhancement mode</b>. The voltage divider sets V<sub>GS</sub> above the threshold V<sub>GS(th)</sub>. For DC analysis, find the constant K first:</p>
-<img class="sch" src="img/s15.webp" alt="Voltage-divider biased E-MOSFET amplifier (from the notes)" loading="lazy"><img class="sch" src="img/s16.webp" alt="E-MOSFET operates in enhancement mode only (from the notes)" loading="lazy">
+<img decoding="async" class="sch" src="img/s15.webp" alt="Voltage-divider biased E-MOSFET amplifier (from the notes)" loading="lazy"><img decoding="async" class="sch" src="img/s16.webp" alt="E-MOSFET operates in enhancement mode only (from the notes)" loading="lazy">
 <div class="f">K = I<sub>D(on)</sub> / (V<sub>GS(on)</sub> − V<sub>GS(th)</sub>)²</div><br>
 <div class="f">I<sub>D</sub> = K (V<sub>GS</sub> − V<sub>GS(th)</sub>)²</div>
 <div class="zone">
@@ -381,7 +383,7 @@ $('lbm').onclick=()=>setLang(false);$('len').onclick=()=>setLang(true);
 /* 1 FET current source */
 const FB='#1240e0',FG='#0b7a3b',FO='#b25e00';
 const clampN=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)));
-function flowBox(id,img,W,H,alt){return `<div class="fbox"><img class="sch" src="img/${img}.webp" alt="${alt}"><svg id="${id}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"></svg></div>`}
+function flowBox(id,img,W,H,alt){return `<div class="fbox"><img decoding="async" class="sch" src="img/${img}.webp" alt="${alt}"><svg id="${id}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"></svg></div>`}
 function setFlow(id,r,ps){const el=$(id);if(!el)return;let h='';ps.forEach((p,i)=>{h+=`<path id="${id}p${i}" d="${p.d}" fill="none"/>`;if(!reduce)for(let k=0;k<p.n;k++)h+=`<circle r="${r}" fill="${p.c}" stroke="#fff" stroke-width="2"><animateMotion dur="${p.t}s" repeatCount="indefinite" begin="-${(p.t*k/p.n).toFixed(2)}s"><mpath href="#${id}p${i}"/></animateMotion></circle>`});el.innerHTML=h}
 
 let ph=0;
@@ -482,7 +484,7 @@ const CF={
 let cfk='cs';const cfv={};for(const k in CF){cfv[k]={};CF[k].f.forEach(f=>cfv[k][f[0]]=f[3])}
 const lbl=l=>Array.isArray(l)?T(...l):l;
 const CFI={cs:['s10',848,585,'s12'],cd:['s17',832,603,''],cg:['s18',784,558,'']};
-function cfSvg(k){const m=CFI[k];return flowBox('ovcf',m[0],m[1],m[2],'Circuit from the notes')+`<p class="cap">${T('Litar daripada nota. Titik hijau = arus salir (arus konvensional). Tiada arus ke get.','Circuit from the notes. Green dots = drain current (conventional current). No current into the gate.')}</p>`+(m[3]?`<img class="sch" src="img/${m[3]}.webp" alt="AC equivalent circuit from the notes"><p class="cap">${T('Litar setara AU: R<sub>D</sub> ∥ R<sub>L</sub>','AC equivalent: R<sub>D</sub> ∥ R<sub>L</sub>')}</p>`:'')}
+function cfSvg(k){const m=CFI[k];return flowBox('ovcf',m[0],m[1],m[2],'Circuit from the notes')+`<p class="cap">${T('Litar daripada nota. Titik hijau = arus salir (arus konvensional). Tiada arus ke get.','Circuit from the notes. Green dots = drain current (conventional current). No current into the gate.')}</p>`+(m[3]?`<img decoding="async" class="sch" src="img/${m[3]}.webp" alt="AC equivalent circuit from the notes"><p class="cap">${T('Litar setara AU: R<sub>D</sub> ∥ R<sub>L</sub>','AC equivalent: R<sub>D</sub> ∥ R<sub>L</sub>')}</p>`:'')}
 function cfFlow(){const n=clampN(cfv[cfk].gm*1.3,3,13);const d={cs:'M459 102V520',cd:'M502 128V505',cg:'M393 97V480'}[cfk];setFlow('ovcf',9,[{d,c:FG,n,t:3}])}
 let cfStep,cfRes={};
 function cfRender(rebuild){const c=CF[cfk];$('cf_tabs').innerHTML=Object.keys(CF).map(k=>`<button aria-pressed="${k===cfk}" data-k="${k}">${T(...CF[k].n)}</button>`).join('');
@@ -592,5 +594,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);dotsD();cfRender(true);
 }
 </script>
-<script src="../lab.js" data-chapter="2"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script></body>
+<script src="../lab.js" data-chapter="2"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt2013">All lecture notes in this subject</a></li><li><a href="/lessons/bmt2013/1/index.html">BJT as a Small Signal Amplifier</a></li><li><a href="/lessons/bmt2013/4/index.html">Power Amplifiers</a></li></ul></nav>
+</body>
 </html>

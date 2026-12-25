@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 3063 | Chapter 1: Fundamentals of Power Electronics | Ruzlaini Ghoni</title>
+<title>Fundamentals of Power Electronics | BMT 3063 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -31,8 +31,10 @@ img.sch[src="img/s5.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-
 img.sch[src="img/s8.webp"]{box-sizing:content-box;width:calc(100% - 2px);aspect-ratio:1400/681;object-fit:cover;object-position:center bottom}
 </style>
 
-<meta name="description" content="Explore Fundamentals of Power Electronics through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 3063 | Chapter 1: Fundamentals of Power Electronics | Ruzlaini Ghoni"><meta property="og:description" content="Explore Fundamentals of Power Electronics through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fundamentals of Power Electronics"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 3063 | Chapter 1: Fundamentals of Power Electronics | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Fundamentals of Power Electronics through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore switching converters, semiconductor devices and energy conversion. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Fundamentals of Power Electronics | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore switching converters, semiconductor devices and energy conversion. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fundamentals of Power Electronics"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fundamentals of Power Electronics | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore switching converters, semiconductor devices and energy conversion. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html#lecture","name":"Fundamentals of Power Electronics","description":"Explore switching converters, semiconductor devices and energy conversion. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"Fundamentals of Power Electronics","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/1/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -106,7 +108,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">1. Rahsia kehilangan sifar ialah pensuisan</span><span class="en">1. The secret to zero loss is switching</span></h2>
 <p class="bm">Elektronik kuasa mengawal dan menukar kuasa elektrik dengan cekap menggunakan semikonduktor. Matlamatnya sentiasa sama: <b>kurangkan kehilangan kuasa</b>. Jika peranti beroperasi di kawasan linear, V dan I wujud serentak, jadi kuasa P = VI terbuang sebagai haba. Sebaliknya, suis yang <b>sepenuhnya HIDUP</b> (V ≈ 0) atau <b>sepenuhnya MATI</b> (I = 0) hampir tidak membazir kuasa. Kehilangan hanya berlaku semasa <b>peralihan</b>, jadi pensuisan mesti sepantas mungkin.</p>
 <p class="en">Power electronics controls and converts electrical power efficiently using semiconductors. The goal is always the same: <b>reduce power loss</b>. If a device operates in its linear region, V and I exist together, so power P = VI is wasted as heat. A switch that is <b>fully ON</b> (V ≈ 0) or <b>fully OFF</b> (I = 0) wastes almost nothing. Loss only happens during the <b>transition</b>, so switching must be as fast as possible.</p>
-<img class="sch" src="img/s3.webp" alt="Switch voltage and current waveforms showing ON, OFF and transition states, from the notes">
+<img decoding="async" class="sch" src="img/s3.webp" alt="Switch voltage and current waveforms showing ON, OFF and transition states, from the notes">
 <div class="zone">
 <h3><span class="bm">Makmal: pengatur linear berbanding suis</span><span class="en">Lab: linear regulator compared with a switch</span></h3>
 <p class="cap"><span class="bm">Bekalan 24 V memacu beban 12 V, 5 A (60 W). Bandingkan dua cara.</span><span class="en">A 24 V supply drives a 12 V, 5 A load (60 W). Compare the two ways.</span></p>
@@ -139,7 +141,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">3. Matriks penukaran kuasa</span><span class="en">3. The power conversion matrix</span></h2>
 <p class="bm">Setiap sistem elektronik kuasa di dunia termasuk dalam salah satu daripada empat sukuan: AC ke DC (<b>penerus</b>), DC ke AC (<b>penyongsang</b>), DC ke DC (<b>pencincang</b>) dan AC ke AC (<b>kawalan frekuensi</b>).</p>
 <p class="en">Every power electronic system in the world falls into one of four quadrants: AC to DC (<b>rectifier</b>), DC to AC (<b>inverter</b>), DC to DC (<b>chopper</b>) and AC to AC (<b>frequency control</b>).</p>
-<img class="sch" src="img/s5.webp" alt="Power conversion matrix with rectifier, frequency control, chopper and inverter quadrants, from the notes">
+<img decoding="async" class="sch" src="img/s5.webp" alt="Power conversion matrix with rectifier, frequency control, chopper and inverter quadrants, from the notes">
 <div class="zone">
 <div class="tabs" id="cm_tabs"></div>
 <div id="cm_ctl"></div>
@@ -156,13 +158,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">The <b>diode</b> is uncontrolled: polarity decides ON or OFF. The <b>SCR</b> is triggered: a gate pulse turns it on, but it stays ON until the current falls to zero. The <b>MOSFET</b> and <b>IGBT</b> are fully controlled: the gate turns them on and off.</p>
 <div class="zone">
 <div class="tabs" id="dv_tabs"></div>
-<img class="sch" id="dv_img" src="img/s6a.webp" alt="Device card from the notes" style="max-width:440px;margin:10px auto">
+<img decoding="async" class="sch" id="dv_img" src="img/s6a.webp" alt="Device card from the notes" style="max-width:440px;margin:10px auto">
 <div id="dv_ctl"></div>
 <canvas id="cv_dv" height="250" aria-label="Device behaviour"></canvas>
 <div class="out" id="dv_out"></div>
 <div class="msg" id="dv_msg"></div>
 </div>
-<img class="sch" src="img/s8.webp" alt="Semiconductor selector guide table, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s8.webp" alt="Semiconductor selector guide table, from the notes" loading="lazy">
 <p class="cap"><span class="bm">Tugas jurutera ialah memadankan suis yang betul dengan beban.</span><span class="en">The engineer's job is matching the right switch to the load.</span></p>
 </section>
 
@@ -172,7 +174,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Induktor menyimpan tenaga dalam medan magnet dan menentang sebarang perubahan arus (v = L di/dt). Apabila suis dibuka secara tiba-tiba, induktor memaksa arus terus mengalir. Jika tiada laluan, voltan melonjak sangat tinggi dan memusnahkan suis. Sentiasa tanya: <b>ke mana arus mengalir apabila suis dibuka?</b></p>
 <p class="en">An inductor stores energy in its magnetic field and opposes any change in current (v = L di/dt). When the switch opens suddenly, the inductor forces the current to keep flowing. If there is no path, the voltage spikes extremely high and destroys the switch. Always ask: <b>where does current flow when the switch opens?</b></p>
 <div class="zone">
-<div class="fbox" style="max-width:460px;margin:auto"><img class="sch" id="ik_img" src="img/s9a.webp" alt="Inductive load circuit from the notes"><svg id="ik_ov" viewBox="0 0 766 907" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox" style="max-width:460px;margin:auto"><img decoding="async" class="sch" id="ik_img" src="img/s9a.webp" alt="Inductive load circuit from the notes"><svg id="ik_ov" viewBox="0 0 766 907" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="row"><button id="ik_sw"><span class="bm">Tutup suis</span><span class="en">Close switch</span></button><button class="ghost" id="ik_d" aria-pressed="false"><span class="bm">Pasang diod roda bebas</span><span class="en">Fit freewheeling diode</span></button></div>
 <canvas id="cv_ik" height="250" aria-label="Inductor current and switch voltage"></canvas>
 <div class="out" id="ik_out"></div>
@@ -203,8 +205,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">7. Buku panduan diagnostik</span><span class="en">7. The diagnostic playbook</span></h2>
 <p class="bm">Gunakan tujuh langkah ini untuk memahami sebarang litar kuasa. Kemudian gunakan matriks penyelesaian masalah untuk mengaitkan simptom dengan punca.</p>
 <p class="en">Use these seven steps to understand any power circuit. Then use the troubleshooting matrix to link a symptom with its cause.</p>
-<img class="sch" src="img/s11.webp" alt="Seven step universal circuit diagnostic playbook, from the notes">
-<img class="sch" src="img/s12.webp" alt="Real-world troubleshooting matrix, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s11.webp" alt="Seven step universal circuit diagnostic playbook, from the notes">
+<img decoding="async" class="sch" src="img/s12.webp" alt="Real-world troubleshooting matrix, from the notes" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Bengkel kerosakan: cari punca</span><span class="en">Fault workshop: find the cause</span></h3>
 <div id="ft_case"></div>
@@ -217,7 +219,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 8 -->
 <section class="sec" data-t="8">
 <h2><span class="bm">8. Senarai semak akhir jurutera</span><span class="en">8. The engineer's final checklist</span></h2>
-<img class="sch" src="img/s13.webp" alt="The engineer's final checklist, from the notes">
+<img decoding="async" class="sch" src="img/s13.webp" alt="The engineer's final checklist, from the notes">
 <ul>
 <li class="bm"><b>Kaitkan dengan aplikasi:</b> pengecas, motor atau penyongsang? Beban menentukan reka bentuk.</li><li class="en"><b>Connect to the application:</b> a charger, a motor or an inverter? The load defines the design.</li>
 <li class="bm"><b>Jejaki laluan yang tidak kelihatan:</b> lukis arus semasa suis HIDUP dan ke mana ia mesti lari apabila suis MATI.</li><li class="en"><b>Trace the invisible path:</b> draw the current when the switch is ON and where it must escape when the switch is OFF.</li>
@@ -503,5 +505,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../practice.js" data-n="1"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script></body>
+<script src="../practice.js" data-n="1"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt3063">All lecture notes in this subject</a></li><li><a href="/lessons/bmt3063/2/index.html">AC-to-DC Rectifiers</a></li></ul></nav>
+</body>
 </html>

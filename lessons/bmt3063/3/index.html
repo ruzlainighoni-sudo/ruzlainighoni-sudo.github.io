@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 3063 | Chapter 3A: Non-Isolated DC–DC Converters | Ruzlaini Ghoni</title>
+<title>Non-Isolated DC–DC Converters | BMT 3063 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -25,8 +25,10 @@ html{scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../practice.css">
-<meta name="description" content="Explore Non-Isolated DC–DC Converters through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/3/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 3063 | Chapter 3A: Non-Isolated DC–DC Converters | Ruzlaini Ghoni"><meta property="og:description" content="Explore Non-Isolated DC–DC Converters through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/3/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Non-Isolated DC–DC Converters"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 3063 | Chapter 3A: Non-Isolated DC–DC Converters | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Non-Isolated DC–DC Converters through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore buck, boost and buck-boost choppers, current and voltage behaviour. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/3/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Non-Isolated DC–DC Converters | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore buck, boost and buck-boost choppers, current and voltage behaviour. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/3/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Non-Isolated DC–DC Converters"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Non-Isolated DC–DC Converters | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore buck, boost and buck-boost choppers, current and voltage behaviour. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/3/index.html#lecture","name":"Non-Isolated DC–DC Converters","description":"Explore buck, boost and buck-boost choppers, current and voltage behaviour. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/3/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/3/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"Non-Isolated DC–DC Converters","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/3/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -100,7 +102,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">1. Apakah pencincang?</span><span class="en">1. What is a chopper?</span></h2>
 <p class="bm">Pencincang (penukar DC–DC) menukar DC kepada aras voltan DC yang lain tanpa membazir tenaga sebagai haba dalam perintang. Cara lama menggunakan perintang siri untuk menurunkan voltan, dan lebihan tenaga menjadi haba. Pencincang pula menukar suis HIDUP dan MATI pada frekuensi tinggi: semasa HIDUP tenaga dipindahkan, semasa MATI tenaga yang disimpan dilepaskan.</p>
 <p class="en">A chopper (DC–DC converter) converts DC to a different DC voltage level without wasting energy as heat in a resistor. The old way uses a series resistor to drop the voltage, and the extra energy becomes heat. A chopper instead switches ON and OFF at high frequency: during ON energy is transferred, during OFF the stored energy is released.</p>
-<img class="sch" src="img/s2.webp" alt="Resistive loss compared with high-frequency chopper switching, from the notes">
+<img decoding="async" class="sch" src="img/s2.webp" alt="Resistive loss compared with high-frequency chopper switching, from the notes">
 <div class="zone">
 <h3><span class="bm">Perintang berbanding pencincang</span><span class="en">Resistor compared with chopper</span></h3>
 <p class="cap"><span class="bm">Bekalan 24 V, beban memerlukan 2 A.</span><span class="en">24 V supply, the load needs 2 A.</span></p>
@@ -117,7 +119,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Voltan keluaran dikawal dengan mengubah <b>kitar tugas D</b> pada frekuensi pensuisan yang tetap. Mikropengawal → modul PWM → pemacu get → suis.</p>
 <p class="en">The output voltage is controlled by varying the <b>duty cycle D</b> at a fixed switching frequency. Microcontroller → PWM module → gate driver → switch.</p>
 <div class="row"><div class="f">D = T<sub>ON</sub>/T</div><div class="f">f<sub>s</sub> = 1/T</div><div class="f">V<sub>avg</sub> = D × V<sub>in</sub></div></div>
-<img class="sch" src="img/s3.webp" alt="PWM waveform with T on and T, from the notes">
+<img decoding="async" class="sch" src="img/s3.webp" alt="PWM waveform with T on and T, from the notes">
 <div class="zone">
 <div class="ctl"><label for="pw_t"><span><span class="bm">Tempoh</span><span class="en">Period</span> T</span><span class="iv" id="pw_tv"></span></label><input type="range" id="pw_t" min="2" max="100" step="1" value="10"></div>
 <div class="ctl"><label for="pw_on"><span>T<sub>ON</sub></span><span class="iv" id="pw_onv"></span></label><input type="range" id="pw_on" min="0" max="100" step="0.5" value="4"></div>
@@ -125,7 +127,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="out" id="pw_out"></div>
 <ol class="steps" id="pw_steps"></ol><button id="pw_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
 </div>
-<img class="sch" src="img/s4.webp" alt="Anatomy of a converter: inductor, capacitor, diode and MOSFET, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s4.webp" alt="Anatomy of a converter: inductor, capacitor, diode and MOSFET, from the notes" loading="lazy">
 <p class="cap"><span class="bm">Empat komponen: induktor (pam tenaga), kapasitor (menstabilkan voltan), diod (laluan semasa MATI) dan MOSFET (penjaga pintu).</span><span class="en">Four components: the inductor (energy pump), the capacitor (stabilises the voltage), the diode (path during OFF) and the MOSFET (the gatekeeper).</span></p>
 </section>
 
@@ -155,7 +157,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Dalam <b>mod berterusan (CCM)</b>, arus induktor tidak pernah sampai ke sifar: operasi licin dan boleh diramal. Dalam <b>mod tidak berterusan (DCM)</b>, arus jatuh ke sifar sebelum kitar seterusnya: keluaran kurang stabil dan kawalan lebih rumit. Kebanyakan reka bentuk menyasarkan CCM.</p>
 <p class="en">In <b>continuous conduction mode (CCM)</b>, the inductor current never reaches zero: smooth, predictable operation. In <b>discontinuous mode (DCM)</b>, the current drains to zero before the next cycle: a less stable output and more complex control. Most designs aim for CCM.</p>
 <div class="row"><div class="f">Buck: ΔI<sub>L</sub> = V<sub>o</sub>(1 − D)/(L f<sub>s</sub>)</div><div class="f">CCM: I<sub>L(avg)</sub> > ΔI<sub>L</sub>/2</div><div class="f">L<sub>crit</sub> = (1 − D)R/(2f<sub>s</sub>)</div></div>
-<img class="sch" src="img/s9.webp" alt="Continuous and discontinuous inductor current, from the notes">
+<img decoding="async" class="sch" src="img/s9.webp" alt="Continuous and discontinuous inductor current, from the notes">
 <div class="zone">
 <p class="cap"><span class="bm">Buck 24 V, D = 0.5, f<sub>s</sub> = 20 kHz.</span><span class="en">Buck 24 V, D = 0.5, f<sub>s</sub> = 20 kHz.</span></p>
 <div class="ctl"><label for="md_l"><span>L</span><span class="iv" id="md_lv"></span></label><input type="range" id="md_l" min="10" max="800" step="10" value="300"></div>
@@ -169,8 +171,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 5 -->
 <section class="sec" data-t="5">
 <h2><span class="bm">5. Matriks topologi dan rangka kerja analisis</span><span class="en">5. Topology matrix and analysis framework</span></h2>
-<img class="sch" src="img/s8.webp" alt="Topology synthesis matrix for buck, boost and buck-boost, from the notes">
-<img class="sch" src="img/s10.webp" alt="Six step circuit analysis framework, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s8.webp" alt="Topology synthesis matrix for buck, boost and buck-boost, from the notes">
+<img decoding="async" class="sch" src="img/s10.webp" alt="Six step circuit analysis framework, from the notes" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Pereka bentuk: pilih topologi dan kira D</span><span class="en">Designer: pick the topology and find D</span></h3>
 <div class="ctl"><label for="dz_vi"><span>V<sub>in</sub></span><span class="iv" id="dz_viv"></span></label><input type="range" id="dz_vi" min="3" max="60" step="1" value="12"></div>
@@ -178,13 +180,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="out" id="dz_out"></div>
 <div class="msg" id="dz_msg"></div>
 </div>
-<img class="sch" src="img/s11.webp" alt="Common cognitive traps in power electronics, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s11.webp" alt="Common cognitive traps in power electronics, from the notes" loading="lazy">
 </section>
 
 <!-- 6 -->
 <section class="sec" data-t="6">
 <h2><span class="bm">6. Matriks penyelesaian masalah</span><span class="en">6. Troubleshooting matrix</span></h2>
-<img class="sch" src="img/s12.webp" alt="Diagnostic troubleshooting matrix, from the notes">
+<img decoding="async" class="sch" src="img/s12.webp" alt="Diagnostic troubleshooting matrix, from the notes">
 <div class="zone">
 <h3><span class="bm">Meja ujian: penukar buck 24 V → 12 V rosak</span><span class="en">Test bench: a faulty 24 V → 12 V buck converter</span></h3>
 <canvas id="cv_fx" height="230" aria-label="Measured output and inductor current"></canvas>
@@ -198,7 +200,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 7 -->
 <section class="sec" data-t="7">
 <h2><span class="bm">7. Aplikasi dan ringkasan</span><span class="en">7. Application and summary</span></h2>
-<img class="sch" src="img/s13.webp" alt="Knowledge application and verification examples, from the notes">
+<img decoding="async" class="sch" src="img/s13.webp" alt="Knowledge application and verification examples, from the notes">
 <ul>
 <li class="bm">Buck: V<sub>o</sub> = D V<sub>in</sub>, sentiasa lebih rendah daripada V<sub>in</sub>.</li><li class="en">Buck: V<sub>o</sub> = D V<sub>in</sub>, always below V<sub>in</sub>.</li>
 <li class="bm">Boost: V<sub>o</sub> = V<sub>in</sub>/(1 − D), sentiasa lebih tinggi daripada V<sub>in</sub>.</li><li class="en">Boost: V<sub>o</sub> = V<sub>in</sub>/(1 − D), always above V<sub>in</sub>.</li>
@@ -206,7 +208,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <li class="bm">Induktor ialah enjin: ke mana tenaga pergi semasa suis MATI menentukan jenis litar.</li><li class="en">The inductor is the engine: where the energy goes when the switch is OFF decides the type of circuit.</li>
 <li class="bm">Analisis keadaan HIDUP dan MATI secara berasingan.</li><li class="en">Analyse the ON state and the OFF state separately.</li>
 </ul>
-<img class="sch" src="img/s14.webp" alt="The final blueprint, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s14.webp" alt="The final blueprint, from the notes" loading="lazy">
 </section>
 
 <!-- 8 -->
@@ -458,5 +460,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../practice.js" data-n="3"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script></body>
+<script src="../practice.js" data-n="3"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt3063">All lecture notes in this subject</a></li><li><a href="/lessons/bmt3063/2/index.html">AC-to-DC Rectifiers</a></li><li><a href="/lessons/bmt3063/3b/index.html">Isolated DC–DC Converters</a></li></ul></nav>
+</body>
 </html>

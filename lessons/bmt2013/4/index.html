@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 2013 | Chapter 4: Power Amplifiers | Ruzlaini Ghoni</title>
+<title>Power Amplifiers | BMT 2013 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -25,8 +25,10 @@ html{scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../lab.css">
-<meta name="description" content="Explore Power Amplifiers through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/4/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 2013 | Chapter 4: Power Amplifiers | Ruzlaini Ghoni"><meta property="og:description" content="Explore Power Amplifiers through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/4/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 2013 | Chapter 4: Power Amplifiers | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Power Amplifiers through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore power amplifier classes, efficiency and signal behaviour. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/4/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Power Amplifiers | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore power amplifier classes, efficiency and signal behaviour. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/4/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Power Amplifiers | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore power amplifier classes, efficiency and signal behaviour. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/4/index.html#lecture","name":"Power Amplifiers","description":"Explore power amplifier classes, efficiency and signal behaviour. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/4/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/4/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"Power Amplifiers","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/4/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -117,7 +119,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="row"><div class="f">P<sub>L</sub> = V<sub>L</sub>²/R<sub>L</sub></div><div class="f">A<sub>p</sub> = P<sub>L</sub>/P<sub>in</sub></div><div class="f">P<sub>out(max)</sub> = 0.5V<sub>CEQ</sub>I<sub>CQ</sub></div><div class="f">η = P<sub>out</sub>/P<sub>DC</sub></div></div>
 <div class="zone" id="ca">
 <h3 style="margin-top:0"><span class="bm">Makmal kelas A</span><span class="en">Class A lab</span></h3>
-<div class="fbox"><img class="sch" src="img/s27.webp" alt="Class A amplifier from the notes"><svg id="ca_ov" viewBox="0 0 1100 739" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" src="img/s27.webp" alt="Class A amplifier from the notes"><svg id="ca_ov" viewBox="0 0 1100 739" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="probes" id="ca_pr"></div>
 <div class="ctl"><label for="ca_q"><span><span class="bm">Titik-Q (V<sub>CEQ</sub>)</span><span class="en">Q-point (V<sub>CEQ</sub>)</span></span><span class="iv" id="ca_qv"></span></label><input type="range" id="ca_q" min="1" max="11" step="0.5" value="6"></div>
 <div class="ctl"><label for="ca_a"><span><span class="bm">Ayunan keluaran puncak</span><span class="en">Peak output swing</span></span><span class="iv" id="ca_av"></span></label><input type="range" id="ca_a" min="0" max="8" step="0.2" value="4"></div>
@@ -130,7 +132,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 </div>
 <p class="bm">Perhatikan: apabila isyarat bertambah, kuasa yang hilang dalam transistor <b>berkurang</b>. Kuasa senyap (tanpa isyarat) ialah kuasa maksimum yang mesti ditanggung transistor kelas A.</p>
 <p class="en">Notice: as the signal grows, the power dissipated in the transistor <b>goes down</b>. The quiescent power (no signal) is the maximum power a class A transistor must handle.</p>
-<img class="sch" src="img/s5.webp" alt="Class A Q-point at the centre of the AC load line, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s5.webp" alt="Class A Q-point at the centre of the AC load line, from the notes" loading="lazy">
 </section>
 
 <!-- 3 -->
@@ -141,7 +143,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="zone" id="pp">
 <h3 style="margin-top:0"><span class="bm">Makmal tolak-tarik</span><span class="en">Push-pull lab</span></h3>
 <div class="tabs" id="pp_tabs"><button data-m="B" aria-pressed="false"><span class="bm">Kelas B (tanpa pincang)</span><span class="en">Class B (no bias)</span></button><button data-m="AB" aria-pressed="true"><span class="bm">Kelas AB (diod pincang)</span><span class="en">Class AB (diode bias)</span></button></div>
-<div class="fbox"><img class="sch" src="img/s14.webp" alt="Complementary push-pull amplifier with diode bias, from the notes"><svg id="pp_ov" viewBox="0 0 1100 739" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" src="img/s14.webp" alt="Complementary push-pull amplifier with diode bias, from the notes"><svg id="pp_ov" viewBox="0 0 1100 739" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="probes" id="pp_pr"></div>
 <div class="ctl"><label for="pp_a"><span><span class="bm">Puncak V<sub>s</sub></span><span class="en">Peak V<sub>s</sub></span></span><span class="iv" id="pp_av"></span></label><input type="range" id="pp_a" min="0.2" max="12" step="0.1" value="3"></div>
 <div class="ctl"><label for="pp_rl"><span>R<sub>L</sub></span><span class="iv" id="pp_rlv"></span></label><input type="range" id="pp_rl" min="4" max="32" step="1" value="8"></div>
@@ -150,10 +152,10 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="msg w" id="pp_msg"></div>
 <p class="note"><span class="bm">V<sub>CC</sub> = ±12 V. Titik hijau = arus Q<sub>1</sub> (separuh positif), biru = arus Q<sub>2</sub> (separuh negatif), oren = arus pincang melalui R<sub>1</sub>, D<sub>1</sub>, D<sub>2</sub>, R<sub>2</sub>.</span><span class="en">V<sub>CC</sub> = ±12 V. Green dots = Q<sub>1</sub> current (positive half), blue = Q<sub>2</sub> current (negative half), orange = bias current through R<sub>1</sub>, D<sub>1</sub>, D<sub>2</sub>, R<sub>2</sub>.</span></p>
 </div>
-<img class="sch" src="img/s13.webp" alt="Crossover distortion, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s13.webp" alt="Crossover distortion, from the notes" loading="lazy">
 <p class="cap"><span class="bm">Herotan silang: isyarat mesti melepasi V<sub>BE</sub> ≈ 0.7 V sebelum transistor mengalir.</span><span class="en">Crossover distortion: the signal must overcome V<sub>BE</sub> ≈ 0.7 V before a transistor conducts.</span></p>
 <h3><span class="bm">Bekalan tunggal dan kecekapan</span><span class="en">Single supply and efficiency</span></h3>
-<img class="sch" src="img/s16.webp" alt="Single supply push-pull amplifier, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s16.webp" alt="Single supply push-pull amplifier, from the notes" loading="lazy">
 <p class="bm">Dengan bekalan tunggal, kapasitor C<sub>3</sub> hanya membenarkan AU sampai ke beban, dan V<sub>out(peak)</sub> ≈ V<sub>CC</sub>/2.</p><p class="en">With a single supply, capacitor C<sub>3</sub> lets only AC reach the load, and V<sub>out(peak)</sub> ≈ V<sub>CC</sub>/2.</p>
 <div class="row"><div class="f">I<sub>c(sat)</sub> = (V<sub>CC</sub>/2)/R<sub>L</sub></div><div class="f">P<sub>out</sub> = 0.25V<sub>CC</sub>I<sub>c(sat)</sub></div><div class="f">P<sub>DC</sub> = V<sub>CC</sub>I<sub>c(sat)</sub>/π</div><div class="f">η<sub>max</sub> = π/4 ≈ 79%</div></div>
 <div class="zone">
@@ -163,9 +165,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <button id="ss_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
 </div>
 <h3><span class="bm">Darlington dan MOSFET tolak-tarik</span><span class="en">Darlington and MOSFET push-pull</span></h3>
-<img class="sch" src="img/s18.webp" alt="Darlington class AB amplifier, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s18.webp" alt="Darlington class AB amplifier, from the notes" loading="lazy">
 <p class="cap"><span class="bm">Darlington kelas AB: padanan galangan Darlington dengan kecekapan tolak-tarik, sesuai untuk beban galangan rendah seperti pembesar suara 4 Ω.</span><span class="en">Darlington class AB: the impedance matching of the Darlington with push-pull efficiency, good for low impedance loads such as 4 Ω speakers.</span></p>
-<div class="row"><img class="sch" src="img/s20.webp" alt="E-MOSFET class B push-pull, from the notes" loading="lazy" style="flex:1 1 160px"><img class="sch" src="img/s21.webp" alt="E-MOSFET class AB push-pull, from the notes" loading="lazy" style="flex:1 1 160px"></div>
+<div class="row"><img decoding="async" class="sch" src="img/s20.webp" alt="E-MOSFET class B push-pull, from the notes" loading="lazy" style="flex:1 1 160px"><img decoding="async" class="sch" src="img/s21.webp" alt="E-MOSFET class AB push-pull, from the notes" loading="lazy" style="flex:1 1 160px"></div>
 <p class="cap"><span class="bm">MOSFET: pincang dan pemacuan lebih mudah, stabil dan pensuisan pantas, tetapi sensitif kepada nyahcas elektrostatik (ESD). Kelas B tetap mengalami herotan silang kerana voltan ambang.</span><span class="en">MOSFET: simpler biasing and drive, stable and fast switching, but sensitive to electrostatic discharge (ESD). Class B still has crossover distortion because of the threshold voltage.</span></p>
 </section>
 
@@ -176,7 +178,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">Class C is biased <b>below cutoff</b>, so it conducts for less than 180°. The transistor turns on only when the signal exceeds the bias plus V<sub>BE</sub>. The collector current becomes short pulses, but the LC tank circuit rebuilds a full sine wave at the resonant frequency. It is the most efficient class and is used in RF transmitters.</p>
 <div class="zone" id="cl">
 <h3 style="margin-top:0"><span class="bm">Makmal kelas C tertala</span><span class="en">Tuned class C lab</span></h3>
-<div class="fbox"><img class="sch" src="img/s26.webp" alt="Tuned class C amplifier with clamper bias, from the notes"><svg id="cl_ov" viewBox="0 0 1100 739" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" src="img/s26.webp" alt="Tuned class C amplifier with clamper bias, from the notes"><svg id="cl_ov" viewBox="0 0 1100 739" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="ctl"><label for="cl_th"><span><span class="bm">Sudut konduksi</span><span class="en">Conduction angle</span></span><span class="iv" id="cl_thv"></span></label><input type="range" id="cl_th" min="20" max="180" step="5" value="60"></div>
 <canvas id="cv_cl" height="300" aria-label="Base voltage, collector current pulses and tank output"></canvas>
 <div id="cl_bars"></div>
@@ -192,8 +194,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <button id="cc_next"><span class="bm">Tunjuk langkah seterusnya</span><span class="en">Show next step</span></button>
 <p class="note"><span class="bm">Andaian: V<sub>CE(sat)</sub> = 0.2 V, I<sub>C(sat)</sub> = 100 mA.</span><span class="en">Assumed: V<sub>CE(sat)</sub> = 0.2 V, I<sub>C(sat)</sub> = 100 mA.</span></p>
 </div>
-<img class="sch" src="img/s23.webp" alt="Class C basic circuit, waveforms and load line, from the notes" loading="lazy">
-<img class="sch" src="img/s25.webp" alt="Tuned class C operation, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s23.webp" alt="Class C basic circuit, waveforms and load line, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s25.webp" alt="Tuned class C operation, from the notes" loading="lazy">
 </section>
 
 <!-- 5 -->
@@ -203,7 +205,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">Pick an oscilloscope reading. Try to guess the cause first, then tap <b>Show cause</b>.</p>
 <div class="zone">
 <div class="tabs" id="tr_tabs"></div>
-<img class="sch" id="tr_img" src="img/s27.webp" alt="Oscilloscope reading from the notes">
+<img decoding="async" class="sch" id="tr_img" src="img/s27.webp" alt="Oscilloscope reading from the notes">
 <button id="tr_show"><span class="bm">Tunjuk punca</span><span class="en">Show cause</span></button>
 <div class="msg w" id="tr_txt" hidden></div>
 </div>
@@ -469,5 +471,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../lab.js" data-chapter="4"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script></body>
+<script src="../lab.js" data-chapter="4"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt2013">All lecture notes in this subject</a></li><li><a href="/lessons/bmt2013/2/index.html">FET Amplifiers</a></li><li><a href="/lessons/bmt2013/5/index.html">Op-Amps and Negative Feedback</a></li></ul></nav>
+</body>
 </html>

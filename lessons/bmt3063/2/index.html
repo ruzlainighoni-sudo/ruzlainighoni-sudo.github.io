@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 3063 | Chapter 2: AC-to-DC Rectifiers | Ruzlaini Ghoni</title>
+<title>AC-to-DC Rectifiers | BMT 3063 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -25,8 +25,10 @@ html{scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../practice.css">
-<meta name="description" content="Explore AC/DC Rectifiers through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 3063 | Chapter 2: AC-to-DC Rectifiers | Ruzlaini Ghoni"><meta property="og:description" content="Explore AC/DC Rectifiers through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AC/DC Rectifiers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 3063 | Chapter 2: AC-to-DC Rectifiers | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore AC/DC Rectifiers through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore AC-to-DC rectification, controlled rectifiers and waveforms. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="AC-to-DC Rectifiers | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore AC-to-DC rectification, controlled rectifiers and waveforms. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AC/DC Rectifiers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AC-to-DC Rectifiers | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore AC-to-DC rectification, controlled rectifiers and waveforms. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html#lecture","name":"AC-to-DC Rectifiers","description":"Explore AC-to-DC rectification, controlled rectifiers and waveforms. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"AC-to-DC Rectifiers","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/2/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -100,8 +102,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">1. Penerusan: injap sehala</span><span class="en">1. Rectification: the one-way valve</span></h2>
 <p class="bm">AC menukar polariti secara berterusan, tetapi pengecas bateri, bekalan kuasa, pemacu motor DC dan SMPS memerlukan DC. <b>Penerus</b> menggunakan diod sebagai injap sehala supaya arus melalui beban dalam satu arah sahaja. Soalan utama bab ini: <b>pada saat ini, diod manakah yang HIDUP, dan ke mana arus mengalir?</b></p>
 <p class="en">AC changes polarity continuously, but battery chargers, power supplies, DC motor drives and SMPS need DC. A <b>rectifier</b> uses diodes as one-way valves so current flows through the load in one direction only. The key question of this chapter: <b>at this moment, which diode is ON, and where is the current flowing?</b></p>
-<img class="sch" src="img/s1.webp" alt="AC input converted to DC output by a diode, from the notes">
-<img class="sch" src="img/s2.webp" alt="AC input, one-way valve and DC output, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s1.webp" alt="AC input converted to DC output by a diode, from the notes">
+<img decoding="async" class="sch" src="img/s2.webp" alt="AC input, one-way valve and DC output, from the notes" loading="lazy">
 <div class="eg"><span class="bm">Contoh harian: pengecas telefon anda mengandungi penerus tetimbang kecil yang menukar 230 V AC daripada soket kepada DC sebelum litar pensuisan menurunkannya kepada 5 V.</span><span class="en">Daily example: your phone charger contains a small bridge rectifier that turns the 230 V AC from the socket into DC before the switching circuit steps it down to 5 V.</span></div>
 </section>
 
@@ -112,7 +114,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">Pick a topology. Moving dots show the current at the instant marked by the red cursor on the waveform. Conducting diodes are orange.</p>
 <div class="zone">
 <div class="tabs" id="rl_tabs"></div>
-<div class="fbox" id="rl_box"><img class="sch" id="rl_img" src="img/s3a.webp" alt="Rectifier circuit"><svg id="rl_ov" viewBox="0 0 1234 861" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox" id="rl_box"><img decoding="async" class="sch" id="rl_img" src="img/s3a.webp" alt="Rectifier circuit"><svg id="rl_ov" viewBox="0 0 1234 861" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="ctl"><label for="rl_vm"><span>V<sub>m</sub> (<span class="bm">puncak</span><span class="en">peak</span>)</span><span class="iv" id="rl_vmv"></span></label><input type="range" id="rl_vm" min="2" max="50" step="1" value="20"></div>
 <div class="row"><button class="ghost" id="rl_vd" aria-pressed="true"><span class="bm">Kejatuhan diod 0.7 V: HIDUP</span><span class="en">Diode drop 0.7 V: ON</span></button><button class="ghost" id="rl_fault" aria-pressed="false"><span class="bm">Diod D1 terbuka (kerosakan)</span><span class="en">Diode D1 open (fault)</span></button><button class="ghost" id="rl_pause" aria-pressed="false"><span class="bm">Jeda</span><span class="en">Pause</span></button></div>
 <canvas id="cv_rl" height="250" aria-label="Input and output waveforms with time cursor"></canvas>
@@ -127,7 +129,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">3. Perbandingan topologi dan kejatuhan voltan diod</span><span class="en">3. Comparing topologies and the diode voltage drop</span></h2>
 <div class="row"><div class="f"><span class="bm">Separuh</span><span class="en">Half</span>: V<sub>avg</sub> = V<sub>m</sub>/π</div><div class="f"><span class="bm">Penuh</span><span class="en">Full</span>: V<sub>avg</sub> = 2V<sub>m</sub>/π</div><div class="f"><span class="bm">Tetimbang</span><span class="en">Bridge</span>: V<sub>out(pk)</sub> = V<sub>m</sub> − 2V<sub>D</sub></div></div>
 
-<img class="sch" src="img/s7.webp" alt="Diode voltage drop in a bridge rectifier, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s7.webp" alt="Diode voltage drop in a bridge rectifier, from the notes" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Berapa banyak voltan hilang dalam diod?</span><span class="en">How much voltage is lost in the diodes?</span></h3>
 <div class="ctl"><label for="dd_v"><span>V<sub>in(peak)</sub></span><span class="iv" id="dd_vv"></span></label><input type="range" id="dd_v" min="3" max="340" step="1" value="20"></div>
@@ -144,7 +146,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Kapasitor mengecas dengan pantas sehingga puncak, kemudian menyahcas perlahan untuk membekalkan beban sehingga puncak seterusnya. Turun naik yang tinggal dipanggil <b>voltan riak</b>.</p>
 <p class="en">The capacitor charges quickly up to the peak, then discharges slowly to supply the load until the next peak. The remaining up and down swing is called the <b>ripple voltage</b>.</p>
 <div class="row"><div class="f">V<sub>r</sub> ≈ I/(f C)</div><div class="f">f = 100 Hz (<span class="bm">gelombang penuh</span><span class="en">full-wave</span>, 50 Hz <span class="bm">bekalan</span><span class="en">supply</span>)</div></div>
-<img class="sch" src="img/s8.webp" alt="Capacitor filter charging and discharging with ripple, from the notes">
+<img decoding="async" class="sch" src="img/s8.webp" alt="Capacitor filter charging and discharging with ripple, from the notes">
 <div class="zone">
 <div class="ctl"><label for="cf_c"><span>C</span><span class="iv" id="cf_cv"></span></label><input type="range" id="cf_c" min="100" max="10000" step="100" value="1000"></div>
 <div class="ctl"><label for="cf_i"><span><span class="bm">Arus beban</span><span class="en">Load current</span> I</span><span class="iv" id="cf_iv"></span></label><input type="range" id="cf_i" min="0.05" max="3" step="0.05" value="1"></div>
@@ -162,7 +164,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Induktor menentang perubahan arus, jadi arus terus mengalir seketika walaupun voltan bekalan jatuh ke sifar. Bentuk gelombang voltan tidak sama dengan bentuk gelombang arus. Ini penting untuk pemacu motor DC dan beban industri.</p>
 <p class="en">An inductor resists changes in current, so current keeps flowing for a while even when the supply voltage falls to zero. The voltage waveform is not the same as the current waveform. This matters for DC motor drives and heavy industrial loads.</p>
 <div class="row"><div class="f">X<sub>L</sub> = 2πfL</div><div class="f">φ = tan<sup>−1</sup>(X<sub>L</sub>/R)</div></div>
-<img class="sch" src="img/s9.webp" alt="Voltage and current waveforms with a 90 degree phase lag, from the notes">
+<img decoding="async" class="sch" src="img/s9.webp" alt="Voltage and current waveforms with a 90 degree phase lag, from the notes">
 <div class="zone">
 <div class="ctl"><label for="il_r"><span>R</span><span class="iv" id="il_rv"></span></label><input type="range" id="il_r" min="0.5" max="50" step="0.5" value="10"></div>
 <div class="ctl"><label for="il_l"><span>L</span><span class="iv" id="il_lv"></span></label><input type="range" id="il_l" min="0" max="200" step="1" value="32"></div>
@@ -194,8 +196,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 7 -->
 <section class="sec" data-t="7">
 <h2><span class="bm">7. Panduan kerosakan dan enjin analisis 6 langkah</span><span class="en">7. Fault guide and the 6-step analysis engine</span></h2>
-<img class="sch" src="img/s11.webp" alt="Field guide to common rectifier faults, from the notes">
-<img class="sch" src="img/s12.webp" alt="Six step analysis engine for unknown rectifier topologies, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s11.webp" alt="Field guide to common rectifier faults, from the notes">
+<img decoding="async" class="sch" src="img/s12.webp" alt="Six step analysis engine for unknown rectifier topologies, from the notes" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Osiloskop misteri: apakah kerosakannya?</span><span class="en">Mystery scope: what is the fault?</span></h3>
 <p class="cap"><span class="bm">Penerus tetimbang dengan penapis kapasitor. Garis biru putus-putus ialah keluaran normal; garis hijau ialah apa yang diukur.</span><span class="en">A bridge rectifier with a capacitor filter. The dashed blue line is the normal output; the green line is what was measured.</span></p>
@@ -209,8 +211,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 8 -->
 <section class="sec" data-t="8">
 <h2><span class="bm">8. Perangkap analisis dan ringkasan</span><span class="en">8. Analytical pitfalls and summary</span></h2>
-<img class="sch" src="img/s13.webp" alt="Five most common analytical pitfalls, from the notes">
-<img class="sch" src="img/s14.webp" alt="Applied theory test scenarios, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s13.webp" alt="Five most common analytical pitfalls, from the notes">
+<img decoding="async" class="sch" src="img/s14.webp" alt="Applied theory test scenarios, from the notes" loading="lazy">
 <ul>
 <li class="bm">Separuh gelombang: V<sub>avg</sub> = V<sub>m</sub>/π, satu diod, riak tinggi.</li><li class="en">Half-wave: V<sub>avg</sub> = V<sub>m</sub>/π, one diode, high ripple.</li>
 <li class="bm">Tap tengah dan tetimbang: V<sub>avg</sub> = 2V<sub>m</sub>/π, frekuensi riak 2f.</li><li class="en">Centre-tap and bridge: V<sub>avg</sub> = 2V<sub>m</sub>/π, ripple frequency 2f.</li>
@@ -219,7 +221,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <li class="bm">SCR gelombang penuh: V<sub>avg</sub> = (V<sub>m</sub>/π)(1 + cos α).</li><li class="en">Full-wave SCR: V<sub>avg</sub> = (V<sub>m</sub>/π)(1 + cos α).</li>
 <li class="bm">Tukar rms kepada puncak dahulu: V<sub>m</sub> = √2 × V<sub>rms</sub>.</li><li class="en">Convert rms to peak first: V<sub>m</sub> = √2 × V<sub>rms</sub>.</li>
 </ul>
-<img class="sch" src="img/s15.webp" alt="Mastery requires asking the right questions, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s15.webp" alt="Mastery requires asking the right questions, from the notes" loading="lazy">
 </section>
 
 <!-- 9 -->
@@ -469,5 +471,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../practice.js" data-n="2"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script></body>
+<script src="../practice.js" data-n="2"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt3063">All lecture notes in this subject</a></li><li><a href="/lessons/bmt3063/1/index.html">Fundamentals of Power Electronics</a></li><li><a href="/lessons/bmt3063/3/index.html">Non-Isolated DC–DC Converters</a></li></ul></nav>
+</body>
 </html>

@@ -1,6 +1,13 @@
 // Browser interaction smoke test (desktop and narrow mobile).
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const vm=require("node:vm");
+const catalogue=fs.readFileSync("publications.html","utf8");
+const bibliography=vm.runInNewContext(fs.readFileSync("articles.js","utf8")+"\narticles").filter(a=>a.kind==="Research");
+assert.equal((catalogue.match(/<article class="magazine-entry">/g)||[]).length,bibliography.length,"Static publications catalogue must match articles.js");
+for(const a of bibliography)assert.ok(catalogue.includes(a.url.replace(/&/g,"&amp;")),"Missing publication URL: "+a.url);
+
 (async()=>{
 // Wait for the local static test server to start before opening the browser.
 let ready=false;

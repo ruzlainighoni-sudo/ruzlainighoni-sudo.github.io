@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 3063 | Chapter 6: AC Drives and PID Control | Ruzlaini Ghoni</title>
+<title>AC Drives and PID Control | BMT 3063 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -26,8 +26,10 @@ html{scroll-padding-top:64px}
 </style>
 <link rel="stylesheet" href="../practice.css">
 
-<meta name="description" content="Explore AC Drives and PID Control through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/6/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 3063 | Chapter 6: AC Drives and PID Control | Ruzlaini Ghoni"><meta property="og:description" content="Explore AC Drives and PID Control through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/6/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AC Drives and PID Control"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 3063 | Chapter 6: AC Drives and PID Control | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore AC Drives and PID Control through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore AC drives, feedback and PID speed control. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/6/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="AC Drives and PID Control | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore AC drives, feedback and PID speed control. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/6/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AC Drives and PID Control"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AC Drives and PID Control | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore AC drives, feedback and PID speed control. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/6/index.html#lecture","name":"AC Drives and PID Control","description":"Explore AC drives, feedback and PID speed control. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/6/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/6/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"AC Drives and PID Control","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/6/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -101,8 +103,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">1. Gelung terbuka berbanding gelung tertutup</span><span class="en">1. Open loop compared with closed loop</span></h2>
 <p class="bm">Penghantar, lengan robot, mesin CNC, sistem HVAC dan casis EV mesti mengekalkan kelajuan malar walaupun beban berubah, bertindak balas serta-merta kepada perubahan persekitaran, dan beroperasi dengan cekap. Sistem <b>gelung terbuka</b> tiada suap balik: murah, tetapi kelajuan hanyut apabila beban berubah. Sistem <b>gelung tertutup</b> mengukur keluaran dan membetulkan ralat secara automatik.</p>
 <p class="en">Conveyors, robot arms, CNC machines, HVAC systems and EV chassis must hold a constant speed under varying loads, respond instantly to changes, and operate efficiently. An <b>open-loop</b> system has no feedback: cheap, but the speed drifts when the load changes. A <b>closed-loop</b> system measures the output and corrects the error automatically.</p>
-<img class="sch" src="img/s2.webp" alt="Real-world systems that demand stability">
-<img class="sch" src="img/s3.webp" alt="Open-loop compared with closed-loop architecture" loading="lazy">
+<img decoding="async" class="sch" src="img/s2.webp" alt="Real-world systems that demand stability">
+<img decoding="async" class="sch" src="img/s3.webp" alt="Open-loop compared with closed-loop architecture" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Uji: tambah beban pada penghantar</span><span class="en">Test: add load to a conveyor</span></h3>
 <div class="row"><button class="ghost" id="ol_fb" aria-pressed="false"><span class="bm">Gelung terbuka</span><span class="en">Open loop</span></button><button class="ghost" id="ol_ld" aria-pressed="false"><span class="bm">Tambah beban</span><span class="en">Add load</span></button></div>
@@ -117,8 +119,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Dalam motor AC yang dipacu penyongsang, putaran terikat kepada frekuensi bekalan: <b>kelajuan ∝ frekuensi</b>. Di bawah frekuensi asas, voltan biasanya dilaras secara hampir berkadar dengan frekuensi supaya fluks magnet kekal: <b>V/f = malar</b>. V terlalu tinggi → teras tepu dan panas. V terlalu rendah → daya kilas lemah.</p>
 <p class="en">In an inverter-driven AC motor, rotation is bound to the supply frequency: <b>speed ∝ frequency</b>. Below base frequency, voltage is normally adjusted approximately in proportion to frequency to maintain magnetic flux: <b>V/f = constant</b>. V too high → the core saturates and overheats. V too low → weak torque.</p>
 <div class="row"><div class="f">N<sub>s</sub> = 120f/p</div><div class="f">V/f = <span class="bm">malar</span><span class="en">constant</span></div></div>
-<img class="sch" src="img/s4.webp" alt="Speed proportional to frequency">
-<img class="sch" src="img/s5.webp" alt="The iron rule of inverters: V/f control" loading="lazy">
+<img decoding="async" class="sch" src="img/s4.webp" alt="Speed proportional to frequency">
+<img decoding="async" class="sch" src="img/s5.webp" alt="The iron rule of inverters: V/f control" loading="lazy">
 <div class="zone">
 <div class="ctl"><label for="vf_f"><span><span class="bm">Frekuensi</span><span class="en">Frequency</span></span><span class="iv" id="vf_fv"></span></label><input type="range" id="vf_f" min="5" max="60" step="1" value="25"></div>
 <div class="ctl"><label for="vf_v"><span><span class="bm">Voltan</span><span class="en">Voltage</span></span><span class="iv" id="vf_vv"></span></label><input type="range" id="vf_v" min="20" max="460" step="10" value="200"></div>
@@ -133,7 +135,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">3. Gelung suap balik: mengejar ralat sifar</span><span class="en">3. The feedback loop: chasing zero error</span></h2>
 <p class="bm">Sensor (pengekod kelajuan) mengukur kelajuan sebenar. Pembanding mengira ralat = rujukan − sebenar. Pengawal (otak) memproses ralat dan menentukan tindak balas. Penggerak (penukar, otot) melaraskan kuasa elektrik ke motor. Gelung terus membetulkan ralat; ralat keadaan mantap sifar bergantung pada pengawal dan had operasi.</p>
 <p class="en">The sensor (speed encoder) measures the actual speed. The comparator calculates error = reference − actual. The controller (the brain) processes the error and decides the response. The actuator (converter, the muscle) adjusts the electrical power to the motor. The loop continuously corrects the error; zero steady-state error depends on the controller and operating limits.</p>
-<img class="sch" src="img/s6.webp" alt="Feedback loop: comparator, controller, actuator, motor, sensor">
+<img decoding="async" class="sch" src="img/s6.webp" alt="Feedback loop: comparator, controller, actuator, motor, sensor">
 <div class="zone">
 <svg id="fl_svg" viewBox="0 0 700 260" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px" aria-label="Live feedback loop with signal values"></svg>
 <div class="ctl"><label for="fl_r"><span><span class="bm">Rujukan kelajuan</span><span class="en">Speed reference</span></span><span class="iv" id="fl_rv"></span></label><input type="range" id="fl_r" min="0" max="1500" step="50" value="1000"></div>
@@ -148,7 +150,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Pengawal PID menggabungkan tindak balas serta-merta (P, kepada ralat <b>sekarang</b>), pembetulan sejarah (I, ralat terkumpul <b>lalu</b>) dan tindakan jangkaan (D, kadar perubahan ralat).</p>
 <p class="en">The PID controller combines immediate reaction (P, to the <b>present</b> error), historical correction (I, the accumulated <b>past</b> error) and anticipatory action (D, the rate of change of the error).</p>
 <div class="row"><div class="f">u = K<sub>p</sub>e + K<sub>i</sub>∫e dt + K<sub>d</sub> de/dt</div></div>
-<img class="sch" src="img/s7.webp" alt="Inside the PID controller">
+<img decoding="async" class="sch" src="img/s7.webp" alt="Inside the PID controller">
 <div class="zone">
 <div class="tabs" id="pid_pre"></div>
 <div class="ctl"><label for="pid_p"><span>K<sub>p</sub></span><span class="iv" id="pid_pv"></span></label><input type="range" id="pid_p" min="0" max="20" step="0.1" value="2"></div>
@@ -161,16 +163,16 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="msg" id="pid_msg"></div>
 <div class="msg" id="pid_goal"></div>
 </div>
-<img class="sch" src="img/s8.webp" alt="System response characteristics: rise time, overshoot, settling time, steady-state error" loading="lazy">
-<img class="sch" src="img/s9.webp" alt="Effect of increasing Kp, Ki and Kd" loading="lazy">
+<img decoding="async" class="sch" src="img/s8.webp" alt="System response characteristics: rise time, overshoot, settling time, steady-state error" loading="lazy">
+<img decoding="async" class="sch" src="img/s9.webp" alt="Effect of increasing Kp, Ki and Kd" loading="lazy">
 </section>
 
 <!-- 5 -->
 <section class="sec" data-t="5">
 <h2><span class="bm">5. Intuisi penalaan dan matriks tindakan</span><span class="en">5. Tuning intuition and the action matrix</span></h2>
-<img class="sch" src="img/s10.webp" alt="The control dilemma: speed, accuracy and stability">
-<img class="sch" src="img/s11.webp" alt="The engineer's five-step methodology" loading="lazy">
-<img class="sch" src="img/s12.webp" alt="IF-THEN tuning matrix" loading="lazy">
+<img decoding="async" class="sch" src="img/s10.webp" alt="The control dilemma: speed, accuracy and stability">
+<img decoding="async" class="sch" src="img/s11.webp" alt="The engineer's five-step methodology" loading="lazy">
+<img decoding="async" class="sch" src="img/s12.webp" alt="IF-THEN tuning matrix" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Baca gelombang: tindakan apa?</span><span class="en">Read the response: what action?</span></h3>
 <canvas id="cv_rd" height="200" aria-label="A response curve to diagnose"></canvas>
@@ -183,15 +185,15 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 6 -->
 <section class="sec" data-t="6">
 <h2><span class="bm">6. Carta alir diagnostik dan ringkasan</span><span class="en">6. Diagnostic flowchart and summary</span></h2>
-<img class="sch" src="img/s13.webp" alt="Diagnostic flowchart for root cause analysis">
-<img class="sch" src="img/s14.webp" alt="Systemic blind spots to avoid" loading="lazy">
+<img decoding="async" class="sch" src="img/s13.webp" alt="Diagnostic flowchart for root cause analysis">
+<img decoding="async" class="sch" src="img/s14.webp" alt="Systemic blind spots to avoid" loading="lazy">
 <ul>
 <li class="bm">Suap balik menentukan kawalan: tanpa gelung tertutup, sistem "terbang buta".</li><li class="en">Feedback defines control: without a closed loop, the system is flying blind.</li>
 <li class="bm">Di bawah kelajuan asas, V/f yang hampir malar mengekalkan fluks terkadar; di atas kelajuan asas, had voltan menyebabkan pelemahan medan.</li><li class="en">Below base speed, approximately constant V/f maintains rated flux; above base speed, the voltage limit causes field weakening.</li>
 <li class="bm">K<sub>i</sub> ialah senjata terhadap ralat keadaan mantap; K<sub>p</sub> terlalu tinggi menyebabkan ayunan; K<sub>d</sub> meredam lajakan.</li><li class="en">K<sub>i</sub> is the weapon against steady-state error; too high K<sub>p</sub> causes oscillation; K<sub>d</sub> damps overshoot.</li>
 <li class="bm">Jangan menala perisian tanpa henti jika puncanya ialah halangan mekanikal atau sensor rosak.</li><li class="en">Do not endlessly tune software when the cause is a mechanical blockage or a faulty sensor.</li>
 </ul>
-<img class="sch" src="img/s15.webp" alt="Core truths of motor control" loading="lazy">
+<img decoding="async" class="sch" src="img/s15.webp" alt="Core truths of motor control" loading="lazy">
 </section>
 
 <!-- 7 -->
@@ -438,7 +440,7 @@ const L=(en,bm)=>document.documentElement.lang==='ms'?bm:en;
 const f=(v,d=0)=>Number(v.toFixed(d)).toString();
 for(const cfg of labs){
  const sec=document.querySelector('.sec[data-t="'+cfg.section+'"]');let anchor=sec.querySelector('h2');while(anchor.nextElementSibling?.matches('p.en,p.bm'))anchor=anchor.nextElementSibling;
- const lab=document.createElement('article');lab.className='ped';lab.innerHTML=`<div class="pedIntro"><img src="../unit${cfg.img}.webp" alt="" loading="lazy"><div><small><span class="en">IN PRACTICE</span><span class="bm">APLIKASI</span></small><h3><span class="en">${cfg.en}</span><span class="bm">${cfg.bm}</span></h3><p class="en">${cfg.desc}</p><p class="bm">${cfg.ms}</p></div></div><div class="pedScreen"><canvas role="img" style="height:244px"></canvas><div class="pedRead" aria-live="polite"></div></div><div class="pedPanel"><label><span>${cfg.label}</span><input type="range" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${cfg.start}" aria-label="${cfg.label}"><b></b></label><div class="pedTools"><button type="button"></button><button type="button"><span class="en">Step</span><span class="bm">Langkah</span></button><button type="button"><span class="en">Reset</span><span class="bm">Set semula</span></button></div></div>`;anchor.after(lab);
+ const lab=document.createElement('article');lab.className='ped';lab.innerHTML=`<div class="pedIntro"><img decoding="async" src="../unit${cfg.img}.webp" alt="" loading="lazy"><div><small><span class="en">IN PRACTICE</span><span class="bm">APLIKASI</span></small><h3><span class="en">${cfg.en}</span><span class="bm">${cfg.bm}</span></h3><p class="en">${cfg.desc}</p><p class="bm">${cfg.ms}</p></div></div><div class="pedScreen"><canvas role="img" style="height:244px"></canvas><div class="pedRead" aria-live="polite"></div></div><div class="pedPanel"><label><span>${cfg.label}</span><input type="range" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${cfg.start}" aria-label="${cfg.label}"><b></b></label><div class="pedTools"><button type="button"></button><button type="button"><span class="en">Step</span><span class="bm">Langkah</span></button><button type="button"><span class="en">Reset</span><span class="bm">Set semula</span></button></div></div>`;anchor.after(lab);
  const cv=lab.querySelector('canvas'),c=cv.getContext('2d'),read=lab.querySelector('.pedRead'),slider=lab.querySelector('input'),out=lab.querySelector('label b'),[play,step,reset]=lab.querySelectorAll('button');let t=0,last=0,raf=0,active=false,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,series=[];
  const v=()=>Number(slider.value),N=1000;
  function model(){const x=v();if(cfg.mode==='conveyor'){let after=1000-300/(1+x);return {a:s=>1000-300*(1-Math.exp(-Math.max(0,s-1)/.6)),b:s=>1000-(1000-after)*(1-Math.exp(-Math.max(0,s-1)*(1+x)/.6)),nameA:L('Open loop','Gelung terbuka'),nameB:L('Feedback','Maklum balas'),m:L('Final: open 700 rpm | feedback ','Akhir: terbuka 700 rpm | maklum balas ')+f(after)+' rpm',max:1200};}if(cfg.mode==='pump'){const ns=30*x,n=.97*ns;return {a:()=>ns,b:()=>n,nameA:L('Synchronous','Segerak'),nameB:L('Shaft','Aci'),m:`V = ${8*x} V | Nₛ = ${ns} rpm | N = ${f(n,1)} rpm`,max:1600};}if(cfg.mode==='encoder'){return {a:()=>1000,b:()=>1000-x,nameA:L('Measured','Diukur'),nameB:L('Actual','Sebenar'),m:L('Measured 1000 rpm | actual ','Diukur 1000 rpm | sebenar ')+f(1000-x)+' rpm',max:1200};}if(cfg.mode==='pi'){let y=0,I=0;series=[0];for(let i=1;i<=500;i++){const e=1-y;I+=.01*e;const u=2*e+x*I;y+=.01*(u-y)/.6;series.push(y*1000);}return {a:()=>1000,b:s=>series[Math.min(500,Math.max(0,Math.round(s*100)))],nameA:L('Target','Sasaran'),nameB:L('Speed','Kelajuan'),m:L('Speed at 5 s: ','Kelajuan pada 5 s: ')+f(y*1000)+' rpm | '+L('Error ','Ralat ')+f(100*(1-y),1)+'%',max:1500};}return {a:()=>1000,b:s=>1000+x*Math.sin(2*Math.PI*5*s),nameA:L('True speed','Kelajuan sebenar'),nameB:L('Measured','Diukur'),m:L('Measured range: ','Julat bacaan: ')+`${1000-x}–${1000+x} rpm`,max:1200};}
@@ -448,5 +450,6 @@ for(const cfg of labs){
 }
 })();
 </script>
-<script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script></body>
+<script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt3063">All lecture notes in this subject</a></li><li><a href="/lessons/bmt3063/5/index.html">Motor Drives</a></li></ul></nav>
+</body>
 </html>

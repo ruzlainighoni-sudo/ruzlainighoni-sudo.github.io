@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 3063 | Chapter 5: Motor Drives | Ruzlaini Ghoni</title>
+<title>Motor Drives | BMT 3063 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -25,8 +25,10 @@ html{scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../practice.css">
-<meta name="description" content="Explore Motor Drives through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/5/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 3063 | Chapter 5: Motor Drives | Ruzlaini Ghoni"><meta property="og:description" content="Explore Motor Drives through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/5/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Motor Drives"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 3063 | Chapter 5: Motor Drives | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore Motor Drives through interactive examples in BMT 3063 Power Electronics and Drives, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore electric motors, torque, speed and motor drive principles. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/5/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="Motor Drives | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore electric motors, torque, speed and motor drive principles. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt3063/5/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Motor Drives"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Motor Drives | BMT 3063 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore electric motors, torque, speed and motor drive principles. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/5/index.html#lecture","name":"Motor Drives","description":"Explore electric motors, torque, speed and motor drive principles. Free interactive lecture notes by Ruzlaini Ghoni for BMT 3063.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/5/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/5/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"Motor Drives","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt3063/5/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -101,8 +103,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Pemacu motor menggunakan elektronik kuasa untuk mengawal kelajuan dan daya kilas motor dengan tepat. Ia menjimatkan tenaga, membolehkan kawalan proses, pergerakan jitu, permulaan lembut dan keselamatan, dalam lif, robot, kenderaan elektrik, penghantar, pam dan kipas. Enjin teras menukar input elektrik kepada daya mekanikal: <b>voltan mengawal kelajuan</b> dan <b>arus mengawal daya kilas</b>.</p>
 <p class="en">A motor drive uses power electronics to control a motor's speed and torque precisely. It saves energy and enables process control, precise movement, soft starting and safety, in lifts, robots, electric vehicles, conveyors, pumps and fans. The core engine turns electrical inputs into mechanical force: <b>voltage controls speed</b> and <b>current controls torque</b>.</p>
 <div class="row"><div class="f">P = T ω</div><div class="f">ω = 2πN/60</div></div>
-<img class="sch" src="img/s2.webp" alt="Operational drivers and real-world applications of motor drives, from the notes">
-<img class="sch" src="img/s3.webp" alt="Electrical input to mechanical output, P equals T omega, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s2.webp" alt="Operational drivers and real-world applications of motor drives, from the notes">
+<img decoding="async" class="sch" src="img/s3.webp" alt="Electrical input to mechanical output, P equals T omega, from the notes" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Kalkulator kuasa mekanikal</span><span class="en">Mechanical power calculator</span></h3>
 <div class="ctl"><label for="pt_t"><span><span class="bm">Daya kilas</span><span class="en">Torque</span> T</span><span class="iv" id="pt_tv"></span></label><input type="range" id="pt_t" min="1" max="100" step="1" value="10"></div>
@@ -127,8 +129,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="msg" id="dm_msg"></div>
 </div>
 
-<img class="sch" src="img/s5.webp" alt="Chopper duty cycle controlling DC motor speed, from the notes" loading="lazy">
-<img class="sch" src="img/s6.webp" alt="DC motor torque-speed characteristic, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s5.webp" alt="Chopper duty cycle controlling DC motor speed, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s6.webp" alt="DC motor torque-speed characteristic, from the notes" loading="lazy">
 </section>
 
 <!-- 3 -->
@@ -137,7 +139,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Pemacu frekuensi boleh ubah (VFD) mempunyai empat peringkat: bekalan grid → penerus → pautan DC → penyongsang → motor AC. Penyongsang ialah nod kawalan aktif. Kelajuan motor aruhan berkadar terus dengan frekuensi: N<sub>s</sub> = 120f/p. Voltan mesti berubah bersama frekuensi supaya <b>V/f kekal malar</b>; jika tidak, teras motor tepu atau fluks menjadi lemah.</p>
 <p class="en">A variable frequency drive (VFD) has four stages: grid supply → rectifier → DC link → inverter → AC motor. The inverter is the active control node. An induction motor's speed is directly proportional to frequency: N<sub>s</sub> = 120f/p. The voltage must change with the frequency so that <b>V/f stays constant</b>; otherwise the motor core saturates or the flux becomes weak.</p>
 <div class="row"><div class="f">N<sub>s</sub> = 120f/p</div><div class="f">V/f = <span class="bm">malar</span><span class="en">constant</span></div></div>
-<img class="sch" src="img/s7.webp" alt="Four-stage AC drive: grid, rectifier, DC link, inverter, motor, from the notes">
+<img decoding="async" class="sch" src="img/s7.webp" alt="Four-stage AC drive: grid, rectifier, DC link, inverter, motor, from the notes">
 <div class="zone">
 <svg id="ac_svg" viewBox="0 0 700 230" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px" aria-label="VFD stages with rotating motor"></svg>
 <div class="ctl"><label for="ac_f"><span><span class="bm">Frekuensi keluaran</span><span class="en">Output frequency</span></span><span class="iv" id="ac_fv"></span></label><input type="range" id="ac_f" min="5" max="60" step="1" value="50"></div>
@@ -147,8 +149,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="out" id="ac_out"></div>
 <div class="msg" id="ac_msg"></div>
 </div>
-<img class="sch" src="img/s8.webp" alt="Frequency as the master dial for speed, from the notes" loading="lazy">
-<img class="sch" src="img/s9.webp" alt="V/f safe zone graph, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s8.webp" alt="Frequency as the master dial for speed, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s9.webp" alt="V/f safe zone graph, from the notes" loading="lazy">
 </section>
 
 <!-- 4 -->
@@ -156,7 +158,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">4. Profil beban mekanikal</span><span class="en">4. Mechanical load profiles</span></h2>
 <p class="bm">Beban <b>daya kilas malar</b> (penghantar, pengangkat) memerlukan daya kilas yang sama pada semua kelajuan, jadi kuasa berkadar dengan kelajuan. Beban <b>daya kilas berubah</b> (kipas, pam) memerlukan daya kilas ∝ N², jadi kuasa ∝ N³. Sebab itu memperlahankan kipas sedikit sahaja menjimatkan tenaga yang besar.</p>
 <p class="en">A <b>constant torque</b> load (conveyor, hoist) needs the same torque at all speeds, so power is proportional to speed. A <b>variable torque</b> load (fan, pump) needs torque ∝ N², so power ∝ N³. That is why slowing a fan only a little saves a lot of energy.</p>
-<img class="sch" src="img/s11.webp" alt="Constant torque compared with variable torque load, from the notes">
+<img decoding="async" class="sch" src="img/s11.webp" alt="Constant torque compared with variable torque load, from the notes">
 <div class="zone">
 <div class="tabs" id="lp_tabs"></div>
 <div class="ctl"><label for="lp_n"><span><span class="bm">Kelajuan (% kadaran)</span><span class="en">Speed (% of rated)</span></span><span class="iv" id="lp_nv"></span></label><input type="range" id="lp_n" min="10" max="100" step="5" value="80"></div>
@@ -169,9 +171,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 5 -->
 <section class="sec" data-t="5">
 <h2><span class="bm">5. Sintesis, buku panduan dan diagnostik</span><span class="en">5. Synthesis, playbook and diagnostics</span></h2>
-<img class="sch" src="img/s10.webp" alt="DC compared with AC drive control variables, from the notes">
-<img class="sch" src="img/s12.webp" alt="Analyst's playbook for any drive system, from the notes" loading="lazy">
-<img class="sch" src="img/s13.webp" alt="Rapid diagnostic dashboard, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s10.webp" alt="DC compared with AC drive control variables, from the notes">
+<img decoding="async" class="sch" src="img/s12.webp" alt="Analyst's playbook for any drive system, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s13.webp" alt="Rapid diagnostic dashboard, from the notes" loading="lazy">
 <div class="zone">
 <h3><span class="bm">Bilik kawalan kilang: diagnosis pemacu</span><span class="en">Plant control room: diagnose the drive</span></h3>
 <div id="dg_case"></div>
@@ -185,7 +187,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <!-- 6 -->
 <section class="sec" data-t="6">
 <h2><span class="bm">6. Prinsip pakar dan ringkasan</span><span class="en">6. Expert principles and summary</span></h2>
-<img class="sch" src="img/s14.webp" alt="Five non-negotiable rules for motor drive control, from the notes">
+<img decoding="async" class="sch" src="img/s14.webp" alt="Five non-negotiable rules for motor drive control, from the notes">
 <ul>
 <li class="bm">P = Tω; voltan menentukan kelajuan, arus menentukan daya kilas.</li><li class="en">P = Tω; voltage sets speed, current sets torque.</li>
 <li class="bm">Motor DC: E = kω, V = E + IR, T = kI. Beban berat → arus tinggi, kelajuan sedikit rendah.</li><li class="en">DC motor: E = kω, V = E + IR, T = kI. Heavy load → high current, slightly lower speed.</li>
@@ -428,5 +430,6 @@ let roW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.
 show(0);setLang(true);
 }
 </script>
-<script src="../practice.js" data-n="5"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script></body>
+<script src="../practice.js" data-n="5"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><script defer src="/lessons/drives-application-benches.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt3063">All lecture notes in this subject</a></li><li><a href="/lessons/bmt3063/4/index.html">DC-to-AC Inverters</a></li><li><a href="/lessons/bmt3063/6/index.html">AC Drives and PID Control</a></li></ul></nav>
+</body>
 </html>

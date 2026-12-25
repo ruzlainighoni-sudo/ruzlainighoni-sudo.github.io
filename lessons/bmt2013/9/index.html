@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMT 2013 | Chapter 9: A/D and D/A Converters | Ruzlaini Ghoni</title>
+<title>A/D and D/A Converters | BMT 2013 Lecture Notes | Ruzlaini Ghoni</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -25,8 +25,10 @@ html{scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="night.css"><link rel="stylesheet" href="mapping.css">
-<meta name="description" content="Explore A/D and D/A Converters through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/9/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="BMT 2013 | Chapter 9: A/D and D/A Converters | Ruzlaini Ghoni"><meta property="og:description" content="Explore A/D and D/A Converters through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/9/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMT 2013 | Chapter 9: A/D and D/A Converters | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore A/D and D/A Converters through interactive examples in BMT 2013 Electronic System, developed by Assoc. Prof. Ts. Dr. Ruzlaini Ghoni."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
+<meta name="description" content="Explore analogue-to-digital and digital-to-analogue signal conversion. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><link rel="canonical" href="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/9/index.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruzlaini Ghoni"><meta property="og:title" content="A/D and D/A Converters | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta property="og:description" content="Explore analogue-to-digital and digital-to-analogue signal conversion. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta property="og:url" content="https://ruzlainighoni-sudo.github.io/lessons/bmt2013/9/index.html"><meta property="og:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Interactive engineering lessons by Ruzlaini Ghoni"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A/D and D/A Converters | BMT 2013 Lecture Notes | Ruzlaini Ghoni"><meta name="twitter:description" content="Explore analogue-to-digital and digital-to-analogue signal conversion. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013."><meta name="twitter:image" content="https://ruzlainighoni-sudo.github.io/social/preview-engineering.jpg"><script defer src="/site-experience.js?v=1"></script>
 <link rel="stylesheet" href="/lesson-unified.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/9/index.html#lecture","name":"A/D and D/A Converters","description":"Explore analogue-to-digital and digital-to-analogue signal conversion. Free interactive lecture notes by Ruzlaini Ghoni for BMT 2013.","url":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/9/index.html","author":{"@type":"Person","@id":"https://ruzlainighoni-sudo.github.io/#person","name":"Ruzlaini Ghoni","url":"https://ruzlainighoni-sudo.github.io/"},"isAccessibleForFree":true,"learningResourceType":"Interactive lecture notes","inLanguage":["en","ms"],"isPartOf":{"@type":"CollectionPage","@id":"https://ruzlainighoni-sudo.github.io/teaching.html#collection","url":"https://ruzlainighoni-sudo.github.io/teaching.html"},"mainEntityOfPage":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/9/index.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ruzlainighoni-sudo.github.io/"},{"@type":"ListItem","position":2,"name":"Lecture Notes","item":"https://ruzlainighoni-sudo.github.io/teaching.html"},{"@type":"ListItem","position":3,"name":"A/D and D/A Converters","item":"https://ruzlainighoni-sudo.github.io/lessons/bmt2013/9/index.html"}]}]}</script>
+<link rel="stylesheet" href="/seo-resources.css">
 </head>
 <body class="en" data-rg-lesson="true" data-rg-kind="electronics">
 
@@ -101,8 +103,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <h2><span class="bm">1. Apakah ADC dan DAC?</span><span class="en">1. What are ADCs and DACs?</span></h2>
 <p class="bm">Penukar analog ke digital (<b>ADC</b>) menerima isyarat analog, biasanya voltan, dan menghasilkan nombor digital yang sepadan. Penukar digital ke analog (<b>DAC</b>) melakukan sebaliknya: menerima nombor digital dan menghasilkan voltan yang sepadan. Kedua-duanya wujud sebagai modul, IC, atau terbina di dalam mikropengawal.</p>
 <p class="en">An analog to digital converter (<b>ADC</b>) accepts an analog input, usually a voltage, and produces a matching digital number. A digital to analog converter (<b>DAC</b>) does the opposite: it accepts a digital number and produces a matching voltage. Both exist as modules, ICs, or built inside microcontrollers.</p>
-<img class="sch" src="img/s1.webp" alt="Analog signal in, digital code out, from the notes">
-<img class="sch" src="img/s4.webp" alt="Typical AD and DA application: ADC to computer to DAC, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s1.webp" alt="Analog signal in, digital code out, from the notes">
+<img decoding="async" class="sch" src="img/s4.webp" alt="Typical AD and DA application: ADC to computer to DAC, from the notes" loading="lazy">
 <p class="cap"><span class="bm">Dunia sebenar adalah analog. Komputer bekerja dalam digital. ADC dan DAC ialah jambatan antara keduanya.</span><span class="en">The real world is analog. The computer works in digital. The ADC and DAC are the bridges between them.</span></p>
 <div class="zone">
 <h3><span class="bm">Ikuti isyarat melalui sistem</span><span class="en">Follow the signal through the system</span></h3>
@@ -131,7 +133,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="out" id="rc_out"></div>
 <div class="msg" id="rc_msg"></div>
 </div>
-<img class="sch" src="img/s7.webp" alt="AD/DA bipolar transfer characteristic with offset binary and two's complement codes, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s7.webp" alt="AD/DA bipolar transfer characteristic with offset binary and two's complement codes, from the notes" loading="lazy">
 <p class="cap"><span class="bm">Untuk julat dwikutub ±10 V: binari ofset memberi 0000 pada −10 V, 8000 pada 0 V dan FFFF pada +10 V. Pelengkap dua diperoleh dengan menyongsangkan MSB: 8000 pada −10 V, 0000 pada 0 V dan 7FFF pada +10 V.</span><span class="en">For a ±10 V bipolar range: offset binary gives 0000 at −10 V, 8000 at 0 V and FFFF at +10 V. Two's complement is obtained by inverting the MSB: 8000 at −10 V, 0000 at 0 V and 7FFF at +10 V.</span></p>
 </section>
 
@@ -141,7 +143,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Gelombang disampel pada kadar tetap, setiap Δt. Setiap sampel mewakili amplitud pada saat itu, dan nilainya kekal sehingga sampel seterusnya (<b>pegangan tertib sifar</b>). Jika kadar sampel terlalu rendah, isyarat frekuensi tinggi kelihatan seperti isyarat frekuensi rendah yang palsu. Ini dipanggil <b>aliasing</b>.</p>
 <p class="en">A waveform is sampled at a constant rate, every Δt. Each sample represents the amplitude at that instant, and the value stays constant until the next sample (<b>zero order hold</b>). If the sample rate is too low, a high frequency signal looks like a false, lower frequency signal. This is called <b>aliasing</b>.</p>
 <div class="row"><div class="f"><span class="bm">Kadar Nyquist</span><span class="en">Nyquist rate</span> = 2 × f<sub>max</sub></div><div class="f"><span class="bm">Amalan</span><span class="en">Practice</span>: f<sub>s</sub> ≥ 5 × f<sub>max</sub></div></div>
-<img class="sch" src="img/s9.webp" alt="Sampled waveform with zero order hold, from the notes">
+<img decoding="async" class="sch" src="img/s9.webp" alt="Sampled waveform with zero order hold, from the notes">
 <div class="zone">
 <h3><span class="bm">Makmal pensampelan</span><span class="en">Sampling lab</span></h3>
 <div class="ctl"><label for="al_f"><span><span class="bm">Frekuensi isyarat</span><span class="en">Signal frequency</span> f</span><span class="iv" id="al_fv"></span></label><input type="range" id="al_f" min="50" max="2000" step="10" value="200"></div>
@@ -151,7 +153,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="msg" id="al_msg"></div>
 <div class="row"><button class="ghost" id="al_p1"><span class="bm">Contoh A: f = f<sub>s</sub></span><span class="en">Case A: f = f<sub>s</sub></span></button><button class="ghost" id="al_p2"><span class="bm">Contoh B: f hampir f<sub>s</sub></span><span class="en">Case B: f near f<sub>s</sub></span></button><button class="ghost" id="al_p3"><span class="bm">Sampel 5×</span><span class="en">Sample 5×</span></button></div>
 </div>
-<img class="sch" src="img/s10.webp" alt="Aliasing in the time domain (A, B) and frequency domain (C, D), from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s10.webp" alt="Aliasing in the time domain (A, B) and frequency domain (C, D), from the notes" loading="lazy">
 <p class="cap"><span class="bm">A: apabila f = f<sub>s</sub>, setiap sampel jatuh pada titik yang sama, jadi isyarat kelihatan seperti DC. B: apabila f hampir f<sub>s</sub>, sampel membentuk gelombang perlahan yang palsu. Sebab itu penapis anti-alias mesti membuang semua frekuensi melebihi f<sub>s</sub>/2 <b>sebelum</b> pensampelan.</span><span class="en">A: when f = f<sub>s</sub>, every sample lands on the same point, so the signal looks like DC. B: when f is near f<sub>s</sub>, the samples trace a false slow wave. That is why an anti-alias filter must remove everything above f<sub>s</sub>/2 <b>before</b> sampling.</span></p>
 </section>
 
@@ -162,7 +164,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">A DAC sums binary weighted currents into the summing node of an inverting amplifier. Each bit switch connects its resistor either to V<sub>ref</sub> (bit = 1) or to ground (bit = 0). Modern DACs use the <b>R-2R ladder</b> because only two resistor values are needed.</p>
 <div class="zone">
 <div class="tabs" id="da_tabs"></div>
-<div class="fbox"><img class="sch" id="da_img" src="img/s16a.webp" alt="DAC circuit from the notes"><svg id="da_ov" viewBox="0 0 1400 887" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" id="da_img" src="img/s16a.webp" alt="DAC circuit from the notes"><svg id="da_ov" viewBox="0 0 1400 887" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <p class="cap"><span class="bm">Ketik suis bit di bawah. Titik bergerak menunjukkan arus dari V<sub>ref</sub> melalui setiap bit yang hidup, ke nod hasil tambah dan melalui R<sub>f</sub> = 1 kΩ.</span><span class="en">Tap the bit switches below. Moving dots show current from V<sub>ref</sub> through each bit that is on, into the summing node and through R<sub>f</sub> = 1 kΩ.</span></p>
 <div class="tabs" id="da_bits"></div>
 <div class="out" id="da_out"></div>
@@ -185,7 +187,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Pendigitan bermula dengan denyut <b>mula</b>. Pembilang mengira denyut jam dan memacu DAC, jadi keluaran DAC menanjak naik dari sifar. Apabila keluaran DAC mencapai V<sub>in</sub>, pembanding menghentikan pembilang. Nilai pembilang ialah keluaran ADC.</p>
 <p class="en">Digitising begins with a <b>start</b> pulse. A counter counts clock pulses and drives a DAC, so the DAC output ramps up from zero. When the DAC output reaches V<sub>in</sub>, the comparator stops the counter. The counter value is the ADC output.</p>
 <div class="zone">
-<img class="sch" src="img/s18.webp" alt="Simple ramp and comparator ADC, from the notes">
+<img decoding="async" class="sch" src="img/s18.webp" alt="Simple ramp and comparator ADC, from the notes">
 <div class="ctl"><label for="rp_v"><span>V<sub>in</sub> (0 – 10 V)</span><span class="iv" id="rp_vv"></span></label><input type="range" id="rp_v" min="0" max="9.96" step="0.01" value="6.2"></div>
 <canvas id="cv_rp" height="250" aria-label="DAC ramp rising until it reaches the input"></canvas>
 <div class="out" id="rp_out"></div>
@@ -202,7 +204,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">SAR menguji satu bit pada satu masa, bermula dengan MSB. Ia menetapkan bit itu kepada 1, dan pembanding memeriksa sama ada keluaran DAC melebihi V<sub>in</sub>. Jika ya, bit itu dikosongkan semula; jika tidak, bit itu dikekalkan. Hasilnya sentiasa siap selepas <b>n jam</b>.</p>
 <p class="en">The SAR tests one bit at a time, starting with the MSB. It sets that bit to 1, and the comparator checks whether the DAC output is above V<sub>in</sub>. If it is, the bit is cleared again; if not, the bit is kept. The result is always ready after <b>n clocks</b>.</p>
 <div class="zone">
-<div class="fbox"><img class="sch" src="img/s20.webp" alt="Successive approximation ADC block diagram, from the notes"><svg id="sa_ov" viewBox="0 0 1400 1178" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" src="img/s20.webp" alt="Successive approximation ADC block diagram, from the notes"><svg id="sa_ov" viewBox="0 0 1400 1178" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="ctl"><label for="sa_v"><span>V<sub>in</sub> (V<sub>ref</sub> = 10 V)</span><span class="iv" id="sa_vv"></span></label><input type="range" id="sa_v" min="0" max="9.96" step="0.01" value="6.2"></div>
 <canvas id="cv_sa" height="240" aria-label="Binary search of DAC trial voltages"></canvas>
 <div class="row"><button id="sa_step"><span class="bm">Jam seterusnya</span><span class="en">Next clock</span></button><button class="ghost" id="sa_auto"><span class="bm">Main automatik</span><span class="en">Auto play</span></button><button class="ghost" id="sa_rst"><span class="bm">Mula semula</span><span class="en">Restart</span></button></div>
@@ -220,7 +222,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="en">The flash ADC is the fastest method (&lt; 50 ns). A resistor divider feeds reference voltages to 2<sup>n</sup> − 1 comparators, and all comparators switch at the same time. A priority encoder (74F148) turns the comparator pattern into a binary code. The cost is high because the number of comparators doubles with every extra bit, so resolution is usually limited to 8 to 10 bits.</p>
 <div class="row"><div class="f"><span class="bm">Pembanding</span><span class="en">Comparators</span> = 2<sup>n</sup> − 1</div></div>
 <div class="zone">
-<div class="fbox" style="max-width:420px;margin:auto"><img class="sch" src="img/s21b.webp" alt="3-bit flash ADC with 74F148 encoder, from the notes"><svg id="fl_ov" viewBox="0 0 1330 2340" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox" style="max-width:420px;margin:auto"><img decoding="async" class="sch" src="img/s21b.webp" alt="3-bit flash ADC with 74F148 encoder, from the notes"><svg id="fl_ov" viewBox="0 0 1330 2340" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="ctl"><label for="fl_v"><span>V<sub>in</sub></span><span class="iv" id="fl_vv"></span></label><input type="range" id="fl_v" min="0" max="10" step="0.01" value="4.2"></div>
 <div class="row"><button class="ghost" id="fl_sw" aria-pressed="false"><span class="bm">Masukan gelombang segi tiga</span><span class="en">Triangle wave input</span></button></div>
 <div class="out" id="fl_out"></div>
@@ -228,7 +230,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <div class="ctl"><label for="fl_n"><span><span class="bm">Kos untuk n bit</span><span class="en">Cost for n bits</span></span><span class="iv" id="fl_nv"></span></label><input type="range" id="fl_n" min="2" max="12" step="1" value="8"></div>
 <div class="out" id="fl_cost"></div>
 </div>
-<img class="sch" src="img/s21a.webp" alt="Half-flash ADC: two 4-bit flash ADCs and a 4-bit DAC, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s21a.webp" alt="Half-flash ADC: two 4-bit flash ADCs and a 4-bit DAC, from the notes" loading="lazy">
 <p class="cap"><span class="bm">Teknik separuh kilat lebih murah: ADC kilat 4 bit pertama mencari 4 MSB, DAC menolak nilai itu daripada masukan, dan ADC kilat 4 bit kedua menukar baki untuk 4 LSB. Hanya 2 × 15 = 30 pembanding diperlukan untuk 8 bit, berbanding 255.</span><span class="en">The half-flash technique is cheaper: a first 4-bit flash ADC finds the 4 MSBs, a DAC subtracts that value from the input, and a second 4-bit flash ADC converts the remainder for the 4 LSBs. Only 2 × 15 = 30 comparators are needed for 8 bits, compared with 255.</span></p>
 </section>
 
@@ -238,14 +240,14 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p class="bm">Litar sampel dan pegang (S&amp;H) menentukan saat sebenar pensampelan. Semasa <b>sampel</b>, suis FET tertutup dan kapasitor 0.001 µF mengecas mengikut isyarat. Semasa <b>pegang</b>, suis terbuka dan kapasitor menyimpan voltan supaya ADC melihat nilai yang tetap. Litar ini juga membawa ralat: masa perolehan, suntikan cas (langkah pegang) dan susutan (droop).</p>
 <p class="en">The sample and hold (S&amp;H) circuit defines the exact moment of sampling. During <b>sample</b>, the FET switch is closed and the 0.001 µF capacitor charges to follow the signal. During <b>hold</b>, the switch opens and the capacitor stores the voltage so the ADC sees a steady value. The circuit also brings errors: acquisition time, charge injection (hold step) and droop.</p>
 <div class="zone">
-<div class="fbox"><img class="sch" src="img/s22.webp" alt="Sample and hold circuit with FET switch and storage capacitor, from the notes"><svg id="sh_ov" viewBox="0 0 1400 759" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="fbox"><img decoding="async" class="sch" src="img/s22.webp" alt="Sample and hold circuit with FET switch and storage capacitor, from the notes"><svg id="sh_ov" viewBox="0 0 1400 759" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 <div class="ctl"><label for="sh_r"><span><span class="bm">Sampel setiap kitar isyarat</span><span class="en">Samples per signal cycle</span></span><span class="iv" id="sh_rv"></span></label><input type="range" id="sh_r" min="3" max="24" step="1" value="8"></div>
 <div class="ctl"><label for="sh_d"><span><span class="bm">Kebocoran kapasitor (susutan)</span><span class="en">Capacitor leakage (droop)</span></span><span class="iv" id="sh_dv"></span></label><input type="range" id="sh_d" min="0" max="10" step="1" value="3"></div>
 <div class="ctl"><label for="sh_a"><span><span class="bm">Masa perolehan</span><span class="en">Acquisition time</span></span><span class="iv" id="sh_av"></span></label><input type="range" id="sh_a" min="1" max="10" step="1" value="3"></div>
 <canvas id="cv_sh" height="300" aria-label="Signal, S/H control and capacitor voltage"></canvas>
 <div class="msg" id="sh_msg"></div>
 </div>
-<img class="sch" src="img/s23.webp" alt="Storage capacitor waveform showing acquisition time, charge injection and droop, from the notes" loading="lazy">
+<img decoding="async" class="sch" src="img/s23.webp" alt="Storage capacitor waveform showing acquisition time, charge injection and droop, from the notes" loading="lazy">
 </section>
 
 <!-- 9 -->
@@ -361,7 +363,7 @@ float signalV = pinV - 2.5;</code></pre>
 <section class="sec" data-t="11" id="arduino">
 <h2>11. <span class="en">From a light sensor to an Arduino output</span><span class="bm">Daripada penderia cahaya kepada output Arduino</span></h2>
 <p><span class="en">Design a night light that gets brighter as the room gets darker. Before you move the slider, predict what will happen to the voltage at A1.</span><span class="bm">Reka lampu malam yang semakin terang apabila bilik semakin gelap. Sebelum menggerakkan peluncur, ramalkan perubahan voltan pada A1.</span></p>
-<figure class="nightHero"><img src="night-light.webp" width="1152" height="768" alt="LDR, Arduino and red LED"><figcaption><span class="en">Project illustration · Follow the wiring instructions below.</span><span class="bm">Ilustrasi projek · Ikut panduan sambungan di bawah.</span></figcaption></figure>
+<figure class="nightHero"><img decoding="async" src="night-light.webp" width="1152" height="768" alt="LDR, Arduino and red LED"><figcaption><span class="en">Project illustration · Follow the wiring instructions below.</span><span class="bm">Ilustrasi projek · Ikut panduan sambungan di bawah.</span></figcaption></figure>
 <div class="nightBench">
 <div class="nightHead"><label for="lightLevel"><span class="en">Room light</span><span class="bm">Cahaya bilik</span></label><button id="sweepLight"><span class="en">Run day cycle</span><span class="bm">Simulasi siang dan malam</span></button></div>
 <input type="range" id="lightLevel" min="0" max="100" value="50">
@@ -755,5 +757,6 @@ window.addEventListener('hashchange',openSection);
 
 }
 </script>
-<script src="../lab.js" data-chapter="9"></script><script src="night.js"></script><script src="mapping.js"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script></body>
+<script src="../lab.js" data-chapter="9"></script><script src="night.js"></script><script src="mapping.js"></script><script defer src="/lessons/virtual-circuit-bench.js?v=1"></script><nav class="rg-related-notes" aria-label="Related lecture notes"><h2>Related lecture notes</h2><ul><li><a href="/teaching.html#bmt2013">All lecture notes in this subject</a></li><li><a href="/lessons/bmt2013/8/index.html">Active Filters</a></li></ul></nav>
+</body>
 </html>
